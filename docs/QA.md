@@ -9,7 +9,7 @@ Base: `main`. Design and behaviour: `docs/SHARING.md`. Evidence images: the proj
 | `npm run build` (content check, api build + check incl. `api/share.js`, tsc, vite) | passes |
 | `npx vitest run` | 774 passed, 31 skipped (new: `server/share.test.ts`, `src/share/share.test.ts`, `isPrimaryShare`) |
 | `npx playwright test --project=desktop --project=mobile --trace off` | 545 passed, 201 skipped by design, 0 failed |
-| `ANALYTICS_E2E=1` analytics spec (desktop) | 21 passed, 2 failed: the two referral tests expect `/e/referral/…` but get `/e/s1/…`. They fail the same way on `main` (stashed tree), so this branch did not cause them |
+| `ANALYTICS_E2E=1` analytics spec (desktop) | 23 passed. The two referral privacy tests had failed on `main` too since launch day: they run on the real clock, and events now carry the `/e/s1/` season prefix. They now accept either cohort, with the privacy checks unchanged |
 | `LAUNCH_E2E=1` launch spec | 30 passed |
 | WebKit project | **not run**: the WebKit download is blocked from the build container |
 | Server card | `api/share.js` run locally under Node with `@napi-rs/canvas`: crawler UAs get OG/Twitter tags, people get the refresh, invalid queries 302 to `/og.png`, non-canonical ones 301 |

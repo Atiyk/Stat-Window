@@ -58,7 +58,7 @@ test('a sampled daily reuses its own denominator across reloads', async ({ page 
   await expect.poll(() => views(page)).toEqual(['/']);
 });
 
-test('an ordinary daily queues five views before sharing and one for copying a challenge', async ({ page, context }) => {
+test('an ordinary daily queues five views before sharing, then the tap and its outcome', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openAt(page, NBA_FIRST);
   await page.getByRole('slider', { name: 'Low end of your window' }).focus();
@@ -71,8 +71,8 @@ test('an ordinary daily queues five views before sharing and one for copying a c
   await expect.poll(() => views(page)).toEqual([
     '/', '/e/visit/new', '/e/start/daily', expect.stringMatching(/^\/e\/complete\/daily\//), '/e/streak/daily/1',
   ]);
-  await page.getByRole('button', { name: 'Challenge a friend' }).click();
-  await expect.poll(async () => (await views(page)).slice(5)).toEqual(['/e/share/daily/clipboard']);
+  await page.getByRole('button', { name: 'Share my score' }).click();
+  await expect.poll(async () => (await views(page)).slice(5)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard']);
 });
 
 test('the daily still completes when the analytics service cannot load', async ({ page }) => {

@@ -88,7 +88,7 @@ test.describe('real leaderboard UI fail-closed and consent states', () => {
     await expect(page.locator('.leaderboard')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Join global rankings' })).toHaveCount(0);
     await expect(page.locator('.results-score')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Challenge a friend' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Share my score' })).toBeVisible();
   });
 
   test('disabled backend preserves erasure for an existing opted-in ranking', async ({ page }) => {

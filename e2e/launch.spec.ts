@@ -210,10 +210,10 @@ test.describe('committed Day 1', () => {
 
     if (browserName === 'chromium' && test.info().project.name === 'desktop') {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-      await page.getByRole('button', { name: 'Challenge a friend' }).click();
+      await page.getByRole('button', { name: 'Share my score' }).click();
       const shared = await page.evaluate(() => navigator.clipboard.readText());
-      expect(shared.split('\n')[0]).toMatch(new RegExp(`^Stat Window No\\. 1  ${day1}/500`));
-      expect(shared).toContain(`/?day=${launch}&vs=`);
+      expect(shared.split('\n')[0]).toMatch(new RegExp(`^Stat Window No\\. 1 · ${day1}/500`));
+      expect(shared).toContain(`/c?day=${launch}&vs=`);
     }
 
     await at(page, dayAt(0), '/?weekly');

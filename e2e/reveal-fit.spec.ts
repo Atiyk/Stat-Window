@@ -43,7 +43,7 @@ test('short landscape results: the score and Challenge a friend share the first 
   await page.setViewportSize({ width: 844, height: 390 });
   await openAt(page, CHART_DAY);
   for (let q = 0; q < 5; q++) { await lockAndSettle(page); await next(page); }
-  const challenge = page.getByRole('button', { name: /Challenge a friend/ });
+  const challenge = page.getByRole('button', { name: /Share my score/ });
   await expect(challenge).toBeVisible({ timeout: 15_000 });
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('.results-total')).toBeInViewport({ ratio: 1 });
@@ -57,7 +57,7 @@ for (const size of [{ width: 844, height: 390 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(size);
     await openAt(page, new Date('2026-11-17T05:05:00Z'), '/?day=2026-11-16&vs=500');
     for (let q = 0; q < 5; q++) { await lockAndSettle(page); await next(page); }
-    const challenge = page.getByRole('button', { name: /Challenge a friend/ });
+    const challenge = page.getByRole('button', { name: /Share my score/ });
     await expect(challenge).toBeVisible({ timeout: 15_000 });
     const versus = page.locator('.versus');
     await expect(versus).toContainText('Your friend leads by');

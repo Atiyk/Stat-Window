@@ -8,7 +8,7 @@ const RACE = '/?day=2026-11-16&vs=247&time=61000&v=2&r=48.61.0.100.38';
 const AFTER_MIDNIGHT = new Date('2026-11-17T05:05:00Z');
 
 async function sharedText(page: Page): Promise<string> {
-  await page.getByRole('button', { name: 'Challenge a friend' }).click();
+  await page.getByRole('button', { name: 'Share my score' }).click();
   await expect.poll(() => page.evaluate(() => document.body.dataset.shared ?? '')).not.toBe('');
   return page.evaluate(() => document.body.dataset.shared!);
 }
@@ -64,7 +64,7 @@ test('a race link reveals the friend round by round, then compares every round',
   // The recipient's own link is a race link too, with no answers or question text in it.
   const text = await sharedText(page);
   const url = new URL(text.match(/https?:\/\/\S+/)![0]);
-  expect([...url.searchParams.keys()].sort()).toEqual(['day', 'r', 'time', 'v', 'vs']);
+  expect([...url.searchParams.keys()].sort()).toEqual(['day', 'g', 'r', 'time', 'v', 'vs']);
   const rounds = url.searchParams.get('r')!.split('.').map(Number);
   expect(rounds.reduce((a, b) => a + b, 0)).toBe(Number(url.searchParams.get('vs')));
   expect(errors).toEqual([]);

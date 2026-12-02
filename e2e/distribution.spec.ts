@@ -212,10 +212,10 @@ test('players finish the generated embed across origins and can share and report
       await activate(frame.getByRole('button', { name: /Next question|See your day/ }));
     }
     await expect(frame.locator('.results-title')).toBeVisible();
-    await frame.getByRole('button', { name: 'Challenge a friend' }).click();
+    await frame.getByRole('button', { name: 'Share my score' }).click();
     const fallback = frame.getByRole('textbox', { name: 'Your result to copy' });
     await expect(fallback).toBeFocused();
-    await expect(fallback).toHaveValue(/statwindow\.app\/\?day=2026-11-28/);
+    await expect(fallback).toHaveValue(/statwindow\.app\/c\?day=2026-11-28/);
     await frame.getByText('Your answers', { exact: true }).click();
     await expect(frame.getByText('Reports open an email with the game date, question number and public question ID.')).toHaveCount(1);
     for (let round = 1; round <= 5; round++) {

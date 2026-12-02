@@ -297,36 +297,8 @@ test('finishing yesterday in another tab updates the record used by the final sh
   await other.close();
 });
 
-test('all six styles and formats export actual-sized PNGs for the day played', async ({ page }) => {
-  await seed(page, { [day]: complete });
-  await page.clock.setFixedTime(now);
-  await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Challenge a friend' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: 'Classic' })).toBeHidden();
-  await openFold(page, 'Score card image');
-  await expect(page.getByRole('radio', { name: 'Classic' })).toBeChecked();
-
-  const hashes = new Set<string>();
-  for (const [label, suffix] of [['Classic', ''], ['Shot Chart', '-shot-chart'], ['Court Run', '-court-run']]) {
-    await page.getByRole('radio', { name: label!, exact: true }).check();
-    for (const [format, height] of [['Square', 1080], ['Portrait', 1920]] as const) {
-      await page.getByRole('radio', { name: format, exact: true }).check();
-      const event = page.waitForEvent('download');
-      await page.getByRole('button', { name: 'Save score card', exact: true }).click();
-      const download = await event;
-      const png = readFileSync((await download.path())!);
-      expect(download.suggestedFilename()).toBe(`stat-window-${day}${suffix}${format === 'Portrait' ? '-portrait' : ''}.png`);
-      expect(png.subarray(1, 4).toString()).toBe('PNG');
-      expect(png.readUint32BE(16)).toBe(1080);
-      expect(png.readUint32BE(20)).toBe(height);
-      hashes.add(png.toString('base64'));
-    }
-  }
-  expect(hashes.size).toBe(6);
-});
-
-test('the mobile share callback receives the selected file and the same-day challenge during the tap', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'Native file sharing is shown on coarse pointer devices');
+test('the mobile share callback receives the prepared card and the same-day challenge during the tap', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Native file sharing is offered on coarse pointer devices');
   await seed(page, { [day]: complete });
   await page.clock.setFixedTime(now);
   await page.addInitScript(() => {
@@ -343,32 +315,23 @@ test('the mobile share callback receives the selected file and the same-day chal
     } });
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Challenge a friend' }).click();
+  await expect(page.getByRole('button', { name: 'Story', exact: true })).not.toHaveAttribute('aria-busy', 'true');
+  await page.getByRole('button', { name: 'Share my score' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-share-tap', 'true');
-  await expect(page.locator('body')).toHaveAttribute('data-share-file', '');
-  await openFold(page, 'Score card image');
-  await page.getByRole('radio', { name: 'Shot Chart' }).check();
-  await page.getByRole('radio', { name: 'Portrait' }).check();
-  const imageShare = page.getByRole('button', { name: 'Share score card' });
-  await expect(imageShare).toBeEnabled();
-  await imageShare.click();
-  await expect(page.locator('body')).toHaveAttribute('data-share-tap', 'true');
-  await expect(page.locator('body')).toHaveAttribute('data-share-file', `stat-window-${day}-shot-chart-portrait.png`);
-  await expect(page.locator('body')).toHaveAttribute('data-share-text', new RegExp(`day=${day}&vs=300`));
+  await expect(page.locator('body')).toHaveAttribute('data-share-file', `stat-window-${day}.png`);
+  await expect(page.locator('body')).toHaveAttribute('data-share-text', new RegExp(`/c\\?day=${day}&vs=300`));
 });
 
-test('a failed export keeps the share action available', async ({ page }) => {
+test('a failed image keeps sharing available and says so when an image is asked for', async ({ page }) => {
   await seed(page, { [day]: complete });
   await page.clock.setFixedTime(now);
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.toBlob = (callback) => callback(null);
   });
   await page.goto('/');
-  await openFold(page, 'Score card image');
-  await page.getByRole('radio', { name: 'Court Run' }).check();
-  await page.getByRole('button', { name: 'Save score card', exact: true }).click();
+  await page.getByRole('button', { name: /^Save (image|Story)$/ }).click();
   await expect(page.getByText('Couldn’t make the image. Try again.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Challenge a friend' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Share my score' })).toBeEnabled();
 });
 
 test('the final window and completed courts fit requested phone, tablet and desktop sizes', async ({ page, isMobile }) => {

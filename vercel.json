@@ -56,6 +56,10 @@
     "api/leaderboard.js": {
       "includeFiles": "content/days/**",
       "maxDuration": 10
+    },
+    "api/share.js": {
+      "includeFiles": "{content/days/**,node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2}",
+      "maxDuration": 10
     }
   },
   "git": {
@@ -63,5 +67,15 @@
       "statwindow/v3-*": false,
       "statwindow/v3-coordinated-20261122": true
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/c",
+      "destination": "/api/share"
+    },
+    {
+      "source": "/c/card.png",
+      "destination": "/api/share?_k=card"
+    }
+  ]
 }

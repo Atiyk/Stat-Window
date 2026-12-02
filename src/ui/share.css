@@ -1,0 +1,152 @@
+/* ───────── Share-ready results: headline, score, range ledger, then Share (V5.3) ───────── */
+.share-hero { gap: var(--space-4); }
+.share-hero .results-total { display: grid; gap: var(--space-1); margin: 0; }
+.share-headline {
+  display: block;
+  font-size: clamp(1.375rem, 1.05rem + 1.6vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.results-scoreline { display: flex; align-items: baseline; gap: 0.35rem; flex-wrap: wrap; }
+.share-hero .results-score { font-size: min(clamp(4.25rem, 2.4rem + 11vw, 7.5rem), 26vw); line-height: 0.92; }
+.results-stats { margin: var(--space-2) 0 0; color: var(--ink-soft); font-weight: 650; font-size: 1.0625rem; }
+.share-hero .results-verdict { margin: var(--space-1) 0 0; font-size: 0.9375rem; }
+
+/* The range ledger: one row per question. */
+.range-ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.range-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: 30px;
+}
+.range-q { font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.02em; }
+.range-points { justify-self: end; font-size: 1.25rem; font-weight: 760; line-height: 1; color: var(--ink); }
+.range-row:not([data-kind='hit']) .range-points,
+.range-row[data-zero] .range-points { color: var(--ink-soft); }
+.range-track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  /* The scale: a hairline with ticks at both ends. */
+  background:
+    linear-gradient(var(--tick), var(--tick)) left center / 2px 14px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) right center / 2px 14px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--tick) 55%, transparent), color-mix(in srgb, var(--tick) 55%, transparent)) center / 100% 2px no-repeat;
+}
+.range-window {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  min-width: 4px;
+  border-radius: min(6px, 50%);
+  background: var(--brand);
+}
+/* Inside, but too wide to score: an outlined window that still holds the ball. */
+.range-row[data-zero] .range-window { background: var(--paper); border: 1.5px solid var(--brand); }
+.range-row[data-kind='miss'] .range-window,
+.range-row[data-kind='near'] .range-window,
+.range-row[data-kind='unknown'] .range-window {
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+}
+.range-ball {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+/* Just outside: a hollow ball resting on the right edge (always the right: no direction is implied). */
+.range-ball--near {
+  left: calc(100% + 13px);
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  border: 2.5px solid var(--accent);
+  box-shadow: none;
+}
+.range-clock { padding: 0 8px; background: var(--paper); color: var(--ink-soft); font-size: 0.8125rem; font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .range-ledger[data-arrive] .range-row { animation: result-arrive var(--motion-short) var(--ease-out) backwards; }
+}
+
+/* Actions: one primary, three equal quiet shortcuts. */
+.share-actions { display: grid; gap: var(--space-2); }
+.share-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.share-glyph { width: 20px; height: 20px; flex: none; }
+.share-secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.share-chip {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.share-chip[aria-busy='true'] { opacity: 0.65; cursor: progress; }
+.share-actions .share-note { margin: 0; }
+
+/* The recipient's gate shows the score to beat as the same ledger. */
+.challenge-card { justify-self: stretch; display: grid; gap: var(--space-2); margin: var(--space-1) 0 var(--space-2); padding: var(--space-3) 0; border-block: 1px solid var(--line); }
+.challenge-card__score { margin: 0; font-weight: 700; color: var(--ink-soft); }
+.challenge-card__score strong { color: var(--brand); font-size: 1.5rem; }
+.challenge-card__stats { white-space: nowrap; }
+/* Narrow phones: stats get their own line instead of breaking "Your friend’s / game", and the
+   gate tightens so Start the challenge stays on the first screen at 320x568. */
+@media (max-width: 400px) {
+  .challenge-card__sep { display: none; }
+  .challenge-card__stats { display: block; font-weight: 600; }
+  .ready-card:has(.challenge-card) { margin-block: var(--space-3); padding: var(--space-4); gap: var(--space-2); }
+  .ready-card:has(.challenge-card) h1 { font-size: 2rem; }
+  .ready-card:has(.challenge-card) .challenge-card { margin: 0; padding-block: var(--space-2); }
+}
+.range-ledger[data-compact] { gap: 2px; }
+.range-ledger[data-compact] .range-row { min-height: 24px; }
+
+/* Short screens: keep Share on the first screen. */
+@media (max-height: 620px) and (orientation: portrait) {
+  .share-hero { gap: var(--space-3); }
+  .share-hero .results-score { font-size: min(4.25rem, 22vw); }
+  .share-headline { font-size: 1.25rem; }
+  .results-stats { margin-top: 2px; font-size: 0.9375rem; }
+  .range-ledger { gap: 2px; }
+  .range-row { min-height: 24px; }
+  .range-track { height: 22px; }
+  .range-window { height: 18px; }
+}
+
+/* Wide screens: the actual share image sits beside the results, so desktop players see what they post. */
+.share-preview { display: none; }
+@media (min-width: 1100px) and (min-height: 760px) {
+  article.results-simple.has-preview {
+    max-width: 1040px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 56px;
+  }
+  article.results-simple.has-preview > * { grid-column: 1; }
+  article.results-simple.has-preview > .share-preview {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: var(--space-5);
+    margin: 0;
+  }
+  .share-preview img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
+  .share-preview figcaption { margin-top: var(--space-2); color: var(--ink-soft); font-size: 0.875rem; }
+}
+.nowrap { white-space: nowrap; }

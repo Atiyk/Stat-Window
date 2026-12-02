@@ -20,7 +20,22 @@ import { beginReferralSession, clearReferralSession, readReferralSession, type R
 export type PlayMode = 'daily' | 'practice' | 'challenge';
 export type AnalyticsCohort = 'beta' | 's1' | 'qa';
 export type ChallengeOpen = 'today' | 'past' | 'future' | 'invalid';
-export type ShareMethod = 'native' | 'native-image' | 'clipboard' | 'image-saved' | 'failed' | 'cancelled';
+/**
+ * How a share attempt ended. None of these is a verified post: `native*` means the share
+ * sheet closed with a target picked, `x` that the X composer opened, copies that the
+ * clipboard accepted, saves that a download started.
+ */
+export type ShareMethod = 'native' | 'native-image' | 'native-story' | 'clipboard' | 'link-copied' | 'x' | 'image-saved' | 'story-saved' | 'story-cancelled' | 'failed' | 'cancelled';
+/**
+ * The Survival experiment's `daily-share` step counts a completed primary share: the native
+ * sheet (with or without the image) or the desktop copy. Secondary shortcuts (X, Story, Copy
+ * link) and cancels/failures do not count, so both arms are measured on the same action.
+ */
+export function isPrimaryShare(m: ShareMethod): boolean {
+  return m === 'native' || m === 'native-image' || m === 'clipboard';
+}
+/** Which path a tap on the primary Share button took: an image file, text only, or a copy (no share sheet). */
+export type ShareTapPath = 'file' | 'text' | 'copy';
 
 export type TrackEvent = (
   /** First time this browser opens the game. */
@@ -37,7 +52,9 @@ export type TrackEvent = (
   /** A daily run finished; days = the daily streak it leaves (counted from the daily record). */
   | { name: 'streak'; days: number }
   | { name: 'share'; mode: PlayMode; method: ShareMethod }
-  | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean }
+  /** The primary Share button was pressed, and the path it initiated. */
+  | { name: 'share_tap'; mode: PlayMode; path: ShareTapPath }
+  | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean; viaCard?: boolean }
   /** Fixed error categories. Error text, URLs, stacks and payloads are never sent. */
   | { name: 'failure'; source: 'game' | 'comparison' }
   /** A privacy choice made in the app. */
@@ -123,8 +140,10 @@ function basePath(e: TrackEvent): string {
       return `/e/streak/daily/${gapBucket(e.days)}`;
     case 'share':
       return `/e/share/${e.mode}/${e.method}`;
+    case 'share_tap':
+      return `/e/tap-share/${e.mode}/${e.path}`;
     case 'challenge_open':
-      return `/e/challenge-open/${e.kind}${e.withScore ? '/with-score' : ''}${e.withScore && e.withRounds ? '/with-rounds' : ''}`;
+      return `/e/challenge-open/${e.kind}${e.withScore ? '/with-score' : ''}${e.withScore && e.withRounds ? '/with-rounds' : ''}${e.viaCard ? '/card' : ''}`;
     case 'failure':
       return `/e/failure/${e.source}`;
     case 'privacy':

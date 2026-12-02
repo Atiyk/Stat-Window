@@ -3,6 +3,9 @@ import { isMixedSportDay } from './content/cutover';
 import { inventoryDays, loadSlate } from './content/inventory';
 import type { Slate } from './content/schema';
 import { parseChallenge } from './engine/challenge';
+import { correctCount, decodeRounds } from './share/outcome';
+import { RangeLedger } from './ui/RangeLedger';
+import './ui/share.css';
 import { addDays, puzzleDay, puzzleNumber } from './engine/daily';
 import { verifiedDailyRounds, verifiedPreviousBest } from './engine/final-shot';
 import { LAUNCH_DAY } from './engine/launch-config';
@@ -10,8 +13,8 @@ import { currentSeason, inSeason, isRetiredDay, playableDays, publicNumber, seas
 import { isQa } from './lib/scores';
 import { currentQuestion, gameReducer, initGame, ROUNDS, totalPoints, type GameAction, type GameState, type Mode, type PracticeTiming, type RoundRecord } from './engine/game';
 import { createSaveStore, SAVE_KEY, sharedShotKey, shotSessionKey, UNTIMED_PRACTICE_KEY, type RunKind, type SavedRun, type SaveStore, type StorageLike } from './engine/storage';
-import { MAX_TOTAL, playerStats, streakMilestone } from './engine/summary';
-import { analyticsEnabled, setCohort, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
+import { MAX_TOTAL, formatAnswerTime, playerStats, streakMilestone } from './engine/summary';
+import { analyticsEnabled, isPrimaryShare, setCohort, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
 import { CTA_TEST, previewAsOf, SURVIVAL_FLAG, wantsSurvival } from './survival/flag';
 import { armFor, exposedYesterday, markExposed, type Arm } from './survival/experiment';
 import { formatDay } from './lib/format';
@@ -87,7 +90,7 @@ function safeLocalStorage(): StorageLike | null {
  * `viaLink` marks a run opened from a friend's same-puzzle link; `vs` is the score
  * that link claimed, shown for comparison only.
  */
-type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string; slate: Slate; viaLink: boolean; vs: number | null; vsTime: number | null; vsRounds: readonly number[] | null };
+type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string; slate: Slate; viaLink: boolean; vs: number | null; vsTime: number | null; vsRounds: readonly number[] | null; vsGrades: string | null };
 
 /**
  * A tab opened before a deploy still holds the old list of day files. If one of
@@ -121,7 +124,7 @@ function withoutParams(loc: Pick<Location, 'pathname' | 'search' | 'hash'>, name
   return `${loc.pathname}${rest ? `?${rest}` : ''}${loc.hash}`;
 }
 
-const gameParams = ['day', 'vs', 'time', 'v', 'r', 'practice', 'practice-timing'] as const;
+const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'practice', 'practice-timing'] as const;
 const withoutGameLink = (loc: Pick<Location, 'pathname' | 'search' | 'hash'>) => withoutParams(loc, gameParams);
 
 const daysBetween = (a: string, b: string) => puzzleNumber(b) - puzzleNumber(a);
@@ -186,7 +189,7 @@ export function App() {
   const [retiredLink, setRetiredLink] = useState(false);
 
   const open = useCallback(
-    async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined }; timing?: PracticeTiming; practice?: boolean } = {}) => {
+    async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined; grades?: string | null }; timing?: PracticeTiming; practice?: boolean } = {}) => {
       const request = ++openRequest.current;
       let { link, timing = 'timed', practice = false } = options;
       // Never load retired beta content, even through stale UI callbacks.
@@ -233,6 +236,7 @@ export function App() {
         vs: link?.vs ?? null,
         vsTime: link?.vsTime ?? null,
         vsRounds: link?.rounds ?? null,
+        vsGrades: link?.grades ?? null,
       });
     },
     [store],
@@ -252,12 +256,14 @@ export function App() {
         kind: link.kind === 'day' ? (link.day === dayNow ? 'today' : 'past') : link.kind,
         withScore: link.kind === 'day' && link.vs !== null,
         withRounds: link.kind === 'day' && link.rounds !== undefined,
+        // Arrived through a personalized /c link (its preview showed this score).
+        viaCard: params.get('via') === 'card',
       });
     }
     if (link.kind === 'day') {
       // A legacy challenge link always retains its timed rules.
       if (practice !== null) window.history.replaceState(null, '', withoutParams(window.location, ['practice', 'practice-timing']));
-      void open(link.day, { link: { vs: link.vs, vsTime: link.vsTime, rounds: link.rounds } });
+      void open(link.day, { link: { vs: link.vs, vsTime: link.vsTime, rounds: link.rounds, grades: params.get('g') } });
       return;
     }
     if (link.kind === 'none' && practice !== null && practice < dayNow && playable.includes(practice)) {
@@ -739,7 +745,7 @@ function Game(props: {
         onPractice={props.onPractice}
         onBackToToday={props.onBackToToday}
         onShared={(m: ShareMethod) => {
-          if (offer.arm && officialToday && (m === 'native' || m === 'clipboard')) track({ name: 'experiment', arm: offer.arm, step: 'daily-share' });
+          if (offer.arm && officialToday && isPrimaryShare(m)) track({ name: 'experiment', arm: offer.arm, step: 'daily-share' });
         }}
         survivalCta={offer.open && offer.cta && officialToday ? props.onSurvival : null}
         weekly={<WeekGlance store={store} today={today} config={SEASON} onOpen={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }} link={false} />}
@@ -782,14 +788,23 @@ function Game(props: {
     // The gate names where the player is going: their official daily, a friend's
     // challenge (with the date and the score to beat, before any clock starts), or practice.
     const isToday = session.day === today;
+    // The score to beat, drawn as the same ledger the sender shared (from the link alone; unverified).
+    const friendRounds = session.viaLink && session.vsRounds ? decodeRounds(session.vsRounds, session.vsGrades) : null;
+    const friendStats = friendRounds ? [correctCount(friendRounds) !== null ? `${correctCount(friendRounds)}/5\u00a0correct` : null, session.vsTime !== null ? formatAnswerTime(session.vsTime) : null].filter(Boolean).join(' · ') : '';
+    const friendCard = friendRounds && !untimedPractice ? (
+      <div className="challenge-card">
+        <p className="challenge-card__score">Your friend’s game{friendStats ? <><span className="challenge-card__sep"> · </span><span className="challenge-card__stats">{friendStats}</span></> : ''}</p>
+        <RangeLedger rounds={friendRounds} compact />
+      </div>
+    ) : null;
     const puzzle = isToday ? 'today’s puzzle' : `${formatDay(session.day)} puzzle`;
     const gate = untimedPractice
       ? { context: 'Untimed practice', title: 'Ready for five?', body: 'Only daily games count toward your stats.', cta: 'Start practice' }
       : session.viaLink
         ? {
-          context: `Challenge · ${puzzle}`,
-          title: session.vs !== null && session.vs > 0 ? `Beat ${session.vs} ${session.vs === 1 ? 'point' : 'points'}` : 'A friend challenged you',
-          body: `Same five questions, 24 seconds each. ${daily ? 'This counts as your daily.' : 'Practice · not counted in your stats.'}`,
+          context: `Challenge · ${pub.display} · ${formatDay(session.day)}`,
+          title: session.vs !== null && session.vs > 0 ? `Beat ${session.vs}/${MAX_TOTAL}` : 'A friend challenged you',
+          body: `The same five NBA questions your friend played, 24 seconds each. ${daily ? 'This counts as today’s daily.' : `${isToday ? 'Practice' : `An earlier game (${formatDay(session.day)})`}: it won’t change your streak or stats.`}`,
           cta: 'Start the challenge',
         }
         : daily
@@ -799,6 +814,7 @@ function Game(props: {
       <article className="ready-card">
         <p className="context">{gate.context}</p>
         <h1 ref={untimedPractice ? practiceHeading : undefined} tabIndex={untimedPractice ? -1 : undefined}>{gate.title}</h1>
+        {friendCard}
         <p>{gate.body}</p>
         <button type="button" className="btn btn-primary" onClick={start}>{gate.cta}</button>
         <GuideLink onOpen={() => props.onGuide()} />

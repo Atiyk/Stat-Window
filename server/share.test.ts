@@ -1,0 +1,156 @@
+import { describe, expect, it, vi } from 'vitest';
+import { CARD_VERSION, handleShare, isCrawler, parseShare, renderBudget, type ShareDeps } from './share';
+
+const PNG = new Uint8Array([137, 80, 78, 71]);
+const deps = (over: Partial<ShareDeps> = {}): ShareDeps => ({
+  origin: 'https://www.statwindow.app',
+  today: () => '2026-12-02',
+  season: { launchDay: '2026-11-28' },
+  dayExists: async (d) => ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'].includes(d),
+  render: vi.fn(async () => PNG),
+  ...over,
+});
+const TWITTERBOT = 'Twitterbot/1.0';
+const IMESSAGE = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0';
+const SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+const LINK = 'day=2026-12-02&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3';
+const get = (path: string, ua = TWITTERBOT) => new Request(`https://www.statwindow.app${path}`, { headers: { 'user-agent': ua } });
+const meta = (html: string, key: string) => html.match(new RegExp(`(?:property|name)="${key}" content="([^"]*)"`))?.[1];
+
+describe('challenge page', () => {
+  it('gives crawlers personalized Open Graph and X metadata with an absolute image URL, and no refresh', async () => {
+    const res = await handleShare(get(`/c?${LINK}`), deps());
+    const html = await res.text();
+    expect(res.headers.get('content-type')).toContain('text/html');
+    expect(meta(html, 'og:title')).toBe('Beat my Stat Window score of 245/500');
+    expect(meta(html, 'og:description')).toBe('Five NBA questions. Same challenge. Your turn.');
+    expect(meta(html, 'twitter:card')).toBe('summary_large_image');
+    const image = meta(html, 'og:image')!;
+    expect(image).toBe('https://www.statwindow.app/c/card.png?day=2026-12-02&amp;vs=245&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;s=59&amp;cv=1');
+    expect(meta(html, 'twitter:image')).toBe(image);
+    expect(meta(html, 'og:image:width')).toBe('1200');
+    expect(html).not.toContain('http-equiv="refresh"');
+    expect(meta(html, 'og:image:alt')).toContain('245 of 500, 3/5 correct · 0:59');
+  });
+
+  it('sends people straight into the same five questions with the existing challenge link', async () => {
+    const res = await handleShare(get(`/c?${LINK}`, SAFARI), deps());
+    const html = await res.text();
+    expect(html).toContain(`<meta http-equiv="refresh" content="0; url=/?day=2026-12-02&amp;vs=245&amp;time=58213&amp;v=2&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;via=card">`);
+    expect(res.headers.get('vary')).toBe('User-Agent');
+  });
+
+  it('recognises link-preview fetchers, including iMessage, and not ordinary browsers', () => {
+    for (const ua of [TWITTERBOT, IMESSAGE, 'WhatsApp/2.23.20.0', 'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)', 'Slackbot-LinkExpanding 1.0', 'TelegramBot (like TwitterBot)', 'LinkedInBot/1.0']) expect(isCrawler(ua)).toBe(true);
+    for (const ua of [SAFARI, null, '']) expect(isCrawler(ua)).toBe(false);
+    // Crawlers of apps whose own in-app browsers must still get the refresh.
+    for (const ua of ['Pinterest/0.2 (+https://www.pinterest.com/bot.html)', 'Mozilla/5.0 (compatible; Snap URL Preview Service; bot; snapchat; https://developers.snap.com/robots)']) expect(isCrawler(ua)).toBe(true);
+    for (const ua of [
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Snapchat/13.20.0.43 (like Safari/8618.2.12.10.4, panda)',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 [LinkedInApp]/9.30.1',
+      'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 [Pinterest/Android]',
+    ]) expect(isCrawler(ua)).toBe(false);
+  });
+
+  it('never reads an answer: only checks that the day exists', async () => {
+    const dayExists = vi.fn(async () => true);
+    await handleShare(get(`/c?${LINK}`), deps({ dayExists }));
+    expect(dayExists).toHaveBeenCalledWith('2026-12-02');
+  });
+
+  it.each([
+    ['future day', 'day=2026-12-03&vs=245&v=2&r=84.61.0.100.0'],
+    ['unpublished day', 'day=2026-11-01&vs=245&v=2&r=84.61.0.100.0'],
+    ['beta day after launch', 'day=2026-11-20&vs=245&v=2&r=84.61.0.100.0'],
+    ['impossible date', 'day=2026-02-30&vs=1'],
+    ['no day', 'vs=300'],
+    ['script injection', 'day=<script>alert(1)</script>'],
+  ])('gives a %s the generic preview and the plain game', async (_, q) => {
+    const html = await (await handleShare(get(`/c?${q}`), deps())).text();
+    expect(meta(html, 'og:image')).toBe('https://www.statwindow.app/og.png');
+    expect(meta(html, 'og:title')).toBe('Stat Window · Daily NBA trivia and stats game');
+    expect(html).not.toContain('<script');
+  });
+
+  it('keeps the day but drops a tampered score (rounds that do not add up)', async () => {
+    const html = await (await handleShare(get('/c?day=2026-12-01&vs=499&v=2&r=84.61.0.100.0'), deps())).text();
+    expect(meta(html, 'og:title')).toBe('Play Stat Window No. 4');
+    expect(meta(html, 'og:image')).toBe('https://www.statwindow.app/og.png');
+  });
+
+  it('names the score for an older total-only link without inventing rounds', async () => {
+    const html = await (await handleShare(get('/c?day=2026-12-01&vs=312'), deps())).text();
+    expect(meta(html, 'og:title')).toBe('Beat my Stat Window score of 312/500');
+    expect(meta(html, 'og:image')).toBe('https://www.statwindow.app/og.png');
+  });
+
+  it('drops grades that contradict the scores but keeps the scores', async () => {
+    const html = await (await handleShare(get('/c?day=2026-12-02&vs=245&v=2&r=84.61.0.100.0&g=3HhH3'), deps())).text();
+    expect(meta(html, 'og:image')).toBe('https://www.statwindow.app/c/card.png?day=2026-12-02&amp;vs=245&amp;r=84.61.0.100.0&amp;cv=1');
+  });
+
+  it('rejects other methods and oversized queries', async () => {
+    expect((await handleShare(new Request('https://www.statwindow.app/c', { method: 'POST' }), deps())).status).toBe(405);
+    expect((await parseShare(`${LINK}&utm=${'x'.repeat(400)}`, deps())).ok).toBe(false);
+  });
+});
+
+describe('preview image', () => {
+  const card = '/c/card.png?day=2026-12-02&vs=245&r=84.61.0.100.0&g=HHhH3&s=59&cv=1';
+
+  it('renders the landscape card once per canonical query and lets the CDN keep it', async () => {
+    const d = deps();
+    const res = await handleShare(get(card), d);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('image/png');
+    expect(res.headers.get('cache-control')).toContain('immutable');
+    expect(d.render).toHaveBeenCalledWith(expect.objectContaining({ total: 245, correct: 3, timeMs: 59_000 }), 'og');
+  });
+
+  it('accepts the rewrite marker as well as the .png path', async () => {
+    const res = await handleShare(get('/api/share?day=2026-12-02&vs=245&r=84.61.0.100.0&g=HHhH3&s=59&cv=1&_k=card'), deps());
+    expect(res.status).toBe(200);
+  });
+
+  it('redirects a non-canonical query before rendering anything', async () => {
+    const d = deps();
+    const res = await handleShare(get(`${card}&cachebust=1`), d);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe(`https://www.statwindow.app${card}`);
+    expect(d.render).not.toHaveBeenCalled();
+  });
+
+  it('serves the static image for invalid input, over budget, or when rendering fails', async () => {
+    const bad = await handleShare(get('/c/card.png?day=2026-12-03&vs=245&r=84.61.0.100.0'), deps());
+    expect(bad.headers.get('location')).toBe('https://www.statwindow.app/og.png');
+    const over = await handleShare(get(card), deps({ allowRender: () => false }));
+    expect(over.headers.get('location')).toBe('https://www.statwindow.app/og.png');
+    const broken = await handleShare(get(card), deps({ render: async () => { throw new Error('no font'); } }));
+    expect(broken.headers.get('location')).toBe('https://www.statwindow.app/og.png');
+  });
+});
+
+describe('render budget', () => {
+  it('allows a fixed number of renders per minute per instance', () => {
+    let t = 0;
+    const allow = renderBudget(2, () => t);
+    expect([allow('a'), allow('b'), allow('c')]).toEqual([true, true, false]);
+    t = 60_000;
+    expect(allow('d')).toBe(true);
+  });
+});
+
+describe('card version', () => {
+  it('sends a card URL from before the version bump to the current canonical image', async () => {
+    const res = await handleShare(get('/c/card.png?day=2026-12-02&vs=245&r=84.61.0.100.0&g=HHhH3&s=59'), deps());
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://www.statwindow.app/c/card.png?day=2026-12-02&vs=245&r=84.61.0.100.0&g=HHhH3&s=59&cv=${CARD_VERSION}`);
+  });
+});
+
+describe('canonical image query', () => {
+  it('renders a reordered canonical query instead of redirecting (no loop behind a rewrite)', async () => {
+    const res = await handleShare(get(`/c/card.png?cv=${CARD_VERSION}&s=59&g=HHhH3&r=84.61.0.100.0&vs=245&day=2026-12-02`), deps());
+    expect(res.status).toBe(200);
+  });
+});

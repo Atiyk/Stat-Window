@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { savePrivacy } from './privacy';
-import { analyticsHosts, analyticsOn, eventPath, privacySignal, resumeAnalytics, setCohort, setTrackSink, startAnalytics, totalBand, track, trackOnce, type TrackEvent } from './track';
+import { analyticsHosts, analyticsOn, eventPath, isPrimaryShare, privacySignal, resumeAnalytics, setCohort, setTrackSink, startAnalytics, totalBand, track, trackOnce, type TrackEvent } from './track';
 
 describe('eventPath', () => {
   it('maps every event to a fixed, low-cardinality path with no answers or ids', () => {
@@ -351,5 +351,12 @@ describe('analytics host allow-list (A-1, VITE_ANALYTICS_HOSTS)', () => {
   it('ignores entries that are not plain hostnames', () => {
     expect(analyticsHosts('https://statwindow.example/,*.vercel.app,statwindow.example')).toEqual(['statwindow.example']);
     expect(analyticsHosts('*')).toEqual(analyticsHosts(undefined));
+  });
+});
+
+describe('isPrimaryShare', () => {
+  it('counts the image share, text share and desktop copy, and nothing secondary', () => {
+    expect(['native', 'native-image', 'clipboard'].every((m) => isPrimaryShare(m as never))).toBe(true);
+    expect(['native-story', 'x', 'link-copied', 'image-saved', 'story-saved', 'cancelled', 'failed'].some((m) => isPrimaryShare(m as never))).toBe(false);
   });
 });

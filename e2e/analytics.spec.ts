@@ -118,7 +118,10 @@ for (const referrerPolicy of ['unsafe-url', 'origin']) {
     }));
     await page.goto('https://external.example/private?query=secret');
     await page.getByRole('link', { name: 'Play' }).click();
-    await expect.poll(() => views(page)).toContain('/e/referral/reddit/landing');
+    // The test runs on the real clock, so from launch day (2026-11-28) events carry the season
+    // prefix (/e/s1/…). The privacy assertions below hold for either cohort.
+    const landing = (p: string | undefined) => !!p && /^\/e\/(s1\/)?referral\/reddit\/landing$/.test(p);
+    await expect.poll(async () => (await views(page)).some(landing)).toBe(true);
     const outcomes = await page.evaluate(() => {
       const entries = (window as unknown as { vaq?: unknown[][] }).vaq ?? [];
       const beforeSend = entries.find(([kind]) => kind === 'beforeSend')?.[1] as (event: { type: string; url: string }) => { url: string } | null;
@@ -133,10 +136,11 @@ for (const referrerPolicy of ['unsafe-url', 'origin']) {
     });
     expect(outcomes.referrer).toBe(referrerPolicy === 'origin'
       ? 'https://external.example/' : 'https://external.example/private?query=secret');
-    expect(outcomes.paths.slice(0, 3)).toEqual(['/', '/', '/e/referral/reddit/landing']);
+    expect(outcomes.paths.slice(0, 2)).toEqual(['/', '/']);
+    expect(landing(outcomes.paths[2])).toBe(true);
     expect(outcomes.sent[0]).toBeUndefined();
     expect(outcomes.sent.filter(url => url === baseURL + '/')).toHaveLength(1);
-    expect(outcomes.sent[2]).toBe(baseURL + '/e/referral/reddit/landing');
+    expect(outcomes.sent[2]).toBe(`${baseURL}${outcomes.paths[2]}`);
     expect(outcomes.sent.every(url => !url?.includes('?'))).toBe(true);
   });
 }

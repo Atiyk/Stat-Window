@@ -15,38 +15,6 @@ export function formatAnswerTime(ms: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-/** One mark per round. Shape tells the story; no answers leak.
- * Emoji squares are the share-text convention of daily games (pasted into chats), never UI. */
-export function roundMark(r: RoundRecord): string {
-  if (!r.hit) return '⬛'; // taste-skill-ignore
-  if (r.points >= 75) return '🟩'; // taste-skill-ignore
-  if (r.points >= 40) return '🟨'; // taste-skill-ignore
-  return '🟧'; // taste-skill-ignore
-}
-
-/** Spoiler-free share: score, one mark per round, an invitation and a link to the same five questions. */
-export function shareText(opts: {
-  number?: number;
-  /** Public label ("No. 4", "Beta No. 4"); wins over `number`. */
-  label?: string;
-  results: readonly RoundRecord[];
-  url: string;
-  /** Only a verified, sample-gated line ("82nd percentile today, 214 games"). */
-  percentile?: string | null;
-  answerMs?: number | null;
-  untimed?: boolean;
-}): string {
-  const total = opts.results.reduce((s, r) => s + r.points, 0);
-  const detail = opts.untimed ? ' · Untimed practice' : opts.answerMs != null ? ` · ${formatAnswerTime(opts.answerMs)}` : '';
-  return [
-    `Stat Window ${opts.label ?? `No. ${opts.number ?? 0}`}  ${total}/${MAX_TOTAL}${detail}`,
-    opts.results.map(roundMark).join(''),
-    ...(opts.percentile ? [opts.percentile] : []),
-    inviteLine(total, opts.untimed),
-    opts.url,
-  ].join('\n');
-}
-
 /** The invitation under a shared score, the same in the text and on the card image. */
 export const inviteLine = (total: number, untimed = false): string =>
   total > 0 && !untimed ? `Think you know ball? Beat ${total}.` : 'Same five questions. Your turn.';

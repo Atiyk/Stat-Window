@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, DAY2, lockAndSettle, next, openAt, typeWindow, startDailyIfNeeded } from './helpers';
+import { blockAllCopying, collectErrors, DAY2, lockAndSettle, next, openAt, resultTextPattern, typeWindow, startDailyIfNeeded } from './helpers';
 import { openFold } from './results-helpers';
 
 // Day 2 (content/days/2026-11-16.json) opens with Barry Bonds; day 3 with the 1995–96 Bulls.
@@ -110,23 +110,24 @@ test('a run in progress at Eastern midnight is finished on its own day, then tod
 });
 
 test('sharing falls back to selectable text when there is no share sheet or clipboard', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
-    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
-  });
+  await blockAllCopying(page);
   await openAt(page, DAY2);
   await playOut(page);
-  const share = page.getByRole('button', { name: 'Share my score' });
+  const share = page.getByRole('button', { name: 'Copy result' });
   await share.click();
   const box = page.getByRole('textbox', { name: 'Your result to copy' });
   await expect(box).toBeVisible();
-  await expect(box).toHaveValue(/\/c\?day=2026-11-16&vs=\d+&time=\d+&v=2&r=\d+(\.\d+){4}&g=[HT0-9a-j]{5}$/);
-  await expect(box).toHaveValue(/ (Beat my score\.|Your turn\.)\nhttps:\/\/www\.statwindow\.app\/c\?day=/);
+  await expect(box).toHaveValue(resultTextPattern(2, '\\d+'));
   await expect(box).toBeFocused();
+  // Never claims a copy that did not happen.
+  await expect(share).toHaveText('Copy result');
   await share.focus();
   await share.press('Enter');
   await expect(box).toBeFocused();
   await expect(box).toBeInViewport();
+  // The challenge link is still one tap away, and falls back the same way.
+  await page.getByRole('button', { name: 'Copy link' }).click();
+  await expect(box).toHaveValue(/\/c\?day=2026-11-16&vs=\d+&time=\d+&v=2&r=\d+(\.\d+){4}&g=[HT0-9a-j]{5}$/);
 });
 
 test('practice runs of earlier days are saved, so a refresh does not re-roll them', async ({ page }) => {

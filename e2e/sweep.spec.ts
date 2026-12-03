@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { lockAndSettle, next, openAt, startDailyIfNeeded, typeWindow } from './helpers';
+import { blockAllCopying, lockAndSettle, next, openAt, startDailyIfNeeded, typeWindow } from './helpers';
 import { openFold } from './results-helpers';
 
 /** 2026-11-21 (No. 7 of the beta): Q1 is 25–100, answer 73. */
@@ -178,11 +178,12 @@ test.describe('BUG-04: the percentile slot while games are gathering', () => {
   });
 });
 
-test.describe('BUG-06: practice and challenge results lead with "Share my score"', () => {
+test.describe('BUG-06: practice and challenge results lead with "Copy result"', () => {
   const firstAction = (page: Page) => page.locator('.results-actions .btn').first();
 
+  /** The challenge link (Copy link); the copied result itself names only statwindow.app. */
   async function sharedText(page: Page) {
-    await page.getByRole('button', { name: 'Share my score' }).click();
+    await page.getByRole('button', { name: 'Copy link' }).click();
     return page.evaluate(() => navigator.clipboard.readText());
   }
 
@@ -196,7 +197,7 @@ test.describe('BUG-06: practice and challenge results lead with "Share my score"
     await startDailyIfNeeded(page);
     await expect(page.locator('.round-meta')).toContainText('Practice');
     await playFive(page);
-    await expect(firstAction(page)).toHaveText('Share my score');
+    await expect(firstAction(page)).toHaveText('Copy result');
     await expect(page.getByRole('button', { name: 'Play today’s puzzle' })).toBeVisible();
     const total = await page.locator('.results-score').textContent();
     await page.screenshot({ path: `${shots}/bug06-practice-results.png` });
@@ -209,7 +210,7 @@ test.describe('BUG-06: practice and challenge results lead with "Share my score"
     await openAt(page, NOV21, '/?day=2026-11-18&vs=250');
     await playFive(page);
     await expect(page.locator('.versus')).toBeVisible();
-    await expect(firstAction(page)).toHaveText('Share my score');
+    await expect(firstAction(page)).toHaveText('Copy result');
     const total = await page.locator('.results-score').textContent();
     await page.screenshot({ path: `${shots}/bug06-challenge-results.png` });
     expect(await sharedText(page)).toMatch(new RegExp(`/c\\?day=2026-11-18&vs=${total}&time=\\d+(&v=2&r=\\d+(\\.\\d+){4}&g=[HT0-9a-j]{5})?$`));
@@ -258,14 +259,11 @@ test.describe('BUG-05: a bad ?day= link says so and cleans the address bar', () 
 
 test.describe('BUG-11: the share fallback', () => {
   test('the copy box comes into view selected, and the toast does not cover the share button', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
-      Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
-    });
+    await blockAllCopying(page);
     await page.setViewportSize({ width: 320, height: 568 });
     await openAt(page, NOV21);
     await playFive(page);
-    const button = page.getByRole('button', { name: 'Share my score' });
+    const button = page.getByRole('button', { name: 'Copy result' });
     await button.scrollIntoViewIfNeeded();
     await button.click();
     const box = page.getByRole('textbox', { name: 'Your result to copy' });
@@ -275,7 +273,7 @@ test.describe('BUG-11: the share fallback', () => {
     expect(selected[0]).toBe(0);
     expect(selected[1]).toBe(selected[2]);
     const toast = page.locator('.toast');
-    await expect(toast).toHaveText('Copy the selected text');
+    await expect(toast).toHaveText('Copying is blocked here. The text is selected below.');
     await page.waitForTimeout(300);
     await page.screenshot({ path: `${shots}/bug11-320-fallback.png` });
     const t = (await toast.boundingBox())!;
@@ -342,7 +340,7 @@ test.describe('BUG-09, BUG-10, BUG-13: layout, colour and copy nits', () => {
     expect(new Set(tops).size).toBe(1);
   });
 
-  test('BUG-13: answer pins have a dedicated warm accent across the ruler and recap', async ({ page }) => {
+  test('BUG-13: answer pins have a dedicated warm accent across the ruler and the Window Log', async ({ page }) => {
     await openAt(page, NOV21);
     await page.getByRole('slider', { name: 'Low end of your window' }).focus();
     await page.keyboard.press('ArrowRight');
@@ -355,7 +353,7 @@ test.describe('BUG-09, BUG-10, BUG-13: layout, colour and copy nits', () => {
       await lockAndSettle(page);
       await next(page);
     }
-    const pins = await page.locator('.recap-pin').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+    const pins = await page.locator('.wl-answer').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
     expect(pins).toHaveLength(5);
     for (const c of pins) expect(c).toBe('rgb(185, 75, 33)');
   });

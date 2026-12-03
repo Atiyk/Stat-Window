@@ -3,7 +3,7 @@ import { addDays, puzzleDay } from '../src/engine/daily';
 import { SAVE_KEY, UNTIMED_PRACTICE_KEY } from '../src/engine/storage';
 import { LAUNCH_DAY } from '../src/engine/launch-config';
 import { formatDay } from '../src/lib/format';
-import { DAY1, DAY2, lockAndSettle, NBA_LAST, next, openAt, startDailyIfNeeded, typeWindow } from './helpers';
+import { resultTextPattern, DAY1, DAY2, lockAndSettle, NBA_LAST, next, openAt, startDailyIfNeeded, typeWindow } from './helpers';
 
 const earlierDay = '2026-11-15';
 const practicePath = `/?practice=${earlierDay}`;
@@ -74,13 +74,14 @@ test('untimed practice restores its round, scores normally and stays outside off
     expect(round.timedOut).toBeUndefined();
   }
   expect(competition).toEqual([]);
-  await page.getByRole('button', { name: 'Share practice score' }).click();
-  await expect(page.locator('.toast')).toHaveText('Copied your score and challenge link. Paste it anywhere.');
+  await page.getByRole('button', { name: 'Copy result' }).click();
+  await expect(page.locator('.toast')).toHaveText('Result copied. Paste it anywhere.');
   const shared = await page.locator('body').getAttribute('data-practice-share');
-  expect(shared).toContain('Untimed practice');
-  expect(shared?.split('\n').at(-1)).toMatch(/\?day=2026-11-15$/);
-  expect(shared).toContain(' Your turn.\n');
-  expect(shared).not.toMatch(/Beat \d/);
+  // The same copied-result format, marked as a replay where a percentile would sit; no time, no link.
+  expect(shared).toMatch(resultTextPattern(1, '\\d+', 'Untimed practice'));
+  // Untimed practice still shares the puzzle only, with no score to beat, through Copy link.
+  await page.getByRole('button', { name: 'Copy link' }).click();
+  expect(await page.locator('body').getAttribute('data-practice-share')).toMatch(/\/c\?day=2026-11-15$/);
 
   await page.reload();
   await expect(page.locator('.results-context')).toContainText('Untimed practice');

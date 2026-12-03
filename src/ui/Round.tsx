@@ -21,6 +21,8 @@ import { raceStanding, type RaceStanding } from '../engine/friend-race';
 import { questionCrowdLine } from '../engine/percentile';
 import { crowdThreshold, prefetchQuestionCrowd, questionCrowdFor } from '../lib/scores';
 import { ClockGlyph } from './ClockGlyph';
+import { shareRounds } from '../share/outcome';
+import { questionTier, type Tier } from '../share/performance';
 import './round-polish.css';
 
 type Props = {
@@ -344,8 +346,10 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
   const resultLabel = resolved && (resolved.timedOut ? 'Time’s up.' : !resolved.hit ? 'Outside.'
     : resolved.points === 0 ? 'Inside, but too wide to score.' : 'Inside.');
   const pointsLabel = resolved && `${resolved.points} ${resolved.points === 1 ? 'point' : 'points'}`;
+  // The round's tier (share/performance.ts): the same mark the results, Window Log and copied result use.
+  const tier = resolved && !survival ? questionTier(shareRounds([resolved], [q])[0]!) : null;
   const announcement = resolved
-    ? `The answer is ${formatValue(q.answer, q.step)} ${unitFor(q.answer, q.unit)}. ${resultLabel}${missDistance ? ` Missed by ${missDistance}.` : ''} ${pointsLabel}.`
+    ? `The answer is ${formatValue(q.answer, q.step)} ${unitFor(q.answer, q.unit)}. ${resultLabel}${missDistance ? ` Missed by ${missDistance}.` : ''} ${pointsLabel}.${tier ? ` ${tier.name}.` : ''}`
     : !interactive ? last?.timedOut ? 'Time’s up.' : 'Window locked.' : '';
   // Don't leak the outcome before the answer lands.
   const runningTotal = survival ? survival.total : totalPoints(state.phase === 'resolved' ? state.results : state.results.slice(0, state.round));
@@ -386,6 +390,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
         <p className="outcome outcome-miss">
           <span className="outcome-word">{resultLabel}</span>
           <span className="outcome-score tabular">{pointsLabel}</span>
+          <TierTag tier={tier} />
         </p>
       ) : resolved && survival ? (
         <SurvivalOutcome points={last.points} hit={last.hit} need={survival.need} perfect={!!perfect} missBy={missDistance} />
@@ -398,6 +403,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
             </span>
             <span className="outcome-points tabular" data-perfect-window={perfect || undefined} aria-hidden="true">+{last.points}</span>
             <span className="sr-only">{pointsLabel}.</span>
+            <TierTag tier={tier} />
           </p>
         ) : (
           <p className="outcome outcome-miss">
@@ -406,6 +412,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
               {resultLabel}
             </span>
             <span className="outcome-score tabular">{pointsLabel}</span>
+            <TierTag tier={tier} />
             {missDistance && <span className="outcome-detail">Missed by {missDistance}.</span>}
           </p>
         )
@@ -648,5 +655,15 @@ function RaceLine({ standing, fresh }: { standing: RaceStanding; fresh: boolean 
         <span className="race-line__lead" data-lead={Math.sign(standing.lead)}>{leadShort(standing.lead)}</span>
       </span>
     </p>
+  );
+}
+
+/** The round's tier on the reveal line: emoji plus its name, so it never relies on the emoji alone. */
+function TierTag({ tier }: { tier: Tier | null }) {
+  if (!tier) return null;
+  return (
+    <span className="outcome-tier" data-tier={tier.id}>
+      <span aria-hidden="true">{tier.emoji}</span> {tier.name}
+    </span>
   );
 }

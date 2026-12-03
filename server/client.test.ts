@@ -7,7 +7,8 @@ import { DEFAULT_LIMITS, handle } from './api.ts';
 import { DAY, NOON, roundsFor, testContext } from './fixtures.ts';
 import type { RoundRecord } from '../src/engine/game.ts';
 import { loadPrivacy, savePrivacy } from '../src/lib/privacy.ts';
-import { CROWD_STALE_MS, deleteMyScores, prefetchQuestionCrowd, questionCrowdFor, refreshComparison, resetQuestionCrowd, submitDaily } from '../src/lib/scores.ts';
+import { CROWD_STALE_MS, deleteMyScores, parseCounts, prefetchQuestionCrowd, questionCrowdFor, refreshComparison, resetQuestionCrowd, submitDaily } from '../src/lib/scores.ts';
+import { distributionView } from '../src/engine/distribution.ts';
 import { questionCrowdLine } from '../src/engine/percentile.ts';
 
 const mem = new Map<string, string>();
@@ -62,6 +63,12 @@ describe('submitDaily → server → comparison', () => {
     if (c.kind !== 'ready') return;
     const r = await refreshComparison(DAY, c.score, fetchFor(ctx));
     expect(r).toMatchObject({ kind: 'ready', percentile: c.percentile, n: 3 });
+    // The POST answer and the GET carry the same buckets, so the chart and the percentile agree on reload.
+    if (r.kind !== 'ready') return;
+    expect(c.counts).toBeDefined();
+    expect(r.counts).toEqual(c.counts);
+    expect(c.counts![c.score]).toBeGreaterThanOrEqual(1);
+    expect(distributionView(c.counts, c.score, 3)!.percentile).toBe(c.percentile);
   });
 
   it('asks for consent where required and stores only after a yes', async () => {
@@ -246,5 +253,27 @@ describe('question comparison in the browser: one cached read, never in the way'
     await prefetchQuestionCrowd(DAY, wrapped);
     expect(calls).toHaveLength(1);
     expect(questionCrowdFor(DAY, 0, (await records(2))[0]!.questionId)).not.toBeNull();
+  });
+});
+
+describe('parseCounts (distribution buckets from the network)', () => {
+  it('accepts sparse buckets that add up to n', () => {
+    const c = parseCounts({ 0: 2, 250: 5, 500: 3 }, 10)!;
+    expect(c).toHaveLength(501);
+    expect([c[0], c[250], c[500]]).toEqual([2, 5, 3]);
+  });
+
+  it('drops anything malformed instead of repairing it', () => {
+    for (const [raw, n] of [
+      [{ 0: 2 }, 3], // total disagrees with n
+      [{ 501: 1 }, 1], // off the 0-500 axis
+      [{ '-1': 1 }, 1],
+      [{ 10: 1.5 }, 1.5],
+      [{ 10: -1, 11: 2 }, 1],
+      [{ abc: 1 }, 1],
+      [[1, 2], 3],
+      [null, 0],
+      [{}, 0], // empty day
+    ] as const) expect(parseCounts(raw, n), JSON.stringify(raw)).toBeNull();
   });
 });

@@ -7,6 +7,8 @@ import { MAX_TOTAL, formatAnswerTime } from '../engine/summary';
 import { challengeUrl } from '../engine/challenge';
 import { shareCopy } from './copy';
 import { correctCount, encodeGrades, type ShareRound } from './outcome';
+import { archetypeOf, signature, type Archetype } from './performance';
+import { parsePublicLabel, resultText } from './result-text';
 
 export type ShareModel = {
   readonly day: string;
@@ -24,6 +26,12 @@ export type ShareModel = {
   readonly context: string | null;
   readonly headline: string;
   readonly closer: string;
+  /** One tier emoji per question, in order (performance.ts): the same marks as the copied result. */
+  readonly signature: string;
+  /** The game's archetype from its total (performance.ts), or null for an impossible total. */
+  readonly archetype: Archetype | null;
+  /** "Top 18%" from today's published percentile, or null. Only the browser knows it; link previews never show it. */
+  readonly top: number | null;
 };
 
 export function buildShareModel(input: {
@@ -34,15 +42,17 @@ export function buildShareModel(input: {
   timeMs: number | null;
   untimed?: boolean;
   context?: string | null;
+  top?: number | null;
 }): ShareModel {
   const untimed = input.untimed ?? false;
   const timeMs = untimed ? null : input.timeMs;
   const copy = shareCopy({ day: input.day, rounds: input.rounds, timeMs, untimed });
+  const total = input.rounds.reduce((s, r) => s + r.points, 0);
   return {
     day: input.day,
     label: input.label,
     dateLabel: input.dateLabel,
-    total: input.rounds.reduce((s, r) => s + r.points, 0),
+    total,
     rounds: input.rounds,
     correct: correctCount(input.rounds),
     timeMs,
@@ -50,6 +60,9 @@ export function buildShareModel(input: {
     context: input.context ?? null,
     headline: copy.headline,
     closer: copy.closer,
+    signature: signature(input.rounds),
+    archetype: archetypeOf(total, input.rounds.length),
+    top: input.top ?? null,
   };
 }
 
@@ -77,32 +90,15 @@ export function shareLink(origin: string, m: ShareModel): string {
   return url.toString();
 }
 
-/** One mark per round for text shares. Shape carries the story; nothing about the answer. */
-export function roundEmoji(r: ShareRound): string {
-  if (r.kind === 'hit') return r.points > 0 ? '🟦' : '⬜'; // taste-skill-ignore
-  if (r.kind === 'near') return '🟧'; // taste-skill-ignore
-  if (r.kind === 'unknown') return r.points > 0 ? '🟦' : '⬛'; // taste-skill-ignore
-  return '⬛'; // taste-skill-ignore
-}
-
 /**
- * Compact text for chats, X and anywhere an image can't go:
- *   Stat Window No. 18 · 327/500
- *   🟦🟦⬜🟦🟧
- *   4/5 correct · 0:58
- *   I know a little ball. Beat my score.
- *   https://www.statwindow.app/c?…
+ * The copied result for this game (result-text.ts): the one text Copy result and the native
+ * Share sheet send. Null only if the public label is not one season.ts produces.
  */
-export function shareTextOf(m: ShareModel, url: string, extra: string | null = null): string {
-  const stats = statLine(m);
-  return [
-    `Stat Window ${m.label} · ${m.total}/${MAX_TOTAL}`,
-    m.rounds.map(roundEmoji).join(''),
-    ...(stats ? [stats] : []),
-    ...(extra ? [extra] : []),
-    `${m.headline} ${m.closer}`,
-    url,
-  ].join('\n');
+export function resultTextOf(m: ShareModel): string | null {
+  const no = parsePublicLabel(m.label);
+  if (!no) return null;
+  const note = m.context === 'Practice' || m.context === 'Untimed practice' ? m.context : null;
+  return resultText({ number: no.number, beta: no.beta, total: m.total, top: note ? null : m.top, rounds: m.rounds, note });
 }
 
 /** The X composer: caption, score and challenge; X adds the link (and fetches its card) from `url`. */

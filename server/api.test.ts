@@ -214,6 +214,9 @@ describe('percentiles past the sample gate', () => {
       outs.push((await submit(ctx, { day: DAY, player: player(300 + i), rounds: a.rounds })).body);
     }
     expect(outs[2]).toMatchObject({ n: 3, ready: false, percentile: null });
+    // Below the gate the POST answer carries no buckets; past it, the same buckets the GET publishes.
+    expect(outs[2]).not.toHaveProperty('counts');
+    expect(Object.values((outs[3] as { counts: Record<string, number> }).counts).reduce((a, b) => a + b, 0)).toBe(4);
     // Scores rise as windows narrow: two players tie at the top.
     expect(outs[3]).toMatchObject({ n: 4, ready: true, percentile: { rounded: 75, exact: 75 } });
     const get = await handle(new Request(`https://stat-window.vercel.app/api/scores?day=${DAY}`), ctx);
@@ -221,6 +224,7 @@ describe('percentiles past the sample gate', () => {
     expect(get.headers.get('cache-control')).toContain('s-maxage');
     expect(body.n).toBe(4);
     expect(Object.values(body.counts).reduce((a, b) => a + b, 0)).toBe(4);
+    expect(body.counts).toEqual((outs[3] as { counts: Record<string, number> }).counts);
   });
 
   it('GET reveals only n below the threshold, never buckets, and no player keys', async () => {

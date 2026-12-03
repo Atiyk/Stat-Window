@@ -25,7 +25,7 @@ test('V3 release never requests or shows global rankings for a fresh browser, ev
   await expect(page.locator('.leaderboard')).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Join global rankings'})).toHaveCount(0);
   await expect(page.locator('.results-score')).toBeVisible();
-  await expect(page.getByRole('button',{name:'Share my score'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Copy result'})).toBeVisible();
   expect(seen).toEqual([]); // No GET, POST or DELETE in a fresh, disabled browser.
 });
 

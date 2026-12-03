@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { collectErrors, DAY2, lockAndSettle, NBA_FIRST, next, openAt } from './helpers';
+import { collectErrors, resultTextPattern, DAY2, lockAndSettle, NBA_FIRST, next, openAt } from './helpers';
 import { openFold, resultsFold } from './results-helpers';
 
 /**
@@ -67,26 +67,84 @@ test('below the sample gate: an honest "not enough games" line, and nothing clai
   expect((body.rounds as unknown[]).length).toBe(5);
   if (browserName === 'chromium' && test.info().project.name === 'desktop') {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.getByRole('button', { name: 'Share my score' }).click();
+    await page.getByRole('button', { name: 'Copy result' }).click();
     const shared = await page.evaluate(() => navigator.clipboard.readText());
-    expect(shared).not.toMatch(/percentile/i);
+    expect(shared).not.toMatch(/percentile|Top \d/i);
+    expect(shared.split('\n')[2]).toMatch(/^\d+ PTS$/);
   }
+  // No distribution is drawn below the gate.
+  await expect(page.locator('.dist-chart')).toHaveCount(0);
   // A refresh of the finished day does not create a second record; the server would answer "duplicate" anyway.
   expect(errors).toEqual([]);
 });
 
-test('past the gate: "Xth percentile today" with the sample size, in the share text too', async ({ page, browserName }) => {
+test('past the gate: "Top X%" and the percentile with the sample size, and Top X% in the copied result', async ({ page, browserName }) => {
   await stubScores(page, stored({ ready: true, n: 214, percentile: { rounded: 82, exact: 82.24 } }));
   await openAt(page, NBA_FIRST);
   await playOut(page);
-  await expect(page.locator('.percentile')).toContainText('82nd percentile today');
-  await expect(page.locator('.percentile')).toContainText('based on 214 eligible completed games');
+  await expect(page.locator('.percentile')).toContainText('Top 18% today');
+  // "Top 18%" already is the 82nd percentile; the line adds only the sample size and time.
+  await expect(page.locator('.percentile')).toContainText('Top 18% today · 214 eligible games, as of');
   await expect(page.locator('.percentile')).not.toContainText(/beat/i);
+  // An older server answer without buckets: the line, but no chart (nothing is drawn from data we don't have).
+  await expect(page.locator('.dist-chart')).toHaveCount(0);
   if (browserName === 'chromium' && test.info().project.name === 'desktop') {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.getByRole('button', { name: 'Share my score' }).click();
+    await page.getByRole('button', { name: 'Copy result' }).click();
     const shared = await page.evaluate(() => navigator.clipboard.readText());
-    expect(shared).toContain('82nd percentile today (214 games)');
+    expect(shared.split('\n')[2]).toMatch(/^\d+ PTS · Top 18%$/);
+  }
+});
+
+test('in the bottom half: the plain percentile on screen, and no percentile in the copied result', async ({ page, browserName }) => {
+  await stubScores(page, stored({ ready: true, n: 214, percentile: { rounded: 12, exact: 12.4 } }));
+  await openAt(page, NBA_FIRST);
+  await playOut(page);
+  await expect(page.locator('.percentile b')).toHaveText('12th percentile today');
+  await expect(page.locator('.percentile')).toContainText('among 214 eligible games');
+  await expect(page.locator('.percentile')).not.toContainText(/Top \d/);
+  if (browserName === 'chromium' && test.info().project.name === 'desktop') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: 'Copy result' }).click();
+    const shared = await page.evaluate(() => navigator.clipboard.readText());
+    expect(shared.split('\n')[2]).toMatch(/^\d+ PTS$/);
+  }
+});
+
+test('with the day’s buckets: a real distribution, the marker at the player’s score, and one consistent percentile', async ({ page, browserName }) => {
+  // 213 other games spread over the day, plus the player's own (the server counts every eligible game).
+  const calls = await stubScores(page, (p) => {
+    const total = Number(p.body?.total ?? 0);
+    const counts: Record<number, number> = { 40: 20, 120: 60, 200: 70, 330: 50, 480: 13 };
+    counts[total] = (counts[total] ?? 0) + 1;
+    const n = Object.values(counts).reduce((a, b) => a + b, 0);
+    let below = 0;
+    for (const [k, c] of Object.entries(counts)) if (Number(k) < total) below += c;
+    const exact = (100 * (below + 0.5 * counts[total]!)) / n;
+    return stored({ ready: true, n, counts, percentile: { rounded: Math.round(exact), exact } })(p);
+  });
+  await openAt(page, NBA_FIRST);
+  await playOut(page);
+  const chart = page.locator('.dist-chart');
+  await expect(chart).toBeVisible();
+  await expect(chart).toHaveAttribute('role', 'img');
+  await expect(chart).toHaveAttribute('aria-label', /^Score distribution of 214 completed games today, in bars of 50 points from 0 to 500\. Your \d+ is in the \d+ to \d+ bar/);
+  await expect(chart.locator('.dist-chart__bar')).toHaveCount(10);
+  await expect(chart.locator('.dist-chart__bar[data-you]')).toHaveCount(1);
+  await expect(chart.locator('.dist-chart__tag')).toHaveText('You');
+  const total = Number(await page.locator('.results-score').textContent());
+  const left = await chart.locator('.dist-chart__you').evaluate((el) => (el as HTMLElement).style.left);
+  expect(Number.parseFloat(left)).toBeCloseTo((total / 500) * 100, 5);
+  // One percentile everywhere: "Top X%" in the top half, the plain percentile below it (and then none in the copy).
+  const headline = (await page.locator('.percentile b').textContent())!;
+  const m = /^Top (\d+)% today$/.exec(headline);
+  if (!m) expect(headline).toMatch(/^\d+(st|nd|rd|th) percentile today$/);
+  expect(calls.length).toBeGreaterThan(0);
+  if (browserName === 'chromium' && test.info().project.name === 'desktop') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: 'Copy result' }).click();
+    const shared = await page.evaluate(() => navigator.clipboard.readText());
+    expect(shared.split('\n')[2]).toBe(m ? `${total} PTS · Top ${m[1]}%` : `${total} PTS`);
   }
 });
 
@@ -152,7 +210,7 @@ test('server down or switched off: the score still shows and the game stays play
   await openAt(page, NBA_FIRST);
   await playOut(page);
   await expect(page.locator('.percentile')).toContainText('isn’t available right now');
-  await expect(page.getByRole('button', { name: 'Share my score' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeEnabled();
 
   // A fresh browser, so this is a first play of the day again.
   const other = await browser.newContext();
@@ -177,7 +235,7 @@ test('blocked browser storage never uploads a score that the player cannot erase
   // The anonymous consent probe is allowed; no browser code, five windows or
   // identifying score submission may be sent without durable erasure state.
   expect(calls.map(c => c.body)).toEqual([{ day: DAY, consent: 'default' }]);
-  await expect(page.getByRole('button', { name: 'Share my score' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeEnabled();
 });
 
 type NativeShareProbe = {
@@ -185,7 +243,7 @@ type NativeShareProbe = {
   cancelNext: boolean;
 };
 
-test('one tap shares the prepared portrait card with the challenge text; Story shares the full-screen card', async ({ page }) => {
+test('Share sends the copied-result text alone; Share card and Story send only their images; cancelling is quiet', async ({ page }) => {
   await stubScores(page, stored());
   await page.addInitScript(() => {
     const w = window as unknown as NativeShareProbe;
@@ -204,30 +262,42 @@ test('one tap shares the prepared portrait card with the challenge text; Story s
   });
   await openAt(page, NBA_FIRST);
   await playOut(page);
-  const share = page.getByRole('button', { name: 'Share my score' });
+  const share = page.getByRole('button', { name: 'Share', exact: true });
+  const card = page.getByRole('button', { name: 'Share card' });
   const story = page.getByRole('button', { name: 'Story', exact: true });
   const attempts = () => page.evaluate(() => (window as unknown as NativeShareProbe).shared);
+  // Copy result stays the primary action, with Share beside it.
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeVisible();
   // No format or style choice anywhere: one card, prepared before the tap.
   await expect(page.getByRole('radio')).toHaveCount(0);
   await expect(story).not.toHaveAttribute('aria-busy', 'true');
+  await expect(card).not.toHaveAttribute('aria-busy', 'true');
+
   await share.click();
   await expect.poll(attempts).toHaveLength(1);
   const [first] = await attempts();
-  expect(first!.files).toEqual([expect.objectContaining({ name: `stat-window-${DAY}.png`, type: 'image/png' })]);
-  expect(first!.files[0]!.size).toBeGreaterThan(5000);
-  expect(first!.text).toMatch(new RegExp(`\\n\\d/5 correct · \\d:\\d\\d\\n`));
-  expect(first!.text).toMatch(new RegExp(`https://www\\.statwindow\\.app/c\\?day=${DAY}&vs=\\d+&time=\\d+&v=2&r=[\\d.]+&g=[HT0-9a-j]{5}$`));
+  expect(first!.files).toEqual([]);
+  expect(first!.text).toMatch(resultTextPattern('\\d+', '\\d+'));
+
+  await card.click();
+  await expect.poll(attempts).toHaveLength(2);
+  const [, cardShare] = await attempts();
+  expect(cardShare!.files).toEqual([expect.objectContaining({ name: `stat-window-${DAY}.png`, type: 'image/png' })]);
+  expect(cardShare!.files[0]!.size).toBeGreaterThan(5000);
+  expect(cardShare!.text).toBe('');
 
   await story.click();
-  await expect.poll(attempts).toHaveLength(2);
-  const [, storyShare] = await attempts();
+  await expect.poll(attempts).toHaveLength(3);
+  const [, , storyShare] = await attempts();
   expect(storyShare!.files[0]).toMatchObject({ name: `stat-window-${DAY}-story.png`, type: 'image/png' });
   expect(storyShare!.text).toBe('');
 
+  // Closing the sheet is not an error: no fallback, no message, the button is ready again.
   await page.evaluate(() => ((window as unknown as NativeShareProbe).cancelNext = true));
   await share.click();
-  await expect(page.getByRole('textbox', { name: 'Your result to copy' })).toHaveCount(0);
   await expect(share).not.toHaveAttribute('aria-busy', 'true');
+  await expect(page.getByRole('textbox', { name: 'Your result to copy' })).toHaveCount(0);
+  await expect(page.locator('.results .toast')).toHaveText('');
 });
 
 test('portrait and Story PNGs save at their exact dimensions where files cannot be shared', async ({ page }) => {

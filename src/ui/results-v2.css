@@ -1,0 +1,243 @@
+/* Results V2 (docs/RESULTS-V2.md): score first, the signature and Copy result right under it,
+   then the day's distribution and the Window Log. Garden Classic tokens only (docs/BRAND.md):
+   navy is what you did, copper is only ever the answer, everything else stays quiet. */
+
+/* A. Completion header */
+.results-final { color: var(--brand); font-weight: 750; }
+
+/* B. Score, then the archetype and the stat line as one quiet secondary line */
+.results-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  row-gap: 2px;
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.results-archetype { color: var(--ink); font-weight: 750; }
+.results-identity .results-stats { margin: 0; font-weight: 600; font-size: inherit; color: inherit; }
+.results-identity__sep { color: var(--tick); }
+
+/* E. The performance signature: big enough to read as the day at a glance, no box around it. */
+.signature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  /* Colour-emoji faces first, so every platform draws the same marks the copied text carries. */
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', var(--font);
+}
+.signature__mark { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .signature[data-arrive] .signature__mark { animation: signature-land 260ms var(--ease-out) backwards; }
+}
+@keyframes signature-land {
+  from { opacity: 0; transform: translateY(6px) scale(0.85); }
+}
+
+/* F. Sharing: Copy result is the primary action; Share (text) sits beside it where it exists. */
+.share-main { display: grid; }
+.share-main .btn { min-height: 52px; white-space: nowrap; }
+.share-native { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.share-main .share-primary[aria-busy='true'], .share-native[aria-busy='true'] { opacity: 0.65; cursor: progress; }
+/* Second weight: Share (text) beside the card, or the card alone. */
+.share-secondary { grid-template-columns: minmax(0, 1fr); }
+.share-secondary[data-pair] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Third weight: plain text shortcuts on one line, each still a 44px target. */
+.share-more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-4); }
+.share-more__link.share-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.share-fallback { font: 600 0.9375rem/1.45 var(--font); white-space: pre; resize: none; }
+
+/* C. Daily distribution: real buckets, plain bars, the player's bar in navy, a marker at the exact score. */
+.dist-chart { margin: var(--space-2) 0 0; }
+.dist-chart__plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 72px;
+  padding-top: 22px;
+  border-bottom: 1px solid var(--tick);
+}
+.dist-chart__bar { flex: 1 1 0; min-width: 0; background: color-mix(in srgb, var(--brand) 30%, var(--paper)); border-radius: 2px 2px 0 0; }
+.dist-chart__bar[data-you] { background: var(--brand); }
+.dist-chart__you {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.dist-chart__tag {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.dist-chart__you[data-align='start'] .dist-chart__tag { left: 0; translate: 0 0; }
+.dist-chart__you[data-align='end'] .dist-chart__tag { left: auto; right: 0; translate: 0 0; }
+.dist-chart__axis {
+  position: relative;
+  height: 1.2em;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+/* Each label sits at its true value on the 0–500 scale (the ends pinned inside the chart). */
+.dist-chart__axis > span { position: absolute; top: 0; translate: -50% 0; }
+.dist-chart__axis > span[data-edge='start'] { translate: 0 0; }
+.dist-chart__axis > span[data-edge='end'] { translate: -100% 0; }
+.percentile-slot[data-settled] { min-height: 0; }
+
+/* D. The Window Log: each question on its own scale. */
+.window-log { display: grid; gap: var(--space-2); min-width: 0; }
+.window-log__title { margin: 0; font-size: 1rem; font-weight: 750; color: var(--ink); }
+.window-log__rows { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.wl-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2rem 2.5rem;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window-log__rows[data-arrive] .wl-row { animation: result-arrive var(--motion-short) var(--ease-out) backwards; }
+}
+.wl-q { color: var(--ink-soft); font-size: 0.875rem; font-weight: 700; }
+.wl-track { position: relative; height: 24px; margin-inline: 6px; }
+.wl-axis {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 0;
+  border-top: 2px solid color-mix(in srgb, var(--tick) 50%, var(--paper));
+}
+.wl-axis::before, .wl-axis::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 12px;
+  background: var(--tick);
+}
+.wl-axis::before { left: 0; }
+.wl-axis::after { right: 0; }
+.wl-window {
+  position: absolute;
+  top: 4px;
+  height: 16px;
+  /* Positioned by its midpoint, so a very narrow window still reads as a mark around the answer. */
+  min-width: 12px;
+  translate: -50% 0;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.wl-row[data-kind='hit'] .wl-window { background: var(--brand); }
+.wl-row[data-kind='zero'] .wl-window { background: var(--paper); border: 2px solid var(--brand); }
+.wl-row[data-kind='miss'] .wl-window { background: var(--paper); border: 2px dashed var(--ink-soft); }
+.wl-row[data-kind='timeout'] .wl-axis { border-top-style: dashed; }
+.wl-clock {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0 6px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+/* The label sits on the half of the track away from the answer pin, so the pin never covers it. */
+.wl-clock[data-side='start'] { left: 8%; }
+.wl-clock[data-side='end'] { right: 8%; }
+.wl-answer {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  box-sizing: content-box;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--answer-on-light);
+}
+.wl-tier {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', var(--font);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-align: center;
+}
+.wl-points { justify-self: end; font-weight: 750; font-size: 1.0625rem; color: var(--ink); }
+.wl-row[data-kind='miss'] .wl-points, .wl-row[data-kind='timeout'] .wl-points, .wl-row[data-kind='zero'] .wl-points { color: var(--ink-soft); }
+.window-log__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+.wl-key-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.wl-key { display: inline-block; flex: none; }
+.wl-key--window { width: 18px; height: 10px; border-radius: 3px; background: var(--brand); }
+.wl-key--zero { width: 18px; height: 10px; border-radius: 3px; box-sizing: border-box; border: 2px solid var(--brand); }
+.wl-key--miss { width: 18px; height: 10px; border-radius: 3px; box-sizing: border-box; border: 2px dashed var(--ink-soft); }
+.wl-key--answer { width: 10px; height: 10px; border-radius: 50%; background: var(--answer-on-light); }
+.wl-key-note { flex-basis: 100%; }
+
+/* The legend: closed by default, one line when closed. */
+.perf-legend { border-block: 1px solid var(--line); }
+.perf-legend > summary {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 44px;
+  padding-right: 36px;
+  color: var(--brand);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+/* Same chevron as the results folds, so every expandable row reads the same way. */
+.perf-legend > summary::-webkit-details-marker { display: none; }
+.perf-legend > summary::after {
+  content: ''; position: absolute; right: 10px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+  border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg);
+  transition: transform var(--motion-short) var(--ease-out);
+}
+.perf-legend[open] > summary::after { transform: translateY(4px) rotate(-135deg); }
+.perf-legend > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 4px; }
+.perf-legend__body { display: grid; gap: var(--space-4); padding-bottom: var(--space-4); }
+.perf-legend__table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9375rem; }
+.perf-legend__table caption { padding-bottom: 4px; text-align: left; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 700; }
+.perf-legend__table th { width: 40%; padding: 4px 12px 4px 0; text-align: left; font-weight: 700; vertical-align: top; overflow-wrap: anywhere; }
+.perf-legend__table td { padding: 4px 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.perf-legend__note { margin: 0; color: var(--ink-soft); font-size: 0.875rem; }
+
+/* Short portrait screens (320x568): keep Copy result on the first screen. */
+@media (max-height: 620px) and (orientation: portrait) {
+  .signature { font-size: 1.5rem; }
+  .share-main .btn { min-height: 48px; }
+}

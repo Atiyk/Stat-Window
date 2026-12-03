@@ -63,9 +63,9 @@ test('after each reveal, one truthful line; never before the lock; one read for 
   }
   await expect(page.locator('.results-score')).toBeVisible();
   await expect(page.locator('.crowd-toughest')).toHaveText(`Toughest for the crowd today: Question 3, scored in 21% of ${N} eligible completed games.`);
-  // Share card text stays free of question statistics.
+  // Shared text stays free of question statistics.
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/results-${page.viewportSize()!.width}.png`, fullPage: true });
-  await page.getByRole('button', { name: 'Share my score' }).click();
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
   const shared = () => page.evaluate(() => (window as unknown as { shared: string[] }).shared);
   await expect.poll(async () => (await shared()).length).toBe(1);
   expect((await shared())[0]).not.toMatch(/for this question|Toughest|eligible completed/);

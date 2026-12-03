@@ -5,7 +5,7 @@ import './styles.css';
 import { App } from './App';
 import { puzzleDay } from './engine/daily';
 import { startAnalytics, trackOnce } from './lib/track';
-import { OriginTransfer } from './lib/save-transfer';
+import { applyLegacyPrivacyRedirect, isOriginTransferPage, OriginTransfer } from './lib/save-transfer';
 
 // A personalized challenge link (/c?day=…) normally reaches the game through the server's
 // redirect to /?day=…. If the app itself is served at /c, read it as that same link.
@@ -15,7 +15,8 @@ if (window.location.pathname === '/c' || window.location.pathname === '/c/') {
   window.history.replaceState(null, '', `/?${params.toString()}${window.location.hash}`);
 }
 
-startAnalytics();
+applyLegacyPrivacyRedirect();
+if (!isOriginTransferPage()) startAnalytics();
 
 createRoot(document.getElementById('root')!, {
   onUncaughtError(error) {

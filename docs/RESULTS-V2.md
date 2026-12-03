@@ -17,7 +17,7 @@ Code: `src/share/performance.ts` (tiers, archetypes, Top X%), `src/share/result-
 3. **Identity line:** `⭐ Starter · 4/5 correct · 0:55` (archetype, then the existing stat line). Personal-best and streak news keep their line under it.
 4. **Signature:** `🎯🏀🔥🧱👌`, one mark per question, in order. With motion allowed the marks land left to right over about 0.4 s (CSS only; Copy result works immediately). Reduced motion: no animation.
 5. **Copy result** (primary) and **Share** (beside it, only where `navigator.share` exists). Under them, smaller: **Share card** (phones that can share files) or **Save image**, **Story** (phones), **Post on X**, **Copy link** (the personalized challenge link).
-6. **Daily distribution:** "Top 19% today · 81st percentile, based on 1,214 eligible completed games, as of 4:15 AM. Refresh", then the chart when the day's buckets are available.
+6. **Daily distribution:** "Top 19% today · 81st percentile of 1,214 eligible games, as of 4:15 AM. Refresh" (bottom half: "32nd percentile today · among 1,214 eligible games…"), then the chart when the day's buckets are available.
 7. **Window Log**, then a closed **What the marks mean** legend.
 8. The existing race result, toughest-question line, consent choice and folds (Your answers, now holding the court run; Your stats; Practice a past game; Next puzzle and reminders), then Weekly Scoreboard / Scouting Report / Survival links.
 
@@ -38,6 +38,10 @@ statwindow.app
 - One pure function, `resultText` (via `resultTextOf(model)`), feeds Copy result, the Share sheet and both of their fallbacks.
 - `#5` is the official public number from `season.ts` (`No. 5` label). A beta game shown after the formal launch reads `Stat Window Beta #12 🏀`, as its label already does.
 - `Top X%` appears only when today's percentile is published (100+ eligible games); otherwise the line is just `312 PTS`. `X = max(1, 100 − p)`, where `p` is the same rounded midrank percentile the screen shows ("82nd percentile" → Top 18%). Never "Top 0%".
+
+**Practice replays.** A practice or untimed practice game copies the same layout with the replay named where a percentile would sit: `312 PTS · Practice` / `312 PTS · Untimed practice`. Practice never has a percentile, so the line never carries both, and a friend can't mistake a replay for a ranked daily score. Product default for the owner to confirm.
+
+**Percentile wording.** "Top X%" is said only in the top half (`X ≤ 50`, `TOP_SHOWN_UP_TO`). Below the middle the phrase stops carrying information ("Top 100%" for the lowest score is true but reads as mockery), so the screen shows the plain percentile ("32nd percentile today") and the copied text and card drop the percentile, exactly as when none is published. The spec allows the line without a percentile; nothing is invented or rounded up. This is a product default for the owner to confirm; the alternative is "Bottom X%".
 - One mark per completed question, in play order. A game with another number of questions keeps its real count (never padded or truncated). A round whose outcome is unknown would show `▫️` rather than a guessed tier; the player's own saved games always have full data, so this only matters for decoded links.
 - Never in the text: question text, answers, windows, units, per-question points, the archetype, the headline, a time, a URL path or a preview host. Tests: `src/share/result-text.test.ts`.
 - **Trade-off, owner decision:** the copied text ends with `statwindow.app`, not the personalized `/c` link, so a paste no longer carries the challenge link or its preview card. The link is one tap away (Copy link, Post on X), and Share card still shares the image. Expect `/e/challenge-open/*/card` arrivals to drop relative to PR 44 if most players use Copy result.

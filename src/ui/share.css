@@ -146,6 +146,7 @@
     top: var(--space-5);
     margin: 0;
   }
+  .share-preview__slot { display: block; aspect-ratio: 1080 / 1350; border-radius: var(--radius); background: var(--paper-2); box-shadow: 0 0 0 1px var(--line); }
   .share-preview img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
   .share-preview figcaption { margin-top: var(--space-2); color: var(--ink-soft); font-size: 0.875rem; }
 }

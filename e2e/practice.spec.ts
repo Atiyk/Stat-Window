@@ -77,8 +77,8 @@ test('untimed practice restores its round, scores normally and stays outside off
   await page.getByRole('button', { name: 'Copy result' }).click();
   await expect(page.locator('.toast')).toHaveText('Result copied. Paste it anywhere.');
   const shared = await page.locator('body').getAttribute('data-practice-share');
-  // The same copied-result format as any game: the number, the total and the marks; no time, no link.
-  expect(shared).toMatch(resultTextPattern(1, '\\d+'));
+  // The same copied-result format, marked as a replay where a percentile would sit; no time, no link.
+  expect(shared).toMatch(resultTextPattern(1, '\\d+', 'Untimed practice'));
   // Untimed practice still shares the puzzle only, with no score to beat, through Copy link.
   await page.getByRole('button', { name: 'Copy link' }).click();
   expect(await page.locator('body').getAttribute('data-practice-share')).toMatch(/\/c\?day=2026-11-15$/);

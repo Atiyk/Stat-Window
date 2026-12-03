@@ -97,7 +97,8 @@ export function shareLink(origin: string, m: ShareModel): string {
 export function resultTextOf(m: ShareModel): string | null {
   const no = parsePublicLabel(m.label);
   if (!no) return null;
-  return resultText({ number: no.number, beta: no.beta, total: m.total, top: m.top, rounds: m.rounds });
+  const note = m.context === 'Practice' || m.context === 'Untimed practice' ? m.context : null;
+  return resultText({ number: no.number, beta: no.beta, total: m.total, top: note ? null : m.top, rounds: m.rounds, note });
 }
 
 /** The X composer: caption, score and challenge; X adds the link (and fetches its card) from `url`. */

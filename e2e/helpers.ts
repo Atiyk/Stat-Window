@@ -93,9 +93,10 @@ export async function openWalkthrough(page: Page) {
  * The exact copied-result layout (format E, src/share/result-text.ts) for a game number and total,
  * with or without a published percentile. Five tier marks, in order.
  */
-export function resultTextPattern(no: number | string, total: number | string, top: number | null = null): RegExp {
+export function resultTextPattern(no: number | string, total: number | string, top: number | string | null = null): RegExp {
   const marks = '(?:🧱|🏀|👌|🎯|🔥){5}';
-  return new RegExp(`^Stat Window #${no} 🏀\n\n${total} PTS${top === null ? '' : ` · Top ${top}%`}\n${marks}\n\nBeat my score:\nstatwindow\.app$`, 'u');
+  const tag = top === null ? '' : typeof top === 'number' ? ` · Top ${top}%` : ` · ${top}`;
+  return new RegExp(`^Stat Window #${no} 🏀\n\n${total} PTS${tag}\n${marks}\n\nBeat my score:\nstatwindow\.app$`, 'u');
 }
 
 /** No share sheet and no way to copy (neither the Clipboard API nor the legacy execCommand path): the selectable-text fallback. */

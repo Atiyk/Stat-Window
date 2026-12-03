@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { ordinal, PERCENTILE_MIN_SAMPLE, PERCENTILE_PROGRESS_FROM } from '../engine/percentile';
 import { distributionView, type DistributionView } from '../engine/distribution';
-import { topPercent } from '../share/performance';
+import { shownTop } from '../share/performance';
 import type { ComparisonApi } from './use-comparison';
 
 const time = (iso: string) => {
@@ -46,11 +46,12 @@ function line(c: ComparisonApi, isToday: boolean, onPrivacy: (() => void) | unde
       return <p className="percentile percentile-quiet">Checking {puzzle} games…</p>;
     case 'ready': {
       const view = distributionView(s.counts, s.score, PERCENTILE_MIN_SAMPLE);
-      const top = topPercent(view ? view.percentile : s.percentile);
       const percentile = view ? view.percentile : s.percentile;
+      const top = shownTop(percentile);
+      const scope = isToday ? 'today' : 'for this puzzle';
       const detail = (
         <span className="percentile-detail">
-          {' '}· {ordinal(percentile)} percentile of {s.n.toLocaleString('en-US')} eligible {s.n === 1 ? 'game' : 'games'}, as of {time(s.asOf)}.{' '}
+          {' '}· {top !== null ? `${ordinal(percentile)} percentile of ` : 'among '}{s.n.toLocaleString('en-US')} eligible {s.n === 1 ? 'game' : 'games'}, as of {time(s.asOf)}.{' '}
           <button type="button" className="btn-link" onClick={c.refresh}>
             Refresh
           </button>
@@ -59,7 +60,7 @@ function line(c: ComparisonApi, isToday: boolean, onPrivacy: (() => void) | unde
       return (
         <>
           <p className="percentile">
-            <b>Top {top}% {isToday ? 'today' : 'for this puzzle'}</b>
+            <b>{top !== null ? `Top ${top}% ${scope}` : `${ordinal(percentile)} percentile ${scope}`}</b>
             {detail}
           </p>
           {view && <DistributionChart view={view} score={s.score} isToday={isToday} />}

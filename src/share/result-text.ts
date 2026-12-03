@@ -31,11 +31,20 @@ export type ResultTextInput = {
   /** Whole-number "Top X%" (performance.ts topPercent), or null when no percentile is published. */
   readonly top: number | null;
   readonly rounds: readonly ShareRound[];
+  /**
+   * Practice replays are not the official daily: the score line says so ("312 PTS · Practice")
+   * where a percentile would otherwise sit (practice never has one), so a friend never
+   * mistakes a replay for a ranked score. Null or absent for the daily.
+   */
+  readonly note?: PracticeNote | null;
 };
+
+export type PracticeNote = 'Practice' | 'Untimed practice';
 
 export function resultText(input: ResultTextInput): string {
   const title = `Stat Window ${input.beta ? 'Beta ' : ''}#${input.number} 🏀`;
-  const score = input.top !== null ? `${input.total} PTS · Top ${input.top}%` : `${input.total} PTS`;
+  const tag = input.note ? input.note : input.top !== null ? `Top ${input.top}%` : null;
+  const score = tag ? `${input.total} PTS · ${tag}` : `${input.total} PTS`;
   return [title, '', score, signature(input.rounds), '', 'Beat my score:', RESULT_HOST].join('\n');
 }
 

@@ -22,6 +22,13 @@ describe('copied result (format E)', () => {
     expect(text).toBe('Stat Window #5 🏀\n\n312 PTS\n🎯🏀🔥🧱🎯\n\nBeat my score:\nstatwindow.app');
   });
 
+  it('marks a practice replay on the score line, never with a percentile', () => {
+    const rounds = [h(84), h(20), h(96), miss, h(80)];
+    expect(resultText({ number: 5, total: 312, top: null, rounds, note: 'Practice' }))
+      .toBe('Stat Window #5 🏀\n\n312 PTS · Practice\n🎯🏀🔥🧱🎯\n\nBeat my score:\nstatwindow.app');
+    expect(resultText({ number: 5, total: 312, top: 18, rounds, note: 'Untimed practice' }).split('\n')[2]).toBe('312 PTS · Untimed practice');
+  });
+
   it('handles a zero game and a perfect game', () => {
     expect(resultText({ number: 1, total: 0, top: 100, rounds: [miss, miss, timeout, miss, miss] }))
       .toBe('Stat Window #1 🏀\n\n0 PTS · Top 100%\n🧱🧱🧱🧱🧱\n\nBeat my score:\nstatwindow.app');

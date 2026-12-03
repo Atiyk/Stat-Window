@@ -96,6 +96,21 @@ test('past the gate: "Top X%" and the percentile with the sample size, and Top X
   }
 });
 
+test('in the bottom half: the plain percentile on screen, and no percentile in the copied result', async ({ page, browserName }) => {
+  await stubScores(page, stored({ ready: true, n: 214, percentile: { rounded: 12, exact: 12.4 } }));
+  await openAt(page, NBA_FIRST);
+  await playOut(page);
+  await expect(page.locator('.percentile b')).toHaveText('12th percentile today');
+  await expect(page.locator('.percentile')).toContainText('among 214 eligible games');
+  await expect(page.locator('.percentile')).not.toContainText(/Top \d/);
+  if (browserName === 'chromium' && test.info().project.name === 'desktop') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: 'Copy result' }).click();
+    const shared = await page.evaluate(() => navigator.clipboard.readText());
+    expect(shared.split('\n')[2]).toMatch(/^\d+ PTS$/);
+  }
+});
+
 test('with the day’s buckets: a real distribution, the marker at the player’s score, and one consistent percentile', async ({ page, browserName }) => {
   // 213 other games spread over the day, plus the player's own (the server counts every eligible game).
   const calls = await stubScores(page, (p) => {
@@ -120,13 +135,16 @@ test('with the day’s buckets: a real distribution, the marker at the player’
   const total = Number(await page.locator('.results-score').textContent());
   const left = await chart.locator('.dist-chart__you').evaluate((el) => (el as HTMLElement).style.left);
   expect(Number.parseFloat(left)).toBeCloseTo((total / 500) * 100, 5);
-  const top = Number((await page.locator('.percentile b').textContent())!.match(/Top (\d+)%/)![1]);
+  // One percentile everywhere: "Top X%" in the top half, the plain percentile below it (and then none in the copy).
+  const headline = (await page.locator('.percentile b').textContent())!;
+  const m = /^Top (\d+)% today$/.exec(headline);
+  if (!m) expect(headline).toMatch(/^\d+(st|nd|rd|th) percentile today$/);
   expect(calls.length).toBeGreaterThan(0);
   if (browserName === 'chromium' && test.info().project.name === 'desktop') {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.getByRole('button', { name: 'Copy result' }).click();
     const shared = await page.evaluate(() => navigator.clipboard.readText());
-    expect(shared.split('\n')[2]).toBe(`${total} PTS · Top ${top}%`);
+    expect(shared.split('\n')[2]).toBe(m ? `${total} PTS · Top ${m[1]}%` : `${total} PTS`);
   }
 });
 

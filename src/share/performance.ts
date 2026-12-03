@@ -140,3 +140,17 @@ export function topPercent(percentile: number | null | undefined): number | null
   if (typeof percentile !== 'number' || !Number.isInteger(percentile) || percentile < 0 || percentile > 100) return null;
   return Math.max(1, 100 - percentile);
 }
+
+/**
+ * The widest "Top X%" the app says out loud. Past the middle the phrase stops meaning
+ * anything ("Top 100%" for the lowest score is true but reads as a joke at the player's
+ * expense), so the bottom half gets its plain percentile on screen and no percentile in
+ * the copied text or on the card. docs/RESULTS-V2.md, "Percentile wording".
+ */
+export const TOP_SHOWN_UP_TO = 50;
+
+/** topPercent, but only in the top half (TOP_SHOWN_UP_TO); null otherwise. */
+export function shownTop(percentile: number | null | undefined): number | null {
+  const top = topPercent(percentile);
+  return top !== null && top <= TOP_SHOWN_UP_TO ? top : null;
+}

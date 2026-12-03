@@ -23,7 +23,7 @@ import { InstallPrompt } from './InstallPrompt';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
 import { buildShareModel, resultTextOf, shareLink, statLine, xIntentUrl } from '../share/model';
 import { shareRounds } from '../share/outcome';
-import { topPercent } from '../share/performance';
+import { shownTop } from '../share/performance';
 import { distributionView } from '../engine/distribution';
 import { PERCENTILE_MIN_SAMPLE } from '../engine/percentile';
 import { WindowLog } from './WindowLog';
@@ -112,7 +112,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   // One percentile for the screen, the copied result and the card: from the day's buckets when the
   // server sent them (the same numbers the chart draws), else the server's own rounded value.
   const view = verified ? distributionView(verified.counts, verified.score, PERCENTILE_MIN_SAMPLE) : null;
-  const top = verified && verified.score === total ? topPercent(view ? view.percentile : verified.percentile) : null;
+  const top = verified && verified.score === total ? shownTop(view ? view.percentile : verified.percentile) : null;
   // One deeper crowd line, from the read the round reveals already made (never on the share card).
   const counted = comparison.state.kind === 'ready' || comparison.state.kind === 'gathering';
   const toughest = eligible && isToday && counted
@@ -144,11 +144,14 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     if (!blob || typeof URL.createObjectURL !== 'function') return;
     const url = URL.createObjectURL(blob);
     setPreviewUrl(url);
+    // The next image replaces this one in place; revoke the old URL a moment later, never blanking the preview.
     return () => {
-      URL.revokeObjectURL(url);
-      setPreviewUrl(null);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
   }, [assets.portrait]);
+  // Wide screens reserve the preview column from the first paint (a card-shaped placeholder), so the
+  // results don't reflow sideways when the image is ready. Dropped only if the card can't be drawn.
+  const previewSlot = !assets.failed && typeof URL.createObjectURL === 'function';
   const now = useNow(1000);
   // The reminder slot is fixed when the screen opens, not every second.
   const remind = useMemo(() => {
@@ -676,10 +679,12 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   );
 
   return (
-    <article className={`results daily-results results-simple${previewUrl ? ' has-preview' : ''}`}>
-      {previewUrl && (
-        <figure className="share-preview">
-          <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}. ${model.closer}`} />
+    <article className={`results daily-results results-simple${previewSlot ? ' has-preview' : ''}`}>
+      {previewSlot && (
+        <figure className="share-preview" aria-busy={!previewUrl || undefined}>
+          {previewUrl
+            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}. ${model.closer}`} />
+            : <span className="share-preview__slot" aria-hidden="true" />}
           <figcaption>Your share card. Copy result sends text only.</figcaption>
         </figure>
       )}

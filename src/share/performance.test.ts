@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MAX_POINTS_PER_ROUND, potentialPoints, scoreWindow } from '../engine/scoring';
 import { MAX_TOTAL } from '../engine/summary';
 import { shareRounds, type ShareRound } from './outcome';
-import { ARCHETYPES, TIERS, UNKNOWN_MARK, archetypeOf, archetypeRange, catchTier, questionTier, signature, signatureLabel, topPercent } from './performance';
+import { ARCHETYPES, TIERS, UNKNOWN_MARK, archetypeOf, archetypeRange, catchTier, questionTier, signature, signatureLabel, topPercent, shownTop, TOP_SHOWN_UP_TO } from './performance';
 import type { RoundRecord } from '../engine/game';
 
 const h = (points: number, tight = points): ShareRound => ({ points, kind: 'hit', tight });
@@ -145,5 +145,15 @@ describe('top percent', () => {
 
   it('is null when there is no published percentile', () => {
     for (const v of [null, undefined, -1, 101, 81.5, Number.NaN]) expect(topPercent(v)).toBeNull();
+  });
+
+  it('is said out loud only in the top half (Top 50% is the widest)', () => {
+    expect(shownTop(82)).toBe(18);
+    expect(shownTop(50)).toBe(50);
+    expect(shownTop(49)).toBeNull();
+    expect(shownTop(0)).toBeNull();
+    expect(shownTop(100)).toBe(1);
+    expect(shownTop(null)).toBeNull();
+    expect(TOP_SHOWN_UP_TO).toBe(50);
   });
 });

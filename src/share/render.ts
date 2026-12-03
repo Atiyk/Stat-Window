@@ -272,6 +272,21 @@ const EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', s
  * The performance signature (one tier emoji per question, performance.ts) where the key line
  * sat. Spoiler-free: the marks say how precise each catch was, never where the answer was.
  */
+/** The archetype ("⭐ Starter"), right-aligned on the signature's baseline: the screen's identity line, on the card. */
+function drawArchetype(ctx: Ctx, m: ShareModel, right: number, y: number, size: number, family: string): void {
+  if (!m.archetype) return;
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'right';
+  font(ctx, 760, size, family);
+  ctx.fillStyle = C.ink;
+  ctx.fillText(m.archetype.name, right, y);
+  const nameW = ctx.measureText(m.archetype.name).width;
+  ctx.font = `${size}px ${EMOJI_FONT}`;
+  ctx.fillText(m.archetype.emoji, right - nameW - size * 0.4, y);
+  ctx.restore();
+}
+
 function drawSignature(ctx: Ctx, m: ShareModel, x: number, y: number, size: number): void {
   ctx.save();
   ctx.font = `${size}px ${EMOJI_FONT}`;
@@ -346,7 +361,10 @@ export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, fam
     const footerTop = H - 150;
     const rowH = Math.min(94, (footerTop - (sig ? 104 : 80) - ledgerTop) / 5);
     const end = drawLedger(ctx, m, pad, ledgerTop, inner, rowH, family);
-    if (sig) drawSignature(ctx, m, pad, end + 62, 54);
+    if (sig) {
+      drawSignature(ctx, m, pad, end + 62, 54);
+      drawArchetype(ctx, m, W - pad, end + 58, 42, family);
+    }
     else drawKey(ctx, pad, end + 34, 30, family);
     drawFooter(ctx, m, pad, footerTop, inner, 96, 46, family);
   } else {
@@ -377,7 +395,10 @@ export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, fam
     const ledgerTop = scoreBase + 120;
     const fitRow = Math.min(rowH, (footerTop - (sig ? 112 : 84) - ledgerTop) / 5);
     const end = drawLedger(ctx, m, pad, ledgerTop, inner, fitRow, family);
-    if (sig) drawSignature(ctx, m, pad, end + 72, 62);
+    if (sig) {
+      drawSignature(ctx, m, pad, end + 72, 62);
+      drawArchetype(ctx, m, W - pad, end + 68, 48, family);
+    }
     else drawKey(ctx, pad, end + 38, 33, family);
     drawFooter(ctx, m, pad, footerTop, inner, 104, 52, family);
   }

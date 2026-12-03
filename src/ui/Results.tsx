@@ -686,7 +686,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {previewSlot && (
         <figure className="share-preview" aria-busy={!previewUrl || undefined}>
           {previewUrl
-            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}. ${model.closer}`} />
+            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${model.closer}`} />
             : <span className="share-preview__slot" aria-hidden="true" />}
           <figcaption>Your share card. Copy result sends text only.</figcaption>
         </figure>

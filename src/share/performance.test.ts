@@ -157,3 +157,11 @@ describe('top percent', () => {
     expect(TOP_SHOWN_UP_TO).toBe(50);
   });
 });
+
+describe('one meaning per emoji', () => {
+  it('no archetype reuses a question-tier emoji, so the identity line never reads as a mark', () => {
+    const tierMarks = new Set(TIERS.map((t) => t.emoji));
+    for (const a of ARCHETYPES) expect(tierMarks.has(a.emoji)).toBe(false);
+    expect(new Set(ARCHETYPES.map((a) => a.emoji)).size).toBe(ARCHETYPES.length);
+  });
+});

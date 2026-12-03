@@ -97,9 +97,9 @@ export type Archetype = {
  */
 export const ARCHETYPES: readonly Archetype[] = [
   { id: 'benchwarmer', emoji: '🪑', name: 'Benchwarmer', from: 0 },
-  { id: 'role-player', emoji: '🏀', name: 'Role Player', from: 100 },
+  { id: 'role-player', emoji: '👟', name: 'Role Player', from: 100 },
   { id: 'starter', emoji: '⭐', name: 'Starter', from: 200 },
-  { id: 'all-star', emoji: '🔥', name: 'All-Star', from: 275 },
+  { id: 'all-star', emoji: '🌟', name: 'All-Star', from: 275 },
   { id: 'mvp', emoji: '🏆', name: 'MVP', from: 350 },
   { id: 'hall-of-famer', emoji: '🐐', name: 'Hall of Famer', from: 425 },
 ];

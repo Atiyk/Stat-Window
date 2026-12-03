@@ -557,7 +557,7 @@ var ARCHETYPES = [
 	},
 	{
 		id: "role-player",
-		emoji: "🏀",
+		emoji: "👟",
 		name: "Role Player",
 		from: 100
 	},
@@ -569,7 +569,7 @@ var ARCHETYPES = [
 	},
 	{
 		id: "all-star",
-		emoji: "🔥",
+		emoji: "🌟",
 		name: "All-Star",
 		from: 275
 	},
@@ -911,6 +911,20 @@ var EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', san
 * The performance signature (one tier emoji per question, performance.ts) where the key line
 * sat. Spoiler-free: the marks say how precise each catch was, never where the answer was.
 */
+/** The archetype ("⭐ Starter"), right-aligned on the signature's baseline: the screen's identity line, on the card. */
+function drawArchetype(ctx, m, right, y, size, family) {
+	if (!m.archetype) return;
+	ctx.save();
+	ctx.textBaseline = "alphabetic";
+	ctx.textAlign = "right";
+	font(ctx, 760, size, family);
+	ctx.fillStyle = C.ink;
+	ctx.fillText(m.archetype.name, right, y);
+	const nameW = ctx.measureText(m.archetype.name).width;
+	ctx.font = `${size}px ${EMOJI_FONT}`;
+	ctx.fillText(m.archetype.emoji, right - nameW - size * .4, y);
+	ctx.restore();
+}
 function drawSignature(ctx, m, x, y, size) {
 	ctx.save();
 	ctx.font = `${size}px ${EMOJI_FONT}`;
@@ -984,8 +998,10 @@ function paintShareCard(ctx, m, format, family = SHARE_FONT, options = {}) {
 		const ledgerTop = scoreBase + 100;
 		const footerTop = H - 150;
 		const end = drawLedger(ctx, m, pad, ledgerTop, inner, Math.min(94, (footerTop - (sig ? 104 : 80) - ledgerTop) / 5), family);
-		if (sig) drawSignature(ctx, m, pad, end + 62, 54);
-		else drawKey(ctx, pad, end + 34, 30, family);
+		if (sig) {
+			drawSignature(ctx, m, pad, end + 62, 54);
+			drawArchetype(ctx, m, W - pad, end + 58, 42, family);
+		} else drawKey(ctx, pad, end + 34, 30, family);
 		drawFooter(ctx, m, pad, footerTop, inner, 96, 46, family);
 	} else {
 		const pad = 92;
@@ -1019,8 +1035,10 @@ function paintShareCard(ctx, m, format, family = SHARE_FONT, options = {}) {
 		const footerTop = Math.min(1476, top + blockH - 104);
 		const ledgerTop = scoreBase + 120;
 		const end = drawLedger(ctx, m, pad, ledgerTop, inner, Math.min(rowH, (footerTop - (sig ? 112 : 84) - ledgerTop) / 5), family);
-		if (sig) drawSignature(ctx, m, pad, end + 72, 62);
-		else drawKey(ctx, pad, end + 38, 33, family);
+		if (sig) {
+			drawSignature(ctx, m, pad, end + 72, 62);
+			drawArchetype(ctx, m, W - pad, end + 68, 48, family);
+		} else drawKey(ctx, pad, end + 38, 33, family);
 		drawFooter(ctx, m, pad, footerTop, inner, 104, 52, family);
 	}
 	ctx.restore();

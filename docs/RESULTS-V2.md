@@ -70,9 +70,9 @@ statwindow.app
 | Mark | Title | Total |
 | --- | --- | --- |
 | 🪑 | Benchwarmer | 0–99 |
-| 🏀 | Role Player | 100–199 |
+| 👟 | Role Player | 100–199 |
 | ⭐ | Starter | 200–274 |
-| 🔥 | All-Star | 275–349 |
+| 🌟 | All-Star | 275–349 |
 | 🏆 | MVP | 350–424 |
 | 🐐 | Hall of Famer | 425–500 |
 
@@ -82,6 +82,11 @@ statwindow.app
 - No existing rank system conflicts: Scouting Report risk bands describe window width over history, not a game title.
 - The archetype is on the results screen and in the legend only: never in the copied text, and not on the share card, which keeps PR 44's headline (the link preview and X post share that line).
 - The 🏀 and 🔥 marks appear in both tables because the spec asked for them; the archetype is never shown next to the signature, so they are not confused in practice.
+
+
+**One meaning per emoji (judgement call, owner delegated).** The proposed list reused 🏀 (Bucket tier) for Role Player and 🔥 (On Fire tier) for All-Star, so "🔥 All-Star" above a row of 🔥 marks read as a tier. Role Player is 👟 and All-Star is 🌟 (a brighter step up from ⭐ Starter). The 🏀 in the copied title stays, as the spec fixes it; it sits alone on the title line, apart from the marks. A unit test keeps archetype and tier emoji disjoint.
+
+**On the card.** The browser portrait and Story cards draw the archetype ("⭐ Starter") right-aligned on the signature line, so the screen's identity travels with the image. The editorial headline stays as the card's title; the copied text still carries no archetype, as the spec requires.
 
 ## Daily distribution
 
@@ -137,7 +142,7 @@ The card (browser portrait and Story) now draws the signature in place of the ke
 
 ## Weekly
 
-`weeklyShareText` keeps its format and adds each played day's archetype mark (`Mon 312 🔥`).
+`weeklyShareText` keeps its format and adds each played day's archetype mark (`Mon 312 🌟`).
 
 ## Compatibility
 

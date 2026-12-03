@@ -178,11 +178,11 @@ test.describe('BUG-04: the percentile slot while games are gathering', () => {
   });
 });
 
-test.describe('BUG-06: practice and challenge results lead with "Challenge a friend"', () => {
+test.describe('BUG-06: practice and challenge results lead with "Share my score"', () => {
   const firstAction = (page: Page) => page.locator('.results-actions .btn').first();
 
   async function sharedText(page: Page) {
-    await page.getByRole('button', { name: 'Challenge a friend' }).click();
+    await page.getByRole('button', { name: 'Share my score' }).click();
     return page.evaluate(() => navigator.clipboard.readText());
   }
 
@@ -196,11 +196,11 @@ test.describe('BUG-06: practice and challenge results lead with "Challenge a fri
     await startDailyIfNeeded(page);
     await expect(page.locator('.round-meta')).toContainText('Practice');
     await playFive(page);
-    await expect(firstAction(page)).toHaveText('Challenge a friend');
+    await expect(firstAction(page)).toHaveText('Share my score');
     await expect(page.getByRole('button', { name: 'Play today’s puzzle' })).toBeVisible();
     const total = await page.locator('.results-score').textContent();
     await page.screenshot({ path: `${shots}/bug06-practice-results.png` });
-    expect(await sharedText(page)).toMatch(new RegExp(`/\\?day=2026-11-18&vs=${total}&time=\\d+(&v=2&r=\\d+(\\.\\d+){4})?$`));
+    expect(await sharedText(page)).toMatch(new RegExp(`/c\\?day=2026-11-18&vs=${total}&time=\\d+(&v=2&r=\\d+(\\.\\d+){4}&g=[HT0-9a-j]{5})?$`));
   });
 
   test('a friend’s challenge link', async ({ page, context }) => {
@@ -209,10 +209,10 @@ test.describe('BUG-06: practice and challenge results lead with "Challenge a fri
     await openAt(page, NOV21, '/?day=2026-11-18&vs=250');
     await playFive(page);
     await expect(page.locator('.versus')).toBeVisible();
-    await expect(firstAction(page)).toHaveText('Challenge a friend');
+    await expect(firstAction(page)).toHaveText('Share my score');
     const total = await page.locator('.results-score').textContent();
     await page.screenshot({ path: `${shots}/bug06-challenge-results.png` });
-    expect(await sharedText(page)).toMatch(new RegExp(`/\\?day=2026-11-18&vs=${total}&time=\\d+(&v=2&r=\\d+(\\.\\d+){4})?$`));
+    expect(await sharedText(page)).toMatch(new RegExp(`/c\\?day=2026-11-18&vs=${total}&time=\\d+(&v=2&r=\\d+(\\.\\d+){4}&g=[HT0-9a-j]{5})?$`));
   });
 
   test('EU flow: after "Count my score" the answer is brought into view', async ({ page }) => {
@@ -265,7 +265,7 @@ test.describe('BUG-11: the share fallback', () => {
     await page.setViewportSize({ width: 320, height: 568 });
     await openAt(page, NOV21);
     await playFive(page);
-    const button = page.getByRole('button', { name: 'Challenge a friend' });
+    const button = page.getByRole('button', { name: 'Share my score' });
     await button.scrollIntoViewIfNeeded();
     await button.click();
     const box = page.getByRole('textbox', { name: 'Your result to copy' });

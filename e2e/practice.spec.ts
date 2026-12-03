@@ -75,11 +75,11 @@ test('untimed practice restores its round, scores normally and stays outside off
   }
   expect(competition).toEqual([]);
   await page.getByRole('button', { name: 'Share practice score' }).click();
-  await expect(page.locator('.toast')).toHaveText('Copied');
+  await expect(page.locator('.toast')).toHaveText('Copied your score and challenge link. Paste it anywhere.');
   const shared = await page.locator('body').getAttribute('data-practice-share');
   expect(shared).toContain('Untimed practice');
   expect(shared?.split('\n').at(-1)).toMatch(/\?day=2026-11-15$/);
-  expect(shared).toContain('Same five questions. Your turn.');
+  expect(shared).toContain(' Your turn.\n');
   expect(shared).not.toMatch(/Beat \d/);
 
   await page.reload();

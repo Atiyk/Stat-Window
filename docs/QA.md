@@ -1,5 +1,60 @@
 # QA evidence
 
+## Sprint 2026-12-02: One-tap sharing overhaul
+
+Base: `main`. Design and behaviour: `docs/SHARING.md`. Evidence images: the project's `stat-window/share/{before,after,cards}` folder (not committed).
+
+| Check | Result on the branch |
+| --- | --- |
+| `npm run build` (content check, api build + check incl. `api/share.js`, tsc, vite) | passes |
+| `npx vitest run` | 774 passed, 31 skipped (new: `server/share.test.ts`, `src/share/share.test.ts`, `isPrimaryShare`) |
+| `npx playwright test --project=desktop --project=mobile --trace off` | 545 passed, 201 skipped by design, 0 failed |
+| `ANALYTICS_E2E=1` analytics spec (desktop) | 23 passed. The two referral privacy tests had failed on `main` too since launch day: they run on the real clock, and events now carry the `/e/s1/` season prefix. They now accept either cohort, with the privacy checks unchanged |
+| `LAUNCH_E2E=1` launch spec | 30 passed |
+| WebKit project | **not run**: the WebKit download is blocked from the build container |
+| Server card | `api/share.js` run locally under Node with `@napi-rs/canvas`: crawler UAs get OG/Twitter tags, people get the refresh, invalid queries 302 to `/og.png`, non-canonical ones 301 |
+
+Viewports covered by `e2e/share.spec.ts`: 320×568, 375×667, 390×844, 768×1024, 1440×900, 844×390. Share is on the first screen at all of them, with no sideways scroll and no axe violations.
+
+Not covered:
+- real iPhone or Android share sheets (Web Share with a file, cancel, Instagram Story)
+- in-app browsers
+- screen readers
+- a Vercel preview deploy (rewrites, `Vary: User-Agent` cache split, native canvas loading)
+
+Do one manual iPhone Safari pass before shipping.
+
+### Independent critics
+
+Three separate reviewer passes, none by the implementer:
+
+| Pass | Score | Verdict |
+| --- | --- | --- |
+| 1 | 8.1 | conditional |
+| 2 | 8.8 | conditional |
+| 3 | 9.0 | conditional |
+
+The gate is 9.3, so **the gate is not yet met**. Every code finding was fixed:
+
+- true-width windows
+- outlined 0-point hits
+- lighter card chrome
+- Story inside its safe zones
+- `/500` everywhere
+- 320 gate layout
+- Survival experiment counts image shares
+- funnel formulas
+- `cv` card version
+- fast-copy threshold
+- no third-party brand in copy
+- crawler regex no longer catches in-app browsers
+- `story-cancelled`
+- order-insensitive canonical check
+
+What blocks 9.3, in the reviewer's words: the unverified iOS share sheet and the unverified Vercel deploy.
+
+---
+
 ## Sprint 2026-11-16: Daily Five polish (PR #5)
 
 Base: `main` at `c262b35` (PR #4 merged; its Vercel production status was green). Production could not be loaded from the build container (outbound access to vercel.app is blocked there), so the deployed site was checked through Vercel's GitHub status, not in a browser.

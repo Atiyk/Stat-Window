@@ -1,0 +1,222 @@
+/**
+ * Personalized challenge links (`/c?day=…&vs=…&r=…&g=…`) and their preview images
+ * (`/c/card.png?…`), served by one Vercel Function (api/share.js).
+ *
+ * - Link-preview crawlers (X, iMessage, WhatsApp, Discord, Slack, Facebook…) get a tiny HTML
+ *   document whose Open Graph and X card metadata name this exact score, with an absolute
+ *   image URL. They never need to run JavaScript.
+ * - People get the same document with an immediate refresh into the game at `/?day=…`, the
+ *   existing challenge link, so the app, its validation and its integrity rules are unchanged.
+ * - Every parameter is validated with the app's own parser. A malformed, future or unpublished
+ *   day gets the generic preview and the plain game. Nothing about an answer is read: the
+ *   function only checks that the day file exists; it never opens it.
+ * - Images are deterministic for their (canonical) query, so the CDN caches them for a year.
+ *   A non-canonical image query is redirected to its canonical form before any rendering,
+ *   and a small per-instance budget caps renders; over budget, crawlers get the static image.
+ */
+import { parseChallenge } from '../src/engine/challenge.ts';
+import { publicNumber, playableDays, type SeasonConfig } from '../src/engine/season.ts';
+import { formatDay } from '../src/lib/format.ts';
+import { buildShareModel, previewTitle, PREVIEW_DESCRIPTION, statLine, type ShareModel } from '../src/share/model.ts';
+import { decodeRounds } from '../src/share/outcome.ts';
+import type { ShareFormat } from '../src/share/render.ts';
+
+export type ShareDeps = {
+  origin: string;
+  today: () => string;
+  season: SeasonConfig;
+  /** True when content/days/{day}.json exists. The file is not read. */
+  dayExists: (day: string) => Promise<boolean>;
+  render: (model: ShareModel, format: ShareFormat) => Promise<Uint8Array<ArrayBuffer>>;
+  /** Per-instance render budget; returns false when the caller should get the fallback image. */
+  allowRender?: (key: string) => boolean;
+};
+
+const CRAWLER = /bot|crawl|spider|slurp|facebookexternalhit|facebot|whatsapp|telegram|discord|slack|linkedinbot|embedly|pinterestbot|vkshare|skypeuripreview|iframely|preview|metainspector|mastodon|bluesky|cardyb|snapchat-crawler|outbrain|quora|tumblr|google-inspectiontool|applebot/i;
+
+const sortedQuery = (q: string): string => {
+  const p = new URLSearchParams(q);
+  p.sort();
+  return p.toString();
+};
+
+export const isCrawler = (ua: string | null): boolean => !!ua && CRAWLER.test(ua);
+
+const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+type Parsed =
+  | { ok: false }
+  | { ok: true; day: string; vs: number | null; timeMs: number | null; model: ShareModel | null; query: URLSearchParams };
+
+/** Bump when the rendered card changes; old image URLs then 301 to the new canonical one. */
+export const CARD_VERSION = '1';
+
+/** Validates a share query with the app's own challenge parser, then rebuilds the share model. */
+export async function parseShare(search: string, deps: Pick<ShareDeps, 'today' | 'season' | 'dayExists'>): Promise<Parsed> {
+  if (search.length > 300) return { ok: false };
+  let params: URLSearchParams;
+  try { params = new URLSearchParams(search); } catch { return { ok: false }; }
+  const day = params.get('day') ?? '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false };
+  const today = deps.today();
+  const playable = playableDays([day], today, deps.season);
+  const published = playable.length === 1 && await deps.dayExists(day) ? [day] : [];
+  // The image query carries whole seconds (`s`); the link carries milliseconds (`time`).
+  const secs = params.get('s');
+  const search2 = new URLSearchParams(params);
+  if (secs !== null && !params.has('time')) {
+    if (/^\d{1,3}$/.test(secs) && Number(secs) <= 120) search2.set('time', String(Number(secs) * 1000));
+    search2.delete('s');
+  }
+  // Image queries leave out the link version; their rounds are always version 2.
+  if (search2.has('r') && !search2.has('v')) search2.set('v', '2');
+  const link = parseChallenge(search2.toString(), today, published);
+  if (link.kind !== 'day') return { ok: false };
+  const pub = publicNumber(day, deps.season, today);
+  let model: ShareModel | null = null;
+  if (link.vs !== null && link.rounds) {
+    const g = params.get('g');
+    model = buildShareModel({
+      day,
+      label: pub.label,
+      dateLabel: formatDay(day),
+      rounds: decodeRounds(link.rounds, g !== null && g.length === 5 ? g : null),
+      timeMs: link.vsTime,
+      // No context line: the image for a link must not depend on when it was first fetched.
+    });
+  }
+  const query = new URLSearchParams();
+  query.set('day', day);
+  if (model) {
+    query.set('vs', String(model.total));
+    query.set('r', model.rounds.map((r) => r.points).join('.'));
+    const g = params.get('g');
+    if (g && model.rounds.every((r) => r.kind !== 'unknown')) query.set('g', g);
+    if (model.timeMs !== null) query.set('s', String(Math.ceil(model.timeMs / 1000)));
+  }
+  // Render version: bump CARD_VERSION when the card's look changes, so year-long cached images refresh.
+  query.set('cv', CARD_VERSION);
+  return { ok: true, day, vs: link.vs, timeMs: link.vsTime, model, query };
+}
+
+function gameHref(search: string): string {
+  // The existing in-app challenge link: same parameters, at the root.
+  const params = new URLSearchParams(search);
+  params.delete('s');
+  params.set('via', 'card');
+  const q = params.toString();
+  return q ? `/?${q}` : '/';
+}
+
+export function sharePage(opts: { origin: string; url: string; title: string; description: string; image: string; imageAlt: string; target: string; refresh: boolean; large: boolean }): string {
+  const { origin } = opts;
+  const meta = [
+    ['og:type', 'website'], ['og:site_name', 'Stat Window'], ['og:url', opts.url],
+    ['og:title', opts.title], ['og:description', opts.description],
+    ['og:image', opts.image], ['og:image:alt', opts.imageAlt],
+    ...(opts.large ? [['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:type', 'image/png']] : []),
+  ];
+  const tw = [
+    ['twitter:card', 'summary_large_image'], ['twitter:title', opts.title],
+    ['twitter:description', opts.description], ['twitter:image', opts.image], ['twitter:image:alt', opts.imageAlt],
+  ];
+  return [
+    '<!doctype html>',
+    '<html lang="en"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${escape(opts.title)}</title>`,
+    `<meta name="description" content="${escape(opts.description)}">`,
+    '<meta name="robots" content="noindex">',
+    '<meta name="theme-color" content="#F7F4EE">',
+    `<link rel="canonical" href="${escape(opts.url)}">`,
+    ...meta.map(([k, v]) => `<meta property="${k}" content="${escape(v!)}">`),
+    ...tw.map(([k, v]) => `<meta name="${k}" content="${escape(v!)}">`),
+    `<link rel="icon" href="${origin}/favicon.svg" type="image/svg+xml">`,
+    opts.refresh ? `<meta http-equiv="refresh" content="0; url=${escape(opts.target)}">` : '',
+    '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F4EE;color:#132A47;font:600 18px/1.4 system-ui,sans-serif;text-align:center}a{color:#17365D}</style>',
+    '</head><body>',
+    `<main><p>${escape(opts.title)}</p><p><a href="${escape(opts.target)}">Play the same five questions</a></p></main>`,
+    '</body></html>',
+  ].join('');
+}
+
+const GENERIC = {
+  title: 'Stat Window · Daily NBA trivia and stats game',
+  description: 'Five NBA stats every day. Set a range for each answer. A tighter hit scores more. Free to play, no account needed.',
+  imageAlt: 'Stat Window: five real NBA numbers. Bracket your best guess.',
+};
+
+export async function handleShare(request: Request, deps: ShareDeps): Promise<Response> {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  const url = new URL(request.url);
+  const card = url.pathname.endsWith('/card.png') || url.searchParams.get('_k') === 'card';
+  url.searchParams.delete('_k');
+  const search = url.searchParams.toString();
+  const parsed = await parseShare(search, deps);
+  const fallbackImage = `${deps.origin}/og.png`;
+
+  if (card) {
+    if (!parsed.ok || !parsed.model) return Response.redirect(fallbackImage, 302);
+    const canonical = parsed.query.toString();
+    // Order-insensitive, so a proxy or rewrite that reorders the query can't cause a redirect loop.
+    if (sortedQuery(canonical) !== sortedQuery(search)) return new Response(null, { status: 301, headers: { Location: `${deps.origin}/c/card.png?${canonical}`, 'Cache-Control': 'public, max-age=86400' } });
+    if (deps.allowRender && !deps.allowRender(canonical)) return new Response(null, { status: 302, headers: { Location: fallbackImage, 'Cache-Control': 'no-store' } });
+    try {
+      const png = await deps.render(parsed.model, 'og');
+      return new Response(request.method === 'HEAD' ? null : png, {
+        headers: {
+          'Content-Type': 'image/png',
+          'Cache-Control': 'public, max-age=86400, s-maxage=31536000, immutable',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    } catch {
+      return Response.redirect(fallbackImage, 302);
+    }
+  }
+
+  const crawler = isCrawler(request.headers.get('user-agent'));
+  const page = (o: Omit<Parameters<typeof sharePage>[0], 'origin' | 'refresh'>, maxAge: number) =>
+    new Response(request.method === 'HEAD' ? null : sharePage({ ...o, origin: deps.origin, refresh: !crawler }), {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        // The CDN keeps one copy per user-agent class: crawlers get no refresh, people do.
+        'Cache-Control': `public, max-age=0, s-maxage=${maxAge}`,
+        Vary: 'User-Agent',
+      },
+    });
+
+  if (!parsed.ok) {
+    return page({ url: `${deps.origin}/`, title: GENERIC.title, description: GENERIC.description, image: fallbackImage, imageAlt: GENERIC.imageAlt, target: '/', large: true }, 300);
+  }
+  const target = gameHref(search);
+  const self = `${deps.origin}/c?${new URLSearchParams(search).toString()}`;
+  if (!parsed.model) {
+    const pub = publicNumber(parsed.day, deps.season, deps.today());
+    const title = parsed.vs !== null && parsed.vs > 0 ? previewTitle({ total: parsed.vs, untimed: false, label: pub.label }) : `Play Stat Window ${pub.label}`;
+    return page({ url: self, title, description: PREVIEW_DESCRIPTION, image: fallbackImage, imageAlt: GENERIC.imageAlt, target, large: true }, 3600);
+  }
+  const m = parsed.model;
+  const stats = statLine(m);
+  return page({
+    url: self,
+    title: previewTitle(m),
+    description: PREVIEW_DESCRIPTION,
+    image: `${deps.origin}/c/card.png?${parsed.query.toString()}`,
+    imageAlt: `Stat Window ${m.label} scorecard: ${m.total} of 500${stats ? `, ${stats}` : ''}. “${m.headline}” ${m.closer}`,
+    target,
+    large: true,
+  }, 86400);
+}
+
+/** A per-instance sliding budget: at most `perMinute` new renders a minute. */
+export function renderBudget(perMinute: number, now: () => number = Date.now): (key: string) => boolean {
+  let windowStart = now();
+  let count = 0;
+  return () => {
+    const t = now();
+    if (t - windowStart >= 60_000) { windowStart = t; count = 0; }
+    count++;
+    return count <= perMinute;
+  };
+}

@@ -1,39 +1,35 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Slate } from '../content/schema';
-import { challengeUrl } from '../engine/challenge';
 import { raceHighlight, raceOutcome } from '../engine/friend-race';
 import { courtRunCheckpoints } from '../engine/court-run';
 import { buildShotChart } from '../engine/shot-chart';
 import { msUntilNextPuzzle } from '../engine/daily';
 import { REMIND_COPY, followsPuzzleClock, googleCalendarUrl, icsPath, nextReminder, reminderHour, reminderTime } from '../engine/remind';
 import { totalPoints, type Mode, type PracticeTiming, type RoundRecord } from '../engine/game';
-import { MAX_TOTAL, answerTimeMs, formatAnswerTime, shareText, postgameHighlight, type OfficialHighlight, type PlayerStats } from '../engine/summary';
+import { MAX_TOTAL, answerTimeMs, postgameHighlight, type OfficialHighlight, type PlayerStats } from '../engine/summary';
 import { ordinal, toughestQuestion } from '../engine/percentile';
 import { crowdThreshold, questionCrowdFor } from '../lib/scores';
 import { formatCountdown, formatDay, formatValue, plural } from '../lib/format';
 import { isMixedSportDay } from '../content/cutover';
-import { track, type AnalyticsCohort, type PlayMode, type ShareMethod } from '../lib/track';
-import { CANONICAL_HOST, CANONICAL_ORIGIN } from '../lib/site';
+import { track, type AnalyticsCohort, type PlayMode, type ShareMethod, type ShareTapPath } from '../lib/track';
+import { CANONICAL_ORIGIN } from '../lib/site';
 import { useNow } from './hooks';
 import { ComparisonLine, ConsentChoice } from './Comparison';
-import { cardBlob, type CardFormat, type CardInput, type CardStyle } from './share-card';
 import { PerformanceRecap, courtRunLine } from './PerformanceRecap';
 import { LiveCourtRun } from './CourtRun';
 import { useComparison } from './use-comparison';
 import { Leaderboard } from './Leaderboard';
 import { InstallPrompt } from './InstallPrompt';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
-import { ClockGlyph } from './ClockGlyph';
+import { buildShareModel, shareLink, shareTextOf, statLine, xIntentUrl } from '../share/model';
+import { shareRounds } from '../share/outcome';
+import { RangeLedger } from './RangeLedger';
+import { downloadBlob, renderSharePng, useShareAssets } from './use-share-assets';
+import './share.css';
 import './results-polish.css';
 import { SiteLinks } from './SiteLinks';
 import { questionReportHref } from '../lib/feedback';
 import './home.css';
-
-const CARD_STYLES = [
-  { value: 'classic', label: 'Classic' },
-  { value: 'shot-chart', label: 'Shot Chart' },
-  { value: 'court-run', label: 'Court Run' },
-] as const;
 
 type Props = {
   slate: Slate;
@@ -92,12 +88,9 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
 
 export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting }: Props) {
   const total = totalPoints(results);
-  const [cardStyle, setCardStyle] = useState<CardStyle>('classic');
-  const [format, setFormat] = useState<CardFormat>('square');
-  const [cardOptionsOpen, setCardOptionsOpen] = useState(false);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
-  const [pending, setPending] = useState<'challenge' | 'image' | 'save' | null>(null);
+  const [pending, setPending] = useState<'share' | 'story' | 'save' | 'link' | null>(null);
   const working = useRef(false);
   const answerMs = untimedPractice ? null : answerTimeMs(results);
   const raw = useComparison(eligible, slate.date, results, analyticsCohort);
@@ -120,24 +113,31 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const cardContext = practice ? practiceLabel : playMode === 'challenge' ? 'Challenge' : !isToday ? 'Past daily' : null;
   const checkpoints = useMemo(() => courtRunCheckpoints(results), [results]);
   const attempts = useMemo(() => buildShotChart(slate, results), [slate, results]);
-  const cardInput = useMemo<CardInput>(() => {
-    const puzzle = { label, format, date: formatDay(slate.date), context: cardContext } as const;
-    if (cardStyle === 'classic') {
-      return {
-        ...puzzle,
-        style: cardStyle,
-        untimed: untimedPractice,
-        results,
-        answerMs,
-        percentile: percentile ? { label: percentile, detail: `based on ${sample} eligible completed games` } : null,
-        host: CANONICAL_HOST,
-      };
-    }
-    const puzzleUrl = challengeUrl(CANONICAL_ORIGIN, slate.date);
-    return cardStyle === 'shot-chart'
-      ? { ...puzzle, style: cardStyle, total, untimed: untimedPractice, puzzleUrl, attempts }
-      : { ...puzzle, style: cardStyle, total, untimed: untimedPractice, puzzleUrl, checkpoints };
-  }, [label, format, cardContext, cardStyle, slate.date, untimedPractice, results, answerMs, percentile, sample, total, attempts, checkpoints]);
+  // One share model for this finished game: the scorecard on screen, the images, the text and the link.
+  const model = useMemo(() => buildShareModel({
+    day: slate.date,
+    label,
+    dateLabel: formatDay(slate.date),
+    rounds: shareRounds(results, slate.questions),
+    timeMs: answerMs,
+    untimed: untimedPractice,
+    context: cardContext,
+  }), [slate, label, results, answerMs, untimedPractice, cardContext]);
+  const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model), [model]);
+  const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
+  const assets = useShareAssets(model, filenameBase);
+  // An object URL for the prepared portrait, shown beside the results on wide screens.
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  useEffect(() => {
+    const blob = assets.portrait?.blob;
+    if (!blob || typeof URL.createObjectURL !== 'function') return;
+    const url = URL.createObjectURL(blob);
+    setPreviewUrl(url);
+    return () => {
+      URL.revokeObjectURL(url);
+      setPreviewUrl(null);
+    };
+  }, [assets.portrait]);
   const now = useNow(1000);
   // The reminder slot is fixed when the screen opens, not every second.
   const remind = useMemo(() => {
@@ -189,108 +189,131 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     onShared?.(m);
   };
 
-  const nativeShare = typeof navigator !== 'undefined' && !!navigator.share && matchMedia('(pointer: coarse)').matches;
-  const canShareFile = nativeShare && typeof navigator.canShare === 'function';
-  const styleSuffix = cardStyle === 'classic' ? '' : `-${cardStyle}`;
-  const filename = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}${styleSuffix}${format === 'portrait' ? '-portrait' : ''}.png`;
-  const [preparedCard, setPreparedCard] = useState<{ input: CardInput; blob: Blob | null; file: File | null } | null>(null);
-  const card = preparedCard?.input === cardInput ? preparedCard : null;
-  const cardPrepared = card !== null;
-  // Prepare the selected image ahead of its share tap so Safari keeps the user gesture.
-  useEffect(() => {
-    if (!cardOptionsOpen || !canShareFile || cardPrepared) return;
-    let live = true;
-    // Start rendering once the selection settles: a style and a format tapped in quick
-    // succession would otherwise encode two or three abandoned 1080px PNGs first, and the
-    // selected card would wait behind them on a slow phone.
-    const start = setTimeout(() => void cardBlob(cardInput).then((blob) => {
-      if (!live) return;
-      let file: File | null = null;
-      if (blob) {
-        try {
-          const png = new File([blob], filename, { type: 'image/png' });
-          if (navigator.canShare({ files: [png] })) file = png;
-        } catch {
-          // Download remains available when the browser cannot share files.
-        }
-      }
-      setPreparedCard({ input: cardInput, blob, file });
-    }), 120);
-    return () => {
-      live = false;
-      clearTimeout(start);
-    };
-  }, [cardOptionsOpen, canShareFile, cardPrepared, cardInput, filename]);
+  // Phones and tablets get the system share sheet; desktops get an instant copy, with X and
+  // the image one tap away (desktop share sheets rarely reach the apps people post from).
+  const coarse = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function' && coarse;
+  const canShareFiles = nativeShare && typeof navigator.canShare === 'function';
+  const text = shareTextOf(model, link, percentileLine);
 
-  const share = async (file: File | null = null) => {
-    if (working.current) return;
-    working.current = true;
-    setPending(file ? 'image' : 'challenge');
-    setToast(null);
-    setFallback(null);
-    const url = untimedPractice
-      ? challengeUrl(CANONICAL_ORIGIN, slate.date)
-      : challengeUrl(CANONICAL_ORIGIN, slate.date, total, answerMs, total > 0 ? results.map((r) => r.points) : undefined);
-    const text = shareText({ label, results, url, percentile: percentileLine, answerMs, untimed: untimedPractice });
+  const copy = async (value: string): Promise<boolean> => {
     try {
-      if (nativeShare) {
-        try {
-          await navigator.share(file ? { text, files: [file] } : { text });
-          // The sheet closed with a target picked. Whether anything was sent isn't observable.
-          setFallback(null);
-          report(file ? 'native-image' : 'native');
-          return;
-        } catch (e) {
-          if (e instanceof DOMException && e.name === 'AbortError') {
-            report('cancelled');
-            return;
-          }
-          // Refused (for example NotAllowedError): fall through to the clipboard.
-        }
-      }
-      if (!navigator.clipboard?.writeText) throw new Error('No clipboard');
-      await navigator.clipboard.writeText(text);
-      setFallback(null);
-      setToast(file ? 'Challenge copied. Save the image separately.' : 'Copied');
-      report('clipboard');
+      if (!navigator.clipboard?.writeText) return false;
+      await navigator.clipboard.writeText(value);
+      return true;
     } catch {
-      setFallback({ text });
-      setToast(file ? 'Copy the selected text and save the image separately.' : 'Copy the selected text');
-      report('failed');
-    } finally {
-      working.current = false;
-      setPending(null);
+      return false;
     }
   };
 
-  const saveCard = async () => {
+  /** The one-tap share. Nothing is awaited before navigator.share, so the tap's activation holds. */
+  const share = () => {
     if (working.current) return;
     working.current = true;
-    setPending('save');
+    setPending('share');
     setToast(null);
-    let href: string | null = null;
+    setFallback(null);
+    const file = canShareFiles ? assets.portrait?.file ?? null : null;
+    const path: ShareTapPath = !nativeShare ? 'copy' : file ? 'file' : 'text';
+    track({ name: 'share_tap', mode: playMode, path, cohort: analyticsCohort });
+    const done = () => {
+      working.current = false;
+      setPending(null);
+    };
+    const copyFallback = async () => {
+      if (await copy(text)) {
+        setToast('Copied your score and challenge link. Paste it anywhere.');
+        report('clipboard');
+      } else {
+        setFallback({ text });
+        setToast('Copy the selected text');
+        report('failed');
+      }
+    };
+    if (!nativeShare) {
+      void copyFallback().finally(done);
+      return;
+    }
+    // The link rides inside the text: some targets drop `url` when a file is attached.
+    const data: ShareData = file ? { files: [file], text } : { text };
+    navigator.share(data).then(
+      () => report(file ? 'native-image' : 'native'),
+      async (e: unknown) => {
+        if (e instanceof DOMException && e.name === 'AbortError') {
+          report('cancelled');
+          return;
+        }
+        await copyFallback();
+      },
+    ).finally(done);
+  };
+
+  const saveImage = async (format: 'portrait' | 'story') => {
+    const ready = format === 'portrait' ? assets.portrait : assets.story;
+    const blob = ready?.blob ?? await renderSharePng(model, format);
+    if (!blob) throw new Error('Card unavailable');
+    downloadBlob(blob, `${filenameBase}${format === 'story' ? '-story' : ''}.png`);
+  };
+
+  /** Instagram Story: the 1080 × 1920 card to the share sheet where files are supported, else a download. */
+  const story = () => {
+    if (working.current) return;
+    working.current = true;
+    setPending('story');
+    setToast(null);
+    const file = canShareFiles ? assets.story?.file ?? null : null;
+    const done = () => {
+      working.current = false;
+      setPending(null);
+    };
+    if (file) {
+      navigator.share({ files: [file] }).then(
+        () => report('native-story'),
+        async (e: unknown) => {
+          if (e instanceof DOMException && e.name === 'AbortError') {
+            report('story-cancelled');
+            return;
+          }
+          try {
+            await saveImage('story');
+            setToast('Story image saved. Add it from your camera roll.');
+            report('story-saved');
+          } catch {
+            setToast('Couldn’t make the image. Try again.');
+            report('failed');
+          }
+        },
+      ).finally(done);
+      return;
+    }
+    void saveImage(canShareFiles || coarse ? 'story' : 'portrait').then(
+      () => {
+        setToast(coarse ? 'Story image saved. Add it from your camera roll.' : 'Image saved');
+        report(coarse ? 'story-saved' : 'image-saved');
+      },
+      () => {
+        setToast('Couldn’t make the image. Try again.');
+        report('failed');
+      },
+    ).finally(done);
+  };
+
+  const copyLink = async () => {
+    if (working.current) return;
+    working.current = true;
+    setPending('link');
+    setToast(null);
+    setFallback(null);
     try {
-      const blob = card?.blob ?? await cardBlob(cardInput);
-      if (!blob) throw new Error('Card unavailable');
-      href = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = href;
-      link.download = filename;
-      document.body.append(link);
-      try {
-        link.click();
-      } finally {
-        link.remove();
+      if (await copy(link)) {
+        setToast('Challenge link copied');
+        report('link-copied');
+      } else {
+        setFallback({ text: link });
+        setToast('Copy the selected link');
+        report('failed');
       }
-      setToast('Download started');
-      report('image-saved');
-    } catch {
-      setToast('Couldn’t make the image. Try again.');
     } finally {
-      if (href) {
-        const objectUrl = href;
-        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
-      }
       working.current = false;
       setPending(null);
     }
@@ -306,20 +329,30 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
 
   const race = vs !== null && vsRounds && vsRounds.length === results.length;
 
+  // A personal best or a streak milestone is news; otherwise the headline already says it.
+  const verdict = officialHighlight && ((officialHighlight.lastBest !== null && total > officialHighlight.lastBest) || officialHighlight.milestone)
+    ? postgameHighlight(results, officialHighlight)
+    : null;
+  const statText = statLine(model);
+
   const head = (
-    <header className="results-head">
+    <header className="results-head share-hero__head">
       <p className="context results-context">
         {practice
           ? `${practiceLabel} · ${screenLabel} · ${formatDay(slate.date)} · not counted in your stats`
           : `${screenLabel} · ${formatDay(slate.date)}`}
       </p>
       <h1 className="results-title results-total" ref={headingRef} tabIndex={-1}>
-        <span className="sr-only">Score </span>
-        <span className="results-score tabular">{total}</span>
-        <span className="results-max">of {MAX_TOTAL}</span>
+        <span className="share-headline">{model.headline}</span>
+        <span className="results-scoreline">
+          <span className="sr-only"> Score </span>
+          <span className="results-score tabular">{total}</span>
+          <span className="results-max"><span aria-hidden="true">/</span><span className="sr-only">of </span>{MAX_TOTAL}</span>
+        </span>
       </h1>
-      <p className="results-verdict">{postgameHighlight(results, officialHighlight)}</p>
-      {/* Against a total-only link the outcome is the headline: it sits with the score, above Challenge. */}
+      {statText && <p className="results-stats tabular">{statText}</p>}
+      {verdict && <p className="results-verdict">{verdict}</p>}
+      {/* Against a total-only link the outcome is the headline: it sits with the score, above Share. */}
       {vs !== null && !vsRounds && <p className="versus">{friendLine(total, vs, answerMs, vsTime)}</p>}
     </header>
   );
@@ -331,29 +364,35 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     </figure>
   );
 
-  const ledger = (
-    <ol className="ledger scorecard" role="list" aria-label="Question by question" data-arrive={animateScorecard || undefined}>
-      {results.map((r, i) => (
-        <li key={i} className="ledger-cell" data-status={!r.hit ? 'miss' : r.points > 0 ? 'hit' : 'zero'} data-timeout={r.timedOut || undefined} style={animateScorecard ? { animationDelay: `${i * 30}ms` } : undefined}>
-          <span className="sr-only">
-            Question {i + 1}, {r.points} points, {r.timedOut ? 'time ran out' : !r.hit ? 'miss' : r.points > 0 ? 'hit' : 'caught for zero'}
-          </span>
-          <span className="ledger-q" aria-hidden="true">Q{i + 1}</span>
-          <span className="ledger-num" aria-hidden="true">{r.points}</span>
-          {r.timedOut && <ClockGlyph />}
-        </li>
-      ))}
-    </ol>
-  );
+  const ledger = <RangeLedger rounds={model.rounds} arrive={animateScorecard} />;
 
-  const time = answerMs !== null && <p className="results-time">Answer time <strong className="tabular">{formatAnswerTime(answerMs)}</strong></p>;
-
+  const busy = (what: typeof pending) => pending === what;
+  const storyLabel = canShareFiles ? 'Story' : coarse ? 'Save Story' : 'Save image';
   const cta = (
-    <div className="results-cta">
-      {/* The share of the day just played always comes first, on practice and challenge runs too. */}
-      <button type="button" className="btn btn-primary" aria-describedby="challenge-share-note" aria-busy={pending === 'challenge'} aria-disabled={pending !== null} onClick={() => void share()}>
-        {untimedPractice ? 'Share practice score' : 'Challenge a friend'}
+    <div className="results-cta share-actions">
+      {/* The share of the game just played always comes first, on practice and challenge runs too. */}
+      <button type="button" className="btn btn-primary share-primary" aria-describedby="challenge-share-note" aria-busy={busy('share')} aria-disabled={pending !== null} onClick={share}>
+        <ShareGlyph />
+        {untimedPractice ? 'Share practice score' : 'Share my score'}
       </button>
+      <div className="share-secondary" role="group" aria-label="More ways to share">
+        <a
+          className="btn btn-quiet share-chip"
+          href={xIntentUrl(model, link)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Post on X (opens a new tab)"
+          onClick={() => report('x')}
+        >
+          Post on X
+        </a>
+        <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('story') || (canShareFiles && !assets.story && !assets.failed)} aria-disabled={pending !== null} onClick={story}>
+          {storyLabel}
+        </button>
+        <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('link')} aria-disabled={pending !== null} onClick={() => void copyLink()}>
+          Copy link
+        </button>
+      </div>
       {fallback && (
         <textarea
           ref={fallbackRef}
@@ -366,7 +405,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         />
       )}
       <p className="share-note" id="challenge-share-note">
-        Same five questions, no spoilers.{total > 0 && answerMs !== null && ' Time breaks ties.'}
+        Your link opens the same five questions, no spoilers.{total > 0 && answerMs !== null && ' Time breaks ties.'}
       </p>
     </div>
   );
@@ -387,39 +426,6 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         </button>
       )}
     </>
-  );
-
-  const scoreCard = (
-    <div className="score-card" id="score-card-options">
-      <fieldset className="card-formats" disabled={pending !== null}>
-        <legend>Style</legend>
-        {CARD_STYLES.map(({ value, label: styleLabel }) => (
-          <label key={value}>
-            <input type="radio" name="card-style" checked={cardStyle === value} onChange={() => setCardStyle(value)} />
-            {styleLabel}
-          </label>
-        ))}
-      </fieldset>
-      <fieldset className="card-formats" disabled={pending !== null}>
-        <legend>Format</legend>
-        {(['square', 'portrait'] as const).map((option) => (
-          <label key={option}>
-            <input type="radio" name="card-format" checked={format === option} onChange={() => setFormat(option)} />
-            {option === 'square' ? 'Square' : 'Portrait'}
-          </label>
-        ))}
-      </fieldset>
-      <div className="score-card-actions">
-        <button type="button" className="btn btn-quiet btn-small save-score-card" aria-busy={pending === 'save'} aria-disabled={pending !== null} onClick={() => void saveCard()}>
-          Save score card
-        </button>
-        {canShareFile && (!card || card.file) && (
-          <button type="button" className="btn btn-quiet btn-small share-score-card" aria-busy={!card || pending === 'image'} aria-disabled={!card?.file || pending !== null} onClick={() => { if (card?.file) void share(card.file); }}>
-            Share score card
-          </button>
-        )}
-      </div>
-    </div>
   );
 
   const review = (
@@ -577,15 +583,20 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   );
 
   return (
-    <article className="results daily-results results-simple">
-      <section className="results-main" aria-label="Your game">
+    <article className={`results daily-results results-simple${previewUrl ? ' has-preview' : ''}`}>
+      {previewUrl && (
+        <figure className="share-preview">
+          <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}. ${model.closer}`} />
+          <figcaption>The image Share and Save use.</figcaption>
+        </figure>
+      )}
+      <section className="results-main share-hero" aria-label="Your game">
         {head}
-        {court}
         {ledger}
-        {time}
       </section>
       <div className="results-actions">
         {cta}
+        {court}
         {secondary}
       </div>
       <div className="results-folds">
@@ -594,7 +605,6 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           {review}
           <PerformanceRecap attempts={attempts} checkpoints={checkpoints} total={total} />
         </>)}
-        {fold('Score card image', scoreCard, setCardOptionsOpen)}
         {!practice && fold('Your stats', <>{weekly}{statsBlock}</>)}
         {archive.length > 0 && fold('Practice a past game', archiveBlock)}
         {fold('Next puzzle and reminders', nextBlock)}
@@ -604,6 +614,14 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {footer}
       <SiteLinks />
     </article>
+  );
+}
+
+function ShareGlyph() {
+  return (
+    <svg className="share-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

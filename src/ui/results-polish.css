@@ -130,8 +130,8 @@
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
   article.results-simple {
     max-width: 920px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    grid-template-areas: 'head court' 'head ledger' 'actions time';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: 'head ledger' 'actions ledger';
     column-gap: 32px;
     row-gap: var(--space-3);
     align-items: start;
@@ -139,10 +139,14 @@
   article.results-simple > * { grid-column: 1 / -1; }
   article.results-simple .results-main { display: contents; }
   article.results-simple .results-main > .results-head { grid-area: head; }
-  article.results-simple .results-main > .results-court { grid-area: court; }
-  article.results-simple .results-main > .scorecard { grid-area: ledger; }
-  article.results-simple .results-main > .results-time { grid-area: time; }
+  article.results-simple .results-main > .range-ledger { grid-area: ledger; }
   article.results-simple > .results-actions { grid-area: actions; }
   article.results-simple .results-total { margin-top: 4px; }
-  article.results-simple .results-score { font-size: clamp(4rem, 22vh, 5.5rem); }
+  article.results-simple .results-score { font-size: clamp(3.5rem, 18vh, 4.75rem); }
+  article.results-simple .share-headline { font-size: 1.25rem; }
+  article.results-simple .results-stats { margin-top: 0; }
+  article.results-simple .range-ledger { gap: 2px; align-self: start; margin-top: var(--space-5); }
+  article.results-simple .range-row { min-height: 26px; }
+  article.results-simple .range-track { height: 22px; }
+  article.results-simple .range-window { height: 18px; }
 }

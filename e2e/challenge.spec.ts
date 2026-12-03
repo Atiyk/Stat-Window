@@ -116,12 +116,12 @@ test('sharing falls back to selectable text when there is no share sheet or clip
   });
   await openAt(page, DAY2);
   await playOut(page);
-  const share = page.getByRole('button', { name: 'Challenge a friend' });
+  const share = page.getByRole('button', { name: 'Share my score' });
   await share.click();
   const box = page.getByRole('textbox', { name: 'Your result to copy' });
   await expect(box).toBeVisible();
-  await expect(box).toHaveValue(/\/\?day=2026-11-16&vs=\d+&time=\d+(&v=2&r=\d+(\.\d+){4})?$/);
-  await expect(box).toHaveValue(/\n(Think you know ball\? Beat \d+\.|Same five questions\. Your turn\.)\n/);
+  await expect(box).toHaveValue(/\/c\?day=2026-11-16&vs=\d+&time=\d+&v=2&r=\d+(\.\d+){4}&g=[HT0-9a-j]{5}$/);
+  await expect(box).toHaveValue(/ (Beat my score\.|Your turn\.)\nhttps:\/\/www\.statwindow\.app\/c\?day=/);
   await expect(box).toBeFocused();
   await share.focus();
   await share.press('Enter');
@@ -154,8 +154,8 @@ test('a first-time recipient lands on a gate that says a friend challenged them,
   await page.clock.setFixedTime(DAY2);
   await page.goto('/?day=2026-11-16&vs=274&time=61000');
   const gate = page.locator('.ready-card');
-  await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 274 points');
-  await expect(gate).toContainText('Same five questions, 24 seconds each. This counts as your daily.');
+  await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 274/500');
+  await expect(gate).toContainText('The same five NBA questions your friend played, 24 seconds each. This counts as today’s daily.');
   // No tutorial or home screen in the way: one Start, then the question.
   await expect(page.getByRole('button', { name: 'Skip tutorial and start' })).toHaveCount(0);
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
@@ -164,7 +164,7 @@ test('a first-time recipient lands on a gate that says a friend challenged them,
   // Without a score the gate still names the friend.
   await page.goto('/?day=2026-11-15');
   await expect(page.getByRole('heading', { name: 'A friend challenged you' })).toBeVisible();
-  await expect(page.locator('.ready-card')).toContainText('Same five questions, 24 seconds each. Practice · not counted in your stats.');
+  await expect(page.locator('.ready-card')).toContainText('The same five NBA questions your friend played, 24 seconds each. An earlier game (Nov 15): it won’t change your streak or stats.');
 });
 
 // The gate's copy must match where the run is saved. A link for today counts as the daily; a link
@@ -173,8 +173,8 @@ test('a challenge gate says a same-day link counts as the daily, then the run do
   await page.clock.setFixedTime(new Date('2026-11-30T15:00:00Z'));
   await page.goto('/?day=2026-11-30&vs=177&time=26200&v=2&r=89.0.0.0.88');
   const gate = page.locator('.ready-card');
-  await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 177 points');
-  await expect(gate).toContainText('This counts as your daily.');
+  await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 177/500');
+  await expect(gate).toContainText('This counts as today’s daily.');
   await expect(gate).not.toContainText('not counted', { ignoreCase: true });
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
   await playOut(page);
@@ -188,14 +188,14 @@ for (const seenOnItsDay of [false, true]) test(`a challenge gate opened after it
     // Seeing the same-day gate without pressing Start must not make the day "already started".
     await page.clock.setFixedTime(new Date('2026-11-30T14:00:00Z'));
     await page.goto(link);
-    await expect(page.locator('.ready-card')).toContainText('This counts as your daily.');
+    await expect(page.locator('.ready-card')).toContainText('This counts as today’s daily.');
   }
   await page.clock.setFixedTime(new Date('2026-12-01T15:00:00Z'));
   await page.goto(link);
   const gate = page.locator('.ready-card');
-  await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 177 points');
-  await expect(gate).toContainText('Practice · not counted in your stats');
-  await expect(gate).not.toContainText('counts as your daily');
+  await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 177/500');
+  await expect(gate).toContainText('An earlier game (Nov 30): it won’t change your streak or stats.');
+  await expect(gate).not.toContainText('counts as today’s daily');
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
   await playOut(page);
   await expect(page.locator('.results-head')).toContainText('not counted in your stats');

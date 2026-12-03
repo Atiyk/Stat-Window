@@ -38,8 +38,8 @@ test('one earned takeaway on completion, no repeat after refresh, and past games
   await expect(page.getByRole('heading', { name: 'Score 500 of 500' })).toBeVisible();
   await expect(page.locator('.results-verdict')).toHaveText('New personal best by 100 points.');
   await expect(page.getByText('3 days in a row.', { exact: true })).toHaveCount(0);
-  await expect(page.locator('.scorecard .ledger-cell')).toHaveCount(5);
-  await expect(page.locator('.scorecard .ledger-cell').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.range-ledger .range-row')).toHaveCount(5);
+  await expect(page.locator('.range-ledger .range-row').first()).toHaveCSS('animation-name', 'none');
 
   await openFold(page, 'Practice a past game');
   const archive = page.getByRole('region', { name: 'Past games' });
@@ -60,8 +60,10 @@ test('one earned takeaway on completion, no repeat after refresh, and past games
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Score 500 of 500' })).toBeVisible();
-  await expect(page.locator('.results-verdict')).toHaveText('5 perfect windows.');
-  await expect(page.locator('.scorecard')).not.toHaveAttribute('data-arrive');
+  // No longer news after the refresh: the performance headline speaks for the game instead.
+  await expect(page.locator('.results-verdict')).toHaveCount(0);
+  await expect(page.locator('.share-headline')).toHaveText(/^(Five perfect windows\. Frame it\.|A perfect game\. Every window tight\.)$/);
+  await expect(page.locator('.range-ledger')).not.toHaveAttribute('data-arrive');
   await openFold(page, 'Practice a past game');
 
   await archive.getByRole('radio', { name: 'Untimed', exact: true }).check();
@@ -84,15 +86,15 @@ test('the five score cells stagger only when newly finished', async ({ page }) =
 
   const cells = page.getByRole('list', { name: 'Question by question' }).getByRole('listitem');
   await expect(cells.first()).toHaveCSS('animation-name', 'result-arrive');
-  await expect(cells.last()).toHaveCSS('animation-delay', '0.12s');
-  const share = page.getByRole('button', { name: 'Challenge a friend' });
+  await expect(cells.last()).toHaveCSS('animation-delay', '0.16s');
+  const share = page.getByRole('button', { name: 'Share my score' });
   await expect(share).toBeEnabled();
   await expect(share).toBeInViewport();
   await page.reload();
   await expect(cells.first()).toHaveCSS('animation-name', 'none');
 });
 
-test('perfect scores fit inside all five cells at 320px with 200% text', async ({ page }) => {
+test('perfect scores fit inside all five ledger rows at 320px with 200% text', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.clock.setFixedTime(new Date(`${day}T15:00:00Z`));
   await page.route('**/api/scores', (route) => route.fulfill({ status: 503, body: '{}' }));
@@ -102,10 +104,10 @@ test('perfect scores fit inside all five cells at 320px with 200% text', async (
   await page.goto('/');
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  const cells = page.locator('.scorecard .ledger-cell');
+  const cells = page.locator('.range-ledger .range-row');
   await expect(cells).toHaveCount(5);
   for (const cell of await cells.all()) {
-    const value = cell.locator('.ledger-num');
+    const value = cell.locator('.range-points');
     await expect(value).toHaveText('100');
     expect((await value.boundingBox())!.width).toBeLessThanOrEqual((await cell.boundingBox())!.width);
   }
@@ -158,7 +160,7 @@ test('clipboard success is confirmed after completion and attempts cannot overla
     } } });
   }, saveRuns(5));
   await page.goto('/');
-  const share = page.getByRole('button', { name: 'Challenge a friend' });
+  const share = page.getByRole('button', { name: 'Share my score' });
   const toast = page.locator('.results .toast');
   const settleCopy = (outcome: 'complete' | 'abort' | 'reject') => page.evaluate((detail) => {
     window.dispatchEvent(new CustomEvent('settle-copy', { detail }));
@@ -180,6 +182,6 @@ test('clipboard success is confirmed after completion and attempts cannot overla
   await share.click();
   await expect(toast).toBeEmpty();
   await settleCopy('complete');
-  await expect(toast).toHaveText('Copied');
+  await expect(toast).toHaveText('Copied your score and challenge link. Paste it anywhere.');
   await expect(fallback).toHaveCount(0);
 });

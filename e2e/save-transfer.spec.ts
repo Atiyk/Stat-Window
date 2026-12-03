@@ -14,8 +14,15 @@ const tabClock = shotSessionKey('daily', questionId);
 async function serveOrigins(context: BrowserContext, baseURL: string) {
   await context.route((url) => [CANONICAL_ORIGIN, LEGACY_ORIGIN].includes(url.origin), async (route) => {
     const url = new URL(route.request().url());
-    const response = await route.fetch({ url: new URL(url.pathname + url.search, baseURL).href });
-    await route.fulfill({ response });
+    try {
+      const response = await route.fetch({ url: new URL(url.pathname + url.search, baseURL).href });
+      await route.fulfill({ response });
+    } catch (error) {
+      // These tests navigate between the two origins, so a proxied request can be abandoned
+      // mid-flight (or outlive the test). Only that teardown race is ignored; anything else fails.
+      if (/Test ended|has been disposed|has been closed|already handled/.test(String(error))) return;
+      throw error;
+    }
   });
 }
 

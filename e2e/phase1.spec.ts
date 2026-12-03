@@ -67,7 +67,7 @@ test('below the sample gate: an honest "not enough games" line, and nothing clai
   expect((body.rounds as unknown[]).length).toBe(5);
   if (browserName === 'chromium' && test.info().project.name === 'desktop') {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.getByRole('button', { name: 'Challenge a friend' }).click();
+    await page.getByRole('button', { name: 'Share my score' }).click();
     const shared = await page.evaluate(() => navigator.clipboard.readText());
     expect(shared).not.toMatch(/percentile/i);
   }
@@ -84,7 +84,7 @@ test('past the gate: "Xth percentile today" with the sample size, in the share t
   await expect(page.locator('.percentile')).not.toContainText(/beat/i);
   if (browserName === 'chromium' && test.info().project.name === 'desktop') {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.getByRole('button', { name: 'Challenge a friend' }).click();
+    await page.getByRole('button', { name: 'Share my score' }).click();
     const shared = await page.evaluate(() => navigator.clipboard.readText());
     expect(shared).toContain('82nd percentile today (214 games)');
   }
@@ -152,7 +152,7 @@ test('server down or switched off: the score still shows and the game stays play
   await openAt(page, NBA_FIRST);
   await playOut(page);
   await expect(page.locator('.percentile')).toContainText('isn’t available right now');
-  await expect(page.getByRole('button', { name: 'Challenge a friend' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Share my score' })).toBeEnabled();
 
   // A fresh browser, so this is a first play of the day again.
   const other = await browser.newContext();
@@ -177,34 +177,26 @@ test('blocked browser storage never uploads a score that the player cannot erase
   // The anonymous consent probe is allowed; no browser code, five windows or
   // identifying score submission may be sent without durable erasure state.
   expect(calls.map(c => c.body)).toEqual([{ day: DAY, consent: 'default' }]);
-  await expect(page.getByRole('button', { name: 'Challenge a friend' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Share my score' })).toBeEnabled();
 });
 
 type NativeShareProbe = {
   shared: Array<{ text: string; files: Array<{ name: string; type: string; size: number }> }>;
   cancelNext: boolean;
-  cardsQueued: number;
-  prepareCard: () => void;
 };
 
-test('native challenge shares straight away and the selected score card shares separately', async ({ page }) => {
+test('one tap shares the prepared portrait card with the challenge text; Story shares the full-screen card', async ({ page }) => {
   await stubScores(page, stored());
   await page.addInitScript(() => {
     const w = window as unknown as NativeShareProbe;
     w.shared = [];
     w.cancelNext = false;
-    w.cardsQueued = 0;
-    const toBlob = HTMLCanvasElement.prototype.toBlob;
-    HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
-      w.prepareCard = () => toBlob.call(this, callback, type, quality);
-      w.cardsQueued++;
-    };
     Object.defineProperty(navigator, 'canShare', { value: (d: { files?: File[] }) => !!d.files, configurable: true });
     Object.defineProperty(navigator, 'share', {
       configurable: true,
-      value: async (d: { text: string; files?: File[] }) => {
+      value: async (d: { text?: string; files?: File[] }) => {
         if (w.cancelNext) throw new DOMException('cancelled', 'AbortError');
-        w.shared.push({ text: d.text, files: (d.files ?? []).map((f) => ({ name: f.name, type: f.type, size: f.size })) });
+        w.shared.push({ text: d.text ?? '', files: (d.files ?? []).map((f) => ({ name: f.name, type: f.type, size: f.size })) });
       },
     });
     const mm = window.matchMedia.bind(window);
@@ -212,63 +204,44 @@ test('native challenge shares straight away and the selected score card shares s
   });
   await openAt(page, NBA_FIRST);
   await playOut(page);
-  const share = page.getByRole('button', { name: 'Challenge a friend' });
+  const share = page.getByRole('button', { name: 'Share my score' });
+  const story = page.getByRole('button', { name: 'Story', exact: true });
   const attempts = () => page.evaluate(() => (window as unknown as NativeShareProbe).shared);
-  const cardsQueued = () => page.evaluate(() => (window as unknown as NativeShareProbe).cardsQueued);
-  await expect(page.getByRole('radio', { name: 'Square' })).toHaveCount(0);
+  // No format or style choice anywhere: one card, prepared before the tap.
+  await expect(page.getByRole('radio')).toHaveCount(0);
+  await expect(story).not.toHaveAttribute('aria-busy', 'true');
   await share.click();
   await expect.poll(attempts).toHaveLength(1);
-  const [early] = await attempts();
-  expect(early!.text).toMatch(new RegExp(`/\\?day=${DAY}&vs=\\d+&time=\\d+$`));
-  expect(early!.files).toEqual([]);
-  expect(await cardsQueued()).toBe(0);
+  const [first] = await attempts();
+  expect(first!.files).toEqual([expect.objectContaining({ name: `stat-window-${DAY}.png`, type: 'image/png' })]);
+  expect(first!.files[0]!.size).toBeGreaterThan(5000);
+  expect(first!.text).toMatch(new RegExp(`\\n\\d/5 correct · \\d:\\d\\d\\n`));
+  expect(first!.text).toMatch(new RegExp(`https://www\\.statwindow\\.app/c\\?day=${DAY}&vs=\\d+&time=\\d+&v=2&r=[\\d.]+&g=[HT0-9a-j]{5}$`));
 
-  await openFold(page, 'Score card image');
-  const shareCard = page.getByRole('button', { name: 'Share score card' });
-  await expect.poll(cardsQueued).toBe(1);
-  await expect(shareCard).toBeDisabled();
-  await page.evaluate(() => (window as unknown as NativeShareProbe).prepareCard());
-  await expect(shareCard).toBeEnabled();
-  await page.getByRole('radio', { name: 'Portrait' }).check();
-  await expect.poll(cardsQueued).toBe(2);
-  await expect(shareCard).toBeDisabled();
-  await shareCard.dispatchEvent('click');
-  expect(await attempts()).toHaveLength(1);
-  await page.evaluate(() => (window as unknown as NativeShareProbe).prepareCard());
-  await shareCard.click();
+  await story.click();
   await expect.poll(attempts).toHaveLength(2);
-  const [, shared] = await attempts();
-  expect(shared!.files[0]).toMatchObject({ name: `stat-window-${DAY}-portrait.png`, type: 'image/png' });
-  expect(shared!.files[0]!.size).toBeGreaterThan(5000);
-  expect(shared!.text).toBe(early!.text);
+  const [, storyShare] = await attempts();
+  expect(storyShare!.files[0]).toMatchObject({ name: `stat-window-${DAY}-story.png`, type: 'image/png' });
+  expect(storyShare!.text).toBe('');
+
   await page.evaluate(() => ((window as unknown as NativeShareProbe).cancelNext = true));
-  await shareCard.click();
+  await share.click();
   await expect(page.getByRole('textbox', { name: 'Your result to copy' })).toHaveCount(0);
-  await expect(shareCard).toBeEnabled();
+  await expect(share).not.toHaveAttribute('aria-busy', 'true');
 });
 
-test('square and portrait score card PNGs export at their exact dimensions', async ({ page }) => {
+test('portrait and Story PNGs save at their exact dimensions where files cannot be shared', async ({ page }) => {
   await stubScores(page, stored());
   await openAt(page, NBA_FIRST);
   await playOut(page);
-  const disclosure = resultsFold(page, 'Score card image');
-  await expect(disclosure).not.toHaveAttribute('open');
-  await expect(page.getByRole('radio', { name: 'Square' })).toBeHidden();
-  await openFold(page, 'Score card image');
-
-  for (const { format, suffix, height } of [
-    { format: 'Square', suffix: '', height: 1080 },
-    { format: 'Portrait', suffix: '-portrait', height: 1920 },
-  ]) {
-    await page.getByRole('radio', { name: format }).check();
-    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Save score card/ }).click()]);
-    expect(download.suggestedFilename()).toBe(`stat-window-${DAY}${suffix}.png`);
-    const png = await readFile(await download.path());
-    expect(png.toString('hex', 0, 8)).toBe('89504e470d0a1a0a');
-    expect(png.readUInt32BE(16)).toBe(1080);
-    expect(png.readUInt32BE(20)).toBe(height);
-    await expect(page.locator('.results .toast')).toHaveText('Download started');
-  }
+  const coarse = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: coarse ? 'Save Story' : 'Save image' }).click()]);
+  expect(download.suggestedFilename()).toBe(`stat-window-${DAY}${coarse ? '-story' : ''}.png`);
+  const png = await readFile(await download.path());
+  expect(png.toString('hex', 0, 8)).toBe('89504e470d0a1a0a');
+  expect(png.readUInt32BE(16)).toBe(1080);
+  expect(png.readUInt32BE(20)).toBe(coarse ? 1920 : 1350);
+  await expect(page.locator('.results .toast')).toHaveText(coarse ? 'Story image saved. Add it from your camera roll.' : 'Image saved');
 });
 
 test('privacy controls: switch off, delete, and the full notice is reachable', async ({ page }) => {

@@ -1,5 +1,7 @@
 # One-tap sharing (V5.3)
 
+> **Superseded in part by [RESULTS-V2.md](RESULTS-V2.md):** the results screen order, the primary action (now **Copy result**, with **Share** beside it), the copied text (format E) and the share card's signature row are described there. The renderer, `/c` links, link previews, recipient gate and platform limits below are unchanged.
+
 Finishing a game should end on a result worth posting: a personalized scorecard, one Share button, and a link whose preview shows that exact score. This document records what was built, why, and what the platforms do and do not allow.
 
 ## What the player sees

@@ -236,10 +236,21 @@ function questionBody(slate: ServerSlate | null, tallies: Map<string, ReturnType
   return slate.questions.map((q) => summarizeQuestion(q.id, tallies.get(q.id) ?? emptyTally(), minSample));
 }
 
+/** The day's non-empty score buckets: the same aggregate the edge-cached GET already publishes, and only past the gate. */
+function publicCounts(counts: readonly number[]): Record<number, number> {
+  return Object.fromEntries(counts.flatMap((c, s) => (c > 0 ? [[s, c]] : [])));
+}
+
 function percentileBody(counts: number[], n: number, score: number | null, ctx: ApiContext) {
   const ready = n >= ctx.minSample;
   const p = ready && score !== null ? midrankPercentile(counts, score) : null;
-  return { n, threshold: ctx.minSample, ready, percentile: p ? { rounded: p.rounded, exact: Number(p.exact.toFixed(2)) } : null };
+  // Past the gate the POST answer carries the buckets too (results distribution chart, docs/RESULTS-V2.md),
+  // so the chart and the percentile come from one read. Below it: n only, never buckets.
+  return {
+    n, threshold: ctx.minSample, ready,
+    percentile: p ? { rounded: p.rounded, exact: Number(p.exact.toFixed(2)) } : null,
+    ...(ready ? { counts: publicCounts(counts) } : {}),
+  };
 }
 
 export async function handle(req: Request, ctx: ApiContext): Promise<Response> {
@@ -272,7 +283,7 @@ export async function handle(req: Request, ctx: ApiContext): Promise<Response> {
         return json(503, { status: 'paused' });
       }
       const ready = read.n >= ctx.minSample;
-      const counts = ready ? Object.fromEntries(read.counts.flatMap((c, s) => (c > 0 ? [[s, c]] : []))) : undefined;
+      const counts = ready ? publicCounts(read.counts) : undefined;
       // Same read, same cache entry: the five question summaries (statistics only past the gate, per question).
       const questions = questionBody(await ctx.loadSlate(day).catch(() => null), read.questions, ctx.minSample);
       // Aggregates only, and only past the threshold, so a tiny day can't reveal one player's score.

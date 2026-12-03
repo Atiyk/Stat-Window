@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { lockAndSettle, next, startDailyIfNeeded } from './helpers';
+import { lockAndSettle, next, resultTextPattern, startDailyIfNeeded } from './helpers';
 import { addDays, puzzleNumber, puzzleStartUtcMs } from '../src/engine/daily';
 import { LAUNCH_DAY } from '../src/engine/launch-config';
 
@@ -210,10 +210,13 @@ test.describe('committed Day 1', () => {
 
     if (browserName === 'chromium' && test.info().project.name === 'desktop') {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-      await page.getByRole('button', { name: 'Share my score' }).click();
+      await page.getByRole('button', { name: 'Copy result' }).click();
       const shared = await page.evaluate(() => navigator.clipboard.readText());
-      expect(shared.split('\n')[0]).toMatch(new RegExp(`^Stat Window No\\. 1 · ${day1}/500`));
-      expect(shared).toContain(`/c?day=${launch}&vs=`);
+      // The copied result (format E) starts the official numbering at #1, with no beta label.
+      expect(shared).toMatch(resultTextPattern(1, day1));
+      // The personalised challenge link travels through Copy link.
+      await page.getByRole('button', { name: 'Copy link' }).click();
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(`/c?day=${launch}&vs=`);
     }
 
     await at(page, dayAt(0), '/?weekly');

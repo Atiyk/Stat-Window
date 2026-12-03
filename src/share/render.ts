@@ -265,8 +265,57 @@ function drawKey(ctx: Ctx, x: number, y: number, size: number, family: string): 
   ctx.fillText('Tighter window, more points. Ball inside = correct.', x, y);
 }
 
+/** System colour-emoji faces; canvas falls back through them for the tier marks. */
+const EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+
+/**
+ * The performance signature (one tier emoji per question, performance.ts) where the key line
+ * sat. Spoiler-free: the marks say how precise each catch was, never where the answer was.
+ */
+/** The archetype ("⭐ Starter"), right-aligned on the signature's baseline: the screen's identity line, on the card. */
+function drawArchetype(ctx: Ctx, m: ShareModel, right: number, y: number, size: number, family: string): void {
+  if (!m.archetype) return;
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'right';
+  font(ctx, 760, size, family);
+  ctx.fillStyle = C.ink;
+  ctx.fillText(m.archetype.name, right, y);
+  const nameW = ctx.measureText(m.archetype.name).width;
+  ctx.font = `${size}px ${EMOJI_FONT}`;
+  ctx.fillText(m.archetype.emoji, right - nameW - size * 0.4, y);
+  ctx.restore();
+}
+
+function drawSignature(ctx: Ctx, m: ShareModel, x: number, y: number, size: number): void {
+  ctx.save();
+  ctx.font = `${size}px ${EMOJI_FONT}`;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = C.ink;
+  // Each mark on its own advance, so a missing glyph can never collapse the row's spacing.
+  const marks = Array.from(m.signature.matchAll(/\p{Extended_Pictographic}\uFE0F?|\S/gu), (a) => a[0]);
+  marks.forEach((mark, i) => ctx.fillText(mark, x + i * size * 1.34, y));
+  ctx.restore();
+}
+
+/** The stat line plus the published percentile, when the browser has one ("today" only for today's daily). */
+function statsWithTop(m: ShareModel): string {
+  const top = m.top !== null ? `Top ${m.top}%${m.context === null ? ' today' : ''}` : null;
+  return [statLine(m), top].filter(Boolean).join(' · ');
+}
+
+export type PaintOptions = {
+  /**
+   * Draw the emoji signature and percentile (browser formats). The link-preview function
+   * renders without a colour-emoji font and without a percentile, so it keeps the key line.
+   */
+  readonly signature?: boolean;
+};
+
 /** Paints the card for `format` onto a context already sized to FORMAT_SIZE[format]. */
-export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, family = SHARE_FONT): void {
+export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, family = SHARE_FONT, options: PaintOptions = {}): void {
+  const sig = options.signature === true && m.signature.length > 0;
   const { width: W, height: H } = FORMAT_SIZE[format];
   ctx.save();
   ctx.fillStyle = C.paper;
@@ -302,7 +351,7 @@ export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, fam
     head.lines.forEach((line, i) => ctx.fillText(line, pad, headTop + i * head.size * 1.1));
     const scoreBase = headTop + (head.lines.length - 1) * head.size * 1.1 + 276;
     drawScore(ctx, m.total, pad, scoreBase, 264, family);
-    const stats = statLine(m);
+    const stats = sig ? statsWithTop(m) : statLine(m);
     if (stats) {
       font(ctx, 650, 42, family);
       ctx.fillStyle = C.soft;
@@ -310,9 +359,13 @@ export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, fam
     }
     const ledgerTop = scoreBase + 100;
     const footerTop = H - 150;
-    const rowH = Math.min(94, (footerTop - 80 - ledgerTop) / 5);
+    const rowH = Math.min(94, (footerTop - (sig ? 104 : 80) - ledgerTop) / 5);
     const end = drawLedger(ctx, m, pad, ledgerTop, inner, rowH, family);
-    drawKey(ctx, pad, end + 34, 30, family);
+    if (sig) {
+      drawSignature(ctx, m, pad, end + 62, 54);
+      drawArchetype(ctx, m, W - pad, end + 58, 42, family);
+    }
+    else drawKey(ctx, pad, end + 34, 30, family);
     drawFooter(ctx, m, pad, footerTop, inner, 96, 46, family);
   } else {
     // Story: everything that matters sits between 250 px from the top and 340 px from the
@@ -332,7 +385,7 @@ export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, fam
     head.lines.forEach((line, i) => ctx.fillText(line, pad, headTop + i * head.size * 1.1));
     const scoreBase = headTop + (head.lines.length - 1) * head.size * 1.1 + 320;
     drawScore(ctx, m.total, pad, scoreBase, 312, family);
-    const stats = statLine(m);
+    const stats = sig ? statsWithTop(m) : statLine(m);
     if (stats) {
       font(ctx, 650, 50, family);
       ctx.fillStyle = C.soft;
@@ -340,9 +393,13 @@ export function paintShareCard(ctx: Ctx, m: ShareModel, format: ShareFormat, fam
     }
     const footerTop = Math.min(1580 - 104, top + blockH - 104);
     const ledgerTop = scoreBase + 120;
-    const fitRow = Math.min(rowH, (footerTop - 84 - ledgerTop) / 5);
+    const fitRow = Math.min(rowH, (footerTop - (sig ? 112 : 84) - ledgerTop) / 5);
     const end = drawLedger(ctx, m, pad, ledgerTop, inner, fitRow, family);
-    drawKey(ctx, pad, end + 38, 33, family);
+    if (sig) {
+      drawSignature(ctx, m, pad, end + 72, 62);
+      drawArchetype(ctx, m, W - pad, end + 68, 48, family);
+    }
+    else drawKey(ctx, pad, end + 38, 33, family);
     drawFooter(ctx, m, pad, footerTop, inner, 104, 52, family);
   }
   ctx.restore();

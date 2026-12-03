@@ -369,3 +369,13 @@
   }
   .round-top .ledger { min-width: 0; max-width: 100%; flex-shrink: 1; }
 }
+
+/* The round's tier on the reveal line (share/performance.ts), in the field's light text. */
+.outcome-tier {
+  align-self: center;
+  color: var(--field-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.outcome-tier > span[aria-hidden] { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', var(--font); }

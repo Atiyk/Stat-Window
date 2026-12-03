@@ -35,8 +35,8 @@ points   = 0                        # on a miss
 - A locked round is saved before the reveal; reloading never re-rolls it, and a second tab can't overwrite it (first lock wins).
 
 ## Daily total
-Five rounds, 100 each, **500 maximum**. The share text shows the total and one mark per round:
-🟩 75+ · 🟨 40–74 · 🟧 1–39 (hit) · ⬛ miss. It never includes answers.
+Five rounds, 100 each, **500 maximum**. The copied result shows the total and one tier mark per round
+(🔥 90+ · 🎯 75–89 · 👌 40–74 · 🏀 0–39 on a catch · 🧱 miss or shot clock; docs/RESULTS-V2.md). It never includes answers.
 
 ## Day boundary
 The official day is the **America/New_York calendar date**. Puzzle No. 1 is 2026-11-15. A new puzzle opens at 12:00 AM Eastern for everyone (05:00 UTC in winter, 04:00 UTC in summer).

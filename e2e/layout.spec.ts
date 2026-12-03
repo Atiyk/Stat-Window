@@ -92,7 +92,7 @@ test.describe('layout', () => {
       for (const el of await page.locator('.results button:visible').all()) {
         expect((await el.boundingBox())!.height, (await el.textContent()) ?? '').toBeGreaterThanOrEqual(44);
       }
-      await expect(page.getByRole('button', { name: 'Share my score' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Copy result' })).toBeVisible();
       if (day.name === 'launch') {
         // A friend's challenge link at the same width, in a browser that hasn't played that day.
         await page.evaluate(() => localStorage.clear());

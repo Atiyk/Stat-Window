@@ -473,6 +473,134 @@ function shareCopy(input) {
 		reason: rule.reason
 	};
 }
+// src/share/performance.ts
+/**
+* Lowest tier first. Catch thresholds are on the window's precision (points, 0-100).
+* Widths are the share of the scale a centred window covers at that boundary
+* (`1 - sqrt(points / 100)`): 40 ≈ 37%, 75 ≈ 13%, 90 ≈ 5%.
+*/
+var TIERS = [
+	{
+		id: "brick",
+		emoji: "🧱",
+		name: "Brick",
+		meaning: "Missed the answer or ran out of time",
+		min: null,
+		max: null
+	},
+	{
+		id: "bucket",
+		emoji: "🏀",
+		name: "Bucket",
+		meaning: "Caught it with a wide window (0–39 points)",
+		min: 0,
+		max: 39
+	},
+	{
+		id: "good-look",
+		emoji: "👌",
+		name: "Good Look",
+		meaning: "Caught it with a solid window (40–74 points)",
+		min: 40,
+		max: 74
+	},
+	{
+		id: "sniper",
+		emoji: "🎯",
+		name: "Sniper",
+		meaning: "Caught it with a tight window (75–89 points)",
+		min: 75,
+		max: 89
+	},
+	{
+		id: "on-fire",
+		emoji: "🔥",
+		name: "On Fire",
+		meaning: "Caught it with a near-perfect window (90–100 points)",
+		min: 90,
+		max: 100
+	}
+];
+var BY_ID = new Map(TIERS.map((t) => [t.id, t]));
+var tierById = (id) => BY_ID.get(id);
+/** The tier for a catch worth `precision` points (an integer 0-100), or null when that is not a valid value. */
+function catchTier(precision) {
+	if (!Number.isInteger(precision) || precision < 0 || precision > 100) return null;
+	return TIERS.find((t) => t.min !== null && t.max !== null && precision >= t.min && precision <= t.max) ?? null;
+}
+/**
+* One question's tier. Deterministic: the same round always gets the same tier.
+* Returns null only when the round's outcome is unknown; it is never guessed.
+*/
+function questionTier(r) {
+	if (r.kind === "miss" || r.kind === "near" || r.kind === "timeout") return tierById("brick");
+	if (r.kind === "hit") return catchTier(r.tight ?? r.points);
+	return r.points > 0 ? catchTier(r.points) : null;
+}
+/** The question-by-question emoji sequence, in play order, one mark per completed question. */
+function signature(rounds) {
+	return rounds.map((r) => questionTier(r)?.emoji ?? "▫️").join("");
+}
+/**
+* Overall game identity from the final score alone, so an identical game always earns the
+* same title, whenever it was played (never a live percentile, which moves during the day).
+* Bounds are on the five-question total; read as an average per question they line up with
+* the question tiers: Starter averages a Good Look (40+), MVP averages 70+ (a strong Good Look,
+* close to Sniper), Hall of Famer averages 85+ (a Sniper on every question).
+*/
+var ARCHETYPES = [
+	{
+		id: "benchwarmer",
+		emoji: "🪑",
+		name: "Benchwarmer",
+		from: 0
+	},
+	{
+		id: "role-player",
+		emoji: "👟",
+		name: "Role Player",
+		from: 100
+	},
+	{
+		id: "starter",
+		emoji: "⭐",
+		name: "Starter",
+		from: 200
+	},
+	{
+		id: "all-star",
+		emoji: "🌟",
+		name: "All-Star",
+		from: 275
+	},
+	{
+		id: "mvp",
+		emoji: "🏆",
+		name: "MVP",
+		from: 350
+	},
+	{
+		id: "hall-of-famer",
+		emoji: "🐐",
+		name: "Hall of Famer",
+		from: 425
+	}
+];
+/** Points available per question (scoring.ts MAX_POINTS_PER_ROUND; a test keeps them equal). */
+var PER_QUESTION = 100;
+var STANDARD_QUESTIONS = 5;
+/**
+* The archetype for a game's total. A game with another number of questions is scaled to
+* the five-question bounds (never padded or truncated). Returns null for an impossible total.
+*/
+function archetypeOf(total, questions = STANDARD_QUESTIONS) {
+	if (!Number.isInteger(questions) || questions < 1) return null;
+	if (!Number.isInteger(total) || total < 0 || total > questions * PER_QUESTION) return null;
+	const scaled = total * STANDARD_QUESTIONS / questions;
+	let found = ARCHETYPES[0];
+	for (const a of ARCHETYPES) if (scaled >= a.from) found = a;
+	return found;
+}
 // src/share/model.ts
 /**
 * One share model feeds every format: the on-screen scorecard, the portrait and Story
@@ -488,18 +616,22 @@ function buildShareModel(input) {
 		timeMs,
 		untimed
 	});
+	const total = input.rounds.reduce((s, r) => s + r.points, 0);
 	return {
 		day: input.day,
 		label: input.label,
 		dateLabel: input.dateLabel,
-		total: input.rounds.reduce((s, r) => s + r.points, 0),
+		total,
 		rounds: input.rounds,
 		correct: correctCount(input.rounds),
 		timeMs,
 		untimed,
 		context: input.context ?? null,
 		headline: copy.headline,
-		closer: copy.closer
+		closer: copy.closer,
+		signature: signature(input.rounds),
+		archetype: archetypeOf(total, input.rounds.length),
+		top: input.top ?? null
 	};
 }
 /** "4/5 correct · 0:58" (either half drops out when unknown). */
@@ -773,8 +905,43 @@ function drawKey(ctx, x, y, size, family) {
 	ctx.textAlign = "left";
 	ctx.fillText("Tighter window, more points. Ball inside = correct.", x, y);
 }
+/** System colour-emoji faces; canvas falls back through them for the tier marks. */
+var EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+/**
+* The performance signature (one tier emoji per question, performance.ts) where the key line
+* sat. Spoiler-free: the marks say how precise each catch was, never where the answer was.
+*/
+/** The archetype ("⭐ Starter"), right-aligned on the signature's baseline: the screen's identity line, on the card. */
+function drawArchetype(ctx, m, right, y, size, family) {
+	if (!m.archetype) return;
+	ctx.save();
+	ctx.textBaseline = "alphabetic";
+	ctx.textAlign = "right";
+	font(ctx, 760, size, family);
+	ctx.fillStyle = C.ink;
+	ctx.fillText(m.archetype.name, right, y);
+	const nameW = ctx.measureText(m.archetype.name).width;
+	ctx.font = `${size}px ${EMOJI_FONT}`;
+	ctx.fillText(m.archetype.emoji, right - nameW - size * .4, y);
+	ctx.restore();
+}
+function drawSignature(ctx, m, x, y, size) {
+	ctx.save();
+	ctx.font = `${size}px ${EMOJI_FONT}`;
+	ctx.textBaseline = "alphabetic";
+	ctx.textAlign = "left";
+	ctx.fillStyle = C.ink;
+	Array.from(m.signature.matchAll(/\p{Extended_Pictographic}\uFE0F?|\S/gu), (a) => a[0]).forEach((mark, i) => ctx.fillText(mark, x + i * size * 1.34, y));
+	ctx.restore();
+}
+/** The stat line plus the published percentile, when the browser has one ("today" only for today's daily). */
+function statsWithTop(m) {
+	const top = m.top !== null ? `Top ${m.top}%${m.context === null ? " today" : ""}` : null;
+	return [statLine(m), top].filter(Boolean).join(" · ");
+}
 /** Paints the card for `format` onto a context already sized to FORMAT_SIZE[format]. */
-function paintShareCard(ctx, m, format, family = SHARE_FONT) {
+function paintShareCard(ctx, m, format, family = SHARE_FONT, options = {}) {
+	const sig = options.signature === true && m.signature.length > 0;
 	const { width: W, height: H } = FORMAT_SIZE[format];
 	ctx.save();
 	ctx.fillStyle = C.paper;
@@ -822,7 +989,7 @@ function paintShareCard(ctx, m, format, family = SHARE_FONT) {
 		head.lines.forEach((line, i) => ctx.fillText(line, pad, headTop + i * head.size * 1.1));
 		const scoreBase = headTop + (head.lines.length - 1) * head.size * 1.1 + 276;
 		drawScore(ctx, m.total, pad, scoreBase, 264, family);
-		const stats = statLine(m);
+		const stats = sig ? statsWithTop(m) : statLine(m);
 		if (stats) {
 			font(ctx, 650, 42, family);
 			ctx.fillStyle = C.soft;
@@ -830,7 +997,11 @@ function paintShareCard(ctx, m, format, family = SHARE_FONT) {
 		}
 		const ledgerTop = scoreBase + 100;
 		const footerTop = H - 150;
-		drawKey(ctx, pad, drawLedger(ctx, m, pad, ledgerTop, inner, Math.min(94, (footerTop - 80 - ledgerTop) / 5), family) + 34, 30, family);
+		const end = drawLedger(ctx, m, pad, ledgerTop, inner, Math.min(94, (footerTop - (sig ? 104 : 80) - ledgerTop) / 5), family);
+		if (sig) {
+			drawSignature(ctx, m, pad, end + 62, 54);
+			drawArchetype(ctx, m, W - pad, end + 58, 42, family);
+		} else drawKey(ctx, pad, end + 34, 30, family);
 		drawFooter(ctx, m, pad, footerTop, inner, 96, 46, family);
 	} else {
 		const pad = 92;
@@ -855,7 +1026,7 @@ function paintShareCard(ctx, m, format, family = SHARE_FONT) {
 		head.lines.forEach((line, i) => ctx.fillText(line, pad, headTop + i * head.size * 1.1));
 		const scoreBase = headTop + (head.lines.length - 1) * head.size * 1.1 + 320;
 		drawScore(ctx, m.total, pad, scoreBase, 312, family);
-		const stats = statLine(m);
+		const stats = sig ? statsWithTop(m) : statLine(m);
 		if (stats) {
 			font(ctx, 650, 50, family);
 			ctx.fillStyle = C.soft;
@@ -863,7 +1034,11 @@ function paintShareCard(ctx, m, format, family = SHARE_FONT) {
 		}
 		const footerTop = Math.min(1476, top + blockH - 104);
 		const ledgerTop = scoreBase + 120;
-		drawKey(ctx, pad, drawLedger(ctx, m, pad, ledgerTop, inner, Math.min(rowH, (footerTop - 84 - ledgerTop) / 5), family) + 38, 33, family);
+		const end = drawLedger(ctx, m, pad, ledgerTop, inner, Math.min(rowH, (footerTop - (sig ? 112 : 84) - ledgerTop) / 5), family);
+		if (sig) {
+			drawSignature(ctx, m, pad, end + 72, 62);
+			drawArchetype(ctx, m, W - pad, end + 68, 48, family);
+		} else drawKey(ctx, pad, end + 38, 33, family);
 		drawFooter(ctx, m, pad, footerTop, inner, 104, 52, family);
 	}
 	ctx.restore();

@@ -7,11 +7,11 @@ import { msUntilNextPuzzle } from '../engine/daily';
 import { REMIND_COPY, followsPuzzleClock, googleCalendarUrl, icsPath, nextReminder, reminderHour, reminderTime } from '../engine/remind';
 import { totalPoints, type Mode, type PracticeTiming, type RoundRecord } from '../engine/game';
 import { MAX_TOTAL, answerTimeMs, postgameHighlight, type OfficialHighlight, type PlayerStats } from '../engine/summary';
-import { ordinal, toughestQuestion } from '../engine/percentile';
+import { toughestQuestion } from '../engine/percentile';
 import { crowdThreshold, questionCrowdFor } from '../lib/scores';
 import { formatCountdown, formatDay, formatValue, plural } from '../lib/format';
 import { isMixedSportDay } from '../content/cutover';
-import { track, type AnalyticsCohort, type PlayMode, type ShareMethod, type ShareTapPath } from '../lib/track';
+import { track, type AnalyticsCohort, type PlayMode, type ShareMethod } from '../lib/track';
 import { CANONICAL_ORIGIN } from '../lib/site';
 import { useNow } from './hooks';
 import { ComparisonLine, ConsentChoice } from './Comparison';
@@ -21,9 +21,15 @@ import { useComparison } from './use-comparison';
 import { Leaderboard } from './Leaderboard';
 import { InstallPrompt } from './InstallPrompt';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
-import { buildShareModel, shareLink, shareTextOf, statLine, xIntentUrl } from '../share/model';
+import { buildShareModel, resultTextOf, shareLink, statLine, xIntentUrl } from '../share/model';
 import { shareRounds } from '../share/outcome';
-import { RangeLedger } from './RangeLedger';
+import { shownTop } from '../share/performance';
+import { distributionView } from '../engine/distribution';
+import { PERCENTILE_MIN_SAMPLE } from '../engine/percentile';
+import { WindowLog } from './WindowLog';
+import { PerformanceLegend, SignatureRow } from './Performance';
+import { copyText } from './clipboard';
+import './results-v2.css';
 import { downloadBlob, renderSharePng, useShareAssets } from './use-share-assets';
 import './share.css';
 import './results-polish.css';
@@ -90,7 +96,10 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const total = totalPoints(results);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
-  const [pending, setPending] = useState<'share' | 'story' | 'save' | 'link' | null>(null);
+  const [pending, setPending] = useState<'copy' | 'share' | 'card' | 'story' | 'link' | null>(null);
+  /** Copy result confirmed by the clipboard: the button says so for a moment. */
+  const [copied, setCopied] = useState(0);
+  const copyReported = useRef(false);
   const working = useRef(false);
   const answerMs = untimedPractice ? null : answerTimeMs(results);
   const raw = useComparison(eligible, slate.date, results, analyticsCohort);
@@ -100,9 +109,10 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const refocus = () => window.requestAnimationFrame(() => slotRef.current?.focus());
   const comparison = { ...raw, join: () => (raw.join(), refocus()), decline: () => (raw.decline(), refocus()) };
   const verified = comparison.state.kind === 'ready' ? comparison.state : null;
-  const sample = verified?.n.toLocaleString('en-US');
-  const percentile = verified ? `${ordinal(verified.percentile)} percentile ${isToday ? 'today' : 'for this puzzle'}` : null;
-  const percentileLine = percentile ? `${percentile} (${sample} games)` : null;
+  // One percentile for the screen, the copied result and the card: from the day's buckets when the
+  // server sent them (the same numbers the chart draws), else the server's own rounded value.
+  const view = useMemo(() => (verified ? distributionView(verified.counts, verified.score, PERCENTILE_MIN_SAMPLE) : null), [verified]);
+  const top = verified && verified.score === total ? shownTop(view ? view.percentile : verified.percentile) : null;
   // One deeper crowd line, from the read the round reveals already made (never on the share card).
   const counted = comparison.state.kind === 'ready' || comparison.state.kind === 'gathering';
   const toughest = eligible && isToday && counted
@@ -122,7 +132,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     timeMs: answerMs,
     untimed: untimedPractice,
     context: cardContext,
-  }), [slate, label, results, answerMs, untimedPractice, cardContext]);
+    top,
+  }), [slate, label, results, answerMs, untimedPractice, cardContext, top]);
   const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model), [model]);
   const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
   const assets = useShareAssets(model, filenameBase);
@@ -133,11 +144,14 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     if (!blob || typeof URL.createObjectURL !== 'function') return;
     const url = URL.createObjectURL(blob);
     setPreviewUrl(url);
+    // The next image replaces this one in place; revoke the old URL a moment later, never blanking the preview.
     return () => {
-      URL.revokeObjectURL(url);
-      setPreviewUrl(null);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
   }, [assets.portrait]);
+  // Wide screens reserve the preview column from the first paint (a card-shaped placeholder), so the
+  // results don't reflow sideways when the image is ready. Dropped only if the card can't be drawn.
+  const previewSlot = !assets.failed && typeof URL.createObjectURL === 'function';
   const now = useNow(1000);
   // The reminder slot is fixed when the screen opens, not every second.
   const remind = useMemo(() => {
@@ -184,66 +198,94 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     return () => window.clearTimeout(t);
   }, [toast, toastShown]);
 
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(0), 2400);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+
   const report = (m: ShareMethod) => {
     track({ name: 'share', mode: playMode, method: m, cohort: analyticsCohort });
     onShared?.(m);
   };
 
-  // Phones and tablets get the system share sheet; desktops get an instant copy, with X and
-  // the image one tap away (desktop share sheets rarely reach the apps people post from).
+  // Share (text) appears wherever the Web Share API exists; image sharing only where files can be shared.
+  // Coarse pointers decide which image action is offered: phones share or save the Story, desktops save.
   const coarse = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
-  const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function' && coarse;
-  const canShareFiles = nativeShare && typeof navigator.canShare === 'function';
-  const text = shareTextOf(model, link, percentileLine);
+  const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const canShareFiles = nativeShare && coarse && typeof navigator.canShare === 'function';
+  /** The copied result (format E): the only text Copy result and Share send. */
+  const text = resultTextOf(model) ?? link;
 
-  const copy = async (value: string): Promise<boolean> => {
+  const copy = (value: string) => copyText(value);
+
+  /** Copy result: the primary action. Success is shown only after the clipboard accepted the text. */
+  // One copied result per results view: repeat copies, or a Share that falls back to copying
+  // after a copy, don't inflate the share funnel.
+  const reportCopied = () => {
+    if (copyReported.current) return;
+    copyReported.current = true;
+    report('clipboard');
+  };
+
+  const copyResult = async () => {
+    if (working.current) return;
+    working.current = true;
+    setPending('copy');
+    setToast(null);
+    setFallback(null);
+    track({ name: 'share_tap', mode: playMode, path: 'copy', cohort: analyticsCohort });
     try {
-      if (!navigator.clipboard?.writeText) return false;
-      await navigator.clipboard.writeText(value);
-      return true;
-    } catch {
-      return false;
+      if (await copy(text)) {
+        setCopied((n) => n + 1);
+        setToast('Result copied. Paste it anywhere.');
+        reportCopied();
+      } else {
+        setFallback({ text });
+        setToast('Copying is blocked here. The text is selected below.');
+        report('failed');
+      }
+    } finally {
+      working.current = false;
+      setPending(null);
     }
   };
 
-  /** The one-tap share. Nothing is awaited before navigator.share, so the tap's activation holds. */
+  /** Share: the same text through the system share sheet. Nothing is awaited first, so the tap keeps its activation. */
   const share = () => {
     if (working.current) return;
     working.current = true;
     setPending('share');
     setToast(null);
     setFallback(null);
-    const file = canShareFiles ? assets.portrait?.file ?? null : null;
-    const path: ShareTapPath = !nativeShare ? 'copy' : file ? 'file' : 'text';
-    track({ name: 'share_tap', mode: playMode, path, cohort: analyticsCohort });
+    track({ name: 'share_tap', mode: playMode, path: 'text', cohort: analyticsCohort });
     const done = () => {
       working.current = false;
       setPending(null);
     };
-    const copyFallback = async () => {
-      if (await copy(text)) {
-        setToast('Copied your score and challenge link. Paste it anywhere.');
-        report('clipboard');
-      } else {
-        setFallback({ text });
-        setToast('Copy the selected text');
-        report('failed');
-      }
-    };
-    if (!nativeShare) {
-      void copyFallback().finally(done);
-      return;
+    let sharing: Promise<void>;
+    try {
+      sharing = navigator.share({ text });
+    } catch (e) {
+      sharing = Promise.reject(e);
     }
-    // The link rides inside the text: some targets drop `url` when a file is attached.
-    const data: ShareData = file ? { files: [file], text } : { text };
-    navigator.share(data).then(
-      () => report(file ? 'native-image' : 'native'),
+    sharing.then(
+      () => report('native'),
       async (e: unknown) => {
+        // Closing the sheet is a choice, not an error: say nothing.
         if (e instanceof DOMException && e.name === 'AbortError') {
           report('cancelled');
           return;
         }
-        await copyFallback();
+        if (await copy(text)) {
+          setCopied((n) => n + 1);
+          setToast('Sharing isn’t available here, so your result was copied.');
+          reportCopied();
+        } else {
+          setFallback({ text });
+          setToast('Copying is blocked here. The text is selected below.');
+          report('failed');
+        }
       },
     ).finally(done);
   };
@@ -253,6 +295,44 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     const blob = ready?.blob ?? await renderSharePng(model, format);
     if (!blob) throw new Error('Card unavailable');
     downloadBlob(blob, `${filenameBase}${format === 'story' ? '-story' : ''}.png`);
+  };
+
+  /** Share card: the portrait image, through the share sheet where files can be shared, else saved. */
+  const card = () => {
+    if (working.current) return;
+    working.current = true;
+    setPending('card');
+    setToast(null);
+    const file = canShareFiles ? assets.portrait?.file ?? null : null;
+    if (file) track({ name: 'share_tap', mode: playMode, path: 'file', cohort: analyticsCohort });
+    const done = () => {
+      working.current = false;
+      setPending(null);
+    };
+    const save = () => saveImage('portrait').then(
+      () => {
+        setToast('Image saved');
+        report('image-saved');
+      },
+      () => {
+        setToast('Couldn’t make the image. Try again.');
+        report('failed');
+      },
+    );
+    if (file) {
+      navigator.share({ files: [file] }).then(
+        () => report('native-image'),
+        async (e: unknown) => {
+          if (e instanceof DOMException && e.name === 'AbortError') {
+            report('cancelled');
+            return;
+          }
+          await save();
+        },
+      ).finally(done);
+      return;
+    }
+    void save().finally(done);
   };
 
   /** Instagram Story: the 1080 × 1920 card to the share sheet where files are supported, else a download. */
@@ -335,22 +415,32 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     : null;
   const statText = statLine(model);
 
+  const archetype = model.archetype;
   const head = (
     <header className="results-head share-hero__head">
       <p className="context results-context">
+        <span className="results-final">Final</span>
+        <span aria-hidden="true"> · </span>
         {practice
           ? `${practiceLabel} · ${screenLabel} · ${formatDay(slate.date)} · not counted in your stats`
           : `${screenLabel} · ${formatDay(slate.date)}`}
       </p>
       <h1 className="results-title results-total" ref={headingRef} tabIndex={-1}>
-        <span className="share-headline">{model.headline}</span>
         <span className="results-scoreline">
-          <span className="sr-only"> Score </span>
+          <span className="sr-only">Final score </span>
           <span className="results-score tabular">{total}</span>
-          <span className="results-max"><span aria-hidden="true">/</span><span className="sr-only">of </span>{MAX_TOTAL}</span>
+          <span className="results-max"><span aria-hidden="true">/</span><span className="sr-only"> of </span>{MAX_TOTAL}</span>
         </span>
       </h1>
-      {statText && <p className="results-stats tabular">{statText}</p>}
+      <p className="results-identity">
+        {archetype && (
+          <span className="results-archetype" data-archetype={archetype.id}>
+            <span aria-hidden="true">{archetype.emoji}</span> {archetype.name}
+          </span>
+        )}
+        {archetype && statText && <span className="results-identity__sep" aria-hidden="true">·</span>}
+        {statText && <span className="results-stats tabular">{statText}</span>}
+      </p>
       {verdict && <p className="results-verdict">{verdict}</p>}
       {/* Against a total-only link the outcome is the headline: it sits with the score, above Share. */}
       {vs !== null && !vsRounds && <p className="versus">{friendLine(total, vs, answerMs, vsTime)}</p>}
@@ -364,33 +454,16 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     </figure>
   );
 
-  const ledger = <RangeLedger rounds={model.rounds} arrive={animateScorecard} />;
+  const signatureRow = <SignatureRow rounds={model.rounds} arrive={animateScorecard} />;
 
   const busy = (what: typeof pending) => pending === what;
-  const storyLabel = canShareFiles ? 'Story' : coarse ? 'Save Story' : 'Save image';
   const cta = (
     <div className="results-cta share-actions">
-      {/* The share of the game just played always comes first, on practice and challenge runs too. */}
-      <button type="button" className="btn btn-primary share-primary" aria-describedby="challenge-share-note" aria-busy={busy('share')} aria-disabled={pending !== null} onClick={share}>
-        <ShareGlyph />
-        {untimedPractice ? 'Share practice score' : 'Share my score'}
-      </button>
-      <div className="share-secondary" role="group" aria-label="More ways to share">
-        <a
-          className="btn btn-quiet share-chip"
-          href={xIntentUrl(model, link)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Post on X (opens a new tab)"
-          onClick={() => report('x')}
-        >
-          Post on X
-        </a>
-        <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('story') || (canShareFiles && !assets.story && !assets.failed)} aria-disabled={pending !== null} onClick={story}>
-          {storyLabel}
-        </button>
-        <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('link')} aria-disabled={pending !== null} onClick={() => void copyLink()}>
-          Copy link
+      {/* The result of the game just played always comes first, on practice and challenge runs too. */}
+      <div className="share-main">
+        <button type="button" className="btn btn-primary share-primary" aria-busy={busy('copy')} aria-disabled={pending !== null} onClick={() => void copyResult()}>
+          <CopyGlyph done={copied > 0} />
+          {copied > 0 ? 'Copied' : 'Copy result'}
         </button>
       </div>
       {fallback && (
@@ -399,13 +472,45 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           className="share-fallback"
           readOnly
           value={fallback.text}
-          rows={5}
+          rows={fallback.text.split('\n').length}
           aria-label="Your result to copy"
           onFocus={(e) => e.currentTarget.select()}
         />
       )}
+      {/* Three weights: Copy result; then Share (text) and the card; then the quieter shortcuts. */}
+      <div className="share-secondary" role="group" aria-label="Share" data-pair={nativeShare || undefined}>
+        {nativeShare && (
+          <button type="button" className="btn btn-quiet share-chip share-native" aria-busy={busy('share')} aria-disabled={pending !== null} onClick={share}>
+            <ShareGlyph />
+            Share
+          </button>
+        )}
+        <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('card') || (canShareFiles && !assets.portrait && !assets.failed)} aria-disabled={pending !== null} onClick={card}>
+          {canShareFiles ? 'Share card' : 'Save image'}
+        </button>
+      </div>
+      <div className="share-more" role="group" aria-label="More ways to share">
+        {coarse && (
+          <button type="button" className="btn-link share-chip share-more__link" aria-busy={busy('story') || (canShareFiles && !assets.story && !assets.failed)} aria-disabled={pending !== null} onClick={story}>
+            {canShareFiles ? 'Story' : 'Save Story'}
+          </button>
+        )}
+        <a
+          className="btn-link share-chip share-more__link"
+          href={xIntentUrl(model, link)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Post on X (opens a new tab)"
+          onClick={() => report('x')}
+        >
+          Post on X
+        </a>
+        <button type="button" className="btn-link share-chip share-more__link" aria-busy={busy('link')} aria-disabled={pending !== null} onClick={() => void copyLink()}>
+          Copy link
+        </button>
+      </div>
       <p className="share-note" id="challenge-share-note">
-        Your link opens the same five questions, no spoilers.{total > 0 && answerMs !== null && ' Time breaks ties.'}
+        Shares never give away an answer. Copy link sends the same five questions.{total > 0 && answerMs !== null && ' Time breaks ties.'}
       </p>
     </div>
   );
@@ -433,8 +538,6 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {slate.questions.map((q, i) => {
         const r = results[i];
         if (!r) return null;
-        const span = q.max - q.min;
-        const p = (v: number) => `${((v - q.min) / span) * 100}%`;
         return (
           <li key={q.id} className="recap-row" data-hit={r.hit} data-timeout={r.timedOut || undefined}>
             <div className="recap-text">
@@ -443,10 +546,6 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
                 {formatValue(q.answer, q.step)} {q.answer === 1 ? q.unit.singular : q.unit.plural} ·{' '}
                 {r.timedOut ? 'Time ran out' : <>you said {formatValue(r.lo, q.step)}–{formatValue(r.hi, q.step)}</>}
               </p>
-            </div>
-            <div className="recap-bar" aria-hidden="true">
-              {!r.timedOut && <span className="recap-window" style={{ left: p(r.lo), width: `calc(${p(r.hi)} - ${p(r.lo)})` }} />}
-              <span className="recap-pin" style={{ left: p(q.answer) }} />
             </div>
             <p className="recap-points tabular">{r.hit ? `+${r.points}` : '0'}</p>
             <div className="question-report"><a href={questionReportHref(slate.date, i + 1, q.id)} aria-label={`Report question ${i + 1}`} aria-describedby="question-report-note">Report question</a></div>
@@ -583,26 +682,30 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   );
 
   return (
-    <article className={`results daily-results results-simple${previewUrl ? ' has-preview' : ''}`}>
-      {previewUrl && (
-        <figure className="share-preview">
-          <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}. ${model.closer}`} />
-          <figcaption>The image Share and Save use.</figcaption>
+    <article className={`results daily-results results-simple${previewSlot ? ' has-preview' : ''}`}>
+      {previewSlot && (
+        <figure className="share-preview" aria-busy={!previewUrl || undefined}>
+          {previewUrl
+            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${model.closer}`} />
+            : <span className="share-preview__slot" aria-hidden="true" />}
+          <figcaption>Your share card. Copy result sends text only.</figcaption>
         </figure>
       )}
       <section className="results-main share-hero" aria-label="Your game">
         {head}
-        {ledger}
+        {signatureRow}
       </section>
       <div className="results-actions">
         {cta}
-        {court}
         {secondary}
       </div>
+      <WindowLog questions={slate.questions} results={results} arrive={animateScorecard} />
+      <PerformanceLegend />
       <div className="results-folds">
         {fold('Your answers', <>
           <p id="question-report-note" className="question-report-note">Reports open an email with the game date, question number and public question ID.</p>
           {review}
+          {court}
           <PerformanceRecap attempts={attempts} checkpoints={checkpoints} total={total} />
         </>)}
         {!practice && fold('Your stats', <>{weekly}{statsBlock}</>)}
@@ -614,6 +717,16 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {footer}
       <SiteLinks />
     </article>
+  );
+}
+
+function CopyGlyph({ done }: { done: boolean }) {
+  return (
+    <svg className="share-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {done
+        ? <path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        : <path d="M9 9h10v11H9zM5 15V4h10" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" strokeLinecap="round" />}
+    </svg>
   );
 }
 

@@ -125,7 +125,7 @@ The card (browser portrait and Story) now draws the signature in place of the ke
 | Copy failed | `/e/share/{mode}/failed` |
 | Share tapped / completed / cancelled | `/e/tap-share/{mode}/text`, `/e/share/{mode}/native`, `/e/share/{mode}/cancelled` |
 | Share card tapped / shared / saved | `/e/tap-share/{mode}/file`, `/e/share/{mode}/native-image`, `/e/share/{mode}/image-saved` |
-| Continued play | existing `weekly_open`, `scouting_open`, `practice_discover`, `survival_start` |
+| Continued play | existing `weekly_open`, `scouting_open`, `survival_start` (`practice_discover` fires from Home, not from results) |
 
 `native` means the share sheet closed with a target picked; none of these is a verified post. No clipboard content, answers or identifiers are sent. The format version (`RESULT_FORMAT_VERSION = 'e1'`) is not added to the paths, to keep the existing names stable; it can be appended later if a second format is tested.
 

@@ -42,7 +42,12 @@
 /* F. Sharing: Copy result is the primary action; Share (text) sits beside it where it exists. */
 .share-main { display: grid; gap: var(--space-2); }
 .share-main[data-pair] { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-.share-main .btn { min-height: 52px; }
+.share-main .btn { min-height: 52px; white-space: nowrap; }
+/* At the narrowest phones the label matters more than the icon. */
+@media (max-width: 359px) {
+  .share-main .share-glyph { display: none; }
+  .share-main .btn { padding-inline: 12px; }
+}
 .share-native { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; }
 .share-main .share-primary[aria-busy='true'], .share-native[aria-busy='true'] { opacity: 0.65; cursor: progress; }
 .share-secondary[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -62,7 +67,7 @@
   padding-top: 22px;
   border-bottom: 1px solid var(--tick);
 }
-.dist-chart__bar { flex: 1 1 0; min-width: 0; background: var(--band); border-radius: 2px 2px 0 0; }
+.dist-chart__bar { flex: 1 1 0; min-width: 0; background: color-mix(in srgb, var(--brand) 30%, var(--paper)); border-radius: 2px 2px 0 0; }
 .dist-chart__bar[data-you] { background: var(--brand); }
 .dist-chart__you {
   position: absolute;
@@ -116,7 +121,7 @@
   position: absolute;
   inset: 50% 0 auto;
   height: 0;
-  border-top: 2px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--tick) 50%, var(--paper));
 }
 .wl-axis::before, .wl-axis::after {
   content: '';
@@ -132,7 +137,9 @@
   position: absolute;
   top: 4px;
   height: 16px;
-  min-width: 4px;
+  /* Positioned by its midpoint, so a very narrow window still reads as a mark around the answer. */
+  min-width: 12px;
+  translate: -50% 0;
   border-radius: 4px;
   box-sizing: border-box;
 }
@@ -142,8 +149,8 @@
 .wl-row[data-kind='timeout'] .wl-axis { border-top-style: dashed; }
 .wl-clock {
   position: absolute;
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
+  top: 50%;
+  translate: 0 -50%;
   padding: 0 6px;
   background: var(--paper);
   color: var(--ink-soft);
@@ -151,15 +158,19 @@
   font-weight: 650;
   white-space: nowrap;
 }
+/* The label sits on the half of the track away from the answer pin, so the pin never covers it. */
+.wl-clock[data-side='start'] { left: 8%; }
+.wl-clock[data-side='end'] { right: 8%; }
 .wl-answer {
   position: absolute;
   top: 50%;
   width: 10px;
   height: 10px;
   translate: -50% -50%;
+  box-sizing: content-box;
+  border: 2px solid var(--paper);
   border-radius: 50%;
   background: var(--answer-on-light);
-  box-shadow: 0 0 0 2px var(--paper);
 }
 .wl-tier {
   font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', var(--font);
@@ -178,9 +189,12 @@
   color: var(--ink-soft);
   font-size: 0.8125rem;
 }
+.wl-key-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .wl-key { display: inline-block; flex: none; }
 .wl-key--window { width: 18px; height: 10px; border-radius: 3px; background: var(--brand); }
-.wl-key--answer { width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; background: var(--answer-on-light); }
+.wl-key--zero { width: 18px; height: 10px; border-radius: 3px; box-sizing: border-box; border: 2px solid var(--brand); }
+.wl-key--miss { width: 18px; height: 10px; border-radius: 3px; box-sizing: border-box; border: 2px dashed var(--ink-soft); }
+.wl-key--answer { width: 10px; height: 10px; border-radius: 50%; background: var(--answer-on-light); }
 .wl-key-note { flex-basis: 100%; }
 
 /* The legend: closed by default, one line when closed. */
@@ -188,11 +202,23 @@
 .perf-legend > summary {
   display: flex;
   align-items: center;
+  position: relative;
   min-height: 44px;
+  padding-right: 36px;
   color: var(--brand);
   font-weight: 700;
   cursor: pointer;
+  list-style: none;
 }
+/* Same chevron as the results folds, so every expandable row reads the same way. */
+.perf-legend > summary::-webkit-details-marker { display: none; }
+.perf-legend > summary::after {
+  content: ''; position: absolute; right: 10px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+  border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg);
+  transition: transform var(--motion-short) var(--ease-out);
+}
+.perf-legend[open] > summary::after { transform: translateY(4px) rotate(-135deg); }
+.perf-legend > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 4px; }
 .perf-legend__body { display: grid; gap: var(--space-4); padding-bottom: var(--space-4); }
 .perf-legend__table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9375rem; }
 .perf-legend__table caption { padding-bottom: 4px; text-align: left; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 700; }

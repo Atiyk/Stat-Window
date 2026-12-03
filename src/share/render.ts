@@ -284,9 +284,10 @@ function drawSignature(ctx: Ctx, m: ShareModel, x: number, y: number, size: numb
   ctx.restore();
 }
 
-/** The stat line plus today's published percentile, when the browser has one. */
+/** The stat line plus the published percentile, when the browser has one ("today" only for today's daily). */
 function statsWithTop(m: ShareModel): string {
-  return [statLine(m), m.top !== null ? `Top ${m.top}% today` : null].filter(Boolean).join(' · ');
+  const top = m.top !== null ? `Top ${m.top}%${m.context === null ? ' today' : ''}` : null;
+  return [statLine(m), top].filter(Boolean).join(' · ');
 }
 
 export type PaintOptions = {

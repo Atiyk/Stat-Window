@@ -83,6 +83,32 @@ test('an ordinary daily queues five views before sharing, then the tap and its o
   await expect.poll(async () => (await views(page)).at(-1)).toBe('/e/weekly/open/results');
 });
 
+test('a Share that fails falls back to copying, and a copy after it is not counted twice', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  // A share sheet that exists but refuses (not a cancel): the result is copied instead.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: () => Promise.reject(new DOMException('blocked', 'NotAllowedError')) });
+  });
+  await openAt(page, NBA_FIRST);
+  await page.getByRole('slider', { name: 'Low end of your window' }).focus();
+  await page.keyboard.press('ArrowRight');
+  for (let r = 1; r <= 5; r++) {
+    await lockAndSettle(page);
+    await next(page);
+  }
+  await expect(page.locator('.results-score')).toBeVisible();
+  await expect.poll(async () => (await views(page)).length).toBeGreaterThanOrEqual(5);
+  const before = (await views(page)).length;
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect(page.locator('.toast')).toContainText('so your result was copied');
+  await expect.poll(async () => (await views(page)).slice(before)).toEqual(['/e/tap-share/daily/text', '/e/share/daily/clipboard']);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^Stat Window (Beta )?#\d+ 🏀\n/);
+  await page.getByRole('button', { name: /^Cop(y result|ied)$/ }).click();
+  await expect.poll(async () => (await views(page)).slice(before)).toEqual(['/e/tap-share/daily/text', '/e/share/daily/clipboard', '/e/tap-share/daily/copy']);
+  await page.waitForTimeout(300);
+  expect((await views(page)).filter((v) => v === '/e/share/daily/clipboard')).toHaveLength(1);
+});
+
 test('the daily still completes when the analytics service cannot load', async ({ page }) => {
   await page.route('**/_vercel/insights/script.js', (r) => r.abort('failed'));
   await openAt(page, NBA_FIRST);

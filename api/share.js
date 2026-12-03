@@ -920,9 +920,10 @@ function drawSignature(ctx, m, x, y, size) {
 	Array.from(m.signature.matchAll(/\p{Extended_Pictographic}\uFE0F?|\S/gu), (a) => a[0]).forEach((mark, i) => ctx.fillText(mark, x + i * size * 1.34, y));
 	ctx.restore();
 }
-/** The stat line plus today's published percentile, when the browser has one. */
+/** The stat line plus the published percentile, when the browser has one ("today" only for today's daily). */
 function statsWithTop(m) {
-	return [statLine(m), m.top !== null ? `Top ${m.top}% today` : null].filter(Boolean).join(" · ");
+	const top = m.top !== null ? `Top ${m.top}%${m.context === null ? " today" : ""}` : null;
+	return [statLine(m), top].filter(Boolean).join(" · ");
 }
 /** Paints the card for `format` onto a context already sized to FORMAT_SIZE[format]. */
 function paintShareCard(ctx, m, format, family = SHARE_FONT, options = {}) {

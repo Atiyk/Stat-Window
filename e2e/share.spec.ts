@@ -128,6 +128,16 @@ test('Copy result copies the exact competitive-minimalist text; Copy link copies
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^https:\/\/www\.statwindow\.app\/c\?day=/);
 });
 
+test('without the Web Share API there is no Share button, and Copy result fills the row', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+  });
+  await openResults(page);
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
+  await expect(page.locator('.share-main')).not.toHaveAttribute('data-pair', /.*/);
+});
+
 test('a personalized /c link opens the recipient gate with the friend’s ledger and the score to beat', async ({ page }) => {
   await page.clock.setFixedTime(new Date(`${day}T15:00:00Z`));
   await page.goto(`/c?day=${day}&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3`);

@@ -84,7 +84,7 @@ test('past the gate: "Top X%" and the percentile with the sample size, and Top X
   await playOut(page);
   await expect(page.locator('.percentile')).toContainText('Top 18% today');
   await expect(page.locator('.percentile')).toContainText('82nd percentile');
-  await expect(page.locator('.percentile')).toContainText('based on 214 eligible completed games');
+  await expect(page.locator('.percentile')).toContainText('percentile of 214 eligible games');
   await expect(page.locator('.percentile')).not.toContainText(/beat/i);
   // An older server answer without buckets: the line, but no chart (nothing is drawn from data we don't have).
   await expect(page.locator('.dist-chart')).toHaveCount(0);

@@ -50,7 +50,7 @@ function line(c: ComparisonApi, isToday: boolean, onPrivacy: (() => void) | unde
       const percentile = view ? view.percentile : s.percentile;
       const detail = (
         <span className="percentile-detail">
-          {' '}· {ordinal(percentile)} percentile, based on {s.n.toLocaleString('en-US')} eligible completed {s.n === 1 ? 'game' : 'games'}, as of {time(s.asOf)}.{' '}
+          {' '}· {ordinal(percentile)} percentile of {s.n.toLocaleString('en-US')} eligible {s.n === 1 ? 'game' : 'games'}, as of {time(s.asOf)}.{' '}
           <button type="button" className="btn-link" onClick={c.refresh}>
             Refresh
           </button>

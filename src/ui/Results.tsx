@@ -217,6 +217,14 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const copy = (value: string) => copyText(value);
 
   /** Copy result: the primary action. Success is shown only after the clipboard accepted the text. */
+  // One copied result per results view: repeat copies, or a Share that falls back to copying
+  // after a copy, don't inflate the share funnel.
+  const reportCopied = () => {
+    if (copyReported.current) return;
+    copyReported.current = true;
+    report('clipboard');
+  };
+
   const copyResult = async () => {
     if (working.current) return;
     working.current = true;
@@ -228,11 +236,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       if (await copy(text)) {
         setCopied((n) => n + 1);
         setToast('Result copied. Paste it anywhere.');
-        // One success per results view: repeat copies don't inflate the share funnel.
-        if (!copyReported.current) {
-          copyReported.current = true;
-          report('clipboard');
-        }
+        reportCopied();
       } else {
         setFallback({ text });
         setToast('Copying is blocked here. The text is selected below.');
@@ -273,10 +277,10 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         if (await copy(text)) {
           setCopied((n) => n + 1);
           setToast('Sharing isn’t available here, so your result was copied.');
-          report('clipboard');
+          reportCopied();
         } else {
           setFallback({ text });
-          setToast('Copy the selected text');
+          setToast('Copying is blocked here. The text is selected below.');
           report('failed');
         }
       },
@@ -500,7 +504,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         </button>
       </div>
       <p className="share-note" id="challenge-share-note">
-        Nothing you share gives away an answer. Copy link sends a friend the same five questions.{total > 0 && answerMs !== null && ' Time breaks ties.'}
+        Shares never give away an answer. Copy link sends the same five questions.{total > 0 && answerMs !== null && ' Time breaks ties.'}
       </p>
     </div>
   );

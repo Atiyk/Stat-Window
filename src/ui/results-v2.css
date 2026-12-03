@@ -40,20 +40,25 @@
 }
 
 /* F. Sharing: Copy result is the primary action; Share (text) sits beside it where it exists. */
-.share-main { display: grid; gap: var(--space-2); }
-.share-main[data-pair] { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.share-main { display: grid; }
 .share-main .btn { min-height: 52px; white-space: nowrap; }
-/* At the narrowest phones the label matters more than the icon. */
-@media (max-width: 359px) {
-  .share-main .share-glyph { display: none; }
-  .share-main .btn { padding-inline: 12px; }
-}
-.share-native { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; }
+.share-native { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .share-main .share-primary[aria-busy='true'], .share-native[aria-busy='true'] { opacity: 0.65; cursor: progress; }
-.share-secondary[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 560px) {
-  .share-secondary[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Second weight: Share (text) beside the card, or the card alone. */
+.share-secondary { grid-template-columns: minmax(0, 1fr); }
+.share-secondary[data-pair] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Third weight: plain text shortcuts on one line, each still a 44px target. */
+.share-more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-4); }
+.share-more__link.share-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  overflow: visible;
 }
+
 .share-fallback { font: 600 0.9375rem/1.45 var(--font); white-space: pre; resize: none; }
 
 /* C. Daily distribution: real buckets, plain bars, the player's bar in navy, a marker at the exact score. */
@@ -93,13 +98,18 @@
 .dist-chart__you[data-align='start'] .dist-chart__tag { left: 0; translate: 0 0; }
 .dist-chart__you[data-align='end'] .dist-chart__tag { left: auto; right: 0; translate: 0 0; }
 .dist-chart__axis {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 1.2em;
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
+/* Each label sits at its true value on the 0–500 scale (the ends pinned inside the chart). */
+.dist-chart__axis > span { position: absolute; top: 0; translate: -50% 0; }
+.dist-chart__axis > span[data-edge='start'] { translate: 0 0; }
+.dist-chart__axis > span[data-edge='end'] { translate: -100% 0; }
+.percentile-slot[data-settled] { min-height: 0; }
 
 /* D. The Window Log: each question on its own scale. */
 .window-log { display: grid; gap: var(--space-2); min-width: 0; }
@@ -154,7 +164,7 @@
   padding: 0 6px;
   background: var(--paper);
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 650;
   white-space: nowrap;
 }

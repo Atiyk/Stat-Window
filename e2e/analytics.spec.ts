@@ -109,6 +109,29 @@ test('a Share that fails falls back to copying, and a copy after it is not count
   expect((await views(page)).filter((v) => v === '/e/share/daily/clipboard')).toHaveLength(1);
 });
 
+test('closing the share sheet is a choice: counted as cancelled, no toast, nothing copied', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: () => Promise.reject(new DOMException('closed', 'AbortError')) });
+  });
+  await openAt(page, NBA_FIRST);
+  await page.getByRole('slider', { name: 'Low end of your window' }).focus();
+  await page.keyboard.press('ArrowRight');
+  for (let r = 1; r <= 5; r++) {
+    await lockAndSettle(page);
+    await next(page);
+  }
+  await expect(page.locator('.results-score')).toBeVisible();
+  await expect.poll(async () => (await views(page)).length).toBeGreaterThanOrEqual(5);
+  const before = (await views(page)).length;
+  await page.evaluate(() => navigator.clipboard.writeText('untouched'));
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect.poll(async () => (await views(page)).slice(before)).toEqual(['/e/tap-share/daily/text', '/e/share/daily/cancelled']);
+  await expect(page.locator('.toast')).not.toHaveAttribute('data-visible', 'true');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('untouched');
+  await expect(page.locator('.share-fallback')).toHaveCount(0);
+});
+
 test('the daily still completes when the analytics service cannot load', async ({ page }) => {
   await page.route('**/_vercel/insights/script.js', (r) => r.abort('failed'));
   await openAt(page, NBA_FIRST);

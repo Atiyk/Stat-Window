@@ -27,8 +27,10 @@ export const ComparisonLine = forwardRef<HTMLDivElement, Props>(function Compari
   // Switched off or not eligible: nothing at all, not an empty gap.
   if (s.kind === 'none' || s.kind === 'disabled' || s.kind === 'ineligible') return null;
   const quiet = s.kind === 'consent' || (s.kind === 'gathering' && s.n < PERCENTILE_PROGRESS_FROM);
+  // Final one-line states: no space reserved for a chart that will not come.
+  const settled = s.kind === 'unavailable' || s.kind === 'off';
   return (
-    <div className="percentile-slot" ref={ref} tabIndex={-1} aria-live="polite" data-empty={quiet || undefined}>
+    <div className="percentile-slot" ref={ref} tabIndex={-1} aria-live="polite" data-empty={quiet || undefined} data-settled={settled || undefined}>
       {line(c, isToday, onPrivacy)}
     </div>
   );
@@ -48,10 +50,12 @@ function line(c: ComparisonApi, isToday: boolean, onPrivacy: (() => void) | unde
       const view = distributionView(s.counts, s.score, PERCENTILE_MIN_SAMPLE);
       const percentile = view ? view.percentile : s.percentile;
       const top = shownTop(percentile);
+      // Midrank rounds to 0 or 100 at the extremes; neither reads as a real placing, so words say 1st to 99th.
+      const placing = ordinal(Math.min(99, Math.max(1, percentile)));
       const scope = isToday ? 'today' : 'for this puzzle';
       const detail = (
         <span className="percentile-detail">
-          {' '}· {top !== null ? `${ordinal(percentile)} percentile of ` : 'among '}{s.n.toLocaleString('en-US')} eligible {s.n === 1 ? 'game' : 'games'}, as of {time(s.asOf)}.{' '}
+          {' '}· {top !== null ? '' : 'among '}{s.n.toLocaleString('en-US')} eligible {s.n === 1 ? 'game' : 'games'}, as of {time(s.asOf)}.{' '}
           <button type="button" className="btn-link" onClick={c.refresh}>
             Refresh
           </button>
@@ -60,7 +64,7 @@ function line(c: ComparisonApi, isToday: boolean, onPrivacy: (() => void) | unde
       return (
         <>
           <p className="percentile">
-            <b>{top !== null ? `Top ${top}% ${scope}` : `${ordinal(percentile)} percentile ${scope}`}</b>
+            <b>{top !== null ? `Top ${top}% ${scope}` : `${placing} percentile ${scope}`}</b>
             {detail}
           </p>
           {view && <DistributionChart view={view} score={s.score} isToday={isToday} />}
@@ -127,7 +131,7 @@ export function DistributionChart({ view, score, isToday }: { view: Distribution
         </span>
       </div>
       <div className="dist-chart__axis tabular" aria-hidden="true">
-        {AXIS.map((v) => <span key={v}>{v}</span>)}
+        {AXIS.map((v) => <span key={v} data-edge={v === 0 ? 'start' : v === 500 ? 'end' : undefined} style={{ left: `${(v / 500) * 100}%` }}>{v}</span>)}
       </div>
     </figure>
   );

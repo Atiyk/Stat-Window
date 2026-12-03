@@ -101,7 +101,7 @@ statwindow.app
 | consent needed / declined / GPC | the existing consent flow, unchanged |
 | practice, archive, past-day challenge | nothing |
 
-Ties use midrank (half credit). Duplicates and replays are counted once by the server (first completion wins). The chart has a full text alternative (`role="img"` with the bar the player is in and the sample size). **Current reality:** production is below 100 games a day, so players will mostly see the fallbacks until volume grows.
+Ties use midrank (half credit): the same convention as the existing percentile line, so "Top X%" and the percentile never disagree. With heavy ties at one score it is slightly kinder than "share scoring at least as much" (30% tied with 50% below reads Top 35%, not Top 50%); across 501 buckets this is small. Shown placings are clamped to 1st–99th. Duplicates and replays are counted once by the server (first completion wins). The chart has a full text alternative (`role="img"` with the bar the player is in and the sample size). **Current reality:** production is below 100 games a day, so players will mostly see the fallbacks until volume grows.
 
 ## Window Log
 
@@ -132,6 +132,8 @@ The card (browser portrait and Story) now draws the signature in place of the ke
 | Continued play | existing `weekly_open`, `scouting_open`, `survival_start` (`practice_discover` fires from Home, not from results) |
 
 `native` means the share sheet closed with a target picked; none of these is a verified post. No clipboard content, answers or identifiers are sent. The format version (`RESULT_FORMAT_VERSION = 'e1'`) is not added to the paths, to keep the existing names stable; it can be appended later if a second format is tested.
+
+**Series break, read before comparing.** Before V2, `clipboard` was mostly the desktop fallback and `native-image` was the primary phone share. Now `clipboard` is the primary Copy result on every device and `native-image` comes from the secondary Share card button. `isPrimaryShare` (the Survival experiment's "daily share" step) still counts `native`, `native-image` and `clipboard`, so the step is comparable in meaning ("shared the daily somehow") but not in mix; compare before and after this release as separate periods. `failed` covers copy, image and link failures alike (the tap path before it tells them apart). Saving an image without a share sheet records `image-saved` without a tap step.
 
 ## Weekly
 

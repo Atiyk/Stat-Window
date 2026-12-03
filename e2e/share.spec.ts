@@ -135,7 +135,7 @@ test('without the Web Share API there is no Share button, and Copy result fills 
   await openResults(page);
   await expect(page.getByRole('button', { name: 'Copy result' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
-  await expect(page.locator('.share-main')).not.toHaveAttribute('data-pair', /.*/);
+  await expect(page.locator('.share-secondary')).not.toHaveAttribute('data-pair', /.*/);
 });
 
 test('a personalized /c link opens the recipient gate with the friend’s ledger and the score to beat', async ({ page }) => {

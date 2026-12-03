@@ -92,8 +92,8 @@ export type Archetype = {
  * Overall game identity from the final score alone, so an identical game always earns the
  * same title, whenever it was played (never a live percentile, which moves during the day).
  * Bounds are on the five-question total; read as an average per question they line up with
- * the question tiers: Starter averages a Good Look (40+), MVP a Sniper (70+), Hall of Famer
- * nearly a Sniper on every question (85+).
+ * the question tiers: Starter averages a Good Look (40+), MVP averages 70+ (a strong Good Look,
+ * close to Sniper), Hall of Famer averages 85+ (a Sniper on every question).
  */
 export const ARCHETYPES: readonly Archetype[] = [
   { id: 'benchwarmer', emoji: '🪑', name: 'Benchwarmer', from: 0 },

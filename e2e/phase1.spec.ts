@@ -83,8 +83,8 @@ test('past the gate: "Top X%" and the percentile with the sample size, and Top X
   await openAt(page, NBA_FIRST);
   await playOut(page);
   await expect(page.locator('.percentile')).toContainText('Top 18% today');
-  await expect(page.locator('.percentile')).toContainText('82nd percentile');
-  await expect(page.locator('.percentile')).toContainText('percentile of 214 eligible games');
+  // "Top 18%" already is the 82nd percentile; the line adds only the sample size and time.
+  await expect(page.locator('.percentile')).toContainText('Top 18% today · 214 eligible games, as of');
   await expect(page.locator('.percentile')).not.toContainText(/beat/i);
   // An older server answer without buckets: the line, but no chart (nothing is drawn from data we don't have).
   await expect(page.locator('.dist-chart')).toHaveCount(0);

@@ -82,8 +82,23 @@ export function useComparison(eligible: boolean, day: string, results: readonly 
       const score = state.score;
       void refreshComparison(day, score).then((c) => {
         if (loadPrivacy().deleting || loadPrivacy().scores === 'off') { setState({ kind: 'off' }); return; }
-        setState(c.kind === 'unavailable' ? state : c);
+        setState(newerComparison(state, c));
       });
     },
   };
+}
+
+/**
+ * The GET behind Refresh is edge-cached for a few minutes, so it can predate this player's own
+ * POST: fewer games, and buckets without their score. Such an answer is older than what the
+ * screen shows, so keep what we have instead of moving the percentile backwards or dropping the chart.
+ */
+export function newerComparison(current: Comparison, next: Comparison): Comparison {
+  if (next.kind === 'unavailable') return current;
+  const n = (c: Comparison) => (c.kind === 'ready' || c.kind === 'gathering' ? c.n : null);
+  const was = n(current);
+  const now = n(next);
+  if (was !== null && now !== null && now < was) return current;
+  if (next.kind === 'ready' && next.counts && !(next.counts[next.score]! > 0)) return current;
+  return next;
 }

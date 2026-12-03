@@ -111,7 +111,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const verified = comparison.state.kind === 'ready' ? comparison.state : null;
   // One percentile for the screen, the copied result and the card: from the day's buckets when the
   // server sent them (the same numbers the chart draws), else the server's own rounded value.
-  const view = verified ? distributionView(verified.counts, verified.score, PERCENTILE_MIN_SAMPLE) : null;
+  const view = useMemo(() => (verified ? distributionView(verified.counts, verified.score, PERCENTILE_MIN_SAMPLE) : null), [verified]);
   const top = verified && verified.score === total ? shownTop(view ? view.percentile : verified.percentile) : null;
   // One deeper crowd line, from the read the round reveals already made (never on the share card).
   const counted = comparison.state.kind === 'ready' || comparison.state.kind === 'gathering';
@@ -460,17 +460,11 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const cta = (
     <div className="results-cta share-actions">
       {/* The result of the game just played always comes first, on practice and challenge runs too. */}
-      <div className="share-main" data-pair={nativeShare || undefined}>
+      <div className="share-main">
         <button type="button" className="btn btn-primary share-primary" aria-busy={busy('copy')} aria-disabled={pending !== null} onClick={() => void copyResult()}>
           <CopyGlyph done={copied > 0} />
           {copied > 0 ? 'Copied' : 'Copy result'}
         </button>
-        {nativeShare && (
-          <button type="button" className="btn btn-quiet share-native" aria-busy={busy('share')} aria-disabled={pending !== null} onClick={share}>
-            <ShareGlyph />
-            Share
-          </button>
-        )}
       </div>
       {fallback && (
         <textarea
@@ -483,17 +477,26 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           onFocus={(e) => e.currentTarget.select()}
         />
       )}
-      <div className="share-secondary" role="group" aria-label="More ways to share" data-count={coarse ? 4 : 3}>
+      {/* Three weights: Copy result; then Share (text) and the card; then the quieter shortcuts. */}
+      <div className="share-secondary" role="group" aria-label="Share" data-pair={nativeShare || undefined}>
+        {nativeShare && (
+          <button type="button" className="btn btn-quiet share-chip share-native" aria-busy={busy('share')} aria-disabled={pending !== null} onClick={share}>
+            <ShareGlyph />
+            Share
+          </button>
+        )}
         <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('card') || (canShareFiles && !assets.portrait && !assets.failed)} aria-disabled={pending !== null} onClick={card}>
           {canShareFiles ? 'Share card' : 'Save image'}
         </button>
+      </div>
+      <div className="share-more" role="group" aria-label="More ways to share">
         {coarse && (
-          <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('story') || (canShareFiles && !assets.story && !assets.failed)} aria-disabled={pending !== null} onClick={story}>
+          <button type="button" className="btn-link share-chip share-more__link" aria-busy={busy('story') || (canShareFiles && !assets.story && !assets.failed)} aria-disabled={pending !== null} onClick={story}>
             {canShareFiles ? 'Story' : 'Save Story'}
           </button>
         )}
         <a
-          className="btn btn-quiet share-chip"
+          className="btn-link share-chip share-more__link"
           href={xIntentUrl(model, link)}
           target="_blank"
           rel="noopener noreferrer"
@@ -502,7 +505,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         >
           Post on X
         </a>
-        <button type="button" className="btn btn-quiet share-chip" aria-busy={busy('link')} aria-disabled={pending !== null} onClick={() => void copyLink()}>
+        <button type="button" className="btn-link share-chip share-more__link" aria-busy={busy('link')} aria-disabled={pending !== null} onClick={() => void copyLink()}>
           Copy link
         </button>
       </div>

@@ -6,6 +6,7 @@ import type { Question } from '../content/schema';
 import { buildShareModel, resultTextOf } from './model';
 import { shareRounds, type ShareRound } from './outcome';
 import { RESULT_HOST, parsePublicLabel, resultText } from './result-text';
+import { publicNumber, type SeasonConfig } from '../engine/season';
 
 const h = (points: number): ShareRound => ({ points, kind: 'hit', tight: points });
 const miss: ShareRound = { points: 0, kind: 'miss', tight: 60 };
@@ -91,5 +92,19 @@ describe('copied result from a real slate: no spoilers', () => {
     expect(text.match(/\d+/g)).toEqual(['11', String(model.total), '19']);
     expect(text).not.toContain(model.archetype!.name);
     expect(text).not.toContain(model.headline);
+  });
+});
+
+describe('every public label the season produces parses back to a number', () => {
+  it('covers beta, launched beta and season-one labels', () => {
+    const beta = { launchDay: null } as const;
+    const launch = { launchDay: '2027-01-10' } as const;
+    for (const [day, config, today] of [
+      ['2026-11-15', beta, undefined], ['2026-12-31', beta, undefined],
+      ['2026-12-01', launch, '2027-02-01'], ['2027-01-10', launch, '2027-01-10'], ['2027-06-30', launch, '2027-06-30'],
+    ] as const) {
+      const p = publicNumber(day, config as SeasonConfig, today);
+      expect(parsePublicLabel(p.label)).toEqual({ number: p.number, beta: p.label.startsWith('Beta ') });
+    }
   });
 });

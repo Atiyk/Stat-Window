@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // ANALYTICS_E2E=1 runs against a separate build with VITE_ANALYTICS=vercel (see e2e/analytics.spec.ts).
+// It pins VITE_DIAGNOSTIC_SAMPLE=0.1 so a stubbed Math.random() of 0.9 is a non-sampled browser and 0.05 a sampled one; the production default (1) is unit-tested in src/lib/track.test.ts.
 // SURVIVAL_E2E=1 runs against two flagged builds: VITE_SURVIVAL=preview on 4175 and
 // VITE_SURVIVAL=on with the CTA experiment (analytics on, Vercel stubbed by the test) on 4176 (see e2e/survival.spec.ts).
 const ANALYTICS = !!process.env.ANALYTICS_E2E;
@@ -11,7 +12,7 @@ const LEADERBOARD = !!process.env.LEADERBOARD_E2E;
 const LAUNCH = !!process.env.LAUNCH_E2E;
 const PORT = Number(process.env.E2E_PORT) || (ANALYTICS ? 4174 : SURVIVAL ? 4175 : LEADERBOARD ? 4177 : LAUNCH ? 4178 : 4173);
 const BUILD = ANALYTICS
-  ? `VITE_ANALYTICS=vercel npx vite build --outDir dist-analytics && npx vite preview --outDir dist-analytics --port ${PORT} --strictPort`
+  ? `VITE_ANALYTICS=vercel VITE_DIAGNOSTIC_SAMPLE=0.1 npx vite build --outDir dist-analytics && npx vite preview --outDir dist-analytics --port ${PORT} --strictPort`
   : SURVIVAL
     ? `VITE_SURVIVAL=preview npx vite build --outDir dist-survival && npx vite preview --outDir dist-survival --port ${PORT} --strictPort`
     : LEADERBOARD

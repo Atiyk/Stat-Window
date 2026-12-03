@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { referralChannel, initReferralSession, readReferralSession, clearReferralSession } from './referral';
+import { referralChannel, initReferralSession, readReferralSession, clearReferralSession, REFERRAL_CHANNELS } from './referral';
 import { eventPath, setCohort } from './track';
 
 describe('referral attribution', () => {
+  it('reads every channel back from its own name as a tag (the /q hop writes channel names)', () => {
+    for (const channel of REFERRAL_CHANNELS) expect(referralChannel(`?utm_source=${channel}`, '')).toBe(channel);
+    expect(referralChannel('?utm_source=video', '')).toBe('video');
+  });
+
   it('recognizes only allowlisted tags and hostnames, with tags taking precedence', () => {
     expect(referralChannel('?utm_source=Twitter&utm_campaign=secret', 'https://reddit.com/r/nba/')).toBe('x');
     expect(referralChannel('', 'https://www.reddit.com/r/nba/?private=value')).toBe('reddit');
@@ -93,5 +98,33 @@ describe('tab-scoped referral continuity', () => {
     expect(initReferralSession('s1','?utm_source=x','',origin,null,day)).toEqual({channel:'x',landing:true});
     expect(initReferralSession('s1','','',origin,null,day).channel).toBeNull();
     clearReferralSession(store);
+  });
+});
+
+describe('mobile, in-app and directory arrivals', () => {
+  const IG = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 360.0.0.30.109 (iPhone15,2; iOS 18_1; en_US; en; scale=3.00; 1179x2556; 670950046) Safari/604.1';
+  const TT = 'Mozilla/5.0 (Linux; Android 14; Pixel 7 Build/UQ1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0 Mobile Safari/537.36 musical_ly_2023709030 BytedanceWebview/d8a21c6';
+  const FB = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 [FBAN/FBIOS;FBAV/490.0.0.40.108;FBBV/0;FBDV/iPhone15,2]';
+  const SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+  it('recognizes link shims and Foundplay by exact host', () => {
+    expect(referralChannel('', 'https://l.instagram.com/')).toBe('video');
+    expect(referralChannel('', 'https://lm.facebook.com/')).toBe('facebook');
+    expect(referralChannel('', 'https://foundplay.io/daily')).toBe('foundplay');
+    expect(referralChannel('', 'https://bsky.app/profile/x')).toBe('bluesky');
+    expect(referralChannel('?utm_source=foundplay', '')).toBe('foundplay');
+    expect(referralChannel('?utm_source=question', '')).toBe('question');
+    expect(referralChannel('', 'https://evil.foundplay.io.example/')).toBeNull();
+  });
+  it('names the app from its in-app user agent only when there is no tag and no referrer', () => {
+    expect(referralChannel('', '', IG)).toBe('video');
+    expect(referralChannel('', '', TT)).toBe('video');
+    expect(referralChannel('', '', FB)).toBe('facebook');
+    expect(referralChannel('', '', SAFARI)).toBeNull();
+    expect(referralChannel('', 'https://reddit.com/', IG)).toBe('reddit');
+    expect(referralChannel('?utm_source=creator', '', IG)).toBe('creator');
+  });
+  it('credits the calendar reminder link as its own channel', () => {
+    expect(referralChannel('?from=calendar', '')).toBe('reminder');
+    expect(referralChannel('?utm_source=calendar', '')).toBe('reminder');
   });
 });

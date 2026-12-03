@@ -25,10 +25,25 @@
 .results-more__link { margin: 0; color: var(--brand); font-size: 0.9375rem; }
 .home-links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; }
 
-/* The hook, then the rules as a picture, then Play: a visitor reads it top to bottom in seconds. */
-.home h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 2.75rem); }
+/* The offer, then Play, then one real question to try: a visitor reads it top to bottom in seconds. */
+.home-hero { display: grid; gap: var(--space-3); justify-items: start; width: 100%; }
+.home-eyebrow { color: var(--ink-soft); font-size: .875rem; font-weight: 700; letter-spacing: .01em; }
+.home[data-new] .home-eyebrow { color: var(--accent); }
+.home h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 2.75rem); hyphens: auto; overflow-wrap: break-word; }
+/* At 200% text a long word must wrap inside the card, never widen it past the screen. */
+.home-hero > * { min-width: 0; max-width: 100%; }
 .home-lede { font-size: 1.0625rem; line-height: 1.4; text-wrap: pretty; }
-.window-demo.home-demo { margin-top: var(--space-1); }
+.home-goal { display: grid; gap: 2px; }
+.home-goal:empty { display: none; }
+.home-goal .ready-previous, .home-streak { color: var(--ink); font-size: 1rem; }
+.home-goal strong { font-weight: 800; }
+.home-warmup {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
 .home-actions { display: grid; gap: var(--space-2); width: 100%; margin-top: var(--space-2); }
 .home-actions .btn-primary { width: 100%; }
 .ready-card .home-actions .btn-primary { margin-top: 0; }
@@ -49,23 +64,34 @@
   .home.ready-card { padding: var(--space-5) var(--space-4); }
 }
 
-/* Short landscape phones (844×390): the hook and Play on the left, the rules picture on the
-   right, so "Play Game N" is on the first screen. Everything else follows at full width. */
-@media (orientation: landscape) and (max-height: 500px) {
+/* Wide screens and short landscape phones: the offer and Play on the left, the warm-up on the
+   right, so both are on the first screen. Everything else follows at full width. */
+@media (min-width: 960px), (orientation: landscape) and (max-height: 500px) {
   .home.ready-card[data-new] {
-    width: min(calc(100% - 2 * var(--gutter)), 880px);
-    margin-block: 4px var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-5);
-    row-gap: var(--space-2);
+    width: min(calc(100% - 2 * var(--gutter)), 1040px);
+    /* The offer and its Play lead; the warm-up is the quieter, narrower column. */
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: clamp(var(--space-5), 4vw, 56px);
     align-items: start;
   }
   .home.ready-card[data-new] > * { grid-column: 1 / -1; }
-  .home.ready-card[data-new] > :is(h1, .home-lede, .home-actions, .home-terms) { grid-column: 1; }
-  .home.ready-card[data-new] > .home-demo { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin-top: 0; }
+  .home.ready-card[data-new] > .home-hero { grid-column: 1; align-self: center; }
+  .home.ready-card[data-new] > .home-warmup { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+@media (min-width: 960px) {
+  .home.ready-card[data-new] { margin-top: clamp(var(--space-4), 4vw, 48px); }
+  .home[data-new] h1 { font-size: clamp(2.5rem, 1.6rem + 2vw, 3.25rem); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .home.ready-card[data-new] {
+    width: min(calc(100% - 2 * var(--gutter)), 900px);
+    margin-block: 4px var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    row-gap: var(--space-2);
+  }
   .home h1 { font-size: 1.75rem; }
   .home-lede { font-size: 0.9375rem; }
+  .home-hero { gap: var(--space-2); }
   .home-actions { margin-top: var(--space-1); }
 }
 
@@ -74,3 +100,7 @@
 .site-links a, .question-report a { color: var(--ink-soft); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
 .question-report { grid-column: 1 / -1; font-size: .875rem; }
 .question-report-note { color: var(--ink-soft); font-size: .875rem; }
+/* Wide, tall screens: the offer sits level with the warm-up beside it, not stranded at its top. */
+@media (min-width: 960px) and (min-height: 501px) {
+  .home.ready-card[data-new] > .home-hero { grid-row: 1 / span 2; }
+}

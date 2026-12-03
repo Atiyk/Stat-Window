@@ -37,7 +37,8 @@ test('a beta game in progress at midnight can finish and checks the launch sched
   await page.getByRole('button', { name: 'Play today’s puzzle' }).click();
   await expect.poll(() => manifestRequests, { timeout: 3_000 }).toBe(1);
   await expect(page.locator('html')).not.toHaveAttribute('data-test-rollover', 'old-document');
-  await expect(page.getByRole('button', { name: 'Play Game 1' })).toBeVisible();
+  await expect(page.locator('.home-play')).toBeVisible();
+  await expect(page.locator('.home-eyebrow')).toContainText('Game 1');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') ?? '{}'));
   expect(saved.runs[previous].results).toHaveLength(5);
 });

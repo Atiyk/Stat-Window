@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { savePrivacy } from './privacy';
-import { analyticsHosts, analyticsOn, eventPath, isPrimaryShare, privacySignal, resumeAnalytics, setCohort, setTrackSink, startAnalytics, totalBand, track, trackOnce, type TrackEvent } from './track';
+import { analyticsHosts, analyticsOn, diagnosticSampleRate, eventPath, isPrimaryShare, privacySignal, resumeAnalytics, setCohort, setTrackSink, startAnalytics, totalBand, track, trackOnce, type TrackEvent } from './track';
 
 describe('eventPath', () => {
   it('maps every event to a fixed, low-cardinality path with no answers or ids', () => {
@@ -358,5 +358,39 @@ describe('isPrimaryShare', () => {
   it('counts the image share, text share and desktop copy, and nothing secondary', () => {
     expect(['native', 'native-image', 'clipboard'].every((m) => isPrimaryShare(m as never))).toBe(true);
     expect(['native-story', 'x', 'link-copied', 'image-saved', 'story-saved', 'cancelled', 'failed'].some((m) => isPrimaryShare(m as never))).toBe(false);
+  });
+});
+
+describe('growth sprint events', () => {
+  it('map to fixed paths that do not collide with the start and completion prefixes', () => {
+    setCohort('beta');
+    const cases: [TrackEvent, string][] = [
+      [{ name: 'home', step: 'view', who: 'new' }, '/e/home/view/new'],
+      [{ name: 'home', step: 'play', who: 'return' }, '/e/home/play/return'],
+      [{ name: 'warmup', where: 'home', step: 'start' }, '/e/warmup/home/start'],
+      [{ name: 'warmup', where: 'link', step: 'invalid' }, '/e/warmup/link/invalid'],
+      [{ name: 'warmup', where: 'link', step: 'skip' }, '/e/warmup/link/skip'],
+      [{ name: 'results_view', mode: 'challenge' }, '/e/results/challenge'],
+      [{ name: 'daily_return', gap: null }, '/e/return-start/daily/first'],
+      [{ name: 'daily_return', gap: 1 }, '/e/return-start/daily/gap-1'],
+      [{ name: 'daily_return', gap: 12 }, '/e/return-start/daily/gap-7plus'],
+    ];
+    for (const [e, path] of cases) {
+      expect(eventPath(e)).toBe(path);
+      expect(path.startsWith('/e/start/') || path.startsWith('/e/complete/')).toBe(false);
+    }
+    setCohort('s1');
+    expect(eventPath({ name: 'home', step: 'view', who: 'new' })).toBe('/e/s1/home/view/new');
+    setCohort('qa');
+    expect(eventPath({ name: 'warmup', where: 'home', step: 'play', cohort: 's1' })).toBe('/e/qa/warmup/home/play');
+    setCohort('beta');
+  });
+
+  it('reads the diagnostics sampling rate from the build, defaulting to every start', () => {
+    expect(diagnosticSampleRate(undefined)).toBe(1);
+    expect(diagnosticSampleRate('')).toBe(1);
+    expect(diagnosticSampleRate('0.25')).toBe(0.25);
+    expect(diagnosticSampleRate('0')).toBe(0);
+    for (const bad of ['2', '-1', 'ten', 'NaN']) expect(diagnosticSampleRate(bad)).toBe(1);
   });
 });

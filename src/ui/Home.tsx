@@ -1,25 +1,22 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { isMixedSportDay } from '../content/cutover';
 import type { PracticeTiming } from '../engine/game';
 import type { SeasonConfig } from '../engine/season';
 import type { SaveStore } from '../engine/storage';
+import { HOME_WARMUP } from '../content/promo';
 import { formatDay } from '../lib/format';
-import { track } from '../lib/track';
+import { track, trackOnce } from '../lib/track';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
+import { WarmUp } from './WarmUp';
 import { WeekGlance } from './Weekly';
-import { WindowDemo } from './WindowDemo';
 import { hasFinishedOfficialRun } from './use-history';
 import { SiteLinks } from './SiteLinks';
 import './home.css';
 
 
 type Props = {
-  /** No first play yet in this browser: offer the untimed walkthrough beside Play. */
-  isNew?: boolean;
   /** Today's public game number from the season config (beta numbering before launch). */
   gameNumber: number;
-  /** Open the untimed first-play walkthrough. */
-  onLearn?: (() => void) | undefined;
   store: SaveStore;
   today: string;
   config: SeasonConfig;
@@ -27,6 +24,8 @@ type Props = {
   onStart: () => void;
   /** Yesterday's verified score line, when there is one. */
   previous?: ReactNode;
+  /** Consecutive finished dailies up to yesterday (this season, this browser). */
+  streak?: number;
   /** Past puzzles available to practise, newest first. Empty on launch Day 1. */
   archive: readonly string[];
   onPractice: (day: string, timing?: PracticeTiming) => void;
@@ -39,18 +38,30 @@ type Props = {
 };
 
 /**
- * The pregame home for an unstarted official daily. The hook and a picture of the rules
- * tell a new visitor what this is in one glance; Play is the one dominant action. A new
- * player also gets a quiet way to learn first. Everything else is a quiet secondary row
- * that appears only when it has something real to show. (An unfinished daily resumes
- * directly, and a finished one shows its result, so neither passes through here.)
+ * The pregame home for an unstarted official daily. "Play today's game" is the one dominant
+ * action, first on every screen size. A browser that has never finished an official daily gets
+ * the offer in plain words and, below Play, one real NBA question to play untimed (it never
+ * counts); its reveal leads to the same Play. A returning player gets a short, personal reason to
+ * play today instead. Everything else is a quiet secondary row that appears only when it has
+ * something real to show. (An unfinished daily resumes directly, and a finished one shows its
+ * result, so neither passes through here.)
  */
-export function Home({ isNew = false, gameNumber, onLearn, store, today, config, onStart, previous, archive, onPractice, onScouting, onWeekly, onSurvival, onHowToPlay }: Props) {
+export function Home({ gameNumber, store, today, config, onStart, previous, streak = 0, archive, onPractice, onScouting, onWeekly, onSurvival, onHowToPlay }: Props) {
   const [practiceOpen, setPracticeOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [timing, setTiming] = useState<PracticeTiming>('timed');
   const listId = useId();
   const hasHistory = hasFinishedOfficialRun(store, today, config);
+  const who = hasHistory ? 'return' : 'new';
+  const warmUpTitle = useId();
+  // The eligible-exposure denominator: once per browser and puzzle day.
+  useEffect(() => { trackOnce(`home:view:${today}`, today, { name: 'home', step: 'view', who }); }, [today, who]);
+  const play = (from: 'home' | 'warmup') => {
+    if (from === 'home') trackOnce(`home:play:${today}`, today, { name: 'home', step: 'play', who });
+    // The warm-up sits below the fold on phones: the first question must open at the top.
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+    onStart();
+  };
 
   const togglePractice = () => {
     if (!practiceOpen) track({ name: 'practice_discover', step: 'expand' });
@@ -59,22 +70,29 @@ export function Home({ isNew = false, gameNumber, onLearn, store, today, config,
   const days = showAll ? archive : archive.slice(0, 5);
 
   return (
-    <article className="ready-card home" data-new={isNew || undefined}>
-      <h1>How well do you know ball?</h1>
-      <p className="home-lede">
-        {isNew
-          ? 'Five NBA questions a day. Pick a range for each answer. A miss scores zero.'
-          : 'Five NBA questions · 24 seconds each'}
-      </p>
-      {isNew && <WindowDemo className="home-demo" />}
-      <div className="home-actions">
-        <button type="button" className="btn btn-primary" onClick={onStart}>Play Game {gameNumber}</button>
-        {isNew && onLearn && (
-          <button type="button" className="btn-link home-learn" onClick={onLearn}>Try a practice question first</button>
-        )}
+    <article className="ready-card home" data-new={!hasHistory || undefined}>
+      <div className="home-hero">
+        <p className="home-eyebrow">
+          {hasHistory ? <>Game {gameNumber}<span aria-hidden="true"> · </span>{formatDay(today)}</> : <>Daily NBA trivia<span aria-hidden="true"> · </span>Game {gameNumber}</>}
+        </p>
+        <h1>{hasHistory ? 'Today’s five is ready.' : 'Five NBA questions. 500 points on the line.'}</h1>
+        <p className="home-lede">
+          {hasHistory
+            ? 'Five new NBA questions, 24 seconds each.'
+            : 'Guess a range for each answer. If the answer is inside, the tighter your range, the more you score.'}
+        </p>
+        {hasHistory && <ReturnGoal previous={previous} streak={streak} />}
+        <div className="home-actions">
+          <button type="button" className="btn btn-primary home-play" onClick={() => play('home')}>Play today’s game</button>
+        </div>
+        {!hasHistory && <p className="home-terms">Free<span aria-hidden="true"> · </span>No account<span aria-hidden="true"> · </span>24 seconds a question<span aria-hidden="true"> · </span>New game every day</p>}
       </div>
-      {isNew && <p className="home-terms">24 seconds each · Free, no account</p>}
-      {previous}
+      {!hasHistory && (
+        <section className="home-warmup" aria-labelledby={warmUpTitle}>
+          <WarmUp example={HOME_WARMUP} where="home" today={today} headingId={warmUpTitle}
+            playLabel="Play today’s game" onPlay={() => play('warmup')} />
+        </section>
+      )}
       {/* The scoreboard is linked once, from the row in More ways to play (shown whenever this week has a game). */}
       <WeekGlance store={store} today={today} config={config} onOpen={onWeekly} link={false} />
 
@@ -129,3 +147,23 @@ export function Home({ isNew = false, gameNumber, onLearn, store, today, config,
     </article>
   );
 }
+
+/**
+ * A returning player's reason to play today, from their own saved, verified days only:
+ * yesterday's score to beat and the streak today would extend. Nothing is shown when neither
+ * exists (no invented goals).
+ */
+function ReturnGoal({ previous, streak }: { previous: ReactNode; streak: number }) {
+  if (!previous && streak < 1) return null;
+  return (
+    <div className="home-goal">
+      {previous}
+      {streak >= 1 && (
+        <p className="home-streak">
+          <span className="tabular">{streak}</span> {streak === 1 ? 'day' : 'days'} in a row. Play today to make it <span className="tabular">{streak + 1}</span>.
+        </p>
+      )}
+    </div>
+  );
+}
+

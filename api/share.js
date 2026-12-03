@@ -1106,6 +1106,1659 @@ function formatDay(day) {
 		timeZone: "UTC"
 	});
 }
+function jsonStringifyReplacer(_, value) {
+	if (typeof value === "bigint") return value.toString();
+	return value;
+}
+var Cached = class {
+	constructor(getter) {
+		this._getter = getter;
+		this._value = void 0;
+	}
+	get value() {
+		const getter = this._getter;
+		if (getter !== void 0) {
+			this._value = getter();
+			this._getter = void 0;
+		}
+		return this._value;
+	}
+};
+function cached(getter) {
+	return new Cached(getter);
+}
+function nullish(input) {
+	return input === null || input === void 0;
+}
+function cleanRegex(source) {
+	const start = source.startsWith("^") ? 1 : 0;
+	const end = source.endsWith("$") ? source.length - 1 : source.length;
+	return source.slice(start, end);
+}
+function assignProp(target, prop, value) {
+	Object.defineProperty(target, prop, {
+		value,
+		writable: true,
+		enumerable: true,
+		configurable: true
+	});
+}
+var captureStackTrace = "captureStackTrace" in Error ? Error.captureStackTrace : (..._args) => {};
+function isObject(data) {
+	return typeof data === "object" && data !== null && !Array.isArray(data);
+}
+function clone(inst, def, params) {
+	const cl = new inst._zod.constr(def ?? inst._zod.def);
+	if (!def || params?.parent) cl._zod.parent = inst;
+	return cl;
+}
+function normalizeParams(_params) {
+	const params = _params;
+	if (!params) return {};
+	if (typeof params === "string") return { error: () => params };
+	if (params?.message !== void 0) {
+		if (params?.error !== void 0) throw new Error("Cannot specify both `message` and `error` params");
+		params.error = params.message;
+	}
+	delete params.message;
+	if (typeof params.error === "string") return {
+		...params,
+		error: () => params.error
+	};
+	return params;
+}
+function optionalKeys(shape) {
+	return Object.keys(shape).filter((k) => {
+		return shape[k]._zod.optin !== void 0 && shape[k]._zod.optout === "optional";
+	});
+}
+function aborted(x, startIndex = 0) {
+	if (x.aborted === true) return true;
+	for (let i = startIndex; i < x.issues.length; i++) if (x.issues[i]?.continue !== true) return true;
+	return false;
+}
+function explicitlyAborted(x, startIndex = 0) {
+	if (x.aborted === true) return true;
+	for (let i = startIndex; i < x.issues.length; i++) if (x.issues[i]?.continue === false) return true;
+	return false;
+}
+function prefixIssues(path, issues) {
+	return issues.map((iss) => {
+		var _a;
+		(_a = iss).path ?? (_a.path = []);
+		iss.path.unshift(path);
+		return iss;
+	});
+}
+function unwrapMessage(message) {
+	return typeof message === "string" ? message : message?.message;
+}
+/** The leading size checks of `defChecks` that set an upper bound, each paired with it. */
+function sizeCaps(defChecks) {
+	const caps = [];
+	for (const ch of defChecks ?? []) {
+		const d = ch._zod.def;
+		if (!/_(length|size)$|_equals$/.test(d.check)) break;
+		const max = d.maximum ?? d.length ?? d.size;
+		if (max >= 0) caps.push([max, ch]);
+	}
+	return caps;
+}
+function attachSchema(issues, start, inst) {
+	var _a;
+	for (let i = start; i < issues.length; i++) (_a = issues[i]).schema ?? (_a.schema = inst);
+}
+function finalizeIssue(iss, ctx, config) {
+	var _a;
+	const traits = iss.inst?._zod?.traits;
+	if (traits?.has("$ZodType")) {
+		if (traits.has("$ZodCheck")) (_a = iss).schema ?? (_a.schema = iss.inst);
+		else iss.schema = iss.inst;
+	}
+	const schemaError = iss.schema !== iss.inst ? iss.schema?._zod.def?.error : void 0;
+	const message = iss.message ? iss.message : unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(schemaError?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config.customError?.(iss)) ?? unwrapMessage(config.localeError?.(iss)) ?? "Invalid input";
+	const full = {};
+	for (const k of Object.keys(iss)) {
+		if (k === "inst" || k === "schema" || k === "continue" || k === "input" || k === "__proto__") continue;
+		full[k] = iss[k];
+	}
+	full.path ?? (full.path = []);
+	full.message = message;
+	if (ctx?.reportInput) full.input = iss.input;
+	return full;
+}
+var highSurrogate = /[\uD800-\uDBFF]/;
+function codePointLength(str) {
+	const units = str.length;
+	if (!highSurrogate.test(str)) return units;
+	let count = units;
+	for (let i = 0; i < units - 1; i++) if ((str.charCodeAt(i) & 64512) === 55296 && (str.charCodeAt(i + 1) & 64512) === 56320) {
+		count--;
+		i++;
+	}
+	return count;
+}
+function getLengthableOrigin(input) {
+	if (Array.isArray(input)) return "array";
+	if (typeof input === "string") return "string";
+	return "unknown";
+}
+/**
+* Installs a trait's members on its prototype. Each value builds that member for the instance on first read; the built value shadows the accessor as an own property, so a detached `const { parse } = schema` keeps working.
+*
+* Call this from a `proto` initializer, which runs once per prototype — never per instance.
+*/
+function members(proto, table) {
+	for (const key in table) {
+		const desc = Object.getOwnPropertyDescriptor(table, key);
+		if (desc.get) Object.defineProperty(proto, key, {
+			...desc,
+			enumerable: false
+		});
+		else defineBound(proto, key, desc.value);
+	}
+}
+/** Shadows a prototype member with an own value, so a getter that builds from the instance runs once. */
+function own$1(inst, key, value, enumerable = true) {
+	Object.defineProperty(inst, key, {
+		configurable: true,
+		writable: true,
+		enumerable,
+		value
+	});
+	return value;
+}
+/** Like {@link own}, for a member that was never an own data property and has to stay out of `Object.keys`. */
+function hide(inst, key, value) {
+	return own$1(inst, key, value, false);
+}
+function defineBound(proto, key, fn) {
+	Object.defineProperty(proto, key, {
+		configurable: true,
+		get() {
+			return this == null ? fn : own$1(this, key, fn.bind(this));
+		},
+		set(value) {
+			own$1(this, key, value);
+		}
+	});
+}
+/** Returns the prototype to install on, or `undefined` if this group is already installed on it. */
+function claim(inst, sentinel) {
+	const proto = Object.getPrototypeOf(inst);
+	return sentinel in proto ? void 0 : proto;
+}
+var installing;
+var broke = false;
+var breaker = {
+	configurable: true,
+	get() {
+		broke = true;
+	}
+};
+/**
+* Installs a lazily-derived internal on the `_zod` prototype of `inst`'s
+* constructor, computed from the internals object itself and cached there on
+* first read. One accessor per constructor rather than one per instance.
+*/
+function defineLazyInternal(inst, key, compute) {
+	const proto = Object.getPrototypeOf(inst._zod);
+	if (key in proto && installing !== inst._zod) {
+		installing = void 0;
+		return;
+	}
+	installing = inst._zod;
+	Object.defineProperty(proto, key, {
+		configurable: true,
+		get() {
+			Object.defineProperty(this, key, breaker);
+			const outer = broke;
+			broke = false;
+			try {
+				const value = compute(this);
+				if (broke) delete this[key];
+				else Object.defineProperty(this, key, {
+					configurable: true,
+					writable: true,
+					value
+				});
+				broke = broke || outer;
+				return value;
+			} catch (err) {
+				delete this[key];
+				broke = broke || outer;
+				throw err;
+			}
+		},
+		set(value) {
+			Object.defineProperty(this, key, {
+				configurable: true,
+				writable: true,
+				value
+			});
+		}
+	});
+}
+/**
+* Installs `key` on `inst`'s prototype, computed by `make` on first read and cached there as an own
+* data property. One accessor per constructor rather than one per instance, because an own accessor
+* puts every instance after the first into v8 dictionary mode. The key doubles as the sentinel.
+*/
+function installLazyProp(inst, key, make, enumerable) {
+	const proto = claim(inst, key);
+	if (!proto) return;
+	Object.defineProperty(proto, key, {
+		configurable: true,
+		get() {
+			const desc = {
+				configurable: true,
+				writable: true,
+				enumerable,
+				value: void 0
+			};
+			Object.defineProperty(this, key, desc);
+			desc.value = make(this);
+			Object.defineProperty(this, key, desc);
+			return desc.value;
+		},
+		set(value) {
+			Object.defineProperty(this, key, {
+				configurable: true,
+				writable: true,
+				enumerable,
+				value
+			});
+		}
+	});
+}
+// node_modules/zod/v4/core/core.js
+var _a;
+var _zodDesc = {
+	value: void 0,
+	enumerable: false
+};
+var _E = "captureStackTrace" in Error ? Error : null;
+function newError(Definition) {
+	const E = _E;
+	if (E) {
+		const saved = E.stackTraceLimit;
+		if (typeof saved === "number") {
+			try {
+				E.stackTraceLimit = 0;
+			} catch {
+				_E = null;
+				return new Definition();
+			}
+			try {
+				return new Definition();
+			} finally {
+				E.stackTraceLimit = saved;
+			}
+		}
+	}
+	return new Definition();
+}
+/* @__NO_SIDE_EFFECTS__ */
+function $constructor(name, initializer, proto, params) {
+	const zodProto = {};
+	function Internals(def) {
+		this.def = def;
+		this.constr = _;
+		this.traits = /* @__PURE__ */ new Set();
+	}
+	Internals.prototype = zodProto;
+	const protoMembers = proto;
+	const initialized = protoMembers && /* @__PURE__ */ new WeakSet();
+	function init(inst, def) {
+		if (!inst._zod) {
+			_zodDesc.value = new Internals(def);
+			try {
+				Object.defineProperty(inst, "_zod", _zodDesc);
+			} finally {
+				_zodDesc.value = void 0;
+			}
+		} else if (inst._zod.traits.has(name)) return;
+		inst._zod.traits.add(name);
+		initializer(inst, def);
+		if (initialized) {
+			const own = Object.getPrototypeOf(inst);
+			const ctorProto = inst._zod.constr.prototype;
+			let up = own;
+			while (up && up !== ctorProto) up = Object.getPrototypeOf(up);
+			const target = up ?? own;
+			if (!initialized.has(target)) {
+				initialized.add(target);
+				members(target, protoMembers);
+			}
+		}
+		const proto = _.prototype;
+		for (const k in proto) {
+			if (!Object.prototype.hasOwnProperty.call(proto, k)) continue;
+			if (!(k in inst)) inst[k] = proto[k].bind(inst);
+		}
+	}
+	const Parent = params?.Parent ?? Object;
+	class Definition extends Parent {}
+	Object.defineProperty(Definition, "name", { value: name });
+	function _(def) {
+		const inst = params?.Parent ? newError(Definition) : this;
+		init(inst, def);
+		const deferred = inst._zod.deferred;
+		if (deferred) {
+			for (const fn of deferred) fn();
+			inst._zod.deferred = void 0;
+		}
+		const pp = globalThis.__zod_globalConfig?.postProcessor;
+		if (pp) pp(inst);
+		return inst;
+	}
+	Object.defineProperty(_, "init", { value: init });
+	Object.defineProperty(_, Symbol.hasInstance, { value: (inst) => {
+		if (params?.Parent && inst instanceof params.Parent) return true;
+		return inst?._zod?.traits?.has(name);
+	} });
+	Object.defineProperty(_, "name", { value: name });
+	return _;
+}
+var $ZodAsyncError = class extends Error {
+	constructor() {
+		super(`Encountered Promise during synchronous parse. Use .parseAsync() instead.`);
+	}
+};
+(_a = globalThis).__zod_globalConfig ?? (_a.__zod_globalConfig = {});
+var globalConfig = globalThis.__zod_globalConfig;
+function config(newConfig) {
+	if (newConfig) Object.assign(globalConfig, newConfig);
+	return globalConfig;
+}
+// node_modules/zod/v4/core/errors.js
+function _getMessage() {
+	const internals = this._zod;
+	internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
+	return internals.message;
+}
+function _setMessage(value) {
+	this._zod.message = value;
+}
+var _messageDesc = {
+	get: _getMessage,
+	set: _setMessage,
+	enumerable: true,
+	configurable: true
+};
+var _issuesDesc = {
+	value: void 0,
+	enumerable: false
+};
+var _installedToString = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
+var initializer = (inst, def) => {
+	inst.name = "$ZodError";
+	_issuesDesc.value = def;
+	Object.defineProperty(inst, "issues", _issuesDesc);
+	_issuesDesc.value = void 0;
+	Object.defineProperty(inst, "message", _messageDesc);
+	const proto = Object.getPrototypeOf(inst);
+	if (!_installedToString.has(proto)) {
+		_installedToString.add(proto);
+		Object.defineProperty(proto, "toString", {
+			configurable: true,
+			enumerable: false,
+			get() {
+				const value = () => this.message;
+				Object.defineProperty(this, "toString", {
+					value,
+					configurable: true,
+					writable: true
+				});
+				return value;
+			},
+			set(value) {
+				Object.defineProperty(this, "toString", {
+					value,
+					configurable: true,
+					writable: true
+				});
+			}
+		});
+	}
+};
+var $ZodRealError = /* @__PURE__ */ $constructor("$ZodError", initializer, void 0, { Parent: Error });
+// node_modules/zod/v4/core/parse.js
+var _parse = (_Err) => {
+	const fn = (schema, value, _ctx, _params) => {
+		const ctx = _ctx ? {
+			..._ctx,
+			async: false
+		} : { async: false };
+		const result = schema._zod.run({
+			value,
+			issues: []
+		}, ctx);
+		if (result instanceof Promise) throw new $ZodAsyncError();
+		if (result.issues.length) {
+			const e = new ((_params?.Err) ?? _Err)(result.issues.map((iss) => finalizeIssue(iss, ctx, config())));
+			captureStackTrace(e, _params?.callee ?? fn);
+			throw e;
+		}
+		return result.value;
+	};
+	return fn;
+};
+var parse = /* @__PURE__*/ _parse($ZodRealError);
+var _parseAsync = (_Err) => {
+	const fn = async (schema, value, _ctx, params) => {
+		const ctx = _ctx ? {
+			..._ctx,
+			async: true
+		} : { async: true };
+		let result = schema._zod.run({
+			value,
+			issues: []
+		}, ctx);
+		if (result instanceof Promise) result = await result;
+		if (result.issues.length) {
+			const e = new ((params?.Err) ?? _Err)(result.issues.map((iss) => finalizeIssue(iss, ctx, config())));
+			captureStackTrace(e, params?.callee ?? fn);
+			throw e;
+		}
+		return result.value;
+	};
+	return fn;
+};
+var parseAsync = /* @__PURE__*/ _parseAsync($ZodRealError);
+var _safeParse = (_Err) => (schema, value, _ctx) => {
+	const ctx = _ctx ? {
+		..._ctx,
+		async: false
+	} : { async: false };
+	const result = schema._zod.run({
+		value,
+		issues: []
+	}, ctx);
+	if (result instanceof Promise) throw new $ZodAsyncError();
+	return result.issues.length ? failure(_Err, result.issues, ctx) : {
+		success: true,
+		data: result.value
+	};
+};
+var safeParse = /* @__PURE__*/ _safeParse($ZodRealError);
+function failure(Err, issues, ctx) {
+	let error;
+	return {
+		success: false,
+		get error() {
+			if (!error) {
+				error = new Err(issues.map((iss) => finalizeIssue(iss, ctx, config())));
+				issues = void 0;
+				ctx = void 0;
+			}
+			return error;
+		},
+		set error(e) {
+			error = e;
+			issues = void 0;
+			ctx = void 0;
+		}
+	};
+}
+var _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
+	const ctx = _ctx ? {
+		..._ctx,
+		async: true
+	} : { async: true };
+	let result = schema._zod.run({
+		value,
+		issues: []
+	}, ctx);
+	if (result instanceof Promise) result = await result;
+	return result.issues.length ? failure(_Err, result.issues, ctx) : {
+		success: true,
+		data: result.value
+	};
+};
+var safeParseAsync = /* @__PURE__*/ _safeParseAsync($ZodRealError);
+// node_modules/zod/v4/core/regexes.js
+var anyString = /^[\s\S]{0,}$/;
+var number$1 = /^-?\d+(?:\.\d+)?$/;
+// node_modules/zod/v4/core/checks.js
+var $ZodCheck = /*@__PURE__*/ $constructor("$ZodCheck", (inst, def) => {
+	var _a;
+	inst._zod ?? (inst._zod = {});
+	inst._zod.def = def;
+	(_a = inst._zod).onattach ?? (_a.onattach = []);
+});
+/** Default `when` for length-based checks: run only on non-nullish values with a `length`. */
+var _whenHasLength = (payload) => {
+	const val = payload.value;
+	return !nullish(val) && val.length !== void 0;
+};
+var $ZodCheckMaxLength = /*@__PURE__*/ $constructor("$ZodCheckMaxLength", (inst, def) => {
+	var _a;
+	$ZodCheck.init(inst, def);
+	(_a = inst._zod.def).when ?? (_a.when = _whenHasLength);
+	inst._zod.check = (payload) => {
+		const input = payload.value;
+		const units = input.length;
+		if ((typeof input === "string" && units > def.maximum ? codePointLength(input) : units) <= def.maximum) return;
+		const origin = getLengthableOrigin(input);
+		payload.issues.push({
+			origin,
+			code: "too_big",
+			maximum: def.maximum,
+			inclusive: true,
+			input,
+			inst,
+			continue: !def.abort
+		});
+	};
+});
+var $ZodCheckMinLength = /*@__PURE__*/ $constructor("$ZodCheckMinLength", (inst, def) => {
+	var _a;
+	$ZodCheck.init(inst, def);
+	(_a = inst._zod.def).when ?? (_a.when = _whenHasLength);
+	inst._zod.check = (payload) => {
+		const input = payload.value;
+		const units = input.length;
+		if ((typeof input === "string" && units >= def.minimum && units < def.minimum * 2 ? codePointLength(input) : units) >= def.minimum) return;
+		const origin = getLengthableOrigin(input);
+		payload.issues.push({
+			origin,
+			code: "too_small",
+			minimum: def.minimum,
+			inclusive: true,
+			input,
+			inst,
+			continue: !def.abort
+		});
+	};
+});
+var $ZodCheckStringFormat = /*@__PURE__*/ $constructor("$ZodCheckStringFormat", (inst, def) => {
+	var _a, _b;
+	$ZodCheck.init(inst, def);
+	if (def.pattern) (_a = inst._zod).check ?? (_a.check = (payload) => {
+		def.pattern.lastIndex = 0;
+		if (def.pattern.test(payload.value)) return;
+		payload.issues.push({
+			origin: "string",
+			code: "invalid_format",
+			format: def.format,
+			input: payload.value,
+			...def.pattern ? { pattern: def.pattern.toString() } : {},
+			inst,
+			continue: !def.abort
+		});
+	});
+	else (_b = inst._zod).check ?? (_b.check = () => {});
+});
+var $ZodCheckRegex = /*@__PURE__*/ $constructor("$ZodCheckRegex", (inst, def) => {
+	$ZodCheckStringFormat.init(inst, def);
+	inst._zod.check = (payload) => {
+		def.pattern.lastIndex = 0;
+		if (def.pattern.test(payload.value)) return;
+		payload.issues.push({
+			origin: "string",
+			code: "invalid_format",
+			format: "regex",
+			input: payload.value,
+			pattern: def.pattern.toString(),
+			inst,
+			continue: !def.abort
+		});
+	};
+});
+// node_modules/zod/v4/core/versions.js
+var version = {
+	major: 4,
+	minor: 6,
+	patch: 7
+};
+// node_modules/zod/v4/core/schemas.js
+var $ZodType = /*@__PURE__*/ $constructor("$ZodType", (inst, def) => {
+	var _a;
+	inst ?? (inst = {});
+	inst._zod.def = def;
+	inst._zod.bag = inst._zod.bag || {};
+	inst._zod.version = version;
+	const defChecks = inst._zod.def.checks;
+	const checks = inst._zod.traits.has("$ZodCheck") ? [inst, ...defChecks ?? []] : defChecks?.length ? [...defChecks] : [];
+	for (const ch of checks) for (const fn of ch._zod.onattach) fn(inst);
+	if (checks.length === 0) {
+		(_a = inst._zod).deferred ?? (_a.deferred = []);
+		inst._zod.deferred?.push(() => {
+			inst._zod.run = inst._zod.parse;
+		});
+	} else {
+		const runChecks = (payload, checks, ctx) => {
+			if (payload.memo) return payload;
+			let isAborted = aborted(payload);
+			let asyncResult;
+			for (const ch of checks) {
+				if (ch._zod.def.when) {
+					if (explicitlyAborted(payload)) continue;
+					if (!ch._zod.def.when(payload)) continue;
+				} else if (isAborted) continue;
+				const currLen = payload.issues.length;
+				const _ = ch._zod.check(payload);
+				if (_ instanceof Promise && ctx?.async === false) throw new $ZodAsyncError();
+				if (asyncResult || _ instanceof Promise) asyncResult = (asyncResult ?? Promise.resolve()).then(async () => {
+					await _;
+					if (payload.issues.length === currLen) return;
+					attachSchema(payload.issues, currLen, inst);
+					if (!isAborted) isAborted = aborted(payload, currLen);
+				});
+				else {
+					if (payload.issues.length === currLen) continue;
+					attachSchema(payload.issues, currLen, inst);
+					if (!isAborted) isAborted = aborted(payload, currLen);
+				}
+			}
+			if (asyncResult) return asyncResult.then(() => {
+				return payload;
+			});
+			return payload;
+		};
+		const handleCanaryResult = (canary, payload, ctx) => {
+			if (aborted(canary)) {
+				canary.aborted = true;
+				return canary;
+			}
+			const checkResult = runChecks(payload, checks, ctx);
+			if (checkResult instanceof Promise) {
+				if (ctx.async === false) throw new $ZodAsyncError();
+				return checkResult.then((checkResult) => inst._zod.parse(checkResult, ctx));
+			}
+			return inst._zod.parse(checkResult, ctx);
+		};
+		inst._zod.run = (payload, ctx) => {
+			if (ctx.skipChecks) return inst._zod.parse(payload, ctx);
+			if (ctx.direction === "backward") {
+				const canary = inst._zod.parse({
+					value: payload.value,
+					issues: []
+				}, {
+					...ctx,
+					skipChecks: true
+				});
+				if (canary instanceof Promise) return canary.then((canary) => {
+					return handleCanaryResult(canary, payload, ctx);
+				});
+				return handleCanaryResult(canary, payload, ctx);
+			}
+			const result = inst._zod.parse(payload, ctx);
+			if (result instanceof Promise) {
+				if (ctx.async === false) throw new $ZodAsyncError();
+				return result.then((result) => runChecks(result, checks, ctx));
+			}
+			return runChecks(result, checks, ctx);
+		};
+	}
+}, {
+	get "~standard"() {
+		return hide(this, "~standard", standardProps(this));
+	},
+	set "~standard"(value) {
+		own$1(this, "~standard", value);
+	}
+});
+/** The Standard Schema surface for `inst`. Shared so wrappers can extend it without forcing it. */
+var toStandardResult = (r, ctx) => r.issues.length ? { issues: r.issues.map((iss) => finalizeIssue(iss, ctx, config())) } : { value: r.value };
+async function validateAsync(inst, value) {
+	const ctx = { async: true };
+	return toStandardResult(await inst._zod.run({
+		value,
+		issues: []
+	}, ctx), ctx);
+}
+function standardProps(inst) {
+	return {
+		validate: (value) => {
+			const ctx = { async: false };
+			try {
+				const r = inst._zod.run({
+					value,
+					issues: []
+				}, ctx);
+				if (!(r instanceof Promise)) return toStandardResult(r, ctx);
+			} catch (_) {}
+			return validateAsync(inst, value);
+		},
+		vendor: "zod",
+		version: 1
+	};
+}
+var $ZodString = /*@__PURE__*/ $constructor("$ZodString", (inst, def) => {
+	$ZodType.init(inst, def);
+	inst._zod.pattern = def.pattern ?? anyString;
+	inst._zod.parse = (payload, _) => {
+		if (def.coerce) try {
+			payload.value = String(payload.value);
+		} catch (_) {}
+		if (typeof payload.value === "string") return payload;
+		payload.issues.push({
+			expected: "string",
+			code: "invalid_type",
+			input: payload.value,
+			inst
+		});
+		return payload;
+	};
+});
+var $ZodNumber = /*@__PURE__*/ $constructor("$ZodNumber", (inst, def) => {
+	$ZodType.init(inst, def);
+	inst._zod.pattern = number$1;
+	inst._zod.parse = (payload, _ctx) => {
+		if (def.coerce) try {
+			payload.value = Number(payload.value);
+		} catch (_) {}
+		const input = payload.value;
+		if (typeof input === "number" && !Number.isNaN(input) && Number.isFinite(input)) return payload;
+		const received = typeof input === "number" ? Number.isNaN(input) ? "NaN" : !Number.isFinite(input) ? String(input) : void 0 : void 0;
+		payload.issues.push({
+			expected: "number",
+			code: "invalid_type",
+			input,
+			inst,
+			...received ? { received } : {}
+		});
+		return payload;
+	};
+});
+function capSize(inst, size) {
+	const caps = sizeCaps(inst._zod.def.checks);
+	if (!caps.length) return;
+	const cap = Math.min(...caps.map((c) => c[0]));
+	const parse = inst._zod.parse;
+	inst._zod.parse = (payload, ctx) => {
+		const n = size(payload.value);
+		if (n > cap && !ctx?.skipChecks && ctx?.direction !== "backward") {
+			for (const [max, ch] of sizeCaps(inst._zod.def.checks)) if (n > max && ch._zod.def.when(payload)) {
+				const start = payload.issues.length;
+				ch._zod.check(payload);
+				payload.issues[start].continue = false;
+				attachSchema(payload.issues, start, inst);
+				return payload;
+			}
+		}
+		return parse(payload, ctx);
+	};
+}
+var arraySize = (input) => Array.isArray(input) ? input.length : -1;
+function handleArrayResult(result, final, index) {
+	if (result.issues.length) final.issues.push(...prefixIssues(index, result.issues));
+	final.value[index] = result.value;
+}
+var $ZodArray = /*@__PURE__*/ $constructor("$ZodArray", (inst, def) => {
+	$ZodType.init(inst, def);
+	const memo = globalConfig.memoizer;
+	memo?.attach(inst);
+	inst._zod.parse = (payload, ctx) => {
+		const input = payload.value;
+		if (!Array.isArray(input)) {
+			payload.issues.push({
+				expected: "array",
+				code: "invalid_type",
+				input,
+				inst
+			});
+			return payload;
+		}
+		payload.value = memo ? memo.alloc(inst, payload, Array(input.length), ctx) : Array(input.length);
+		const proms = [];
+		const abortEarly = ctx?.abortEarly;
+		for (let i = 0; i < input.length; i++) {
+			const item = input[i];
+			const result = def.element._zod.run({
+				value: item,
+				issues: []
+			}, ctx);
+			if (result instanceof Promise) proms.push(result.then((result) => handleArrayResult(result, payload, i)));
+			else {
+				handleArrayResult(result, payload, i);
+				if (abortEarly && result.issues.length !== 0 && aborted(result)) break;
+			}
+		}
+		if (proms.length) return Promise.all(proms).then(() => payload);
+		return payload;
+	};
+	capSize(inst, arraySize);
+});
+function handlePropertyResult(result, final, key, input, optin, optout) {
+	const isPresent = key in input;
+	const isOptionalOut = optout === "optional";
+	if (!isPresent && isOptionalOut && optin === "optional") return;
+	if (result.issues.length) {
+		if (optin !== void 0 && isOptionalOut && !isPresent) return;
+		final.issues.push(...prefixIssues(key, result.issues));
+	}
+	if (!isPresent && optin === void 0) {
+		if (!result.issues.length) final.issues.push({
+			code: "invalid_type",
+			expected: "nonoptional",
+			input: void 0,
+			path: [key]
+		});
+		return;
+	}
+	if (result.value === void 0) {
+		if (isPresent || optin === "defaulted" && !isOptionalOut) final.value[key] = void 0;
+	} else final.value[key] = result.value;
+}
+var NO_SYMBOL_KEYS = [];
+function normalizeDef(def) {
+	const keys = Object.keys(def.shape);
+	const ownSymbols = Object.getOwnPropertySymbols(def.shape);
+	const symbolKeys = ownSymbols.length ? ownSymbols : NO_SYMBOL_KEYS;
+	const allKeys = symbolKeys.length ? [...keys, ...symbolKeys] : keys;
+	for (const k of allKeys) if (!def.shape?.[k]?._zod?.traits?.has("$ZodType")) throw new Error(`Invalid element at key "${String(k)}": expected a Zod schema`);
+	const okeys = optionalKeys(def.shape);
+	return {
+		...def,
+		allKeys,
+		symbolKeys,
+		keySet: new Set(keys),
+		numKeys: keys.length,
+		optionalKeys: new Set(okeys)
+	};
+}
+function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
+	const unrecognized = [];
+	const keySet = def.keySet;
+	const _catchall = def.catchall._zod;
+	const t = _catchall.def.type;
+	const optin = _catchall.optin;
+	const optout = _catchall.optout;
+	let seen = 0;
+	for (const key in input) {
+		if (abortEarly && payload.issues.length !== seen) {
+			if (aborted(payload, seen)) break;
+			seen = payload.issues.length;
+		}
+		if (keySet.has(key)) continue;
+		if (key === "__proto__") {
+			if (t === "never") unrecognized.push(key);
+			continue;
+		}
+		if (t === "never") {
+			unrecognized.push(key);
+			continue;
+		}
+		const r = _catchall.run({
+			value: input[key],
+			issues: []
+		}, ctx);
+		if (r instanceof Promise) proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout)));
+		else handlePropertyResult(r, payload, key, input, optin, optout);
+	}
+	if (unrecognized.length) payload.issues.push({
+		code: "unrecognized_keys",
+		keys: unrecognized,
+		input,
+		inst,
+		continue: true
+	});
+	if (!proms.length) return payload;
+	return Promise.all(proms).then(() => {
+		return payload;
+	});
+}
+var $ZodObject = /*@__PURE__*/ $constructor("$ZodObject", (inst, def) => {
+	$ZodType.init(inst, def);
+	const desc = Object.getOwnPropertyDescriptor(def, "shape");
+	const sh = desc?.get ? desc.get.raw : def.shape ?? {};
+	if (sh) {
+		const get = () => {
+			const newSh = { ...sh };
+			Object.defineProperty(def, "shape", { value: newSh });
+			get.raw = newSh;
+			return newSh;
+		};
+		get.raw = sh;
+		Object.defineProperty(def, "shape", { get });
+	}
+	const _normalized = cached(() => normalizeDef(def));
+	defineLazyInternal(inst, "propValues", (zod) => {
+		const shape = zod.def.shape;
+		const propValues = {};
+		for (const key in shape) {
+			const field = shape[key]._zod;
+			if (field.values) {
+				if (!Object.prototype.hasOwnProperty.call(propValues, key)) assignProp(propValues, key, /* @__PURE__ */ new Set());
+				for (const v of field.values) propValues[key].add(v);
+				if (field.optin !== void 0) propValues[key].add(void 0);
+			}
+		}
+		return propValues;
+	});
+	const isObject$1 = isObject;
+	const catchall = def.catchall;
+	let value;
+	const memo = globalConfig.memoizer;
+	memo?.attach(inst);
+	inst._zod.parse = (payload, ctx) => {
+		value ?? (value = _normalized.value);
+		const input = payload.value;
+		if (!isObject$1(input)) {
+			payload.issues.push({
+				expected: "object",
+				code: "invalid_type",
+				input,
+				inst
+			});
+			return payload;
+		}
+		payload.value = memo ? memo.alloc(inst, payload, {}, ctx) : {};
+		const proms = [];
+		const shape = value.shape;
+		const abortEarly = ctx?.abortEarly;
+		let seen = payload.issues.length;
+		for (const key of value.allKeys) {
+			if (abortEarly && payload.issues.length !== seen) {
+				if (aborted(payload, seen)) break;
+				seen = payload.issues.length;
+			}
+			if (key === "__proto__") continue;
+			const el = shape[key];
+			const optin = el._zod.optin;
+			const optout = el._zod.optout;
+			const r = el._zod.run({
+				value: input[key],
+				issues: []
+			}, ctx);
+			if (r instanceof Promise) proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout)));
+			else handlePropertyResult(r, payload, key, input, optin, optout);
+		}
+		if (!catchall) return proms.length ? Promise.all(proms).then(() => payload) : payload;
+		return handleCatchall(proms, input, payload, ctx, _normalized.value, inst, abortEarly === true);
+	};
+});
+var $ZodNullable = /*@__PURE__*/ $constructor("$ZodNullable", (inst, def) => {
+	$ZodType.init(inst, def);
+	defineLazyInternal(inst, "optin", (zod) => zod.def.innerType._zod.optin);
+	defineLazyInternal(inst, "optout", (zod) => zod.def.innerType._zod.optout);
+	defineLazyInternal(inst, "pattern", (zod) => {
+		const pattern = zod.def.innerType._zod.pattern;
+		return pattern ? new RegExp(`^(${cleanRegex(pattern.source)}|null)$`) : void 0;
+	});
+	defineLazyInternal(inst, "values", (zod) => {
+		return zod.def.innerType._zod.values ? /* @__PURE__ */ new Set([...zod.def.innerType._zod.values, null]) : void 0;
+	});
+	inst._zod.parse = (payload, ctx) => {
+		if (payload.value === null) return payload;
+		return def.innerType._zod.run(payload, ctx);
+	};
+});
+// node_modules/zod/v4/core/api.js
+function snapshotChecks(def) {
+	if (def.checks) def.checks = [...def.checks];
+	return def;
+}
+// @__NO_SIDE_EFFECTS__
+function _string(Class, params) {
+	return new Class(snapshotChecks({
+		type: "string",
+		...normalizeParams(params)
+	}));
+}
+// @__NO_SIDE_EFFECTS__
+function _number(Class, params) {
+	return new Class(snapshotChecks({
+		type: "number",
+		checks: [],
+		...normalizeParams(params)
+	}));
+}
+// @__NO_SIDE_EFFECTS__
+function _maxLength(maximum, params) {
+	return new $ZodCheckMaxLength({
+		check: "max_length",
+		...normalizeParams(params),
+		maximum
+	});
+}
+// @__NO_SIDE_EFFECTS__
+function _minLength(minimum, params) {
+	return new $ZodCheckMinLength({
+		check: "min_length",
+		...normalizeParams(params),
+		minimum
+	});
+}
+// @__NO_SIDE_EFFECTS__
+function _regex(pattern, params) {
+	return new $ZodCheckRegex({
+		check: "string_format",
+		format: "regex",
+		...normalizeParams(params),
+		pattern
+	});
+}
+// node_modules/zod/v4/mini/schemas.js
+var ZodMiniType = /*@__PURE__*/ $constructor("ZodMiniType", (inst, def) => {
+	if (!inst._zod) throw new Error("Uninitialized schema in ZodMiniType.");
+	$ZodType.init(inst, def);
+	inst.def = def;
+	inst.type = def.type;
+}, {
+	get with() {
+		return this.check;
+	},
+	set with(value) {
+		own$1(this, "with", value);
+	},
+	parse(data, params) {
+		return parse(this, data, params, { callee: this.parse });
+	},
+	parseAsync(data, params) {
+		return parseAsync(this, data, params, { callee: this.parseAsync });
+	},
+	safeParse(data, params) {
+		return safeParse(this, data, params);
+	},
+	safeParseAsync(data, params) {
+		return safeParseAsync(this, data, params);
+	},
+	check(...checks) {
+		const def = this.def;
+		return this.clone({
+			...def,
+			checks: [...def.checks ?? [], ...checks.map((ch) => typeof ch === "function" ? { _zod: {
+				check: ch,
+				def: { check: "custom" },
+				onattach: []
+			} } : ch)]
+		}, { parent: true });
+	},
+	clone(_def, params) {
+		return clone(this, _def, params);
+	},
+	brand() {
+		return this;
+	},
+	register(reg, meta) {
+		reg.add(this, meta);
+		return this;
+	},
+	apply(fn, ...args) {
+		return args.length === 0 ? fn(this) : fn(this, ...args);
+	}
+});
+var ZodMiniString = /*@__PURE__*/ $constructor("ZodMiniString", (inst, def) => {
+	$ZodString.init(inst, def);
+	ZodMiniType.init(inst, def);
+});
+// @__NO_SIDE_EFFECTS__
+function string(params) {
+	return /* @__PURE__ */ _string(ZodMiniString, params);
+}
+var ZodMiniNumber = /*@__PURE__*/ $constructor("ZodMiniNumber", (inst, def) => {
+	$ZodNumber.init(inst, def);
+	ZodMiniType.init(inst, def);
+});
+// @__NO_SIDE_EFFECTS__
+function number(params) {
+	return /* @__PURE__ */ _number(ZodMiniNumber, params);
+}
+var ZodMiniArray = /*@__PURE__*/ $constructor("ZodMiniArray", (inst, def) => {
+	$ZodArray.init(inst, def);
+	ZodMiniType.init(inst, def);
+});
+// @__NO_SIDE_EFFECTS__
+function array(element, params) {
+	return new ZodMiniArray({
+		type: "array",
+		element,
+		...normalizeParams(params)
+	});
+}
+var ZodMiniObject = /*@__PURE__*/ $constructor("ZodMiniObject", (inst, def) => {
+	$ZodObject.init(inst, def);
+	ZodMiniType.init(inst, def);
+	installLazyProp(inst, "shape", (self) => self._zod.def.shape, false);
+});
+// @__NO_SIDE_EFFECTS__
+function object(shape, params) {
+	return new ZodMiniObject({
+		type: "object",
+		shape: shape ?? {},
+		...normalizeParams(params)
+	});
+}
+var ZodMiniNullable = /*@__PURE__*/ $constructor("ZodMiniNullable", (inst, def) => {
+	$ZodNullable.init(inst, def);
+	ZodMiniType.init(inst, def);
+});
+// @__NO_SIDE_EFFECTS__
+function nullable(innerType) {
+	return new ZodMiniNullable({
+		type: "nullable",
+		innerType
+	});
+}
+// src/content/formats.ts
+/**
+* Question formats. Every format is answered with the same brackets, scored by the
+* same formula, on the same 24-second clock: a format only changes what the player is
+* shown before the lock and how the reveal explains the answer.
+*
+* Taxonomy v2 (V5.2) has three player-facing formats (`PLAYER_FORMATS`):
+* - `recall`: a clear numerical question on its own. The answer may still be computed
+*   from verified figures (a gap, a share, a rank); that is the underlying statistic,
+*   not a separate format.
+* - `reference`: the prompt gives a related verified figure that genuinely helps the
+*   player reason toward the answer.
+* - `missing-point`: a small chart of related verified observations with one gap; the
+*   gap is the answer and fills in on reveal.
+*
+* `FORMATS` is the storage schema and still lists V5/V5.1's four retired formats
+* (`RETIRED_FORMATS`), because published beta day files, saved runs and Survival's
+* reserve keep the label they were played with. Official slates never use them.
+*/
+var PLAYER_FORMATS = [
+	"recall",
+	"reference",
+	"missing-point"
+];
+var RETIRED_FORMATS = [
+	"difference",
+	"ratio",
+	"ranking",
+	"trajectory"
+];
+[...PLAYER_FORMATS, ...RETIRED_FORMATS];
+var text = (min, max) => (/* @__PURE__ */ string()).check(/* @__PURE__ */ _minLength(min), /* @__PURE__ */ _maxLength(max));
+/** One bar of a missing-point chart. `value` is null for the hidden observation only. */
+var ChartPointSchema = /* @__PURE__ */ object({
+	label: text(1, 14),
+	value: /* @__PURE__ */ nullable(/* @__PURE__ */ number())
+});
+text(3, 48), text(1, 16), (/* @__PURE__ */ array(ChartPointSchema)).check(/* @__PURE__ */ _minLength(3), /* @__PURE__ */ _maxLength(7));
+text(2, 40), text(4, 12), (/* @__PURE__ */ array(text(2, 60))).check(/* @__PURE__ */ _maxLength(4)), (/* @__PURE__ */ array((/* @__PURE__ */ string()).check(/* @__PURE__ */ _regex(/^[a-z0-9-]+$/)))).check(/* @__PURE__ */ _maxLength(7));
+// src/content/teaching.ts
+var WIKI$1 = "Wikipedia contributors (CC BY-SA 4.0)";
+var VERIFIED$1 = {
+	on: "2026-11-26",
+	by: "Stat Window teaching inventory, from verified facts"
+};
+/**
+* The single source of truth for format help, keyed by the player formats. `satisfies`
+* makes a new player format fail to compile until it has help text and an example.
+*/
+var FORMAT_GUIDE = {
+	recall: {
+		label: "Straight recall",
+		tip: "Check the units. A season total and a per-game average can be far apart.",
+		example: {
+			id: "teach-recall-kobe-12-threes",
+			basis: { fact: "nba-kobe03-threes" },
+			why: "Use a single-game scale for this one. You’re estimating Kobe’s made threes against Seattle.",
+			question: {
+				id: "teach-recall-kobe-12-threes",
+				sport: "NBA",
+				prompt: "On January 7, 2003, Kobe Bryant set the NBA record for threes in a game. How many did he make?",
+				context: "Los Angeles Lakers · 2002–03 regular season",
+				answer: 12,
+				unit: {
+					singular: "three-pointer",
+					plural: "three-pointers"
+				},
+				min: 7,
+				max: 26,
+				step: 1,
+				note: "12, a record at the time.",
+				source: {
+					name: WIKI$1,
+					url: "https://en.wikipedia.org/wiki/Kobe_Bryant",
+					quote: "He broke an NBA record for three-pointers on January 7, 2003, when he made 12 against the Seattle SuperSonics."
+				},
+				verified: VERIFIED$1,
+				meta: {
+					format: "recall",
+					family: "threes-game",
+					era: "2000s",
+					subjects: ["Kobe Bryant", "Los Angeles Lakers"],
+					supports: []
+				}
+			}
+		}
+	},
+	reference: {
+		label: "Reference figure",
+		tip: "Start with the number in the prompt. How much higher or lower would you put the answer?",
+		example: {
+			id: "teach-reference-dirk-wilt-free-throws",
+			basis: {
+				fact: "nba-dirk11-24-ft",
+				references: ["nba-wilt-100-ftm"]
+			},
+			why: "Wilt made 28. Dirk finished four short of that mark without missing a free throw.",
+			question: {
+				id: "teach-reference-dirk-wilt-free-throws",
+				sport: "NBA",
+				prompt: "Wilt Chamberlain made 28 free throws in his 100-point game. In the 2011 West finals, how many did Dirk Nowitzki make without a miss?",
+				context: "2011 West finals · Game 1 · vs Oklahoma City",
+				answer: 24,
+				unit: {
+					singular: "free throw",
+					plural: "free throws"
+				},
+				min: 14,
+				max: 44,
+				step: 1,
+				note: "24 of 24, a playoff record.",
+				source: {
+					name: WIKI$1,
+					url: "https://en.wikipedia.org/wiki/2010%E2%80%9311_Dallas_Mavericks_season",
+					quote: "set a playoff record for most free throws made without a miss with 24, previously held by"
+				},
+				verified: VERIFIED$1,
+				meta: {
+					format: "reference",
+					family: "free-throws",
+					era: "cross-era",
+					subjects: ["Dirk Nowitzki", "Dallas Mavericks"],
+					supports: ["nba-wilt-100-ftm"]
+				}
+			}
+		}
+	},
+	"missing-point": {
+		label: "Missing data point",
+		tip: "The bars share a scale. Use the labeled bars to place your window on the dashed one.",
+		example: {
+			id: "teach-missing-best-records",
+			basis: {
+				fact: "nba-celtics24-wins",
+				chart: [
+					{
+						label: "Lakers ’87",
+						fact: "nba-lakers87-wins"
+					},
+					{
+						label: "Suns ’93",
+						fact: "nba-suns93-regular-wins"
+					},
+					{
+						label: "Kings ’02",
+						fact: "nba-kings02-regular-wins"
+					},
+					{
+						label: "Bucks ’19",
+						fact: "nba-bucks19-season-wins"
+					},
+					{
+						label: "Celtics ’24",
+						fact: "nba-celtics24-wins"
+					}
+				]
+			},
+			why: "The four known league-best teams won 60 to 65 games. That cluster is your guide for the hidden bar; the Celtics landed inside it.",
+			question: {
+				id: "teach-missing-best-records",
+				sport: "NBA",
+				prompt: "Each bar is a team with the NBA’s best regular-season record. How many games did the 2023–24 Celtics win?",
+				context: "League-best records · seasons labelled by the year they ended",
+				answer: 64,
+				unit: {
+					singular: "win",
+					plural: "wins"
+				},
+				min: 50,
+				max: 82,
+				step: 1,
+				note: "64–18, the NBA’s best.",
+				source: {
+					name: WIKI$1,
+					url: "https://en.wikipedia.org/wiki/2023%E2%80%9324_Boston_Celtics_season",
+					quote: "The Celtics had the best record (64–18) in the NBA"
+				},
+				verified: VERIFIED$1,
+				chart: {
+					title: "Wins by the league’s best regular-season team",
+					unit: "wins",
+					points: [
+						{
+							label: "Lakers ’87",
+							value: 65
+						},
+						{
+							label: "Suns ’93",
+							value: 62
+						},
+						{
+							label: "Kings ’02",
+							value: 61
+						},
+						{
+							label: "Bucks ’19",
+							value: 60
+						},
+						{
+							label: "Celtics ’24",
+							value: null
+						}
+					]
+				},
+				meta: {
+					format: "missing-point",
+					family: "wins-season",
+					era: "cross-era",
+					subjects: ["Boston Celtics"],
+					supports: [
+						"nba-lakers87-wins",
+						"nba-suns93-regular-wins",
+						"nba-kings02-regular-wins",
+						"nba-bucks19-season-wins"
+					]
+				}
+			}
+		}
+	}
+};
+PLAYER_FORMATS.map((f) => FORMAT_GUIDE[f].example);
+/**
+* The first-play walkthrough: the easy, real Warriors 73-win question kept from the
+* beta onboarding (it predates this inventory and is not in data/nba/facts.json). The
+* 73–9 record is printed in a verified source quote in the fact database; the test
+* checks that, and that no scheduled question asks for it.
+*/
+var CORE_INTRO = {
+	id: "teach-intro-warriors-73",
+	basis: {},
+	why: "The Warriors finished 73–9, setting the NBA record for regular-season wins.",
+	question: {
+		id: "teach-intro-warriors-73",
+		sport: "NBA",
+		prompt: "How many regular-season games did the 2015–16 Golden State Warriors win?",
+		context: "Golden State Warriors · 2015–16 · 82 games",
+		answer: 73,
+		unit: {
+			singular: "win",
+			plural: "wins"
+		},
+		min: 0,
+		max: 82,
+		step: 1,
+		note: "The Warriors finished 73–9, setting the NBA record for regular-season wins.",
+		source: {
+			name: WIKI$1,
+			url: "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+			quote: "finishing with a record of 73–9"
+		},
+		verified: VERIFIED$1,
+		meta: {
+			format: "recall",
+			family: "wins-season",
+			era: "2010s",
+			subjects: ["Golden State Warriors"],
+			supports: []
+		}
+	}
+};
+// src/content/promo.ts
+var WIKI = "Wikipedia contributors (CC BY-SA 4.0)";
+var VERIFIED = {
+	on: "2026-12-03",
+	by: "Stat Window promo inventory, from verified facts"
+};
+/** Beta dailies re-used verbatim from data/nba/facts.json (prompt, range, source and reveal). */
+var GRIZZLIES_MARGIN = {
+	id: "teach-promo-grizzlies-margin",
+	basis: { fact: "nba-grizzlies21-margin" },
+	why: "73, winning 152–79.",
+	question: {
+		id: "teach-promo-grizzlies-margin",
+		sport: "NBA",
+		prompt: "Memphis beat Oklahoma City on December 2, 2021 by the largest margin in NBA history. How many points?",
+		context: "Grizzlies vs Thunder · 2021–22",
+		answer: 73,
+		unit: {
+			singular: "point",
+			plural: "points"
+		},
+		min: 25,
+		max: 100,
+		step: 1,
+		note: "73, winning 152–79.",
+		source: {
+			name: WIKI,
+			url: "https://en.wikipedia.org/wiki/List_of_NBA_regular_season_records",
+			quote: "152–79 on December 2, 2021",
+			derivation: "152 − 79 = 73"
+		},
+		verified: VERIFIED,
+		meta: {
+			format: "recall",
+			family: "margin",
+			era: "2020s",
+			subjects: ["Memphis Grizzlies", "Oklahoma City Thunder"],
+			supports: []
+		}
+	}
+};
+var LEBRON_KYRIE_G5 = {
+	id: "teach-promo-lebron-kyrie-game-5",
+	basis: { fact: "nba-lebron-kyrie16-g5-combined-82" },
+	why: "82 combined. They became the first Finals teammates to each reach 40.",
+	question: {
+		id: "teach-promo-lebron-kyrie-game-5",
+		sport: "NBA",
+		prompt: "Down 3–1 in the 2016 Finals, how many points did LeBron and Kyrie combine for in Game 5?",
+		context: "LeBron James + Kyrie Irving · Cleveland · Finals 2016",
+		answer: 82,
+		unit: {
+			singular: "point",
+			plural: "points"
+		},
+		min: 30,
+		max: 110,
+		step: 1,
+		note: "82 combined. They became the first Finals teammates to each reach 40.",
+		source: {
+			name: WIKI,
+			url: "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+			quote: "James and Irving each scored 41 points to become the first teammates in Finals history to score 40 or more in the same game.",
+			derivation: "LeBron 41 + Kyrie 41 = 82 points combined, both figures in the cited sentence."
+		},
+		verified: VERIFIED,
+		meta: {
+			format: "recall",
+			family: "points-combined",
+			era: "2010s",
+			subjects: [
+				"LeBron James",
+				"Kyrie Irving",
+				"Cleveland Cavaliers"
+			],
+			supports: []
+		}
+	}
+};
+var MAGIC_ROOKIE_G6 = {
+	id: "teach-promo-magic-rookie-game-6",
+	basis: { fact: "nba-magic80-g6-points" },
+	why: "42, and he made all 14 of his free throws.",
+	question: {
+		id: "teach-promo-magic-rookie-game-6",
+		sport: "NBA",
+		prompt: "As a rookie in the title-clinching Game 6 of the 1980 Finals, how many points did Magic Johnson score?",
+		context: "1980 NBA Finals · Game 6 · Lakers vs 76ers",
+		answer: 42,
+		unit: {
+			singular: "point",
+			plural: "points"
+		},
+		min: 0,
+		max: 50,
+		step: 1,
+		note: "42, and he made all 14 of his free throws.",
+		source: {
+			name: WIKI,
+			url: "https://en.wikipedia.org/wiki/1980_NBA_Finals",
+			quote: "Magic Johnson scored 42 points, including all 14 of his free-throw attempts."
+		},
+		verified: VERIFIED,
+		meta: {
+			format: "recall",
+			family: "points-game",
+			era: "1980s",
+			subjects: ["Magic Johnson", "Los Angeles Lakers"],
+			supports: []
+		}
+	}
+};
+/**
+* The published links. The first entry is the home page's warm-up. Order is display order only;
+* a slug, once published, stays.
+*/
+var PROMO_QUESTIONS = [
+	{
+		slug: "warriors-2016-wins",
+		example: CORE_INTRO
+	},
+	{
+		slug: "kobe-record-threes",
+		example: FORMAT_GUIDE.recall.example
+	},
+	{
+		slug: "biggest-blowout",
+		example: GRIZZLIES_MARGIN
+	},
+	{
+		slug: "lebron-kyrie-game-5",
+		example: LEBRON_KYRIE_G5
+	},
+	{
+		slug: "magic-rookie-finals",
+		example: MAGIC_ROOKIE_G6
+	},
+	{
+		slug: "dirk-perfect-free-throws",
+		example: FORMAT_GUIDE.reference.example
+	},
+	{
+		slug: "celtics-2024-wins",
+		example: FORMAT_GUIDE["missing-point"].example
+	}
+];
+PROMO_QUESTIONS[0].example;
+/** The only slug shape a question link may carry (lowercase words and hyphens, at most 60 characters). */
+var PROMO_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){0,7}$/;
+/** The promo question for a slug, or null for anything malformed, unknown or retired. */
+function promoBySlug(raw) {
+	if (typeof raw !== "string" || raw.length > 60) return null;
+	const slug = raw.trim().toLowerCase();
+	if (!PROMO_SLUG.test(slug)) return null;
+	return PROMO_QUESTIONS.find((p) => p.slug === slug) ?? null;
+}
+// src/lib/referral.ts
+/** Fixed, coarse attribution. Never send a query value, host, path, ID or free text. */
+var aliases = {
+	x: "x",
+	twitter: "x",
+	threads: "threads",
+	reddit: "reddit",
+	playlin: "playlin",
+	alldle: "alldle",
+	listdle: "directory",
+	directory: "directory",
+	"daily-games-to-play": "directory",
+	dlegames: "directory",
+	email: "email",
+	newsletter: "email",
+	creator: "creator",
+	groupchat: "groupchat",
+	discord: "groupchat",
+	whatsapp: "groupchat",
+	embed: "embed",
+	google: "search",
+	bing: "search",
+	search: "search",
+	tiktok: "video",
+	youtube: "video",
+	instagram: "video",
+	"how-to-play": "guide",
+	producthunt: "launch",
+	hackernews: "launch",
+	facebook: "facebook",
+	fb: "facebook",
+	bluesky: "bluesky",
+	foundplay: "foundplay",
+	/** The calendar reminder's own link (`?from=calendar`) or an explicit tag. */
+	calendar: "reminder",
+	reminder: "reminder",
+	/** Standalone question links shared as posts (`/q/<slug>?utm_source=question`). */
+	question: "question",
+	/** Channel names as tags: what the /q and /c server hops write into utm_source. */
+	video: "video",
+	guide: "guide",
+	launch: "launch"
+};
+[...new Set(Object.values(aliases))];
+var referrers = {
+	"x.com": "x",
+	"twitter.com": "x",
+	"t.co": "x",
+	"threads.com": "threads",
+	"threads.net": "threads",
+	"l.threads.com": "threads",
+	"l.threads.net": "threads",
+	"reddit.com": "reddit",
+	"old.reddit.com": "reddit",
+	"redd.it": "reddit",
+	"playlin.io": "playlin",
+	"alldle.net": "alldle",
+	"listdle.com": "directory",
+	"dailygamestoplay.com": "directory",
+	"dlegames.gg": "directory",
+	"dles.gg": "directory",
+	"google.com": "search",
+	"bing.com": "search",
+	"duckduckgo.com": "search",
+	"youtube.com": "video",
+	"tiktok.com": "video",
+	"instagram.com": "video",
+	"discord.com": "groupchat",
+	"producthunt.com": "launch",
+	"news.ycombinator.com": "launch",
+	"l.instagram.com": "video",
+	"m.youtube.com": "video",
+	"m.tiktok.com": "video",
+	"facebook.com": "facebook",
+	"m.facebook.com": "facebook",
+	"l.facebook.com": "facebook",
+	"lm.facebook.com": "facebook",
+	"bsky.app": "bluesky",
+	"foundplay.io": "foundplay"
+};
+/**
+* In-app browsers often open links with no referrer at all. When there is neither a tag nor a
+* referrer, a few unambiguous user-agent tokens still name the app. Only the fixed channel is
+* kept; the user agent itself is never stored or sent. Tokens: Instagram (`Instagram `), TikTok
+* (`musical_ly`, `BytedanceWebview`), Facebook (`FBAN/`, `FBAV/`, `FB_IAB/`).
+*/
+function inAppChannel(userAgent) {
+	if (/\bInstagram\s/.test(userAgent) || /musical_ly|BytedanceWebview/.test(userAgent)) return "video";
+	if (/FBAN\/|FBAV\/|FB_IAB\//.test(userAgent)) return "facebook";
+	return null;
+}
+function own(o, key) {
+	return Object.prototype.hasOwnProperty.call(o, key) ? o[key] : void 0;
+}
+function referralChannel(search, referrer, userAgent = "") {
+	const params = new URLSearchParams(search);
+	const source = params.get("utm_source");
+	if (source !== null) return own(aliases, source.trim().toLowerCase()) ?? null;
+	if (params.get("from") === "calendar") return "reminder";
+	if (!referrer) return inAppChannel(userAgent);
+	try {
+		const u = new URL(referrer);
+		if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+		return own(referrers, u.hostname.toLowerCase().replace(/^www\./, "")) ?? null;
+	} catch {
+		return null;
+	}
+}
+new Set(Object.values(aliases));
 // server/share.ts
 /**
 * Personalized challenge links (`/c?day=…&vs=…&r=…&g=…`) and their preview images
@@ -1235,7 +2888,7 @@ function sharePage(opts) {
 		opts.refresh ? `<meta http-equiv="refresh" content="0; url=${escape(opts.target)}">` : "",
 		"<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F4EE;color:#132A47;font:600 18px/1.4 system-ui,sans-serif;text-align:center}a{color:#17365D}</style>",
 		"</head><body>",
-		`<main><p>${escape(opts.title)}</p><p><a href="${escape(opts.target)}">Play the same five questions</a></p></main>`,
+		`<main><p>${escape(opts.title)}</p><p><a href="${escape(opts.target)}">${escape(opts.linkText ?? "Play the same five questions")}</a></p></main>`,
 		"</body></html>"
 	].join("");
 }
@@ -1244,12 +2897,59 @@ var GENERIC = {
 	description: "Five NBA stats every day. Set a range for each answer. A tighter hit scores more. Free to play, no account needed.",
 	imageAlt: "Stat Window: five real NBA numbers. Bracket your best guess."
 };
+var QUESTION = {
+	description: "One NBA question. Guess the range and see how close you get, then play today’s five. Free, no account.",
+	imageAlt: "Stat Window: guess the range on real NBA numbers."
+};
+/**
+* A standalone question link, `/q/<slug>` (rewritten here as `?_k=q&slug=<slug>`). Crawlers get
+* the question as the preview title (never the answer, which only the app reveals); people are
+* refreshed into the app at `/?q=<slug>`. Attribution survives the hop: explicit `utm_*` tags are
+* forwarded, otherwise the inbound referrer's fixed channel (the same allow-list the app uses) is
+* added as `utm_source`, or `question` when there is none. Unknown slugs get the generic page.
+*/
+function handleQuestion(request, url, origin) {
+	const raw = url.searchParams.get("slug");
+	const promo = promoBySlug(raw);
+	const crawler = isCrawler(request.headers.get("user-agent"));
+	const target = new URLSearchParams();
+	const slug = promo?.slug ?? (raw && raw.length <= 60 && PROMO_SLUG.test(raw.trim().toLowerCase()) ? raw.trim().toLowerCase() : null);
+	if (slug) target.set("q", slug);
+	for (const [k, v] of url.searchParams) if (/^utm_(source|medium|campaign|content)$/.test(k) && v.length <= 60) target.set(k, v);
+	if (!target.has("utm_source")) {
+		const channel = referralChannel("", request.headers.get("referer") ?? "", request.headers.get("user-agent") ?? "");
+		if (channel) target.set("utm_source", channel);
+		else if (promo) target.set("utm_source", "question");
+	}
+	const query = target.toString();
+	const href = query ? `/?${query}` : "/";
+	const html = sharePage({
+		origin,
+		url: promo ? `${origin}/q/${promo.slug}` : `${origin}/`,
+		title: promo ? `${promo.example.question.prompt} · Stat Window` : GENERIC.title,
+		description: promo ? QUESTION.description : GENERIC.description,
+		image: `${origin}/og.png`,
+		imageAlt: promo ? QUESTION.imageAlt : GENERIC.imageAlt,
+		target: href,
+		refresh: !crawler,
+		large: true,
+		linkText: promo ? "Play this question" : "Play today’s game"
+	});
+	return new Response(request.method === "HEAD" ? null : html, {
+		status: promo ? 200 : 404,
+		headers: {
+			"Content-Type": "text/html; charset=utf-8",
+			"Cache-Control": "private, no-store"
+		}
+	});
+}
 async function handleShare(request, deps) {
 	if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", {
 		status: 405,
 		headers: { Allow: "GET, HEAD" }
 	});
 	const url = new URL(request.url);
+	if (url.searchParams.get("_k") === "q") return handleQuestion(request, url, deps.origin);
 	const card = url.pathname.endsWith("/card.png") || url.searchParams.get("_k") === "card";
 	url.searchParams.delete("_k");
 	const search = url.searchParams.toString();

@@ -1018,8 +1018,8 @@ a {
 }
 
 /* The Lock button sticks to the thumb while the window is being set. */
-.round:not(.onboarding-play)[data-phase='ready'] .action-bar,
-.round:not(.onboarding-play)[data-phase='adjusting'] .action-bar {
+.round:not(.onboarding-play):not(.warm-up--home)[data-phase='ready'] .action-bar,
+.round:not(.onboarding-play):not(.warm-up--home)[data-phase='adjusting'] .action-bar {
   position: sticky;
   bottom: 0;
 }

@@ -1,4 +1,4 @@
-import { addDays } from './daily';
+import { addDays, puzzleNumber } from './daily';
 import type { RoundRecord } from './game';
 import type { SavedRun } from './storage';
 
@@ -92,4 +92,52 @@ export function playerStats(runs: Readonly<Record<string, SavedRun>>, today: str
     longest,
     distribution: [0, 1, 2, 3, 4].map((band) => totals.filter((t) => Math.min(4, Math.floor(t / 100)) === band).length),
   };
+}
+
+/**
+ * Days from the latest finished run before `day` to `day` (1 = finished yesterday), or null when
+ * this record has none. Used for the coarse return-start bucket; never sent as a raw number.
+ */
+export function daysSinceLastFinish(runs: Readonly<Record<string, SavedRun>>, day: string): number | null {
+  let last: string | null = null;
+  for (const [d, r] of Object.entries(runs)) {
+    if (d < day && isComplete(r) && (last === null || d > last)) last = d;
+  }
+  return last === null ? null : puzzleNumber(day) - puzzleNumber(last);
+}
+
+
+/** The few question fields a tip needs. */
+type TipQuestion = { min: number; max: number; step: number; unit: { singular: string; plural: string } };
+
+/** A miss within this share of the question's whole scale reads as "just outside" (as in scouting.ts). */
+const NEAR_SHARE = 0.05;
+
+/**
+ * One practical note on how this game's windows could have scored more, from this game's own
+ * windows only: time-outs, near misses, catches too wide to score, or all-catches with room to
+ * tighten. Null when nothing specific applies or the game was already strong (400+). Never a
+ * judgement of the player's basketball knowledge.
+ */
+export function gameTip(questions: readonly TipQuestion[], results: readonly RoundRecord[]): string | null {
+  const total = results.reduce((s, r) => s + r.points, 0);
+  if (results.length < 5 || total >= 400) return null;
+  const n = (k: number) => ['No', 'One', 'Two', 'Three', 'Four', 'Five'][k] ?? String(k);
+  const timeouts = results.filter((r) => r.timedOut).length;
+  if (timeouts >= 2) return `${n(timeouts)} questions ran out of time. Set a rough window early and lock it before the clock gets close.`;
+  const near = results.map((r, i) => ({ r, q: questions[i]!, i }))
+    .filter(({ r, q }) => q && !r.hit && !r.timedOut && r.missBy > 0 && r.missBy <= (q.max - q.min) * NEAR_SHARE);
+  if (near.length === 1) {
+    const { r, q, i } = near[0]!;
+    const by = Number(r.missBy.toFixed(6));
+    return `Q${i + 1} missed by just ${by} ${by === 1 ? q.unit.singular : q.unit.plural}. A slightly wider window would have caught it.`;
+  }
+  if (near.length > 1) return `${n(near.length)} answers landed just outside your windows. A little more width would have caught them.`;
+  const zero = results.filter((r) => r.hit && r.points === 0).length;
+  if (zero >= 2) return `${n(zero)} windows caught the answer but were too wide to score. Pull the brackets in further.`;
+  const hits = results.filter((r) => r.hit).length;
+  if (hits === 5) return 'You caught all five. Tighter windows would have scored more.';
+  const misses = results.filter((r) => !r.hit && !r.timedOut).length;
+  if (misses >= 3) return `${n(misses)} answers fell outside your windows. When a stat is unfamiliar, start wider.`;
+  return null;
 }

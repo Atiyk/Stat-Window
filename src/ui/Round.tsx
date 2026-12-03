@@ -49,6 +49,12 @@ type Props = {
   survival?: SurvivalChrome | undefined;
   /** Opens the How to play guide at a format (offered only once the clock has stopped). */
   onGuide?: ((format: PlayerFormat) => void) | undefined;
+  /**
+   * A browser's first official game: before the window is touched, say how to set it. The line
+   * is replaced by the live points as soon as a bracket moves, and never shows again once this
+   * browser has finished an official daily.
+   */
+  coach?: boolean;
 };
 
 export type SurvivalChrome = {
@@ -90,7 +96,7 @@ function savedShotStart(sessionKey: string, crossTabKey: string, shared: boolean
 }
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
-export function Round({ state, dispatch, label, challenge = null, onFirstTouch, timing = 'timed', courtRun = false, previousBest = null, survival, race = null, onGuide }: Props) {
+export function Round({ state, dispatch, label, challenge = null, onFirstTouch, timing = 'timed', courtRun = false, previousBest = null, survival, race = null, onGuide, coach = false }: Props) {
   const q = currentQuestion(state);
   const reduced = usePrefersReducedMotion();
   const last = state.results[state.round];
@@ -437,6 +443,8 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
         <p className="worth worth-points">
           <b className="tabular">{worth}</b> {worth === 1 ? 'point' : 'points'} if the answer is inside.
         </p>
+      ) : coach && state.phase === 'ready' ? (
+        <p className="worth worth-coach">Tighter scores more. A miss scores zero.</p>
       ) : null}
     </div>
   );

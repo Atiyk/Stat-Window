@@ -40,11 +40,12 @@ export function TeachingPlay({
   actions,
   className = '',
   label,
+  onProgress,
 }: {
   example: TeachingExample;
-  titleAs?: 'h1' | 'h3';
+  titleAs?: 'h1' | 'h2' | 'h3';
   titleClassName?: string;
-  titleId?: string;
+  titleId?: string | undefined;
   focusTitle?: boolean;
   /** First-play coaching that changes as the player drags, locks and sees the result. */
   coach?: boolean;
@@ -57,6 +58,12 @@ export function TeachingPlay({
   actions: (c: TeachingControls) => ReactNode;
   className?: string;
   label: string;
+  /**
+   * Optional progress callback for the caller's own measurement (the home warm-up and question
+   * links). TeachingPlay itself still sends nothing: `move` fires on the first bracket move of
+   * each attempt, `lock` when a window locks, `resolved` once the answer has landed.
+   */
+  onProgress?: (step: 'move' | 'lock' | 'resolved', score: RoundScore | null) => void;
 }) {
   const q = example.question;
   const [window, setWindow] = useState<Window>({ lo: q.min, hi: q.max });
@@ -91,6 +98,11 @@ export function TeachingPlay({
   useEffect(() => {
     if (landed) answerRef.current?.focus({ preventScroll: true });
   }, [landed]);
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
+  useEffect(() => {
+    if (landed) onProgressRef.current?.('resolved', score);
+  }, [landed, score]);
 
   const editable = score === null;
   const moved = window.lo > q.min || window.hi < q.max;
@@ -104,10 +116,13 @@ export function TeachingPlay({
   const answerText = `${formatValue(q.answer, q.step)} ${unitFor(q.answer, q.unit)}`;
   const announcement = !score ? '' : landed ? `Answer: ${answerText}. ${outcome} ${score.points} points.` : 'Window locked.';
   const change = (next: Window, moving?: 'lo' | 'hi') => {
-    if (editable) setWindow(normalizeWindow(q, next, moving));
+    if (!editable) return;
+    if (!moved) onProgressRef.current?.('move', null);
+    setWindow(normalizeWindow(q, next, moving));
   };
   const lock = () => {
     if (editable && moved) {
+      onProgressRef.current?.('lock', null);
       setProgress(0);
       setLanded(false);
       setScore(scoreWindow(q, window));

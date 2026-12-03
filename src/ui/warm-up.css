@@ -1,0 +1,47 @@
+/* The untimed warm-up: TeachingPlay's real round pieces, sized for the home card and the
+   standalone question page. Nothing here changes the official round. */
+.warm-up__status { margin: 0 0 var(--space-2); }
+.warm-up__kind { color: var(--accent); font-weight: 800; letter-spacing: .01em; }
+.warm-up__next { margin: var(--space-3) 0 0; max-width: 62ch; font-size: .9375rem; line-height: 1.45; font-weight: 600; }
+.warm-up__next:empty { display: none; }
+.warm-up__today { margin: 0; font-size: .9375rem; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.warm-up .teaching-story:focus { outline: none; }
+.warm-up .onboarding-actions { display: grid; gap: var(--space-2); }
+.warm-up .onboarding-actions .btn { width: 100%; }
+
+/* On the home card: no page gutters, no sticky bar, the card's own surface. */
+.home .warm-up :is(.question-block, .story, .action-bar) { padding-inline: 0; }
+.home .warm-up .question-block { padding-block: 0 var(--space-3); }
+.home .warm-up .field { display: block; padding: 0; }
+.home .warm-up .round-head { display: block; max-width: none; padding: 0; }
+.home .warm-up .field-inner { max-width: none; }
+.home .warm-up .action-bar { padding-bottom: 0; background: transparent; }
+.home .warm-up h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.home .warm-up h2:focus { outline: none; }
+
+/* The standalone question page: the round's own layout, inside a quiet page card. */
+.warm-up-page { width: min(100%, var(--maxw)); padding: 0; border: 0; background: none; margin-top: var(--space-2); }
+.warm-up-page > .warm-up { width: 100%; }
+.warm-up-page .warm-up h1 {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + 1.3vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.warm-up-page .warm-up h1:focus { outline: none; }
+
+/* Skip is the way out, not the next step: a plain text link under the primary, still 44px tall. */
+.warm-up .onboarding-actions .warm-up__skip {
+  width: auto; justify-self: center; min-height: 44px; padding-inline: var(--space-3);
+  background: none; border: 0; box-shadow: none; color: var(--ink-soft);
+  font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}

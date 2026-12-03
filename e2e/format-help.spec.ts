@@ -52,9 +52,12 @@ const noHorizontalScroll = (page: Page) => page.evaluate(() => {
   return document.documentElement.scrollWidth <= innerWidth + 1 && (!d || d.scrollWidth <= d.clientWidth + 1);
 });
 
-/** A new visitor's home offers the walkthrough beside Play; this opens it. */
+/**
+ * The first-play walkthrough now opens before a new player's first timed practice (the home has
+ * its own inline warm-up instead). This opens it from a practice link to the day before BETA_DAY.
+ */
 async function openWalkthrough(page: Page) {
-  await page.getByRole('button', { name: 'Try a practice question first' }).click();
+  await page.goto('/?practice=2026-11-25&practice-timing=timed');
   await expect(page.locator('.onboarding-play')).toBeVisible();
 }
 
@@ -68,21 +71,22 @@ async function playExample(page: Page) {
 }
 
 test.describe('first use', () => {
-  test('a new visitor sees the hook, the rules as a picture, Play and a way to learn first', async ({ page }) => {
+  test('a new visitor sees the offer, one Play, the terms and a real question to try', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
     await page.goto('/');
     const home = page.locator('.home');
-    await expect(home.getByRole('heading', { level: 1 })).toHaveText('How well do you know ball?');
-    await expect(home).toContainText('NBA');
-    await expect(home.getByText('A miss scores zero.', { exact: false })).toBeVisible();
-    const demo = home.locator('.window-demo');
-    await expect(demo.locator('.window-demo__points')).toHaveText(['+16', '+79']);
-    await expect(demo).toHaveAccessibleName('Both windows catch the same answer. The wide window earns 16 points and the tight one earns 79.');
-    await expect(demo.locator('figcaption')).toHaveClass('sr-only');
-    await expect(home.getByRole('button', { name: 'Play Game 12' })).toBeVisible();
-    await expect(home.getByRole('button', { name: 'Try a practice question first' })).toBeVisible();
-    await expect(home).toContainText('Free, no account');
+    await expect(home.getByRole('heading', { level: 1 })).toHaveText('Five NBA questions. 500 points on the line.');
+    await expect(home.locator('.home-eyebrow')).toHaveText('Daily NBA trivia · Game 12');
+    await expect(home).toContainText('If the answer is inside, the tighter your range, the more you score.');
+    await expect(home.getByText('A miss scores zero.', { exact: false })).toHaveCount(0);
+    await expect(home.getByRole('button', { name: 'Play today’s game' })).toHaveCount(1);
+    await expect(home.locator('.home-terms')).toHaveText('Free · No account · 24 seconds a question · New game every day');
+    const warm = home.locator('.warm-up');
+    await expect(warm.getByRole('heading', { level: 2 })).toHaveText(/2015–16 Golden State Warriors/);
+    await expect(warm).toContainText('Warm-up · No timer · Doesn’t count');
+    await expect(warm.locator('.onboarding-coach')).toHaveText('Drag a bracket or tap a number.');
     await expect(page.locator('.onboarding-play')).toHaveCount(0);
+    await expect(page.getByRole('timer')).toHaveCount(0);
   });
 
   test('a saved sound preference never opens audio and does not block play', async ({ page }) => {
@@ -100,9 +104,7 @@ test.describe('first use', () => {
     await page.clock.install({ time: BETA_DAY });
     await page.goto('/');
     await expect(page.getByRole('button', { name: /sound/i })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Try a practice question first' })).toHaveCount(0);
-    await expect(page.locator('.home .window-demo')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Play Game 12' }).click();
+    await page.getByRole('button', { name: 'Play today’s game' }).click();
     await lockAndSettle(page);
     expect((await snapshot(page)).session['audio-context-opened']).toBeUndefined();
   });
@@ -140,10 +142,10 @@ test.describe('first use', () => {
     await expect(intro.locator('.live-court')).toHaveAttribute('data-total', /^[1-9]\d*$/);
     // Not an official attempt: nothing saved, no clock, no run analytics.
     const state = await snapshot(page);
-    expect(JSON.parse(state.local[SAVE_KEY] ?? '{"runs":{}}').runs['2026-11-26']?.results ?? []).toEqual([]);
+    expect(JSON.parse(state.local[SAVE_KEY] ?? '{"practice":{}}').practice?.['2026-11-25']?.results ?? []).toEqual([]);
     expect(Object.keys(state.session).filter((k) => k.startsWith('stat-window:shot'))).toEqual([]);
     expect(Object.keys(JSON.parse(state.local['stat-window:sent'] ?? '{}')).filter((k) => /^(start|touch):/.test(k))).toEqual([]);
-    await page.getByRole('button', { name: 'Play Game 12' }).click();
+    await page.getByRole('button', { name: 'Start practice' }).click();
     await expect(page.locator('.round:not(.onboarding-play) .question')).toBeVisible();
     await expect(page.locator('.format-cue')).toBeVisible();
   });
@@ -165,7 +167,7 @@ test.describe('first use', () => {
     await expect(intro.locator('.teaching-story')).toContainText('worth 0');
   });
 
-  test('skip starts the daily at once and is remembered', async ({ page }) => {
+  test('skip starts the timed practice at once and is remembered', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
     await page.goto('/');
     await openWalkthrough(page);
@@ -175,10 +177,10 @@ test.describe('first use', () => {
     expect(JSON.parse((await snapshot(page)).local[SAVE_KEY]!).settings.introSeen).toBe(true);
   });
 
-  test('Play on the home starts the daily in one tap and retires the walkthrough offer', async ({ page }) => {
+  test('Play on the home starts the daily in one tap and retires the walkthrough', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Play Game 12' }).click();
+    await page.getByRole('button', { name: 'Play today’s game' }).click();
     await expect(page.locator('.round:not(.onboarding-play) .question')).toBeVisible();
     expect(JSON.parse((await snapshot(page)).local[SAVE_KEY]!).settings.introSeen).toBe(true);
   });
@@ -189,16 +191,16 @@ test.describe('first use', () => {
       const w = window as unknown as { __ttfma: { ready?: number; first?: number } };
       w.__ttfma = {};
       new MutationObserver((_, obs) => {
-        if (document.querySelector('.home .btn-primary')) { w.__ttfma.ready = performance.now(); obs.disconnect(); }
+        if (document.querySelector('.home .home-play')) { w.__ttfma.ready = performance.now(); obs.disconnect(); }
       }).observe(document, { subtree: true, childList: true });
       const first = (e: Event) => {
-        if (w.__ttfma.first === undefined && (e.target as Element | null)?.closest?.('.home .btn-primary')) w.__ttfma.first = performance.now();
+        if (w.__ttfma.first === undefined && (e.target as Element | null)?.closest?.('.home .home-play')) w.__ttfma.first = performance.now();
       };
       addEventListener('pointerdown', first, true);
       addEventListener('keydown', first, true);
     });
     await page.goto('/');
-    await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+    await page.locator('.home-play').click();
     await expect(page.locator('.round .question')).toBeVisible();
     const m = await page.evaluate(() => (window as unknown as { __ttfma: { ready: number; first: number } }).__ttfma);
     expect(m.ready).toBeGreaterThan(0);
@@ -241,22 +243,20 @@ test.describe('returning and linked players', () => {
     await expect(page.locator('.shot-clock')).toContainText(/\d+s/);
   });
 
-  test('refresh and a second tab: the walkthrough is seen once, nothing is saved by it', async ({ context }) => {
+  test('refresh and a second tab: the warm-up never saves, and an unfinished daily resumes instead', async ({ context }) => {
     const a = await context.newPage();
     await a.clock.install({ time: BETA_DAY });
     await a.goto('/');
-    await expect(a.getByRole('button', { name: 'Try a practice question first' })).toBeVisible();
+    await expect(a.locator('.home .warm-up')).toBeVisible();
     await a.reload();
-    await a.getByRole('button', { name: 'Try a practice question first' }).click();
-    await expect(a.locator('.onboarding-play')).toBeVisible();
-    await a.getByRole('button', { name: 'Skip tutorial and start' }).click();
-    await expect(a.locator('.round:not(.onboarding-play) .question')).toBeVisible();
+    await expect(a.locator('.home .warm-up')).toBeVisible();
+    await a.locator('.home-play').click();
+    await expect(a.locator('.round:not(.teaching-play) .question')).toBeVisible();
     const b = await context.newPage();
     await b.clock.install({ time: BETA_DAY });
     await b.goto('/');
-    await expect(b.locator('.round .question, .ready-card').first()).toBeVisible();
-    await expect(b.locator('.onboarding-play')).toHaveCount(0);
-    await expect(b.getByRole('button', { name: 'Try a practice question first' })).toHaveCount(0);
+    await expect(b.locator('.round .question')).toBeVisible();
+    await expect(b.locator('.onboarding-play, .home .warm-up')).toHaveCount(0);
   });
 });
 
@@ -342,7 +342,7 @@ test.describe('contextual guidance during a timed, mixed-format daily', () => {
     await seed(page, true);
     await page.clock.install({ time: MIXED_DAY });
     await page.goto('/');
-    await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+    await page.locator('.home-play').click();
     const cue = page.locator('.round .format-cue');
     await expect(cue).toHaveAttribute('data-format', 'missing-point');
     await expect(cue.locator('.format-cue__line')).toHaveCount(0);
@@ -409,7 +409,7 @@ test.describe('contextual guidance during a timed, mixed-format daily', () => {
     }, legacyKey);
     await page.clock.install({ time: MIXED_DAY });
     await page.goto('/');
-    await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+    await page.locator('.home-play').click();
     await expect(page.locator('.round .format-cue')).toHaveAttribute('data-format', 'missing-point');
     await expect(page.locator('.round .format-cue__detail')).toBeHidden();
     await lockAndSettle(page);
@@ -422,7 +422,7 @@ test.describe('contextual guidance during a timed, mixed-format daily', () => {
     await seed(page, true);
     await page.clock.install({ time: new Date('2026-11-17T15:00:00Z') });
     await page.goto('/');
-    await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+    await page.locator('.home-play').click();
     await expect(page.locator('.round .format-cue')).toHaveAttribute('data-format', 'recall');
     await page.getByRole('button', { name: 'About straight recall questions' }).click();
     await expect(page.locator('.round .format-cue__detail')).toHaveText(FORMAT_GUIDE.recall.tip);
@@ -432,7 +432,7 @@ test.describe('contextual guidance during a timed, mixed-format daily', () => {
     await seed(page, true);
     await page.clock.install({ time: MIXED_DAY });
     await page.goto('/');
-    await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+    await page.locator('.home-play').click();
     await lowBracket(page).focus();
     await page.keyboard.press('ArrowRight');
     await page.getByRole('button', { name: 'Lock the window' }).click();

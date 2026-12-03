@@ -388,6 +388,10 @@ function questionBody(slate, tallies, minSample) {
 	if (!slate || tallies === "paused" || slate.questions.length !== 5) return null;
 	return slate.questions.map((q) => summarizeQuestion(q.id, tallies.get(q.id) ?? emptyTally(), minSample));
 }
+/** The day's non-empty score buckets: the same aggregate the edge-cached GET already publishes, and only past the gate. */
+function publicCounts(counts) {
+	return Object.fromEntries(counts.flatMap((c, s) => c > 0 ? [[s, c]] : []));
+}
 function percentileBody(counts, n, score, ctx) {
 	const ready = n >= ctx.minSample;
 	const p = ready && score !== null ? midrankPercentile(counts, score) : null;
@@ -398,7 +402,8 @@ function percentileBody(counts, n, score, ctx) {
 		percentile: p ? {
 			rounded: p.rounded,
 			exact: Number(p.exact.toFixed(2))
-		} : null
+		} : null,
+		...ready ? { counts: publicCounts(counts) } : {}
 	};
 }
 async function handle(req, ctx) {
@@ -437,7 +442,7 @@ async function handle(req, ctx) {
 				return json(503, { status: "paused" });
 			}
 			const ready = read.n >= ctx.minSample;
-			const counts = ready ? Object.fromEntries(read.counts.flatMap((c, s) => c > 0 ? [[s, c]] : [])) : void 0;
+			const counts = ready ? publicCounts(read.counts) : void 0;
 			const questions = questionBody(await ctx.loadSlate(day).catch(() => null), read.questions, ctx.minSample);
 			return json(200, {
 				status: "ok",

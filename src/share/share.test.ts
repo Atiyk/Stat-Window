@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseChallenge } from '../engine/challenge';
 import { RULES, HEADLINE_MAX, shareCopy } from './copy';
-import { buildShareModel, previewTitle, shareLink, shareTextOf, statLine, xIntentUrl } from './model';
+import { buildShareModel, previewTitle, resultTextOf, shareLink, statLine, xIntentUrl } from './model';
 import { decodeRounds, encodeGrades, shareRounds, widthShare, type ShareRound } from './outcome';
 import type { RoundRecord } from '../engine/game';
 
@@ -132,15 +132,17 @@ describe('share link, text and composer', () => {
     expect(statLine(fromLink)).toBe(statLine(mdl));
   });
 
-  it('writes compact, spoiler-free text', () => {
-    const text = shareTextOf(mdl, 'https://www.statwindow.app/c?x');
-    expect(text.split('\n')).toEqual([
-      'Stat Window No. 5 · 245/500',
-      '🟦🟦🟧🟦⬛',
-      '3/5 correct · 0:59',
-      `${mdl.headline} Beat my score.`,
-      'https://www.statwindow.app/c?x',
+  it('copies the competitive-minimalist result: number, total, marks, challenge, address', () => {
+    expect(resultTextOf(mdl)!.split('\n')).toEqual([
+      'Stat Window #5 🏀',
+      '',
+      '245 PTS',
+      mdl.signature,
+      '',
+      'Beat my score:',
+      'statwindow.app',
     ]);
+    expect(mdl.signature).toBe('🎯👌🧱🔥🧱');
   });
 
   it('prefills an X post under 280 characters with caption, score, challenge and link', () => {

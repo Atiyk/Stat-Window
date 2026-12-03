@@ -297,7 +297,7 @@ test('finishing yesterday in another tab updates the record used by the final sh
   await other.close();
 });
 
-test('the mobile share callback receives the prepared card and the same-day challenge during the tap', async ({ page, isMobile }) => {
+test('the mobile share callbacks run during the tap: Share sends the result text, Share card the prepared card', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Native file sharing is offered on coarse pointer devices');
   await seed(page, { [day]: complete });
   await page.clock.setFixedTime(now);
@@ -316,10 +316,15 @@ test('the mobile share callback receives the prepared card and the same-day chal
   });
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Story', exact: true })).not.toHaveAttribute('aria-busy', 'true');
-  await page.getByRole('button', { name: 'Share my score' }).click();
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-share-tap', 'true');
+  await expect(page.locator('body')).toHaveAttribute('data-share-file', '');
+  await expect(page.locator('body')).toHaveAttribute('data-share-text', /^Stat Window #\d+ 🏀\n\n300 PTS\n/u);
+  await page.evaluate(() => { document.body.dataset.shareTap = ''; });
+  await page.getByRole('button', { name: 'Share card' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-share-tap', 'true');
   await expect(page.locator('body')).toHaveAttribute('data-share-file', `stat-window-${day}.png`);
-  await expect(page.locator('body')).toHaveAttribute('data-share-text', new RegExp(`/c\\?day=${day}&vs=300`));
+  await expect(page.locator('body')).toHaveAttribute('data-share-text', '');
 });
 
 test('a failed image keeps sharing available and says so when an image is asked for', async ({ page }) => {
@@ -329,9 +334,9 @@ test('a failed image keeps sharing available and says so when an image is asked 
     HTMLCanvasElement.prototype.toBlob = (callback) => callback(null);
   });
   await page.goto('/');
-  await page.getByRole('button', { name: /^Save (image|Story)$/ }).click();
+  await page.getByRole('button', { name: /^Save (image|Story)$/ }).first().click();
   await expect(page.getByText('Couldn’t make the image. Try again.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Share my score' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeEnabled();
 });
 
 test('the final window and completed courts fit requested phone, tablet and desktop sizes', async ({ page, isMobile }) => {

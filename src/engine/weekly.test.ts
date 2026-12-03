@@ -163,7 +163,7 @@ describe('weekly share text', () => {
     expect(text).toContain('Stat Window weekly scorecard');
     expect(text).toContain('Nov 30 – Dec 6, 2026');
     expect(text).toContain('Tue not played');
-    expect(text).toContain('Wed 0');
+    expect(text).toContain('Wed 0 🪑'); // a played day carries its archetype mark (share/performance.ts)
     expect(text).toContain('Thu today');
     expect(text).toContain('Sun to come');
     expect(text).toMatch(/Total [\d,]+ · 2 of 7 games played/);

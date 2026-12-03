@@ -7,8 +7,9 @@ import { collectErrors, DAY2, lockAndSettle, next, openAt, typeWindow } from './
 const RACE = '/?day=2026-11-16&vs=247&time=61000&v=2&r=48.61.0.100.38';
 const AFTER_MIDNIGHT = new Date('2026-11-17T05:05:00Z');
 
+/** The challenge link (Copy link): the copied result itself carries no link, only statwindow.app. */
 async function sharedText(page: Page): Promise<string> {
-  await page.getByRole('button', { name: 'Share my score' }).click();
+  await page.getByRole('button', { name: 'Copy link' }).click();
   await expect.poll(() => page.evaluate(() => document.body.dataset.shared ?? '')).not.toBe('');
   return page.evaluate(() => document.body.dataset.shared!);
 }

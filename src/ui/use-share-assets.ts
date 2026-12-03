@@ -21,7 +21,7 @@ export async function renderSharePng(model: ShareModel, format: ShareFormat): Pr
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  paintShareCard(ctx, model, format, SHARE_FONT);
+  paintShareCard(ctx, model, format, SHARE_FONT, { signature: true });
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), 'image/png'));
   // Release the backing store at once on memory-tight phones.
   canvas.width = 0;
@@ -43,14 +43,15 @@ export function shareableFile(blob: Blob, name: string): File | null {
 /**
  * Prepares the portrait card, then the Story card, as soon as results open and the browser
  * is idle, so a Share tap can hand a ready file to the share sheet without losing the
- * tap's user activation. Each model is drawn once; reopening results reuses nothing stale
- * because the model is fixed for a finished game.
+ * tap's user activation. When the model changes (for example once the percentile arrives),
+ * the earlier images stay usable until the new pair is drawn.
  */
 export function useShareAssets(model: ShareModel, filenameBase: string): ShareAssets {
   const [assets, setAssets] = useState<ShareAssets>({ portrait: null, story: null, failed: false });
   useEffect(() => {
     let live = true;
-    setAssets({ portrait: null, story: null, failed: false });
+    // Keep the previous images until the new ones are ready, so a late detail such as the
+    // percentile never leaves Share card without a file to hand to the share sheet.
     const idle = (fn: () => void) => {
       const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
       if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 600 });
@@ -60,13 +61,17 @@ export function useShareAssets(model: ShareModel, filenameBase: string): ShareAs
       const portrait = await renderSharePng(model, 'portrait');
       if (!live) return;
       if (!portrait) {
-        setAssets({ portrait: null, story: null, failed: true });
+        setAssets((a) => (a.portrait ? a : { portrait: null, story: null, failed: true }));
         return;
       }
-      setAssets((a) => ({ ...a, portrait: { blob: portrait, file: shareableFile(portrait, `${filenameBase}.png`) } }));
       const story = await renderSharePng(model, 'story');
-      if (!live || !story) return;
-      setAssets((a) => ({ ...a, story: { blob: story, file: shareableFile(story, `${filenameBase}-story.png`) } }));
+      if (!live) return;
+      const next = { blob: portrait, file: shareableFile(portrait, `${filenameBase}.png`) };
+      setAssets((a) => ({
+        portrait: next,
+        story: story ? { blob: story, file: shareableFile(story, `${filenameBase}-story.png`) } : a.story,
+        failed: false,
+      }));
     })());
     return () => {
       live = false;

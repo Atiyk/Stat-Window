@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { DAY1, openWalkthrough, lowBracket, startDailyIfNeeded } from './helpers';
+import { DAY1, homePlay, lowBracket, playWarmUp, startDailyIfNeeded, warmUp } from './helpers';
 
 // Date.now must advance with the timers. setFixedTime freezes Date.now and would
 // incorrectly make a real wall-clock countdown appear stuck at 24 seconds.
@@ -126,45 +126,44 @@ test('a completed question clears its shot deadline, so fresh challenges can rep
   await expect(page.locator('.shot-clock')).toContainText('24s');
 });
 
-test('interactive tutorial is not scored and requires an explicit start', async ({ page }) => {
+test('the home warm-up is untimed, not scored and needs an explicit Play', async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto('/');
-  await openWalkthrough(page);
-  await expect(page.getByRole('heading', { name: /^How many regular-season games did the 2015/ })).toBeVisible();
-  await expect(page.locator('.onboarding-play .ruler')).toBeVisible();
-  await expect(page.locator('.onboarding-play .readout')).toBeVisible();
-  await expect(page.locator('.round:not(.onboarding-play) .question')).toHaveCount(0);
-  await expect(page.getByRole('slider', { name: 'Low end of your window' })).toBeVisible();
-  await expect(page.getByRole('slider', { name: 'High end of your window' })).toBeVisible();
-  await expect(page.getByRole('slider', { name: 'High end of your window' })).toHaveAttribute('aria-valuemax', '82');
-  await expect(page.locator('.shot-clock')).toContainText('No timer');
+  const w = warmUp(page);
+  await expect(w.getByRole('heading', { name: /^How many regular-season games did the 2015/ })).toBeVisible();
+  await expect(w.locator('.ruler')).toBeVisible();
+  await expect(w.locator('.readout')).toBeVisible();
+  await expect(page.locator('.round:not(.teaching-play) .question')).toHaveCount(0);
+  await expect(w.getByRole('slider', { name: 'High end of your window' })).toHaveAttribute('aria-valuemax', '82');
+  await expect(w).toContainText('No timer');
+  await expect(page.getByRole('timer')).toHaveCount(0);
   // Real input interaction: tap the large number and type an exact bound.
-  await page.getByRole('button', { name: /^Low end: / }).click();
-  await page.getByRole('textbox', { name: /^Low end, between/ }).fill('30');
+  await w.getByRole('button', { name: /^Low end: / }).click();
+  await w.getByRole('textbox', { name: /^Low end, between/ }).fill('30');
   await page.keyboard.press('Enter');
-  await page.getByRole('button', { name: 'Lock the window' }).click();
-  await expect(page.locator('.onboarding-play .reveal-answer')).toContainText('73');
-  await expect(page.locator('.onboarding-play .ruler[data-state="hit"]')).toBeVisible();
-  await expect(page.locator('.onboarding-play .story')).toContainText('The Warriors finished 73–9');
-  // Source links were deliberately removed from the player-facing practice reveal.
-  await expect(page.locator('.onboarding-play .story a')).toHaveCount(0);
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.reveal-answer')).toContainText('73');
+  await expect(w.locator('.ruler[data-state="hit"]')).toBeVisible();
+  await expect(w.locator('.story')).toContainText('The Warriors finished 73–9');
+  await expect(w.locator('.story a')).toHaveCount(0);
   const unsaved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') || '{}'));
   expect(unsaved.runs?.['2026-11-15']?.results ?? []).toHaveLength(0);
-  await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+  await page.clock.runFor(30_000);
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  await w.getByRole('button', { name: 'Play today’s game' }).click();
   await expect(page.locator('.question')).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveText('24s');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') || '{}'));
   expect(saved.settings.introSeen).toBe(true);
 });
-test('first-play practice mirrors the real round on 320px mobile without horizontal scrolling', async ({ page }) => {
+test('the home warm-up mirrors the real round on 320px mobile without horizontal scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.clock.install({ time: DAY1 });
   await page.goto('/');
-  await openWalkthrough(page);
-  await expect(page.locator('h1.onboarding-practice-title')).toBeVisible();
-  await expect(page.locator('.onboarding-play .readout')).toBeVisible();
-  await expect(page.locator('.onboarding-play .ruler')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Skip tutorial and start' })).toBeVisible();
-  await expect(page.locator('.round:not(.onboarding-play) .question')).toHaveCount(0);
+  const w = warmUp(page);
+  await expect(w.locator('.readout')).toBeVisible();
+  await expect(w.locator('.ruler')).toBeVisible();
+  await expect(page.locator('.round:not(.teaching-play) .question')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
@@ -187,86 +186,76 @@ test('Q2 countdown begins on Next without touching the window', async ({ page })
   await expect(page.locator('.outcome-word')).toHaveText('Time’s up.');
 });
 
-test('opening and abandoning the tutorial does not start the clock or a scored run', async ({ page }) => {
+test('playing and abandoning the warm-up does not start the clock or a scored run', async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto('/');
-  await openWalkthrough(page);
-  await expect(page.getByRole('heading', { name: /^How many regular-season games did the 2015/ })).toBeVisible();
-  await expect(page.locator('.round:not(.onboarding-play) .question')).toHaveCount(0);
-  const before = await page.evaluate(() => ({
+  await playWarmUp(page);
+  await expect(page.locator('.round:not(.teaching-play) .question')).toHaveCount(0);
+  const read = () => page.evaluate(() => ({
     deadline: sessionStorage.getItem('stat-window:shot:v1:nba-gsw-2016-wins'),
-    sent: JSON.parse(localStorage.getItem('stat-window:sent') || '{}') as Record<string,string>,
+    sent: JSON.parse(localStorage.getItem('stat-window:sent') || '{}') as Record<string, string>,
   }));
+  const before = await read();
   expect(before.deadline).toBeNull();
-  expect(Object.keys(before.sent).some(key => key.startsWith('start:'))).toBe(false);
+  expect(Object.keys(before.sent).some((key) => key.startsWith('start:'))).toBe(false);
   await page.reload();
-  await openWalkthrough(page);
-  await expect(page.getByRole('heading', { name: /^How many regular-season games did the 2015/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Skip tutorial and start' }).click();
+  await expect(warmUp(page)).toBeVisible();
+  await homePlay(page).click();
   await expect(page.locator('.question')).toBeVisible();
-  const after = await page.evaluate(() => ({
-    deadline: sessionStorage.getItem('stat-window:shot:v1:nba-gsw-2016-wins'),
-    sent: JSON.parse(localStorage.getItem('stat-window:sent') || '{}') as Record<string,string>,
-  }));
+  const after = await read();
   expect(after.deadline).not.toBeNull();
-  expect(Object.keys(after.sent).filter(key => key.startsWith('start:'))).toHaveLength(1);
+  expect(Object.keys(after.sent).filter((key) => key.startsWith('start:'))).toHaveLength(1);
 });
 
 
-test('first-play rehearsal allows a miss and a retry without starting any daily shot clock', async ({ page }) => {
+test('the warm-up allows a miss and a retry without starting any daily shot clock', async ({ page }) => {
   await page.clock.install({ time: DAY1 });
   await page.goto('/');
-  await openWalkthrough(page);
-  await expect(page.locator('.onboarding-play')).toBeVisible();
+  const w = warmUp(page);
   const clockKey = 'stat-window:shot:v1:nba-gsw-2016-wins';
-  await expect(page.getByRole('button', { name: 'Pull the brackets in first' })).toBeDisabled();
-  await page.getByRole('slider', { name: 'High end of your window' }).focus();
+  await expect(w.getByRole('button', { name: 'Drag a bracket first' })).toBeDisabled();
+  await w.getByRole('slider', { name: 'High end of your window' }).focus();
   await page.keyboard.press('Home'); // moves the high bracket near the minimum, missing 73
-  await page.getByRole('button', { name: 'Lock the window' }).click();
-  await expect(page.locator('.onboarding-play .outcome-word')).toContainText('Outside.');
-  await expect(page.locator('.onboarding-play .reveal-answer')).toContainText('73');
-  expect(await page.evaluate(k => sessionStorage.getItem(k), clockKey)).toBeNull();
-  await page.getByRole('button', { name: 'Try another window' }).click();
-  await expect(page.locator('.onboarding-play .reveal-answer')).toHaveCount(0);
-  await expect(page.locator('.onboarding-play .ruler')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Pull the brackets in first' })).toBeDisabled();
-  expect(await page.evaluate(k => sessionStorage.getItem(k), clockKey)).toBeNull();
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.outcome-word')).toContainText('Outside.');
+  await expect(w.locator('.reveal-answer')).toContainText('73');
+  await expect(w.locator('.warm-up__next')).toContainText('That one got away.');
+  expect(await page.evaluate((k) => sessionStorage.getItem(k), clockKey)).toBeNull();
+  await w.getByRole('button', { name: 'Try another window' }).click();
+  await expect(w.locator('.reveal-answer')).toHaveCount(0);
+  await expect(w.getByRole('button', { name: 'Drag a bracket first' })).toBeDisabled();
+  expect(await page.evaluate((k) => sessionStorage.getItem(k), clockKey)).toBeNull();
 });
 
 
-test('reduced-motion first-play practice preserves focus and layout across five device widths', async ({ page }) => {
+test('reduced-motion warm-up preserves focus and layout across five device widths', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.install({ time: DAY1 });
   await page.goto('/');
-  await openWalkthrough(page);
-  const headline=page.locator('h1.onboarding-practice-title');
+  const w = warmUp(page);
+  const headline = w.getByRole('heading', { level: 2 });
   await expect(headline).toBeVisible();
-  await expect(headline).toBeFocused();
-  await expect(page.locator('.round:not(.onboarding-play) .question')).toHaveCount(0);
-  await expect(page.locator('.shot-clock')).toContainText('No timer');
-
-  for (const [width,height] of [[320,568],[375,667],[390,844],[720,450],[1440,900]] as const) {
+  // On the home the warm-up never takes focus from the page on arrival.
+  await expect(headline).not.toBeFocused();
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [720, 450], [1440, 900]] as const) {
     await page.setViewportSize({ width, height });
-    await expect(headline).toBeVisible();
-    await expect(page.locator('.onboarding-play .ruler')).toBeVisible();
-    const actual=await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(actual,'onboarding overflows at '+width+'x'+height).toBeLessThanOrEqual(width+1);
+    await expect(w.locator('.ruler')).toBeVisible();
+    const actual = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(actual, 'home overflows at ' + width + 'x' + height).toBeLessThanOrEqual(width + 1);
   }
-
-  // The practice uses the same keyboard-accessible lower bracket as live play.
-  await page.getByRole('slider', { name: 'Low end of your window' }).focus();
+  await w.getByRole('slider', { name: 'Low end of your window' }).focus();
   await page.keyboard.press('ArrowRight');
-  await page.getByRole('button', { name: 'Lock the window' }).click();
-  await expect(page.locator('.onboarding-play .reveal-answer')).toContainText('73');
-  await expect(page.locator('.onboarding-play .story')).toBeFocused();
-  const before=await page.evaluate(() => ({
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.reveal-answer')).toContainText('73');
+  await expect(w.locator('.story')).toBeFocused();
+  const before = await page.evaluate(() => ({
     score: JSON.parse(localStorage.getItem('stat-window:v1') || '{}'),
     deadline: sessionStorage.getItem('stat-window:shot:v1:nba-gsw-2016-wins'),
   }));
-  expect(before.score.runs?.['2026-11-15']?.results??[]).toHaveLength(0);
+  expect(before.score.runs?.['2026-11-15']?.results ?? []).toHaveLength(0);
   expect(before.deadline).toBeNull();
-  await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
-  await expect(page.locator('.round:not(.onboarding-play) .question')).toBeVisible();
+  await w.getByRole('button', { name: 'Play today’s game' }).click();
+  await expect(page.locator('.round:not(.teaching-play) .question')).toBeVisible();
   await expect(page.locator('.shot-clock')).toContainText('24s');
 });
 

@@ -154,3 +154,54 @@ describe('canonical image query', () => {
     expect(res.status).toBe(200);
   });
 });
+
+describe('standalone question links (/q/<slug>, rewritten to ?_k=q&slug=)', () => {
+  const q = (slug: string, ua = TWITTERBOT, headers: Record<string, string> = {}, extra = '') =>
+    new Request(`https://www.statwindow.app/api/share?_k=q&slug=${slug}${extra}`, { headers: { 'user-agent': ua, ...headers } });
+
+  it('gives crawlers the question as the title, never the answer, and no refresh', async () => {
+    const res = await handleShare(q('warriors-2016-wins'), deps());
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(meta(html, 'og:title')).toBe('How many regular-season games did the 2015–16 Golden State Warriors win? · Stat Window');
+    expect(meta(html, 'og:url')).toBe('https://www.statwindow.app/q/warriors-2016-wins');
+    expect(html).not.toMatch(/\b73\b/);
+    expect(html).not.toContain('http-equiv="refresh"');
+    expect(res.headers.get('cache-control')).toBe('private, no-store');
+  });
+
+  it('refreshes people into the app, keeping explicit tags', async () => {
+    const html = await (await handleShare(q('biggest-blowout', SAFARI, {}, '&utm_source=instagram&utm_campaign=reel'), deps())).text();
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/?q=biggest-blowout&amp;utm_source=instagram&amp;utm_campaign=reel">');
+  });
+
+  it('carries the inbound referrer as a fixed channel, or marks the arrival as a question link', async () => {
+    const fromX = await (await handleShare(q('biggest-blowout', SAFARI, { referer: 'https://t.co/' }), deps())).text();
+    expect(fromX).toContain('url=/?q=biggest-blowout&amp;utm_source=x"');
+    const direct = await (await handleShare(q('biggest-blowout', SAFARI), deps())).text();
+    expect(direct).toContain('url=/?q=biggest-blowout&amp;utm_source=question"');
+    const unknown = await (await handleShare(q('biggest-blowout', SAFARI, { referer: 'https://example.com/post' }), deps())).text();
+    expect(unknown).toContain('utm_source=question"');
+  });
+
+  it('passes a well-formed unknown slug to the app so it can say so and count it, with the channel', async () => {
+    const res = await handleShare(q('retired-question', SAFARI, { referer: 'https://www.tiktok.com/' }), deps());
+    expect(res.status).toBe(404);
+    expect(await res.text()).toContain('<meta http-equiv="refresh" content="0; url=/?q=retired-question&amp;utm_source=video">');
+  });
+
+  it('names the in-app browser when there is no referrer', async () => {
+    const ig = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 300.0.0';
+    expect(await (await handleShare(q('biggest-blowout', ig), deps())).text()).toContain('url=/?q=biggest-blowout&amp;utm_source=video"');
+  });
+
+  it('sends malformed and over-long slugs to the generic page and the home page', async () => {
+    for (const slug of ['..%2F..%2Fetc', 'WARRIORS-2016-WINS%3Cscript%3E', 'a'.repeat(80), 'a--b']) {
+      const res = await handleShare(q(slug, SAFARI), deps());
+      const html = await res.text();
+      expect(res.status).toBe(404);
+      expect(html).toContain('<meta http-equiv="refresh" content="0; url=/">');
+      expect(html).not.toContain('<script');
+    }
+  });
+});

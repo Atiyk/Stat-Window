@@ -29,7 +29,7 @@ test.describe('BUG-01: 320x568 first screen and reveal', () => {
     await page.waitForTimeout(300);
     await page.screenshot({ path: `${shots}/bug01-320-first.png` });
     expect(await clearOfDock(page, page.locator('.ruler-track'))).toMatchObject({ ok: true });
-    await expect(page.locator('.verdict-line')).toBeEmpty();
+    await expect(page.locator('.verdict-line')).toHaveText('Tighter scores more. A miss scores zero.');
     await expect(page.getByRole('button', { name: 'Pull the brackets in first' })).toBeInViewport({ ratio: 1 });
     await page.getByRole('slider', { name: 'Low end of your window' }).press('ArrowRight');
     expect(await clearOfDock(page, page.locator('.verdict-line p'))).toMatchObject({ ok: true });
@@ -353,6 +353,7 @@ test.describe('BUG-09, BUG-10, BUG-13: layout, colour and copy nits', () => {
       await lockAndSettle(page);
       await next(page);
     }
+    await expect(page.locator('.wl-answer')).toHaveCount(5); // Results is lazy-loaded
     const pins = await page.locator('.wl-answer').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
     expect(pins).toHaveLength(5);
     for (const c of pins) expect(c).toBe('rgb(185, 75, 33)');

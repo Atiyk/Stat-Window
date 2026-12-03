@@ -58,7 +58,7 @@ test('new Day 1 starts at No. 1 with no beta archive, preserving old saves but r
   // Switching to official Day 1 must not count or publicly expose beta play.
   await at(page, first, `/?${preview}`);
   await expect(page.locator('.day-label')).toHaveText('Game 1');
-  await expect(page.getByRole('heading', { name: 'How well do you know ball?' })).toBeVisible();
+  await expect(page.locator('.home h1')).toBeVisible();
   await expect(page.locator('.ready-previous')).toHaveCount(0);
   await page.setViewportSize({ width: 320, height: 568 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
@@ -71,7 +71,7 @@ test('new Day 1 starts at No. 1 with no beta archive, preserving old saves but r
 
   await at(page, second, `/?${preview}`);
   const firstScore = saved.runs[LAUNCH].results.reduce((total: number, round: { points: number }) => total + round.points, 0);
-  await expect(page.locator('.ready-previous')).toHaveText(`Yesterday: ${firstScore} / 500`);
+  await expect(page.locator('.ready-previous')).toHaveText(`Yesterday: ${firstScore} / 500. Beat it today.`);
 });
 
 test('a retired beta challenge gives an explicit notice and strips its score/time link', async ({ page }) => {

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { answerTimeMs, formatAnswerTime, playerStats, postgameHighlight, streakMilestone } from './summary';
+import { answerTimeMs, daysSinceLastFinish, formatAnswerTime, gameTip, playerStats, postgameHighlight, streakMilestone } from './summary';
+import type { RoundRecord } from './game';
+import type { SavedRun } from './storage';
 
 const run = (points: number[]) => ({
   results: points.map((p, i) => ({ questionId: `q${i}`, lo: 0, hi: 1, hit: p > 0, points: p, missBy: p > 0 ? 0 : 3 })),
@@ -74,5 +76,41 @@ describe('answer time display', () => {
     expect(answerTimeMs(results)).toBeNull();
     expect(answerTimeMs(results.map((r, i) => ({ ...r, elapsedMs: i * 1000 + 1000 })))).toBe(15000);
     expect(formatAnswerTime(61720)).toBe('1:02');
+  });
+});
+
+describe('gameTip', () => {
+  const q = { min: 0, max: 100, step: 1, unit: { singular: 'point', plural: 'points' } };
+  const qs = [q, q, q, q, q];
+  const r = (o: Partial<RoundRecord>): RoundRecord => ({ questionId: 'x', lo: 10, hi: 20, hit: true, points: 40, missBy: 0, timedOut: false, ...o } as RoundRecord);
+  it('names a single near miss with its distance and unit', () => {
+    expect(gameTip(qs, [r({ hit: false, points: 0, missBy: 3 }), r({}), r({}), r({}), r({})]))
+      .toBe('Q1 missed by just 3 points. A slightly wider window would have caught it.');
+  });
+  it('prefers time-outs, then near misses, then too-wide catches', () => {
+    const t = r({ hit: false, points: 0, timedOut: true });
+    expect(gameTip(qs, [t, t, r({ hit: false, points: 0, missBy: 2 }), r({}), r({})])).toMatch(/^Two questions ran out of time/);
+    const z = r({ points: 0 });
+    expect(gameTip(qs, [z, z, r({}), r({}), r({ hit: false, points: 0, missBy: 30 })])).toMatch(/^Two windows caught the answer but were too wide/);
+  });
+  it('says all five were caught when every window hit', () => {
+    expect(gameTip(qs, [r({}), r({}), r({}), r({}), r({})])).toBe('You caught all five. Tighter windows would have scored more.');
+  });
+  it('suggests width after several clear misses, and stays quiet after a strong or unfinished game', () => {
+    const m = r({ hit: false, points: 0, missBy: 40 });
+    expect(gameTip(qs, [m, m, m, r({}), r({})])).toBe('Three answers fell outside your windows. When a stat is unfamiliar, start wider.');
+    expect(gameTip(qs, [r({ points: 90 }), r({ points: 90 }), r({ points: 90 }), r({ points: 90 }), r({ points: 90 })])).toBeNull();
+    expect(gameTip(qs, [m, m, m])).toBeNull();
+  });
+});
+
+describe('daysSinceLastFinish', () => {
+  const done = { results: Array.from({ length: 5 }, () => ({})), advanced: 5 } as unknown as SavedRun;
+  const half = { results: [{}], advanced: 1 } as unknown as SavedRun;
+  it('counts days from the latest finished run before the day, or null for none', () => {
+    expect(daysSinceLastFinish({}, '2026-12-03')).toBeNull();
+    expect(daysSinceLastFinish({ '2026-12-02': done, '2026-11-29': done }, '2026-12-03')).toBe(1);
+    expect(daysSinceLastFinish({ '2026-12-02': half, '2026-11-29': done }, '2026-12-03')).toBe(4);
+    expect(daysSinceLastFinish({ '2026-12-03': done }, '2026-12-03')).toBeNull();
   });
 });

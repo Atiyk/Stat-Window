@@ -19,7 +19,7 @@ export const justAfterMidnight = (day: string) => new Date(puzzleStartUtcMs(day)
 /** Shared with legacy browser tests: an intentional Start is now mandatory before Q1. */
 export async function startDailyIfNeeded(page: Page) {
   const skip = page.getByRole('button', { name: 'Skip tutorial and start' });
-  const start = page.getByRole('button', { name: /^(Play Game \d+|Start today's five|Start the challenge|Start practice)$/ });
+  const start = page.getByRole('button', { name: /^(Play today’s game|Play Game \d+|Start today's five|Start the challenge|Start practice)$/ }).first();
   await expect.poll(async () => {
     if (await skip.isVisible()) return 'skip';
     if (await start.isVisible()) return 'start';
@@ -83,10 +83,21 @@ export function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** A new visitor's home offers the untimed walkthrough beside Play; this opens it. */
-export async function openWalkthrough(page: Page) {
-  await page.getByRole('button', { name: 'Try a practice question first' }).click();
-  await expect(page.locator('.onboarding-play')).toBeVisible();
+/** The home's Play button (the warm-up's own Play appears only after its reveal). */
+export const homePlay = (page: Page) => page.locator('.home-play');
+
+/** A new visitor's home carries the untimed warm-up below Play. */
+export const warmUp = (page: Page) => page.locator('.home .warm-up');
+
+/** Sets the home warm-up's window with the keyboard and locks it; resolves once the answer has landed. */
+export async function playWarmUp(page: Page, steps: { lo: number; hi: number } = { lo: 55, hi: 4 }) {
+  const w = warmUp(page);
+  await w.getByRole('slider', { name: 'Low end of your window' }).focus();
+  for (let i = 0; i < steps.lo; i++) await page.keyboard.press('ArrowRight');
+  await w.getByRole('slider', { name: 'High end of your window' }).focus();
+  for (let i = 0; i < steps.hi; i++) await page.keyboard.press('ArrowLeft');
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.teaching-story')).toBeVisible({ timeout: 15_000 });
 }
 
 /**

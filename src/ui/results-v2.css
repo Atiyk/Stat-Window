@@ -241,3 +241,9 @@
   .signature { font-size: 1.5rem; }
   .share-main .btn { min-height: 48px; }
 }
+
+/* Growth sprint: one practical note from this game's windows, and a visible way back tomorrow. */
+.results-tip, .results-next { margin: 0; max-width: 62ch; font-size: .9375rem; line-height: 1.45; text-wrap: pretty; }
+.results-tip { color: var(--ink); font-weight: 600; }
+.results-next { color: var(--ink-soft); }
+.results-next .btn-link { color: var(--brand); font-weight: 700; }

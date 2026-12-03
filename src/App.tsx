@@ -13,7 +13,7 @@ import { currentSeason, inSeason, isRetiredDay, playableDays, publicNumber, seas
 import { isQa } from './lib/scores';
 import { currentQuestion, gameReducer, initGame, ROUNDS, totalPoints, type GameAction, type GameState, type Mode, type PracticeTiming, type RoundRecord } from './engine/game';
 import { createSaveStore, SAVE_KEY, sharedShotKey, shotSessionKey, UNTIMED_PRACTICE_KEY, type RunKind, type SavedRun, type SaveStore, type StorageLike } from './engine/storage';
-import { MAX_TOTAL, formatAnswerTime, playerStats, streakMilestone } from './engine/summary';
+import { MAX_TOTAL, daysSinceLastFinish, formatAnswerTime, playerStats, streakMilestone } from './engine/summary';
 import { analyticsEnabled, isPrimaryShare, setCohort, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
 import { CTA_TEST, previewAsOf, SURVIVAL_FLAG, wantsSurvival } from './survival/flag';
 import { armFor, exposedYesterday, markExposed, type Arm } from './survival/experiment';
@@ -22,14 +22,24 @@ import { GuideLink, Help, type GuideView } from './ui/Help';
 import type { PlayerFormat } from './content/formats';
 import { PrivacyDialog } from './ui/Privacy';
 import { Mark } from './ui/Mark';
-import { Results } from './ui/Results';
 import { Round } from './ui/Round';
 import { Onboarding } from './ui/Onboarding';
 import { PracticeTimingChoice } from './ui/PracticeTimingChoice';
 import { Home } from './ui/Home';
-import { Scouting } from './ui/Scouting';
+import { promoBySlug, type PromoQuestion } from './content/promo';
+import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { hasFinishedOfficialRun } from './ui/use-history';
+// Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
+// Results chunk could load too late to catch it.
+import './ui/InstallPrompt';
+
+// The postgame and the Scouting Report are their own chunks, so a first visit loads only the home
+// and the round. The results chunk is fetched as soon as a game starts (see Game), never on demand
+// at the final lock, so finishing a game never waits on the network.
+const loadResults = () => import('./ui/Results');
+const Results = lazy(() => loadResults().then((m) => ({ default: m.Results })));
+const Scouting = lazy(() => import('./ui/Scouting').then((m) => ({ default: m.Scouting })));
 
 // Survival is its own chunk, and is absent from the build while the flag is off.
 // (The env comparison is spelled out here so the bundler can drop the chunk.)
@@ -90,7 +100,7 @@ function safeLocalStorage(): StorageLike | null {
  * `viaLink` marks a run opened from a friend's same-puzzle link; `vs` is the score
  * that link claimed, shown for comparison only.
  */
-type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string; slate: Slate; viaLink: boolean; vs: number | null; vsTime: number | null; vsRounds: readonly number[] | null; vsGrades: string | null };
+type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string; slate: Slate; viaLink: boolean; vs: number | null; vsTime: number | null; vsRounds: readonly number[] | null; vsGrades: string | null; autoStart?: boolean };
 
 /**
  * A tab opened before a deploy still holds the old list of day files. If one of
@@ -98,7 +108,7 @@ type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string;
  * serves its old name and the import fails. Reload once to pick up the new
  * version; the guard stops a reload loop if the file is missing for another reason.
  */
-function reloadForNewVersion(): boolean {
+export function reloadForNewVersion(): boolean {
   try {
     const key = 'stat-window:reloaded-at';
     const last = Number(window.sessionStorage.getItem(key) ?? 0);
@@ -124,10 +134,11 @@ function withoutParams(loc: Pick<Location, 'pathname' | 'search' | 'hash'>, name
   return `${loc.pathname}${rest ? `?${rest}` : ''}${loc.hash}`;
 }
 
-const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'practice', 'practice-timing'] as const;
+const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'practice', 'practice-timing', 'q'] as const;
 const withoutGameLink = (loc: Pick<Location, 'pathname' | 'search' | 'hash'>) => withoutParams(loc, gameParams);
 
 const daysBetween = (a: string, b: string) => puzzleNumber(b) - puzzleNumber(a);
+
 
 /**
  * Beta unless src/engine/launch-config.ts commits a LAUNCH_DAY (docs/LAUNCH.md). Non-production builds with
@@ -146,6 +157,11 @@ function startedDaily(store: SaveStore, slate: Slate): boolean {
   if (run && (run.results.length > 0 || run.guess)) return true;
   try { return window.localStorage.getItem(sharedShotKey(slate.date, slate.questions[0]!.id)) !== null; }
   catch { return false; }
+}
+
+/** Today's official five is already finished in this browser. */
+function todayDone(store: SaveStore, day: string): boolean {
+  return (store.load().runs[day]?.results.length ?? 0) >= ROUNDS;
 }
 
 /** A daily run that has started but not finished (or is mid-reveal) must not be swapped out under the player. */
@@ -187,9 +203,12 @@ export function App() {
   // A ?day= link that can't be honoured (future, malformed or unpublished): say so once, then today opens.
   const [badLink, setBadLink] = useState(false);
   const [retiredLink, setRetiredLink] = useState(false);
+  // A standalone question link (/q/<slug>, read as ?q=<slug>): one untimed warm-up before today's game.
+  const [promo, setPromo] = useState<PromoQuestion | null>(null);
+  const [badQuestion, setBadQuestion] = useState(false);
 
   const open = useCallback(
-    async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined; grades?: string | null }; timing?: PracticeTiming; practice?: boolean } = {}) => {
+    async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined; grades?: string | null }; timing?: PracticeTiming; practice?: boolean; autoStart?: boolean } = {}) => {
       const request = ++openRequest.current;
       let { link, timing = 'timed', practice = false } = options;
       // Never load retired beta content, even through stale UI callbacks.
@@ -237,6 +256,8 @@ export function App() {
         vsTime: link?.vsTime ?? null,
         vsRounds: link?.rounds ?? null,
         vsGrades: link?.grades ?? null,
+        // Only today's own official daily can be started straight from a warm-up's Play.
+        autoStart: options.autoStart === true && kind === 'runs' && isToday && !link,
       });
     },
     [store],
@@ -250,6 +271,20 @@ export function App() {
     const practice = params.get('practice');
     setBadLink(false);
     setRetiredLink(false);
+    setBadQuestion(false);
+    if (params.has('q') && link.kind === 'none' && practice === null) {
+      const found = promoBySlug(params.get('q'));
+      trackOnce(`warmup:link:${found ? 'open' : 'invalid'}:${found?.slug ?? ''}:${dayNow}`, dayNow, { name: 'warmup', where: 'link', step: found ? 'open' : 'invalid' });
+      setPromo(found);
+      if (!found) {
+        setBadQuestion(true);
+        window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+      }
+      // Today's slate still loads underneath, so Play is instant and the number is right.
+      void open(dayNow);
+      return;
+    }
+    setPromo(null);
     if (link.kind !== 'none') {
       track({
         name: 'challenge_open',
@@ -359,6 +394,21 @@ export function App() {
     else void open(day);
   };
 
+  // A warm-up's Play: today's official daily, started at once (an explicit press is the start).
+  const playFromWarmUp = () => {
+    window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Leave the warm-up page up until the auto-start session is ready, so the home never mounts.
+    void open(puzzleDay(new Date()), { autoStart: true }).finally(() => setPromo(null));
+  };
+
+  // A question link's Skip: today's home, whose own Play is the deliberate start of the clock.
+  const skipFromWarmUp = () => {
+    window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    void open(puzzleDay(new Date())).finally(() => setPromo(null));
+  };
+
   const openPractice = (day: string, timing: PracticeTiming = 'timed') => {
     const loc = window.location;
     const dayNow = puzzleDay(new Date());
@@ -429,7 +479,19 @@ export function App() {
             </button>
           </p>
         )}
-        {view === 'survival' && Survival ? (
+        {badQuestion && view === 'daily' && (
+          <p className="link-note" role="status">
+            <span>That question link isn’t available, so here’s today’s game.</span>
+            <button type="button" className="btn-link" onClick={() => setBadQuestion(false)}>Dismiss</button>
+          </p>
+        )}
+        {view === 'daily' && promo ? (
+          <div className="ready-card warm-up-page">
+            <WarmUp example={promo.example} where="link" today={today}
+              playLabel={todayDone(store, today) ? 'See today’s result' : 'Play today’s game'}
+              onPlay={playFromWarmUp} onSkip={skipFromWarmUp} />
+          </div>
+        ) : view === 'survival' && Survival ? (
           <Suspense fallback={<p className="loading" aria-live="polite">Loading Survival…</p>}>
             <Survival
               today={today}
@@ -441,7 +503,9 @@ export function App() {
             />
           </Suspense>
         ) : view === 'scouting' ? (
-          <Scouting store={store} today={today} config={SEASON} onBack={backToToday} onWeekly={() => { track({ name: 'weekly_open', source: 'scouting' }); nav.weekly(); }} />
+          <Suspense fallback={<p className="loading" aria-live="polite">Loading your Scouting Report…</p>}>
+            <Scouting store={store} today={today} config={SEASON} onBack={backToToday} onWeekly={() => { track({ name: 'weekly_open', source: 'scouting' }); nav.weekly(); }} />
+          </Suspense>
         ) : view === 'weekly' ? (
           <Weekly store={store} today={today} config={SEASON} onBack={backToToday} />
         ) : session ? (
@@ -509,7 +573,7 @@ function PreviousDailyScore({ today, store }: { today: string; store: SaveStore 
   }, [store, today, yesterday]);
 
   return previous?.day === yesterday ? (
-    <p className="ready-previous">Yesterday: <strong className="tabular">{previous.score} / {MAX_TOTAL}</strong></p>
+    <p className="ready-previous">Yesterday: <strong className="tabular">{previous.score} / {MAX_TOTAL}</strong>. Beat it today.</p>
   ) : null;
 }
 
@@ -580,8 +644,6 @@ function Game(props: {
         (daily && window.localStorage.getItem(sharedShotKey(session.day, session.slate.questions[0]!.id)) !== null);
     } catch { return false; }
   });
-  // A new player on the home chose to learn first: the untimed walkthrough, then the daily.
-  const [learning, setLearning] = useState(false);
   const practiceHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (practiceHeading.current) {
@@ -592,11 +654,30 @@ function Game(props: {
   const start = () => {
     // Persist before mounting Q1. Timed rounds use this value as their deadline origin.
     try { if (!window.sessionStorage.getItem(startKey)) window.sessionStorage.setItem(startKey, String(Date.now())); } catch { /* private mode fallback */ }
-    trackOnce(`start:${runEventKey}`, today, {
+    const fresh = trackOnce(`start:${runEventKey}`, today, {
       name: 'run_start', mode: playMode, cohort: runCohort, diagnostics: { key: runEventKey, day: today },
     });
+    // Retention: days since this browser last finished an official daily (or its first ever).
+    if (fresh && session.kind === 'runs' && session.day === today) {
+      trackOnce(`return-start:${today}`, today, { name: 'daily_return', gap: daysSinceLastFinish(store.load().runs, today), cohort: runCohort });
+    }
     props.onWindowActive(); setStarted(true);
   };
+
+  // Fetch the results screen while the player is on question 1, not after the final lock.
+  useEffect(() => { if (started) void loadResults().catch(() => undefined); }, [started]);
+
+  // Play pressed on a warm-up: that press is the deliberate start (no second gate).
+  const autoStarted = useRef(false);
+  useLayoutEffect(() => {
+    if (autoStarted.current || !session.autoStart || started || state.results.length > 0 || state.phase === 'complete') return;
+    autoStarted.current = true;
+    if (props.showHint) props.onTutorialDone();
+    start();
+    // Runs once per Game. The warm-up page stays up until open() has set the autoStart session,
+    // so Game normally mounts with it; the dependency is a guard if a session arrives later.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.autoStart]);
 
   const [freshCompletion, setFreshCompletion] = useState(false);
   const dispatch = useCallback(
@@ -640,6 +721,10 @@ function Game(props: {
   useEffect(() => {
     if (state.phase === 'complete') props.onRunComplete();
   }, [state.phase, props.onRunComplete]);
+  // A results screen was shown for this run (a different moment from run_complete).
+  useEffect(() => {
+    if (state.phase === 'complete') trackOnce(`results:${runEventKey}`, today, { name: 'results_view', mode: playMode, cohort: runCohort });
+  }, [state.phase, runEventKey, today, playMode, runCohort]);
   useEffect(() => {
     if (state.results.length > lastLocked.current) {
       if (playMode === 'daily') {
@@ -720,6 +805,7 @@ function Game(props: {
     // (or yesterday's, finished just after midnight). The server re-checks all of it.
     const eligible = session.kind === 'runs' && (session.day === today || session.day === addDays(today, -1));
     return (
+      <Suspense fallback={<p className="loading" aria-live="polite">Loading your results…</p>}>
       <Results
         slate={session.slate}
         label={pub.label}
@@ -752,6 +838,7 @@ function Game(props: {
         onWeekly={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }}
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
       />
+      </Suspense>
     );
   }
 
@@ -760,22 +847,23 @@ function Game(props: {
     const finishTutorial = () => { props.onTutorialDone(); start(); };
     // The walkthrough: chosen from the home by a new player, or first on a new player's timed
     // practice. A friend's challenge link goes straight to its Start gate: no walkthrough in the way.
-    if (learning || (props.showHint && !ownDaily && !untimedPractice && !session.viaLink)) {
+    if (props.showHint && !ownDaily && !untimedPractice && !session.viaLink) {
       return <Onboarding playLabel={ownDaily ? `Play Game ${pub.number}` : 'Start practice'} onDone={finishTutorial} onGuide={() => props.onGuide()} />;
     }
+    // Started from a warm-up: the question mounts next, so never flash (or count) the home.
+    if (session.autoStart && !autoStarted.current) return null;
     // A friend's link, practice and untimed practice go straight to their own start gate; only the
     // player's own official daily gets the home, which teaches new players at a glance.
     if (ownDaily) {
       return (
         <Home
-          isNew={props.showHint}
           gameNumber={pub.number}
-          onLearn={() => setLearning(true)}
           store={store}
           today={today}
           config={SEASON}
           onStart={props.showHint ? finishTutorial : start}
           previous={<PreviousDailyScore today={today} store={store} />}
+          streak={playerStats(inSeason(store.load().runs, season, SEASON), today).streak}
           archive={props.archive}
           onPractice={props.onPractice}
           onScouting={() => props.nav.scouting()}
@@ -840,6 +928,7 @@ function Game(props: {
       challenge={session.viaLink && state.round === 0 && state.results.length === 0 ? { vs: session.vs, vsTime: session.vsTime, race: session.vsRounds !== null } : null}
       onFirstTouch={() => { props.onWindowActive(); props.onFirstTouch(); }}
       onGuide={(f: PlayerFormat) => props.onGuide(f)}
+      coach={playMode === 'daily' && session.kind === 'runs' && !hasFinishedOfficialRun(store, today, SEASON)}
     />
   );
 }

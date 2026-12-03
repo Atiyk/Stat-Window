@@ -79,7 +79,7 @@ for (const size of [{ width: 844, height: 390 }, { width: 932, height: 430 }]) {
     await page.setViewportSize(size);
     await page.clock.setFixedTime(new Date('2026-12-03T15:00:00Z'));
     await page.goto('/');
-    await expect(page.getByRole('button', { name: /^Play Game \d+$/ })).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.home-play')).toBeInViewport({ ratio: 1 });
   });
 }
 

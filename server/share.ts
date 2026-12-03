@@ -20,6 +20,8 @@ import { formatDay } from '../src/lib/format.ts';
 import { buildShareModel, previewTitle, PREVIEW_DESCRIPTION, statLine, type ShareModel } from '../src/share/model.ts';
 import { decodeRounds } from '../src/share/outcome.ts';
 import type { ShareFormat } from '../src/share/render.ts';
+import { PROMO_SLUG, promoBySlug } from '../src/content/promo.ts';
+import { referralChannel } from '../src/lib/referral.ts';
 
 export type ShareDeps = {
   origin: string;
@@ -108,7 +110,7 @@ function gameHref(search: string): string {
   return q ? `/?${q}` : '/';
 }
 
-export function sharePage(opts: { origin: string; url: string; title: string; description: string; image: string; imageAlt: string; target: string; refresh: boolean; large: boolean }): string {
+export function sharePage(opts: { origin: string; url: string; title: string; description: string; image: string; imageAlt: string; target: string; refresh: boolean; large: boolean; linkText?: string }): string {
   const { origin } = opts;
   const meta = [
     ['og:type', 'website'], ['og:site_name', 'Stat Window'], ['og:url', opts.url],
@@ -135,7 +137,7 @@ export function sharePage(opts: { origin: string; url: string; title: string; de
     opts.refresh ? `<meta http-equiv="refresh" content="0; url=${escape(opts.target)}">` : '',
     '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F4EE;color:#132A47;font:600 18px/1.4 system-ui,sans-serif;text-align:center}a{color:#17365D}</style>',
     '</head><body>',
-    `<main><p>${escape(opts.title)}</p><p><a href="${escape(opts.target)}">Play the same five questions</a></p></main>`,
+    `<main><p>${escape(opts.title)}</p><p><a href="${escape(opts.target)}">${escape(opts.linkText ?? 'Play the same five questions')}</a></p></main>`,
     '</body></html>',
   ].join('');
 }
@@ -146,9 +148,63 @@ const GENERIC = {
   imageAlt: 'Stat Window: five real NBA numbers. Bracket your best guess.',
 };
 
+const QUESTION = {
+  description: 'One NBA question. Guess the range and see how close you get, then play today’s five. Free, no account.',
+  imageAlt: 'Stat Window: guess the range on real NBA numbers.',
+};
+
+/**
+ * A standalone question link, `/q/<slug>` (rewritten here as `?_k=q&slug=<slug>`). Crawlers get
+ * the question as the preview title (never the answer, which only the app reveals); people are
+ * refreshed into the app at `/?q=<slug>`. Attribution survives the hop: explicit `utm_*` tags are
+ * forwarded, otherwise the inbound referrer's fixed channel (the same allow-list the app uses) is
+ * added as `utm_source`, or `question` when there is none. Unknown slugs get the generic page.
+ */
+export function handleQuestion(request: Request, url: URL, origin: string): Response {
+  const raw = url.searchParams.get('slug');
+  const promo = promoBySlug(raw);
+  const crawler = isCrawler(request.headers.get('user-agent'));
+  const target = new URLSearchParams();
+  // An unknown slug of the right shape still goes to the app as ?q=, so it can say the link isn't
+  // available and count the miss; anything else is dropped.
+  const slug = promo?.slug ?? (raw && raw.length <= 60 && PROMO_SLUG.test(raw.trim().toLowerCase()) ? raw.trim().toLowerCase() : null);
+  if (slug) target.set('q', slug);
+  for (const [k, v] of url.searchParams) if (/^utm_(source|medium|campaign|content)$/.test(k) && v.length <= 60) target.set(k, v);
+  if (!target.has('utm_source')) {
+    // In-app browsers often send no referrer; their user agent names the app (fixed channel only).
+    const channel = referralChannel('', request.headers.get('referer') ?? '', request.headers.get('user-agent') ?? '');
+    if (channel) target.set('utm_source', channel);
+    else if (promo) target.set('utm_source', 'question');
+  }
+  const query = target.toString();
+  const href = query ? `/?${query}` : '/';
+  const self = promo ? `${origin}/q/${promo.slug}` : `${origin}/`;
+  const html = sharePage({
+    origin,
+    url: self,
+    title: promo ? `${promo.example.question.prompt} · Stat Window` : GENERIC.title,
+    description: promo ? QUESTION.description : GENERIC.description,
+    image: `${origin}/og.png`,
+    imageAlt: promo ? QUESTION.imageAlt : GENERIC.imageAlt,
+    target: href,
+    refresh: !crawler,
+    large: true,
+    linkText: promo ? 'Play this question' : 'Play today’s game',
+  });
+  return new Response(request.method === 'HEAD' ? null : html, {
+    status: promo ? 200 : 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      // The refresh and its target depend on the user agent and referrer: never a shared CDN copy.
+      'Cache-Control': 'private, no-store',
+    },
+  });
+}
+
 export async function handleShare(request: Request, deps: ShareDeps): Promise<Response> {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const url = new URL(request.url);
+  if (url.searchParams.get('_k') === 'q') return handleQuestion(request, url, deps.origin);
   const card = url.pathname.endsWith('/card.png') || url.searchParams.get('_k') === 'card';
   url.searchParams.delete('_k');
   const search = url.searchParams.toString();

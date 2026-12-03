@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { Slate } from '../content/schema';
 import { raceHighlight, raceOutcome } from '../engine/friend-race';
 import { courtRunCheckpoints } from '../engine/court-run';
@@ -6,7 +6,7 @@ import { buildShotChart } from '../engine/shot-chart';
 import { msUntilNextPuzzle } from '../engine/daily';
 import { REMIND_COPY, followsPuzzleClock, googleCalendarUrl, icsPath, nextReminder, reminderHour, reminderTime } from '../engine/remind';
 import { totalPoints, type Mode, type PracticeTiming, type RoundRecord } from '../engine/game';
-import { MAX_TOTAL, answerTimeMs, postgameHighlight, type OfficialHighlight, type PlayerStats } from '../engine/summary';
+import { MAX_TOTAL, answerTimeMs, gameTip, postgameHighlight, type OfficialHighlight, type PlayerStats } from '../engine/summary';
 import { toughestQuestion } from '../engine/percentile';
 import { crowdThreshold, questionCrowdFor } from '../lib/scores';
 import { formatCountdown, formatDay, formatValue, plural } from '../lib/format';
@@ -674,8 +674,23 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     </>
   );
 
-  const fold = (title: string, body: ReactNode, onToggle?: (open: boolean) => void) => (
-    <details className="results-fold" onToggle={onToggle && ((e) => onToggle(e.currentTarget.open))}>
+  // One practical note from this game's own windows (null when nothing specific applies).
+  const tip = gameTip(slate.questions, results);
+  // Today's official game: a visible reason and time to come back, with the reminder one tap away.
+  const returnLine = !practice && playMode === 'daily' && isToday;
+  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.`
+    : stats.played <= 1 ? 'Come back for five new questions.' : `Beat ${total} tomorrow.`;
+  const nextFold = useRef<HTMLDetailsElement>(null);
+  const openReminders = () => {
+    const d = nextFold.current;
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    d.querySelector('summary')?.focus({ preventScroll: true });
+  };
+
+  const fold = (title: string, body: ReactNode, onToggle?: (open: boolean) => void, ref?: Ref<HTMLDetailsElement>) => (
+    <details className="results-fold" ref={ref} onToggle={onToggle && ((e) => onToggle(e.currentTarget.open))}>
       <summary>{title}</summary>
       <div className="results-fold__body">{body}</div>
     </details>
@@ -700,6 +715,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         {secondary}
       </div>
       <WindowLog questions={slate.questions} results={results} arrive={animateScorecard} />
+      {tip && <p className="results-tip">{tip}</p>}
+      {returnLine && (
+        <p className="results-next">
+          Tomorrow’s game opens in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
+          <button type="button" className="btn-link" onClick={openReminders}>Get a reminder</button>
+        </p>
+      )}
       <PerformanceLegend />
       <div className="results-folds">
         {fold('Your answers', <>
@@ -710,7 +732,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         </>)}
         {!practice && fold('Your stats', <>{weekly}{statsBlock}</>)}
         {archive.length > 0 && fold('Practice a past game', archiveBlock)}
-        {fold('Next puzzle and reminders', nextBlock)}
+        {fold('Next puzzle and reminders', nextBlock, undefined, nextFold)}
       </div>
       {links}
       <p className="privacy-foot"><a href="/contact.html#feedback">Give feedback</a></p>

@@ -25,10 +25,13 @@ async function openReady(page: Page, runs: SaveData['runs'], practice?: SaveData
 
 test('yesterday’s completed daily score appears under the deliberate Start', async ({ page }) => {
   await openReady(page, { [yesterday]: completed });
-  await expect(page.locator('.ready-previous')).toHaveText(`Yesterday: ${totalPoints(results)} / 500`);
+  await expect(page.locator('.ready-previous')).toHaveText(`Yesterday: ${totalPoints(results)} / 500. Beat it today.`);
+  await expect(page.locator('.home-streak')).toHaveText('1 day in a row. Play today to make it 2.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Today’s five is ready.');
+  await expect(page.locator('.home .warm-up')).toHaveCount(0);
   await expect(page.getByRole('timer')).toHaveCount(0);
   await expect(page.locator('.question')).toHaveCount(0);
-  await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+  await page.locator('.home-play').click();
   await expect(page.getByRole('timer')).toHaveText('24s');
   await expect(page.locator('.ready-previous')).toHaveCount(0);
 });
@@ -40,7 +43,7 @@ for (const [scenario, runs, practice] of [
 ] as const) {
   test(`the ready screen shows no previous score with ${scenario}`, async ({ page }) => {
     await openReady(page, runs, practice);
-    await expect(page.getByRole('heading', { name: 'How well do you know ball?' })).toBeVisible();
+    await expect(page.locator('.home-play')).toBeVisible();
     await expect(page.locator('.ready-previous')).toHaveCount(0);
   });
 }
@@ -53,14 +56,14 @@ for (const [scenario, rewrite] of [
     const historicalSlate = page.waitForResponse(new RegExp(`/(assets/${yesterday}-[^/]+\\.js|content/days/${yesterday}\\.json)(\\?.*)?$`));
     await openReady(page, { [yesterday]: { ...completed, results: results.map(rewrite) } });
     await (await historicalSlate).finished();
-    await expect(page.getByRole('heading', { name: 'How well do you know ball?' })).toBeVisible();
+    await expect(page.locator('.home-play')).toBeVisible();
     await expect(page.locator('.ready-previous')).toHaveCount(0);
   });
 }
 
-test('the fresh tutorial shows no score acknowledgment', async ({ page }) => {
+test('a player with a finished daily never sees the first-visit warm-up', async ({ page }) => {
   await openReady(page, { [yesterday]: completed }, undefined, false);
-  await page.getByRole('button', { name: 'Try a practice question first' }).click();
-  await expect(page.getByRole('button', { name: 'Skip tutorial and start' })).toBeVisible();
-  await expect(page.locator('.ready-previous')).toHaveCount(0);
+  await expect(page.locator('.ready-previous')).toBeVisible();
+  await expect(page.locator('.home .warm-up')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Skip tutorial and start' })).toHaveCount(0);
 });

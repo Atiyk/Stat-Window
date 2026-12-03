@@ -9,11 +9,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PLAYER_FORMATS } from '../../src/content/formats.ts';
 import { CORE_INTRO, FORMAT_GUIDE, TEACHING_EXAMPLES, TEACHING_PLAYED_BY, type TeachingExample } from '../../src/content/teaching.ts';
+import { PROMO_ONLY_EXAMPLES, PROMO_QUESTIONS } from '../../src/content/promo.ts';
 import { formatIssues, type FormatFact, type FormatSpec } from './formats.ts';
 import { loadNbaData } from './model.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
 
 const data = loadNbaData();
+/** Guide examples plus the link-only promo examples: both obey the same played-by rules. */
+const CHECKED = [...TEACHING_EXAMPLES, ...PROMO_ONLY_EXAMPLES];
 const byId = new Map(data.facts.map((f) => [f.id, f] as const));
 const scheduled = new Map<string, string>();
 for (const d of data.calendar.days) for (const id of d.questions) scheduled.set(id, d.date);
@@ -68,7 +71,7 @@ describe('the played-by cutoff is a finished day', () => {
 });
 
 describe('teaching examples are built only from verified, already-played beta facts', () => {
-  it.each(TEACHING_EXAMPLES.map((e) => [e.id, e] as const))('%s', (_id, e) => {
+  it.each(CHECKED.map((e) => [e.id, e] as const))('%s', (_id, e) => {
     const used = factsUsed(e);
     expect(used.length, 'an example must name the facts it uses').toBeGreaterThan(0);
     for (const id of used) {
@@ -116,7 +119,7 @@ describe('teaching examples are built only from verified, already-played beta fa
   });
 
   it('no example repeats a scheduled or reserve question, its answer fact or its derivation', () => {
-    for (const e of TEACHING_EXAMPLES) {
+    for (const e of CHECKED) {
       const used = new Set(factsUsed(e));
       for (const f of futureFacts) {
         expect(used.has(f.id), `${e.id} uses future fact ${f.id}`).toBe(false);
@@ -137,7 +140,7 @@ describe('teaching examples are built only from verified, already-played beta fa
       const slate = JSON.parse(readFileSync(`content/days/${file}`, 'utf8')) as { questions: { id: string }[] };
       for (const q of slate.questions) published.add(q.id);
     }
-    for (const e of [...TEACHING_EXAMPLES, CORE_INTRO]) expect(published.has(e.id)).toBe(false);
+    for (const e of [...CHECKED, CORE_INTRO]) expect(published.has(e.id)).toBe(false);
   });
 
   it('the first-play Warriors record is printed in a verified source quote and asked by no scheduled question', () => {
@@ -153,3 +156,19 @@ describe('teaching examples are built only from verified, already-played beta fa
     for (const f of PLAYER_FORMATS) expect(FORMAT_GUIDE[f].example.question.meta!.format).toBe(f);
   });
 });
+
+describe('standalone question links', () => {
+  it('every promo question is the walkthrough or a checked example, with a unique, answer-free slug', () => {
+    const allowed = new Set([CORE_INTRO.id, ...CHECKED.map((e) => e.id)]);
+    const slugs = PROMO_QUESTIONS.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const p of PROMO_QUESTIONS) {
+      expect(allowed.has(p.example.id), p.slug).toBe(true);
+      // A slug is public (posts, previews): it must never print the answer.
+      expect(p.slug.split('-'), p.slug).not.toContain(String(p.example.question.answer));
+      // The prompt is the link preview's title: no answer there either.
+      expect(p.example.question.prompt.includes(String(p.example.question.answer)), p.slug).toBe(false);
+    }
+  });
+});
+

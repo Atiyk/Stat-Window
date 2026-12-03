@@ -189,7 +189,7 @@ test('players finish the generated embed across origins and can share and report
     if (!address || typeof address === 'string') throw new Error('Publisher fixture did not bind a port');
     await page.goto(`http://127.0.0.1:${address.port}`);
     const frame = page.frameLocator('iframe');
-    await expect(frame.getByRole('button', { name: /Play Game/ })).toBeVisible({ timeout: 15000 });
+    await expect(frame.locator('.home-play')).toBeVisible({ timeout: 15000 });
     await expect(page.locator('iframe')).toHaveAttribute('height', '600');
     const size = await page.locator('iframe').boundingBox();
     expect(size!.width).toBeLessThanOrEqual(Math.min(720, (await page.viewportSize())!.width));
@@ -197,7 +197,7 @@ test('players finish the generated embed across origins and can share and report
     await expect(newTab).toHaveAttribute('target', '_blank');
     expect(new URL((await newTab.getAttribute('href'))!).origin).toBe(app.origin);
     const activate = (target: Locator) => isMobile ? target.tap() : target.click();
-    await activate(frame.getByRole('button', { name: /Play Game/ }));
+    await activate(frame.locator('.home-play'));
 
     if (restrictedStorage) await expect(frame.getByRole('note')).toContainText('This browser isn’t saving progress');
     for (let round = 1; round <= 5; round++) {
@@ -234,7 +234,7 @@ test('players finish the generated embed across origins and can share and report
     await feedback.scrollIntoViewIfNeeded();
     expect(await feedback.evaluate((element) => element.ownerDocument.scrollingElement!.scrollTop)).toBeGreaterThan(0);
     await page.reload();
-    if (restrictedStorage) await expect(frame.getByRole('button', { name: /Play Game/ })).toBeVisible();
+    if (restrictedStorage) await expect(frame.locator('.home-play')).toBeVisible();
     else await expect(frame.locator('.results-title')).toBeVisible();
     expect(errors).toEqual([]);
   } finally {

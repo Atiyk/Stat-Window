@@ -78,6 +78,26 @@ export type TrackEvent = (
   | { name: 'practice_discover'; step: 'expand' | 'start' }
   /** The first-play tutorial was shown, skipped before its lock, or played through to its Play button. */
   | { name: 'tutorial'; step: 'start' | 'skip' | 'complete' }
+  /**
+   * Activation (growth sprint). `view`: the pregame home for today's official daily was on screen,
+   * once per browser and puzzle day (the eligible-exposure denominator). `play`: its Play button
+   * was pressed, once per browser and day. `who` = whether this browser had finished an official
+   * daily before.
+   */
+  | { name: 'home'; step: 'view' | 'play'; who: 'new' | 'return' }
+  /**
+   * The untimed warm-up question: on the home page (`home`) or opened from a standalone question
+   * link (`link`). `open`/`invalid` are link arrivals; `start` = first bracket move; `complete` =
+   * answer revealed; `play` = its "Play today's game" was pressed. Once per browser, place and day.
+   */
+  | { name: 'warmup'; where: 'home' | 'link'; step: 'open' | 'invalid' | 'start' | 'complete' | 'play' | 'skip' }
+  /** A results screen was rendered for a finished run, once per run (not the same moment as run_complete). */
+  | { name: 'results_view'; mode: PlayMode }
+  /**
+   * An official daily started, by days since this browser last finished one: `first` (none
+   * before), or the gap bucket. Once per browser and day. Next-day starts are `gap-1`.
+   */
+  | { name: 'daily_return'; gap: number | null }
   /** The one experiment: arm is per browser, step is what happened. */
   | { name: 'experiment'; arm: 'cta' | 'control'; step: 'exposed' | 'first-exposure' | 'click' | 'daily-start' | 'next-day-start' | 'daily-share' }
 ) & { cohort?: AnalyticsCohort };
@@ -174,6 +194,14 @@ function basePath(e: TrackEvent): string {
       return `/e/tutorial/${e.step}`;
     case 'experiment':
       return `/e/x/survival-cta/${e.arm}/${e.step}`;
+    case 'home':
+      return `/e/home/${e.step}/${e.who}`;
+    case 'warmup':
+      return `/e/warmup/${e.where}/${e.step}`;
+    case 'results_view':
+      return `/e/results/${e.mode}`;
+    case 'daily_return':
+      return `/e/return-start/daily/${e.gap === null ? 'first' : `gap-${gapBucket(e.gap)}`}`;
   }
 }
 
@@ -233,10 +261,23 @@ export function trackOnce(key: string, day: string, e: TrackEvent, storage: Pick
   return true;
 }
 
+/**
+ * Share of new daily starts that send round diagnostics (sampled start, first touch, five locks).
+ * At launch traffic, 10% produced almost nothing to read, so the default is every start. Lower it
+ * without a code change with the build variable VITE_DIAGNOSTIC_SAMPLE (0 to 1) once the readout's
+ * capacity check warns (docs/MEASUREMENT.md, "Diagnostics sampling"). Unparseable values keep 1.
+ */
+export function diagnosticSampleRate(raw: string | undefined): number {
+  if (raw === undefined || raw.trim() === '') return 1;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : 1;
+}
+export const DIAGNOSTIC_SAMPLE_RATE = diagnosticSampleRate(import.meta.env.VITE_DIAGNOSTIC_SAMPLE as string | undefined);
+
 /** One draw per daily start, recorded in the existing local dedup ledger so the same run survives reloads. */
 function sampleRun(key: string, day: string): boolean {
   const storage = safeStorage();
-  if (!storage || Math.random() >= 0.1) return false;
+  if (!storage || Math.random() >= DIAGNOSTIC_SAMPLE_RATE) return false;
   try {
     const raw = readLedger(storage);
     const marker = `sample:${key}`;

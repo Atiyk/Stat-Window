@@ -64,6 +64,34 @@ export function readout(raw: Counts, min = 30, cohort: Cohort = 'beta'): Row[] {
     metric, equation, numerator: n, denominator: 0, rate: 'count only',
   });
   const rows: Row[] = [];
+  // Activation (growth sprint, docs/GROWTH-ACTIVATION-SPRINT.md). Home views are browser-days on the
+  // pregame home for today's official daily, a cleaner denominator than raw page loads.
+  const viewsNew = sum(counts, '/e/home/view/new');
+  const viewsReturn = sum(counts, '/e/home/view/return');
+  // The headline activation rate: either Play on the new-browser home (the hero's, or the warm-up's
+  // after its reveal, which starts the daily without a home/play).
+  const playsNew = sum(counts, '/e/home/play/new') + sum(counts, '/e/warmup/home/play');
+  rows.push(row('home (new browsers): Play pressed per home view, either button', '(home/play/new + warmup/home/play) ÷ home/view/new', playsNew, viewsNew, true));
+  rows.push(row('home (new browsers): hero Play per home view', 'home/play/new ÷ home/view/new', sum(counts, '/e/home/play/new'), viewsNew, true));
+  rows.push(row('home (returning): Play pressed per home view', 'home/play/return ÷ home/view/return', sum(counts, '/e/home/play/return'), viewsReturn, true));
+  rows.push(row('home: official starts per home view (any entry)', 'return-start/daily/* ÷ home/view/*', sum(counts, '/e/return-start/daily'), viewsNew + viewsReturn));
+  const wuStart = sum(counts, '/e/warmup/home/start');
+  const wuDone = sum(counts, '/e/warmup/home/complete');
+  rows.push(row('home warm-up: tried per new-browser home view', 'warmup/home/start ÷ home/view/new', wuStart, viewsNew, true));
+  rows.push(row('home warm-up: answer revealed per try', 'warmup/home/complete ÷ warmup/home/start', wuDone, wuStart, true));
+  rows.push(row('home warm-up: Play pressed per reveal', 'warmup/home/play ÷ warmup/home/complete', sum(counts, '/e/warmup/home/play'), wuDone, true));
+  const qOpen = sum(counts, '/e/warmup/link/open');
+  const qStart = sum(counts, '/e/warmup/link/start');
+  const qDone = sum(counts, '/e/warmup/link/complete');
+  rows.push(row('question links: tried per open', 'warmup/link/start ÷ warmup/link/open', qStart, qOpen, true));
+  rows.push(row('question links: answer revealed per try', 'warmup/link/complete ÷ warmup/link/start', qDone, qStart, true));
+  rows.push(row('question links: Play pressed per reveal', 'warmup/link/play ÷ warmup/link/complete', sum(counts, '/e/warmup/link/play'), qDone, true));
+  rows.push(row('question links: skipped to today per open', 'warmup/link/skip ÷ warmup/link/open', sum(counts, '/e/warmup/link/skip'), qOpen, true));
+  rows.push(countOnly('question links: unknown or retired slugs', 'warmup/link/invalid', sum(counts, '/e/warmup/link/invalid')));
+  const returnStarts = sum(counts, '/e/return-start/daily');
+  rows.push(row('official starts by a browser that finished one before', 'return-start/daily/gap-* ÷ return-start/daily/*', returnStarts - sum(counts, '/e/return-start/daily/first'), returnStarts, true));
+  rows.push(countOnly('official starts the day after a finished daily', 'return-start/daily/gap-1', sum(counts, '/e/return-start/daily/gap-1')));
+  rows.push(row('daily: results screens per finished game', 'results/daily ÷ complete/daily/*', sum(counts, '/e/results/daily'), sum(counts, '/e/complete/daily')));
   for (const mode of ['daily', 'practice', 'challenge'] as const) {
     rows.push(row(`${mode}: finishes per start`, `complete/${mode}/* ÷ start/${mode}`, sum(counts, `/e/complete/${mode}`), sum(counts, `/e/start/${mode}`), true));
   }
@@ -105,6 +133,11 @@ export function readout(raw: Counts, min = 30, cohort: Cohort = 'beta'): Row[] {
     if (path.startsWith('/e/visit/return/') && path.endsWith('/day1')) day1 += n;
     if (path.startsWith('/e/visit/return/') && path.endsWith('/day7')) day7 += n;
   }
+  const channels = new Set<string>();
+  for (const path of counts.keys()) { const m = /^\/e\/referral\/([a-z-]+)\/landing$/.exec(path); if (m) channels.add(m[1]!); }
+  for (const ch of [...channels].sort()) {
+    rows.push(row(`referral ${ch}: finishes per landing`, `referral/${ch}/complete ÷ referral/${ch}/landing`, sum(counts, `/e/referral/${ch}/complete`), sum(counts, `/e/referral/${ch}/landing`)));
+  }
   rows.push(countOnly('D1 return events', 'visit/return/*/day1 (no aligned acquisition cohort denominator)', day1));
   rows.push(countOnly('D7 return events', 'visit/return/*/day7 (no aligned acquisition cohort denominator)', day7));
 
@@ -133,6 +166,29 @@ export function readout(raw: Counts, min = 30, cohort: Cohort = 'beta'): Row[] {
   return rows;
 }
 
+/** Vercel Hobby includes 50,000 Web Analytics events a month per team, across all its projects. */
+export const HOBBY_MONTHLY_EVENTS = 50_000;
+
+/**
+ * Projected monthly analytics events from a Pages export covering `days` days. Counts every row of
+ * the export (real page views and every cohort's `/e/` views), since all of them use the allowance.
+ */
+export function capacity(totalEvents: number, days: number, budget = HOBBY_MONTHLY_EVENTS): { monthly: number; share: number; warn: boolean } {
+  const monthly = Math.round((totalEvents / Math.max(1, days)) * 30);
+  const share = monthly / budget;
+  return { monthly, share, warn: share >= 0.6 };
+}
+
+/** Sum of every count in an export, including non-/e/ rows such as the real `/` page view. */
+export function allEvents(text: string): number {
+  let total = 0;
+  for (const raw of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const m = /^"?(\/[^",\t ]*)"?\s*[,\t ]\s*"?(\d+(?:,\d{3})*)"?$/.exec(raw.trim());
+    if (m) total += Number(m[2]!.replace(/,/g, ''));
+  }
+  return total;
+}
+
 /**
  * Difference in proportions (a − b) with a 95% normal-approximation interval.
  * Null for invalid counts, small samples or a boundary where the normal
@@ -151,7 +207,7 @@ export function diffInterval(aNum: number, aDen: number, bNum: number, bDen: num
 if (process.argv[1]?.endsWith('analytics-readout.ts')) {
   const file = process.argv[2];
   if (!file) {
-    console.error('usage: analytics-readout.ts <pages.csv> [--cohort beta|s1|qa] [--min 30]');
+    console.error('usage: analytics-readout.ts <pages.csv> [--cohort beta|s1|qa] [--min 30] [--days N]');
     process.exit(2);
   }
   const i = process.argv.indexOf('--min');
@@ -166,9 +222,17 @@ if (process.argv[1]?.endsWith('analytics-readout.ts')) {
     console.error('--cohort must be beta, s1 or qa');
     process.exit(2);
   }
+  const k = process.argv.indexOf('--days');
+  const days = k > -1 ? Number(process.argv[k + 1]) : null;
+  if (days !== null && (!Number.isSafeInteger(days) || days < 1)) {
+    console.error('--days must be a positive whole number');
+    process.exit(2);
+  }
   let parsed: Counts;
+  let text = '';
   try {
-    parsed = parseCounts(readFileSync(file, 'utf8'));
+    text = readFileSync(file, 'utf8');
+    parsed = parseCounts(text);
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exit(2);
@@ -195,5 +259,11 @@ if (process.argv[1]?.endsWith('analytics-readout.ts')) {
         ? '\nExperiment data quality warning: next-day starts exceed exposures. Check reporting dates and deduplication.'
         : '\nExperiment: insufficient data for an interval. Each arm needs 200 first exposures, 200 total exposure events and next-day start counts between zero and total exposures.',
   );
+  if (days !== null) {
+    const c = capacity(allEvents(text), days);
+    console.log(`\nCapacity: about ${c.monthly.toLocaleString('en-US')} events a month at this rate (${(c.share * 100).toFixed(0)}% of the Hobby team allowance, before other projects on the team).${c.warn ? ' Over 60%: lower VITE_DIAGNOSTIC_SAMPLE (docs/MEASUREMENT.md, "Diagnostics sampling") before the next deploy.' : ''}`);
+  } else {
+    console.log('\nCapacity: pass --days N (the export\'s date range) to project monthly events against the Hobby allowance.');
+  }
   console.log('\nBrowsers, not people; share attempts, not deliveries. See docs/MEASUREMENT.md.');
 }

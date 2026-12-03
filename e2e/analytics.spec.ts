@@ -26,7 +26,7 @@ test('a sampled daily reuses its own denominator across reloads', async ({ page 
   await page.goto('/');
   await page.evaluate(() => { Math.random = () => 0.05; });
   await startDailyIfNeeded(page);
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/start/daily', '/e/sample/start/daily']);
+  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/sample/start/daily', '/e/return-start/daily/first']);
   const inject = await page.evaluate(() => document.querySelector('script[src*="/_vercel/insights/script.js"]')?.getAttribute('data-disable-auto-track'));
   expect(inject).toBe('1');
 
@@ -69,13 +69,14 @@ test('an ordinary daily queues five views before sharing, then the tap and its o
   }
   await expect(page.locator('.results-score')).toBeVisible();
   await expect.poll(() => views(page)).toEqual([
-    '/', '/e/visit/new', '/e/start/daily', expect.stringMatching(/^\/e\/complete\/daily\//), '/e/streak/daily/1',
+    '/', '/e/visit/new', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/return-start/daily/first',
+    expect.stringMatching(/^\/e\/complete\/daily\//), '/e/streak/daily/1', '/e/results/daily',
   ]);
   await page.getByRole('button', { name: 'Copy result' }).click();
-  await expect.poll(async () => (await views(page)).slice(5)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard']);
+  await expect.poll(async () => (await views(page)).slice(9)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard']);
   // A second copy counts the tap again but not a second completed share (one per results view).
   await page.getByRole('button', { name: 'Copied' }).click();
-  await expect.poll(async () => (await views(page)).slice(5)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard', '/e/tap-share/daily/copy']);
+  await expect.poll(async () => (await views(page)).slice(9)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard', '/e/tap-share/daily/copy']);
   await page.waitForTimeout(300);
   expect((await views(page)).filter((v) => v === '/e/share/daily/clipboard')).toHaveLength(1);
   // Continued play from the results is measured with the existing events.
@@ -150,7 +151,7 @@ test('challenge links count as challenges, never as the daily', async ({ page })
     await next(page);
   }
   await expect(page.locator('.results-score')).toBeVisible();
-  await expect.poll(async () => (await views(page)).slice(4)).toEqual([expect.stringMatching(/^\/e\/complete\/challenge\//)]);
+  await expect.poll(async () => (await views(page)).slice(4)).toEqual([expect.stringMatching(/^\/e\/complete\/challenge\//), '/e/results/challenge']);
   await openAt(page, NBA_FIRST, '/?day=2099-01-01');
   await expect.poll(() => views(page)).toContain('/e/challenge-open/future');
   expect(await views(page)).not.toContain('/e/start/challenge');
@@ -289,38 +290,40 @@ test('a completed daily sends one streak event, bucketed 1, 2-6 or 7plus; practi
   expect((await views(page)).filter((p) => p.startsWith('/e/streak/'))).toEqual(['/e/streak/daily/2-6']);
 });
 
-test('first-time tutorial impressions and practice do not count as daily starts', async ({ page }) => {
+test('the home warm-up is measured as a warm-up, never as a daily start, and its Play starts the daily once', async ({ page }) => {
   await page.clock.setFixedTime(NBA_FIRST);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try a practice question first' }).click();
-  await expect(page.getByRole('heading', { name: 'How many regular-season games did the 2015–16 Golden State Warriors win?' })).toBeVisible();
-  // The tutorial counts as a tutorial start, never as a daily start.
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/tutorial/start']);
-  // Practice now uses the real ruler and Lock action; it must not emit a real run start.
-  await page.getByRole('slider', { name: 'Low end of your window' }).focus();
+  const w = page.locator('.home .warm-up');
+  await expect(w.getByRole('heading', { name: 'How many regular-season games did the 2015–16 Golden State Warriors win?' })).toBeVisible();
+  // One eligible home exposure for a browser that has not finished a daily.
+  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/home/view/new']);
+  await w.getByRole('slider', { name: 'Low end of your window' }).focus();
   await page.keyboard.press('ArrowRight');
-  await page.getByRole('button', { name: 'Lock the window' }).click();
-  await expect(page.locator('.onboarding-play .reveal-answer')).toBeVisible();
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/tutorial/start']);
-  await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+  await page.keyboard.press('ArrowRight');
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.reveal-answer')).toBeVisible();
+  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/home/view/new', '/e/warmup/home/start', '/e/warmup/home/complete']);
+  await w.getByRole('button', { name: 'Play today’s game' }).click();
   await expect(page.locator('.question')).toBeVisible();
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/tutorial/start', '/e/tutorial/complete', '/e/start/daily']);
+  await expect.poll(() => views(page)).toEqual([
+    '/', '/e/visit/new', '/e/home/view/new', '/e/warmup/home/start', '/e/warmup/home/complete',
+    '/e/warmup/home/play', '/e/start/daily', '/e/return-start/daily/first',
+  ]);
   // Refresh preserves an in-progress clock, not a second run-start event.
   await page.reload();
   await expect(page.locator('.question')).toBeVisible();
   await expect.poll(() => views(page)).toEqual(['/']);
 });
 
-test('skipping the tutorial counts a skip, not a completion', async ({ page }) => {
+test('Play on the home counts one exposure, one Play and one start', async ({ page }) => {
   await page.clock.setFixedTime(NBA_FIRST);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try a practice question first' }).click();
-  await page.getByRole('button', { name: 'Skip tutorial and start' }).click();
+  await page.locator('.home-play').click();
   await expect(page.locator('.question')).toBeVisible();
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/tutorial/start', '/e/tutorial/skip', '/e/start/daily']);
+  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/return-start/daily/first']);
 });
 
-test('a returning player can leave the ready screen without registering a start', async ({ page }) => {
+test('a player can leave the home without registering a start', async ({ page }) => {
   await page.clock.setFixedTime(NBA_FIRST);
   await page.addInitScript(() => {
     localStorage.setItem('stat-window:v1', JSON.stringify({
@@ -328,16 +331,51 @@ test('a returning player can leave the ready screen without registering a start'
     }));
   });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'How well do you know ball?' })).toBeVisible();
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new']);
-  await page.getByRole('button', { name: /^Play Game \d+$/ }).click();
+  await expect(page.locator('.home-play')).toBeVisible();
+  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/home/view/new']);
+  await page.locator('.home-play').click();
   await expect(page.locator('.question')).toBeVisible();
   await expect.poll(() => views(page)).toContain('/e/start/daily');
 });
 
+test('a standalone question link is measured as a link warm-up and its Play starts today\'s daily', async ({ page }) => {
+  await page.clock.setFixedTime(NBA_FIRST);
+  await page.goto('/q/biggest-blowout');
+  const w = page.locator('.warm-up--link');
+  await expect(w.getByRole('heading', { level: 1 })).toContainText('largest margin in NBA history');
+  expect(await page.evaluate(() => location.search)).toBe('?q=biggest-blowout');
+  await w.getByRole('slider', { name: 'Low end of your window' }).focus();
+  await page.keyboard.press('PageUp');
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.reveal-answer')).toContainText('73');
+  await w.getByRole('button', { name: 'Play today’s game' }).click();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveText('24s');
+  expect(await page.evaluate(() => location.search)).toBe('');
+  const seen = await views(page);
+  expect(seen.slice(0, 7)).toEqual(['/', '/e/visit/new', '/e/warmup/link/open', '/e/warmup/link/start', '/e/warmup/link/complete', '/e/warmup/link/play', '/e/start/daily']);
+  expect(seen).not.toContain('/e/home/view/new');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') || '{}'));
+  expect(Object.keys(saved.runs ?? {})).toEqual([expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/)]);
+});
+
+test('skipping a question link counts the skip, then the home view and its Play start the daily', async ({ page }) => {
+  await page.clock.setFixedTime(NBA_FIRST);
+  await page.goto('/q/kobe-record-threes');
+  await page.locator('.warm-up--link').getByRole('button', { name: 'Skip to today’s game' }).click();
+  await page.locator('.home-play').click();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect.poll(() => views(page)).toEqual([
+    '/', '/e/visit/new', '/e/warmup/link/open', '/e/warmup/link/skip', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/return-start/daily/first',
+  ]);
+});
+
 test('opening from the calendar event counts once per day, before the start, and leaves no query string', async ({ page }) => {
   await openAt(page, NBA_FIRST, '/?from=calendar');
-  await expect.poll(() => views(page)).toEqual(['/', '/e/visit/new', '/e/remind/open', '/e/start/daily']);
+  await expect.poll(() => views(page)).toEqual([
+    '/', '/e/referral/reminder/landing', '/e/visit/new', '/e/remind/open', '/e/home/view/new', '/e/home/play/new',
+    '/e/start/daily', '/e/referral/reminder/start', '/e/return-start/daily/first',
+  ]);
   expect(await page.evaluate(() => location.search)).toBe('');
   const stripped = await page.evaluate(() => {
     const q = (window as unknown as { vaq?: unknown[][] }).vaq ?? [];
@@ -345,9 +383,10 @@ test('opening from the calendar event counts once per day, before the start, and
     return before({ url: location.href }).url;
   });
   expect(stripped).toBe(new URL('/', page.url()).href);
-  // Opening the event again the same day sends only the real page view.
+  // Opening the event again the same day sends the real page view and, like any tagged arrival,
+  // a referral landing; the reminder open itself is counted once per day.
   await openAt(page, NBA_FIRST, '/?from=calendar');
-  await expect.poll(() => views(page)).toEqual(['/']);
+  await expect.poll(() => views(page)).toEqual(['/', '/e/referral/reminder/landing']);
 });
 
 test('tapping a reminder link queues /e/remind/ics or /e/remind/google', async ({ page, context }) => {

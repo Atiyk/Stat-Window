@@ -111,7 +111,6 @@ test.describe('first use', () => {
 
   test('a new player can learn with a short, skippable, interactive walkthrough that teaches through play', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
-    await page.goto('/');
     await openWalkthrough(page);
     const intro = page.locator('.onboarding-play');
     await expect(intro.getByRole('heading', { level: 1 })).toHaveText(/2015–16 Golden State Warriors/);
@@ -152,7 +151,6 @@ test.describe('first use', () => {
 
   test('a miss explains the narrow-window risk; a near-full window explains the zero', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
-    await page.goto('/');
     await openWalkthrough(page);
     const intro = page.locator('.onboarding-play');
     await intro.getByRole('slider', { name: 'High end of your window' }).focus();
@@ -169,7 +167,6 @@ test.describe('first use', () => {
 
   test('skip starts the timed practice at once and is remembered', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
-    await page.goto('/');
     await openWalkthrough(page);
     await page.getByRole('button', { name: 'Skip tutorial and start' }).click();
     await expect(page.locator('.round:not(.onboarding-play) .question')).toBeVisible();

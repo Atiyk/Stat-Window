@@ -212,10 +212,15 @@ test('players finish the generated embed across origins and can share and report
       await activate(frame.getByRole('button', { name: /Next question|See your day/ }));
     }
     await expect(frame.locator('.results-title')).toBeVisible();
-    await frame.getByRole('button', { name: 'Share my score' }).click();
+    await frame.getByRole('button', { name: 'Copy result' }).click();
+    // A cross-origin frame has no Clipboard API; the legacy copy path may still work there.
+    // Either the copy is confirmed, or the exact text is offered selected. Never a false "Copied".
     const fallback = frame.getByRole('textbox', { name: 'Your result to copy' });
-    await expect(fallback).toBeFocused();
-    await expect(fallback).toHaveValue(/statwindow\.app\/c\?day=2026-11-28/);
+    await expect(frame.getByRole('button', { name: 'Copied' }).or(fallback)).toBeVisible();
+    if (await fallback.count()) {
+      await expect(fallback).toBeFocused();
+      await expect(fallback).toHaveValue(/^Stat Window #\d+ 🏀\n\n\d+ PTS\n/u);
+    }
     await frame.getByText('Your answers', { exact: true }).click();
     await expect(frame.getByText('Reports open an email with the game date, question number and public question ID.')).toHaveCount(1);
     for (let round = 1; round <= 5; round++) {

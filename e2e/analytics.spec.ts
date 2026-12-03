@@ -71,8 +71,16 @@ test('an ordinary daily queues five views before sharing, then the tap and its o
   await expect.poll(() => views(page)).toEqual([
     '/', '/e/visit/new', '/e/start/daily', expect.stringMatching(/^\/e\/complete\/daily\//), '/e/streak/daily/1',
   ]);
-  await page.getByRole('button', { name: 'Share my score' }).click();
+  await page.getByRole('button', { name: 'Copy result' }).click();
   await expect.poll(async () => (await views(page)).slice(5)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard']);
+  // A second copy counts the tap again but not a second completed share (one per results view).
+  await page.getByRole('button', { name: 'Copied' }).click();
+  await expect.poll(async () => (await views(page)).slice(5)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard', '/e/tap-share/daily/copy']);
+  await page.waitForTimeout(300);
+  expect((await views(page)).filter((v) => v === '/e/share/daily/clipboard')).toHaveLength(1);
+  // Continued play from the results is measured with the existing events.
+  await page.getByRole('button', { name: 'Weekly Scoreboard' }).click();
+  await expect.poll(async () => (await views(page)).at(-1)).toBe('/e/weekly/open/results');
 });
 
 test('the daily still completes when the analytics service cannot load', async ({ page }) => {

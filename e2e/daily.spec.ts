@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, DAY1, DAY2, NBA_FIRST, highBracket, lockAndSettle, lowBracket, next, openAt, typeWindow, startDailyIfNeeded } from './helpers';
+import { collectErrors, resultTextPattern, DAY1, DAY2, NBA_FIRST, highBracket, lockAndSettle, lowBracket, next, openAt, typeWindow, startDailyIfNeeded } from './helpers';
 import { openFold } from './results-helpers';
 
 // Day 1 answers (content/days/2026-11-15.json): 73, 23, 92, 138, 2632
@@ -27,8 +27,11 @@ test('a full daily run scores every round, saves, and shares without spoilers', 
     if (round.expectHit) {
       await expect(page.locator('.outcome-hit')).toBeVisible();
       await expect(page.locator('.outcome-points')).toHaveText(`+${round.points}`);
+      // The reveal names the round's tier in words, with the same mark the results use.
+      await expect(page.locator('.outcome-tier')).toHaveText(/^(🏀 Bucket|👌 Good Look|🎯 Sniper|🔥 On Fire)$/u);
     } else {
       await expect(page.locator('.outcome-miss')).toContainText('Missed by 3 goals');
+      await expect(page.locator('.outcome-tier')).toHaveText('🧱 Brick');
     }
     points.push(round.points);
     await expect(page.locator('.sources, .story-extra-title')).toHaveCount(0);
@@ -45,15 +48,14 @@ test('a full daily run scores every round, saves, and shares without spoilers', 
   await expect(page.locator('.recap-row')).toHaveCount(5);
 
   if (browserName === 'chromium' && test.info().project.name === 'desktop') {
-    await page.getByRole('button', { name: 'Share my score' }).click();
+    await page.getByRole('button', { name: 'Copy result' }).click();
     const shared = await page.evaluate(() => navigator.clipboard.readText());
-    expect(shared).toContain('Stat Window No. 1 · 274/500');
-    expect(shared).toContain(' Beat my score.\n');
-    expect(shared).toContain('https://www.statwindow.app/c?day=2026-11-15&vs=274&time=');
+    // The copied result (format E): number, total, one mark per question, the challenge and the address.
+    expect(shared).toMatch(resultTextPattern(1, 274));
+    expect(await page.locator('.signature').getAttribute('aria-label')).toMatch(/^Your marks: Question 1 \w/);
     // Spoiler-free: no answer appears in the share text.
-    for (const answer of ['73', '23', '92', '138', '2632', '2,632']) {
-      for (const line of shared.split('\n').slice(1, 3)) expect(line).not.toContain(answer);
-    }
+    for (const answer of ['73', '23', '92', '138', '2632', '2,632']) expect(shared).not.toContain(answer);
+    await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
   }
 
   // Returning later the same day opens straight to the results.

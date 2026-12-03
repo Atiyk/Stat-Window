@@ -3,12 +3,13 @@
  * Every call fails soft: the game, the score and sharing never wait on it.
  */
 import type { RoundRecord } from '../engine/game';
-import { midrankPercentile, emptyDistribution, isQuestionStat, PERCENTILE_MIN_SAMPLE, type QuestionStat } from '../engine/percentile';
+import { midrankPercentile, emptyDistribution, isQuestionStat, sampleSize, PERCENTILE_MIN_SAMPLE, type Distribution, type QuestionStat } from '../engine/percentile';
 import { addDays, puzzleDay } from '../engine/daily';
 import { browserSignal, hasDurableScoreIdentity, loadPrivacy, savePrivacy, scoreIntent, scoreKey } from './privacy';
 
 export type Comparison =
-  | { kind: 'ready'; percentile: number; n: number; score: number; asOf: string }
+  /** `counts`: the day's published score buckets (0..500) when the server sent them; drives the results distribution. */
+  | { kind: 'ready'; percentile: number; n: number; score: number; asOf: string; counts?: Distribution }
   | { kind: 'gathering'; n: number; threshold: number; score: number; asOf: string }
   | { kind: 'consent' }
   | { kind: 'ineligible' }
@@ -53,6 +54,22 @@ export function isQa(): boolean {
   }
 }
 
+/**
+ * The API's sparse buckets as a full 0..500 distribution, or null when anything is off:
+ * a bucket outside 0..500, a negative or fractional count, or a total that disagrees with `n`.
+ * Malformed data is dropped, never repaired, so the chart never draws a distribution the server didn't send.
+ */
+export function parseCounts(raw: unknown, n: number): Distribution | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const counts = emptyDistribution();
+  for (const [s, c] of Object.entries(raw as Record<string, unknown>)) {
+    if (!/^\d{1,3}$/.test(s) || Number(s) > 500) return null;
+    if (!Number.isInteger(c) || (c as number) < 0) return null;
+    counts[Number(s)] = c as number;
+  }
+  return sampleSize(counts) === n && n > 0 ? counts : null;
+}
+
 function toComparison(status: number, b: ApiBody | null): Comparison {
   // Revoked browser keys must not be mistaken for a request to give consent.
   if (b?.status === 'revoked') return { kind: 'disabled' };
@@ -62,7 +79,10 @@ function toComparison(status: number, b: ApiBody | null): Comparison {
   if ((b?.status === 'stored' || b?.status === 'duplicate') && typeof b.n === 'number' && typeof b.score === 'number') {
     const asOf = b.asOf ?? new Date().toISOString();
     const threshold = Math.max(b.threshold ?? PERCENTILE_MIN_SAMPLE, FLOOR);
-    if (b.ready && b.percentile && b.n >= threshold) return { kind: 'ready', percentile: b.percentile.rounded, n: b.n, score: b.score, asOf };
+    if (b.ready && b.percentile && b.n >= threshold) {
+      const counts = parseCounts(b.counts, b.n);
+      return { kind: 'ready', percentile: b.percentile.rounded, n: b.n, score: b.score, asOf, ...(counts ? { counts } : {}) };
+    }
     return { kind: 'gathering', n: b.n, threshold, score: b.score, asOf };
   }
   return { kind: 'unavailable' };
@@ -148,10 +168,9 @@ export async function refreshComparison(day: string, score: number, fetchImpl: t
     const asOf = b.asOf ?? new Date().toISOString();
     const threshold = Math.max(b.threshold ?? PERCENTILE_MIN_SAMPLE, FLOOR);
     if (!b.ready || !b.counts || b.n < threshold) return { kind: 'gathering', n: b.n, threshold, score, asOf };
-    const counts = emptyDistribution();
-    for (const [s, c] of Object.entries(b.counts)) if (/^\d{1,3}$/.test(s) && Number(s) <= 500) counts[Number(s)] = c;
-    const p = midrankPercentile(counts, score);
-    return p ? { kind: 'ready', percentile: p.rounded, n: p.n, score, asOf } : { kind: 'unavailable' };
+    const counts = parseCounts(b.counts, b.n);
+    const p = counts ? midrankPercentile(counts, score) : null;
+    return p && counts ? { kind: 'ready', percentile: p.rounded, n: p.n, score, asOf, counts } : { kind: 'unavailable' };
   } catch {
     return { kind: 'unavailable' };
   }

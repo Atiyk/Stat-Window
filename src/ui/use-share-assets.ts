@@ -21,7 +21,7 @@ export async function renderSharePng(model: ShareModel, format: ShareFormat): Pr
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  paintShareCard(ctx, model, format, SHARE_FONT);
+  paintShareCard(ctx, model, format, SHARE_FONT, { signature: true });
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), 'image/png'));
   // Release the backing store at once on memory-tight phones.
   canvas.width = 0;

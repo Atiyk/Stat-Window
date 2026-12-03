@@ -17,6 +17,8 @@ const results = questions.map((q, i) => {
   return { questionId: q.id, ...w, ...scoreWindow(q, w), elapsedMs: 9000 + i * 1000 };
 });
 const total = results.reduce((s, r) => s + r.points, 0);
+/** The public game number of `day` (beta numbering from 2026-11-15 = No. 1). */
+const NUMBER = Math.round((Date.parse(`${day}T12:00:00Z`) - Date.parse('2026-11-15T12:00:00Z')) / 86_400_000) + 1;
 
 async function openResults(page: Page) {
   await page.clock.setFixedTime(new Date(`${day}T15:00:00Z`));
@@ -31,36 +33,56 @@ async function openResults(page: Page) {
   await expect(page.locator('.results-score')).toHaveText(String(total));
 }
 
-for (const [width, height] of [[320, 568], [375, 667], [390, 844], [768, 1024], [1440, 900], [844, 390]] as const) {
-  test(`results at ${width}×${height}: headline, score, five questions and Share are on the first screen`, async ({ page, isMobile }) => {
+for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [1440, 900], [844, 390]] as const) {
+  test(`results at ${width}×${height}: score, archetype, signature and Copy result are on the first screen`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'Viewport sweep runs in desktop Chromium');
     await page.setViewportSize({ width, height });
     await openResults(page);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    await expect(page.locator('.share-headline')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.results-score')).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('.range-row')).toHaveCount(5);
-    for (const row of await page.locator('.range-row').all()) await expect(row).toBeInViewport({ ratio: 1 });
-    const share = page.getByRole('button', { name: 'Share my score' });
-    await expect(share).toBeInViewport({ ratio: 1 });
-    const box = (await share.boundingBox())!;
+    await expect(page.locator('.results-archetype')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.signature')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.signature__mark')).toHaveCount(5);
+    const copy = page.getByRole('button', { name: 'Copy result' });
+    await expect(copy).toBeInViewport({ ratio: 1 });
+    const box = (await copy.boundingBox())!;
     expect(box.height).toBeGreaterThanOrEqual(44);
-    // The shortcuts are at least as easy to reach as anything else, and never above Share.
+    // The score is the largest thing on the screen; the archetype sits under it, smaller.
+    const score = (await page.locator('.results-score').boundingBox())!;
+    const archetype = (await page.locator('.results-archetype').boundingBox())!;
+    expect(score.height).toBeGreaterThan(archetype.height * 2);
+    expect(archetype.y).toBeGreaterThan(score.y);
+    // The shortcuts are at least as easy to reach as anything else, and never above Copy result.
     for (const chip of await page.locator('.share-chip').all()) {
       const b = (await chip.boundingBox())!;
       expect(b.height).toBeGreaterThanOrEqual(44);
       expect(b.y).toBeGreaterThan(box.y);
     }
+    // The Window Log follows with one row per question, inside the screen's width.
+    await expect(page.locator('.window-log .wl-row')).toHaveCount(5);
+    for (const row of await page.locator('.wl-row').all()) {
+      const r = (await row.boundingBox())!;
+      expect(r.x + r.width).toBeLessThanOrEqual(width);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
 
-test('each question row says what happened in words, and the drawing stays out of the accessibility tree', async ({ page }) => {
+test('each Window Log row says what happened in words, on its own scale, and the drawing stays out of the accessibility tree', async ({ page }) => {
   await openResults(page);
-  const rows = page.getByRole('list', { name: 'Question by question' }).getByRole('listitem');
+  const rows = page.getByRole('region', { name: 'Window Log' }).getByRole('listitem');
   await expect(rows).toHaveCount(5);
-  await expect(rows.last().locator('.sr-only')).toHaveText(/^Question 5: (just )?outside your window, 0 points\.$/);
-  await expect(page.locator('.range-track').first()).toHaveAttribute('aria-hidden', 'true');
+  await expect(rows.last().locator('.sr-only')).toHaveText(/^Question 5: Brick\. The answer was outside your window, which covered \d+% of the scale\. 0 points\.$/);
+  await expect(rows.first().locator('.sr-only')).toHaveText(/^Question 1: (On Fire|Sniper|Good Look|Bucket)\. The answer was inside your window, which covered (under 1|\d+)% of the scale\. \d+ points?\.$/);
+  await expect(page.locator('.wl-track').first()).toHaveAttribute('aria-hidden', 'true');
+  // Each row is drawn on that question's own scale: the pin sits where the answer is between min and max.
+  for (const [i, q] of questions.entries()) {
+    const left = await rows.nth(i).locator('.wl-answer').evaluate((el) => (el as HTMLElement).style.left);
+    expect(Number.parseFloat(left)).toBeCloseTo(((q.answer - q.min) / (q.max - q.min)) * 100, 3);
+  }
+  // A missed row's window is drawn dashed and the tier is Brick.
+  await expect(rows.last()).toHaveAttribute('data-kind', 'miss');
+  await expect(rows.last()).toHaveAttribute('data-tier', 'brick');
 });
 
 test('Post on X opens a prefilled composer with the caption, score, challenge and personalized link', async ({ page }) => {
@@ -71,7 +93,6 @@ test('Post on X opens a prefilled composer with the caption, score, challenge an
   const text = href.searchParams.get('text')!;
   expect(text).toContain(`${total}/500 on Stat Window`);
   expect(text).toMatch(/Beat my score:$/);
-  expect(text.startsWith(`${await page.locator('.share-headline').textContent()} `)).toBe(true);
   const link = new URL(href.searchParams.get('url')!);
   expect(link.origin + link.pathname).toBe('https://www.statwindow.app/c');
   expect(link.searchParams.get('vs')).toBe(String(total));
@@ -80,22 +101,31 @@ test('Post on X opens a prefilled composer with the caption, score, challenge an
   await expect(x).toHaveAttribute('rel', /noopener/);
 });
 
-test('desktop Share copies the whole result; Copy link copies only the link', async ({ page, context, isMobile }) => {
+test('Copy result copies the exact competitive-minimalist text; Copy link copies only the link', async ({ page, context, isMobile }) => {
   test.skip(isMobile, 'clipboard read is checked on desktop Chromium');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await openResults(page);
-  await page.getByRole('button', { name: 'Share my score' }).click();
-  await expect(page.locator('.toast')).toHaveText('Copied your score and challenge link. Paste it anywhere.');
+  const copy = page.getByRole('button', { name: 'Copy result' });
+  await copy.click();
+  await expect(page.locator('.toast')).toHaveText('Result copied. Paste it anywhere.');
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeFocused();
   const text = await page.evaluate(() => navigator.clipboard.readText());
-  const lines = text.split('\n');
-  expect(lines[0]).toMatch(/^Stat Window No\. \d+ · \d+\/500$/);
-  expect(lines[1]).toMatch(/^[🟦⬜🟧⬛]{5}$/u);
-  expect(lines.at(-1)).toMatch(/^https:\/\/www\.statwindow\.app\/c\?day=/);
-  // Spoiler-free: no answers or question text anywhere in the share.
-  for (const q of questions) expect(text).not.toContain((q as unknown as { prompt: string }).prompt);
+  const signature = (await page.locator('.signature__mark').allTextContents()).join('');
+  expect(text).toBe(`Stat Window #${NUMBER} 🏀\n\n${total} PTS\n${signature}\n\nBeat my score:\nstatwindow.app`);
+  expect(signature.endsWith('🧱')).toBe(true);
+  // Spoiler-free: no answers, units or question text anywhere in it.
+  for (const q of questions) {
+    expect(text).not.toContain((q as unknown as { prompt: string }).prompt.slice(0, 20));
+    expect(text).not.toContain(` ${q.answer} `);
+  }
+  // Copying again works, and still copies the same text.
+  await page.evaluate(() => navigator.clipboard.writeText(''));
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeVisible({ timeout: 4000 });
+  await page.getByRole('button', { name: 'Copy result' }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(text);
   await page.getByRole('button', { name: 'Copy link' }).click();
   await expect(page.locator('.toast')).toHaveText('Challenge link copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(lines.at(-1));
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^https:\/\/www\.statwindow\.app\/c\?day=/);
 });
 
 test('a personalized /c link opens the recipient gate with the friend’s ledger and the score to beat', async ({ page }) => {

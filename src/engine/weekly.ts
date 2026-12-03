@@ -8,6 +8,7 @@ import { addDays, EPOCH_DAY } from './daily';
 import type { OfficialHistory } from './history';
 import { MAX_POINTS_PER_ROUND } from './scoring';
 import type { SeasonConfig, SeasonId } from './season';
+import { archetypeOf } from '../share/performance';
 
 export const WEEK_DAYS = 7;
 export const WEEK_MAX = WEEK_DAYS * 5 * MAX_POINTS_PER_ROUND;
@@ -128,11 +129,17 @@ const SHARE_STATE: Record<Exclude<DayState['kind'], 'completed'>, string> = {
  * exact dates, the count behind the total, and an invitation. Participation is
  * stated so two friends with different counts are never compared as equals.
  */
+const dayMark = (points: number) => {
+  const a = archetypeOf(points);
+  return a ? ` ${a.emoji}` : '';
+};
+
 export function weeklyShareText(week: Week, url: string): string {
   return [
     'Stat Window weekly scorecard',
     weekRange(week),
-    ...week.days.map((d) => `${weekdayShort(d.day)} ${d.kind === 'completed' ? d.points : SHARE_STATE[d.kind]}`),
+    // A played day carries its game archetype's mark (share/performance.ts), the daily results' language.
+    ...week.days.map((d) => `${weekdayShort(d.day)} ${d.kind === 'completed' ? `${d.points}${dayMark(d.points)}` : SHARE_STATE[d.kind]}`),
     `Total ${week.total.toLocaleString('en-US')} · ${week.completed} of ${week.seasonDays} ${week.seasonDays === 1 ? 'game' : 'games'} played`,
     'Same daily five for everyone. Play along:',
     url,

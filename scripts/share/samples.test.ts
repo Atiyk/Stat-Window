@@ -7,7 +7,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'vitest';
 import { createCanvas, GlobalFonts, Path2D } from '@napi-rs/canvas';
-import { buildShareModel, shareLink, shareTextOf } from '../../src/share/model';
+import { buildShareModel, resultTextOf } from '../../src/share/model';
+import { existsSync } from 'node:fs';
 import { FORMAT_SIZE, paintShareCard, type ShareFormat } from '../../src/share/render';
 import type { ShareRound } from '../../src/share/outcome';
 
@@ -30,6 +31,9 @@ export const CASES: Record<string, { rounds: ShareRound[]; timeMs: number | null
 test.skipIf(!out)('render share samples', () => {
   GlobalFonts.registerFromPath(path.resolve('node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2'), 'DM Sans Variable');
   (globalThis as { Path2D?: unknown }).Path2D ??= Path2D;
+  // Browser formats draw the emoji signature; give the local renderer a colour-emoji face when the machine has one.
+  const emoji = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf';
+  if (existsSync(emoji)) GlobalFonts.registerFromPath(emoji, 'Noto Color Emoji');
   mkdirSync(out!, { recursive: true });
   const texts: string[] = [];
   for (const [name, c] of Object.entries(CASES)) {
@@ -37,10 +41,10 @@ test.skipIf(!out)('render share samples', () => {
     for (const format of ['og', 'portrait', 'story'] as ShareFormat[]) {
       const { width, height } = FORMAT_SIZE[format];
       const canvas = createCanvas(width, height);
-      paintShareCard(canvas.getContext('2d') as unknown as CanvasRenderingContext2D, model, format, "'DM Sans Variable'");
+      paintShareCard(canvas.getContext('2d') as unknown as CanvasRenderingContext2D, { ...model, top: format === 'og' ? null : 18 }, format, "'DM Sans Variable'", { signature: format !== 'og' });
       writeFileSync(path.join(out!, `${name}-${format}.png`), canvas.toBuffer('image/png'));
     }
-    texts.push(`## ${name}\n\n${shareTextOf(model, shareLink('https://www.statwindow.app', model))}\n`);
+    texts.push(`## ${name}\n\n${resultTextOf(model)}\n`);
   }
   writeFileSync(path.join(out!, 'share-text.md'), texts.join('\n'));
 });

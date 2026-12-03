@@ -198,7 +198,7 @@ test('layout: wraps at 320px, 44px targets, and Tab reaches both links after the
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);
   }
-  await page.getByRole('button', { name: 'Share my score' }).focus();
+  await page.getByRole('button', { name: 'Copy result' }).focus();
   const order: string[] = [];
   for (let i = 0; i < 20; i++) {
     await page.keyboard.press('Tab');

@@ -78,7 +78,7 @@ describe('entry', () => {
   });
 
   it('defaults missing metadata and warns about a related slug that is not live or is itself', () => {
-    const e = studioEntry({ ...blowout, related: 'gone-question' }, { campaigns: [] });
+    const e = studioEntry({ slug: blowout.slug, example: blowout.example, related: 'gone-question' }, { campaigns: [] });
     expect(e).toMatchObject({ hook: null, topics: [], players: [], teams: [], related: null });
     expect(e.warnings).toEqual(['related slug "gone-question" is not a live question']);
     expect(studioEntry({ ...blowout, related: 'biggest-blowout' }, { campaigns: [] }).warnings).toEqual(['related slug "biggest-blowout" points at itself']);

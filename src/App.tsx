@@ -14,7 +14,7 @@ import { isQa } from './lib/scores';
 import { currentQuestion, gameReducer, initGame, ROUNDS, totalPoints, type GameAction, type GameState, type Mode, type PracticeTiming, type RoundRecord } from './engine/game';
 import { createSaveStore, SAVE_KEY, sharedShotKey, shotSessionKey, UNTIMED_PRACTICE_KEY, type RunKind, type SavedRun, type SaveStore, type StorageLike } from './engine/storage';
 import { MAX_TOTAL, daysSinceLastFinish, formatAnswerTime, playerStats, streakMilestone } from './engine/summary';
-import { analyticsEnabled, isPrimaryShare, setCohort, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
+import { analyticsEnabled, isPrimaryShare, setCohort, setPromoLink, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
 import { CTA_TEST, previewAsOf, SURVIVAL_FLAG, wantsSurvival } from './survival/flag';
 import { armFor, exposedYesterday, markExposed, type Arm } from './survival/experiment';
 import { formatDay } from './lib/format';
@@ -274,6 +274,7 @@ export function App() {
     setBadQuestion(false);
     if (params.has('q') && link.kind === 'none' && practice === null) {
       const found = promoBySlug(params.get('q'));
+      setPromoLink(found?.slug ?? null); // per-question link counts (Growth V2, src/lib/track.ts)
       trackOnce(`warmup:link:${found ? 'open' : 'invalid'}:${found?.slug ?? ''}:${dayNow}`, dayNow, { name: 'warmup', where: 'link', step: found ? 'open' : 'invalid' });
       setPromo(found);
       if (!found) {
@@ -285,6 +286,7 @@ export function App() {
       return;
     }
     setPromo(null);
+    setPromoLink(null);
     if (link.kind !== 'none') {
       track({
         name: 'challenge_open',

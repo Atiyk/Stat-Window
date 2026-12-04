@@ -10,7 +10,8 @@
  * Every rate needs at least --min events in its denominator (default 30);
  * below that it prints "not enough data" instead of a percentage.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export type Counts = Map<string, number>;
 export type Cohort = 'beta' | 's1' | 'qa';
@@ -43,7 +44,7 @@ export function sum(counts: Counts, ...prefixes: string[]): number {
 
 export type Row = { metric: string; numerator: number; denominator: number; rate: string; equation: string };
 
-function forCohort(counts: Counts, cohort: Cohort): Counts {
+export function forCohort(counts: Counts, cohort: Cohort): Counts {
   const prefix = `/e/${cohort}/`;
   if (cohort === 'beta') return new Map([...counts].filter(([path]) => !/^\/e\/(s1|qa)\//.test(path)));
   return new Map([...counts].filter(([path]) => path.startsWith(prefix)).map(([path, n]) => [`/e/${path.slice(prefix.length)}`, n]));
@@ -57,7 +58,7 @@ export function readout(raw: Counts, min = 30, cohort: Cohort = 'beta'): Row[] {
     metric,
     numerator: num,
     denominator: den,
-    rate: bounded && num > den ? 'data quality warning (downstream count exceeds upstream)' : rate(num, den),
+    rate: num > 0 && den === 0 ? 'no denominator rows (missing, not zero)' : bounded && num > den ? 'data quality warning (downstream count exceeds upstream)' : rate(num, den),
     equation,
   });
   const countOnly = (metric: string, equation: string, n: number): Row => ({
@@ -141,6 +142,38 @@ export function readout(raw: Counts, min = 30, cohort: Cohort = 'beta'): Row[] {
   rows.push(countOnly('D1 return events', 'visit/return/*/day1 (no aligned acquisition cohort denominator)', day1));
   rows.push(countOnly('D7 return events', 'visit/return/*/day7 (no aligned acquisition cohort denominator)', day7));
 
+  // Growth V2 funnel additions. Share taps (top of the share funnel) vs local outcomes.
+  const primaryOutcomes = sum(counts, '/e/share/daily/native', '/e/share/daily/native-image', '/e/share/daily/clipboard');
+  rows.push(row('daily: primary share outcomes per share tap', 'share/daily/{native,native-image,clipboard} ÷ tap-share/daily/*', primaryOutcomes, sum(counts, '/e/tap-share/daily'), true));
+  rows.push(countOnly('challenge starts', 'start/challenge', sum(counts, '/e/start/challenge')));
+  rows.push(countOnly('challenge finishes', 'complete/challenge/*', sum(counts, '/e/complete/challenge')));
+  // Extension point: every distinct challenge-arrival path is listed, so a later marker on /c links
+  // (for example a bounded share-method segment) shows up here without a readout change.
+  for (const path of [...counts.keys()].filter((p) => p.startsWith('/e/challenge-open/')).sort()) {
+    rows.push(countOnly(`challenge arrivals: ${path.slice(3)}`, path.slice(3), counts.get(path)!));
+  }
+  // Campaigns (src/lib/campaigns.ts): starts and finishes per tagged landing.
+  const campaigns = new Set<string>();
+  for (const path of counts.keys()) { const m = /^\/e\/campaign\/([a-z0-9-]+)\/(landing|start|complete)$/.exec(path); if (m) campaigns.add(m[1]!); }
+  for (const id of [...campaigns].sort()) {
+    const landings = sum(counts, `/e/campaign/${id}/landing`);
+    rows.push(row(`campaign ${id}: starts per landing`, `campaign/${id}/start ÷ campaign/${id}/landing`, sum(counts, `/e/campaign/${id}/start`), landings));
+    rows.push(row(`campaign ${id}: finishes per landing`, `campaign/${id}/complete ÷ campaign/${id}/landing`, sum(counts, `/e/campaign/${id}/complete`), landings));
+  }
+  // Promo question links, per slug and in total (start = official daily start that followed).
+  const slugs = new Set<string>();
+  for (const path of counts.keys()) { const m = /^\/e\/q\/([a-z0-9-]+)\/(open|complete|start)$/.exec(path); if (m) slugs.add(m[1]!); }
+  if (slugs.size) {
+    const qOpens = [...slugs].reduce((n, s) => n + sum(counts, `/e/q/${s}/open`), 0);
+    const qStarts = [...slugs].reduce((n, s) => n + sum(counts, `/e/q/${s}/start`), 0);
+    const qReveals = [...slugs].reduce((n, s) => n + sum(counts, `/e/q/${s}/complete`), 0);
+    rows.push(row('question links (all slugs): reveals per open', 'q/*/complete ÷ q/*/open', qReveals, qOpens, true));
+    rows.push(row('question links (all slugs): daily starts per open', 'q/*/start ÷ q/*/open', qStarts, qOpens, true));
+    for (const slug of [...slugs].sort()) {
+      rows.push(row(`question ${slug}: daily starts per open`, `q/${slug}/start ÷ q/${slug}/open`, sum(counts, `/e/q/${slug}/start`), sum(counts, `/e/q/${slug}/open`), true));
+    }
+  }
+
   // Survival (docs/SURVIVAL.md). Every start has exactly one source.
   const svStarts = sum(counts, '/e/survival/start');
   const svFirst = sum(counts, '/e/survival/start/cta', '/e/survival/start/link');
@@ -204,10 +237,218 @@ export function diffInterval(aNum: number, aDen: number, bNum: number, bDen: num
   return { diff, lo: diff - 1.96 * se, hi: diff + 1.96 * se };
 }
 
+/** Every row whose path is a sampled diagnostic (`/e/[cohort/]sample/…`): the part VITE_DIAGNOSTIC_SAMPLE scales. */
+export function sampledEvents(text: string): number {
+  let total = 0;
+  for (const raw of text.replace(/^﻿/, '').split(/\r?\n/)) {
+    const m = /^"?(\/e\/(?:(?:s1|qa)\/)?sample\/[^",\t ]*)"?\s*[,\t ]\s*"?(\d+(?:,\d{3})*)"?$/.exec(raw.trim());
+    if (m) total += Number(m[2]!.replace(/,/g, ''));
+  }
+  return total;
+}
+
+/**
+ * Exact analytics events for one finished official daily, from the code (src/lib/track.ts, App.tsx,
+ * Home.tsx, WarmUp.tsx) and pinned by e2e/analytics.spec.ts. Entry: `home` = Play on the home;
+ * `warmup` = the home warm-up's Play; `question` = a /q/<slug> link's Play.
+ */
+export type GameProfile = {
+  player: 'new' | 'return';
+  entry: 'home' | 'warmup' | 'question';
+  sampled: boolean;
+  referral?: boolean;
+  campaign?: boolean;
+  shares?: number;
+};
+export function eventsPerGame(p: GameProfile): number {
+  let n = 1; // the real `/` page view
+  n += 1; // visit/new, or visit/return on the browser's first open of a new puzzle day
+  n += p.entry === 'home' ? 2 // home/view + home/play
+    : p.entry === 'warmup' ? 4 // home/view + warmup/home/{start,complete,play}
+      : 7; // warmup/link/{open,start,complete,play} + q/<slug>/{open,complete,start}
+  n += 5; // start/daily, return-start/daily/*, complete/daily/*, streak/daily/*, results/daily
+  if (p.sampled) n += 7; // sample/start, sample/first-touch, five sample/lock
+  if (p.referral) n += 3; // referral/<channel>/{landing,start,complete}
+  if (p.campaign) n += 3; // campaign/<id>/{landing,start,complete}
+  n += 2 * (p.shares ?? 0); // tap-share + share outcome
+  return n;
+}
+
+export type CapacityLevel = 'ok' | 'warn' | 'urgent';
+/**
+ * Monthly projection split into sampled diagnostics and everything else, and what to do about it.
+ * `rate` is the VITE_DIAGNOSTIC_SAMPLE the export was collected at (production default 1).
+ */
+export function capacityReport(totalEvents: number, sampled: number, days: number, rate = 1, budget = HOBBY_MONTHLY_EVENTS) {
+  const per = 30 / Math.max(1, days);
+  const monthly = Math.round(totalEvents * per);
+  const sampledMonthly = Math.round(sampled * per);
+  const share = monthly / budget;
+  const ifRate = (next: number) => monthly - sampledMonthly + (rate > 0 ? Math.round(sampledMonthly * (next / rate)) : 0);
+  const level: CapacityLevel = share >= 0.85 ? 'urgent' : share >= 0.6 ? 'warn' : 'ok';
+  const advice = level === 'ok'
+    ? 'No change needed.'
+    : level === 'warn'
+      ? `Owner: set VITE_DIAGNOSTIC_SAMPLE=0.25 for Production and redeploy through main (projected ${ifRate(0.25).toLocaleString('en-US')} a month after it).`
+      : `Owner: set VITE_DIAGNOSTIC_SAMPLE=0 for Production and redeploy through main now (projected ${ifRate(0).toLocaleString('en-US')} a month after it). If that is still over the allowance, collection pauses for the rest of the month across the team; VITE_ANALYTICS=off is the last resort.`;
+  return { monthly, sampledMonthly, share, level, advice, ifRate };
+}
+
+/** Wilson score 95% interval for k of n. Null when n is 0 or k is outside 0..n. */
+export function wilson(k: number, n: number, z = 1.96): { lo: number; hi: number } | null {
+  if (!(n > 0) || k < 0 || k > n) return null;
+  const p = k / n;
+  const den = 1 + (z * z) / n;
+  const mid = (p + (z * z) / (2 * n)) / den;
+  const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / den;
+  return { lo: Math.max(0, mid - half), hi: Math.min(1, mid + half) };
+}
+
+export type Pooled = { returns: number; cohort: number };
+export type ScoreRow = {
+  metric: string;
+  target: string;
+  numerator: number;
+  denominator: number;
+  rate: string;
+  basis: 'measured' | 'estimated' | 'not supplied';
+  status: string;
+  equation: string;
+};
+
+/** True when the export has at least one row under any prefix (a missing row is not a zero). */
+function has(counts: Counts, ...prefixes: string[]): boolean {
+  for (const path of counts.keys()) if (prefixes.some((p) => path === p || path.startsWith(`${p}/`))) return true;
+  return false;
+}
+const pct = (x: number) => (x * 100).toFixed(1);
+
+/**
+ * The growth scorecard: observed counts and rates against provisional targets. A rate is suppressed
+ * under `floor` (default 10), shown with its Wilson interval but not assessed under `min` (default 30),
+ * and assessed only by its interval: "meets" when the whole interval clears the target, "below" when
+ * it is entirely under it.
+ */
+export function scorecard(raw: Counts, cohort: Cohort = 'beta', opts: { min?: number; floor?: number; retention?: { d1?: Pooled; d7?: Pooled } } = {}): ScoreRow[] {
+  const min = opts.min ?? 30;
+  const floor = opts.floor ?? 10;
+  const c = forCohort(raw, cohort);
+  const out: ScoreRow[] = [];
+  const add = (metric: string, lo: number, hi: number | null, basis: ScoreRow['basis'], num: number, den: number, equation: string, numPresent = true) => {
+    const target = `${hi === null ? `${lo * 100}%+` : `${lo * 100}–${hi * 100}%`} (provisional)`;
+    const base = { metric, target, numerator: num, denominator: den, basis, equation };
+    if (basis === 'not supplied' || den === 0) { out.push({ ...base, rate: 'not supplied', status: 'no data' }); return; }
+    if (num > den) { out.push({ ...base, rate: 'n/a', status: 'data quality warning (numerator exceeds denominator)' }); return; }
+    if (den < floor) { out.push({ ...base, rate: `suppressed (n = ${den} < ${floor})`, status: `not assessed (n < ${floor})` }); return; }
+    const ci = wilson(num, den)!;
+    const text = `${pct(num / den)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})`;
+    if (den < min) { out.push({ ...base, rate: `${text}, small sample`, status: `not assessed (n < ${min})` }); return; }
+    if (!numPresent) { out.push({ ...base, rate: text, status: 'not assessed (no numerator rows: zero, or not in the export)' }); return; }
+    let status = ci.hi < lo ? 'below target'
+      : hi !== null && ci.lo > hi ? 'above target band'
+        : ci.lo >= lo && (hi === null || ci.hi <= hi) ? 'meets target'
+          : 'inconclusive (interval overlaps target)';
+    if (basis === 'estimated') status += ', estimated';
+    out.push({ ...base, rate: text, status });
+  };
+  const viewsNew = sum(c, '/e/home/view/new');
+  add('New-player activation', 0.4, 0.5, has(c, '/e/home/view/new') ? 'measured' : 'not supplied',
+    sum(c, '/e/home/play/new') + sum(c, '/e/warmup/home/play'), viewsNew, '(home/play/new + warmup/home/play) ÷ home/view/new', has(c, '/e/home/play/new', '/e/warmup/home/play'));
+
+  const touches = sum(c, '/e/sample/first-touch/daily');
+  if (has(c, '/e/sample/start/daily')) add('First interaction among starters', 0.9, null, 'measured', touches, sum(c, '/e/sample/start/daily'), 'sample/first-touch/daily ÷ sample/start/daily', has(c, '/e/sample/first-touch/daily'));
+  else if (has(c, '/e/sample/first-touch/daily') && has(c, '/e/start/daily')) add('First interaction among starters', 0.9, null, 'estimated', touches, sum(c, '/e/start/daily'), 'sample/first-touch/daily ÷ start/daily (sample/start row missing; assumes sample rate 1 and writable storage)');
+  else add('First interaction among starters', 0.9, null, 'not supplied', 0, 0, 'sample/first-touch/daily ÷ sample/start/daily');
+
+  const completes = sum(c, '/e/complete/daily');
+  add('Daily completion', 0.8, null, has(c, '/e/start/daily') ? 'measured' : 'not supplied', completes, sum(c, '/e/start/daily'), 'complete/daily/* ÷ start/daily', has(c, '/e/complete/daily'));
+
+  const outcomes = ['native', 'native-image', 'native-story', 'clipboard', 'link-copied', 'x', 'image-saved', 'story-saved'].map((m) => `/e/share/daily/${m}`);
+  add('Share outcomes per completion', 0.25, null, has(c, '/e/complete/daily') ? 'measured' : 'not supplied', sum(c, ...outcomes), completes,
+    'share/daily/{native,native-image,native-story,clipboard,link-copied,x,image-saved,story-saved} ÷ complete/daily/* (local actions, not deliveries)', has(c, ...outcomes));
+
+  const ret = (name: string, lo: number, hi: number, k: 1 | 7, pooled: Pooled | undefined) => {
+    if (pooled) { add(name, lo, hi, 'measured', pooled.returns, pooled.cohort, `visit/return/*/day${k} on cohort day + ${k} ÷ visit/new on cohort day (mature cohorts, dated exports)`); return; }
+    let n = 0;
+    let any = false;
+    for (const [path, v] of c) if (path.startsWith('/e/visit/return/') && path.endsWith(`/day${k}`)) { n += v; any = true; }
+    add(name, lo, hi, any && has(c, '/e/visit/new') ? 'estimated' : 'not supplied', n, sum(c, '/e/visit/new'),
+      `visit/return/*/day${k} ÷ visit/new in the same range (range approximation; use --daily for cohorts)`);
+  };
+  ret('D1 return', 0.25, 0.35, 1, opts.retention?.d1);
+  ret('D7 return', 0.1, 0.2, 7, opts.retention?.d7);
+
+  let qOpen = 0, qStart = 0, qAny = false;
+  for (const [path, v] of c) {
+    if (/^\/e\/q\/[a-z0-9-]+\/open$/.test(path)) { qOpen += v; qAny = true; }
+    if (/^\/e\/q\/[a-z0-9-]+\/start$/.test(path)) qStart += v;
+  }
+  if (qAny) add('Question link to daily start', 0.3, null, 'measured', qStart, qOpen, 'q/*/start ÷ q/*/open', [...c.keys()].some((p) => /^\/e\/q\/[a-z0-9-]+\/start$/.test(p)));
+  else if (has(c, '/e/warmup/link/open')) add('Question link to daily start', 0.3, null, 'estimated', sum(c, '/e/warmup/link/play'), sum(c, '/e/warmup/link/open'), 'warmup/link/play ÷ warmup/link/open (Play press, not a confirmed start)');
+  else add('Question link to daily start', 0.3, null, 'not supplied', 0, 0, 'q/*/start ÷ q/*/open');
+  return out;
+}
+
+export type CohortDay = {
+  date: string;
+  newBrowsers: number;
+  d1: number | null; d1Mature: boolean;
+  d7: number | null; d7Mature: boolean;
+  /** Official starts on date + 1 by browsers that finished an official daily on `date` (return-start gap-1). */
+  restarts: number | null;
+  /** Completed official dailies on `date`, one per browser (streak/daily/*). */
+  finishers: number;
+};
+
+const addDays = (date: string, n: number) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * D1/D7 cohorts from one export per Eastern puzzle day. `/e/visit/return/…/day1` on day N + 1 counts
+ * browsers whose first visit was day N, so D1 = that ÷ visit/new on day N. A cohort is mature only
+ * when the export for day N + k is present. Pooled rates use mature cohorts only.
+ */
+export function retentionCohorts(days: { date: string; counts: Counts }[], cohort: Cohort = 'beta') {
+  const byDate = new Map<string, Counts>();
+  for (const d of days) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date) || addDays(d.date, 0) !== d.date) throw new Error(`Bad export date ${d.date}`);
+    if (byDate.has(d.date)) throw new Error(`Duplicate export date ${d.date}`);
+    byDate.set(d.date, forCohort(d.counts, cohort));
+  }
+  const returnsOn = (date: string, k: 1 | 7) => {
+    const c = byDate.get(date);
+    if (!c) return null;
+    let n = 0;
+    for (const [path, v] of c) if (path.startsWith('/e/visit/return/') && path.endsWith(`/day${k}`)) n += v;
+    return n;
+  };
+  const cohorts: CohortDay[] = [...byDate.keys()].sort().map((date) => {
+    const c = byDate.get(date)!;
+    const d1 = returnsOn(addDays(date, 1), 1);
+    const d7 = returnsOn(addDays(date, 7), 7);
+    const next = byDate.get(addDays(date, 1));
+    return {
+      date, newBrowsers: sum(c, '/e/visit/new'),
+      d1, d1Mature: d1 !== null, d7, d7Mature: d7 !== null,
+      restarts: next ? sum(next, '/e/return-start/daily/gap-1') : null,
+      finishers: sum(c, '/e/streak/daily'),
+    };
+  });
+  const pool = (pick: (x: CohortDay) => [number | null, number]): Pooled => cohorts.reduce((acc, x) => {
+    const [r, den] = pick(x);
+    return r === null ? acc : { returns: acc.returns + r, cohort: acc.cohort + den };
+  }, { returns: 0, cohort: 0 });
+  return {
+    cohorts,
+    d1: pool((x) => [x.d1, x.newBrowsers]),
+    d7: pool((x) => [x.d7, x.newBrowsers]),
+    restart: pool((x) => [x.restarts, x.finishers]),
+  };
+}
+
 if (process.argv[1]?.endsWith('analytics-readout.ts')) {
   const file = process.argv[2];
   if (!file) {
-    console.error('usage: analytics-readout.ts <pages.csv> [--cohort beta|s1|qa] [--min 30] [--days N]');
+    console.error('usage: analytics-readout.ts <pages.csv> [--cohort beta|s1|qa] [--min 30] [--days N] [--sample-rate R] [--daily <dir of YYYY-MM-DD*.csv>]');
     process.exit(2);
   }
   const i = process.argv.indexOf('--min');
@@ -259,9 +500,48 @@ if (process.argv[1]?.endsWith('analytics-readout.ts')) {
         ? '\nExperiment data quality warning: next-day starts exceed exposures. Check reporting dates and deduplication.'
         : '\nExperiment: insufficient data for an interval. Each arm needs 200 first exposures, 200 total exposure events and next-day start counts between zero and total exposures.',
   );
+  const r = process.argv.indexOf('--sample-rate');
+  const sampleRate = r > -1 ? Number(process.argv[r + 1]) : 1;
+  if (!Number.isFinite(sampleRate) || sampleRate < 0 || sampleRate > 1) {
+    console.error('--sample-rate must be between 0 and 1 (the VITE_DIAGNOSTIC_SAMPLE the export was collected at)');
+    process.exit(2);
+  }
+  const dd = process.argv.indexOf('--daily');
+  let retention: ReturnType<typeof retentionCohorts> | null = null;
+  if (dd > -1) {
+    const dir = process.argv[dd + 1];
+    try {
+      const files = readdirSync(dir!).filter((f) => /^\d{4}-\d{2}-\d{2}.*\.csv$/.test(f));
+      retention = retentionCohorts(files.map((f) => ({ date: f.slice(0, 10), counts: parseCounts(readFileSync(join(dir!, f), 'utf8')) })), cohort);
+    } catch (error) {
+      console.error(`--daily: ${error instanceof Error ? error.message : String(error)}`);
+      process.exit(2);
+    }
+  }
+
+  console.log('\n## Growth scorecard\n');
+  console.log('Targets are provisional. Rates under 10 are suppressed; under ' + min + ' they show a 95% Wilson interval but are not assessed. "Estimated" rows use a proxy denominator named in the equation.\n');
+  console.log('| Metric | Target | Count | Of | Rate | Basis | Status | Equation |\n|---|---|---|---|---|---|---|---|');
+  const mature = retention ? { d1: retention.d1.cohort > 0 ? retention.d1 : undefined, d7: retention.d7.cohort > 0 ? retention.d7 : undefined } : undefined;
+  for (const row of scorecard(parsed, cohort, { min, retention: mature })) {
+    console.log(`| ${row.metric} | ${row.target} | ${row.numerator} | ${row.denominator} | ${row.rate} | ${row.basis} | ${row.status} | ${row.equation} |`);
+  }
+  if (retention) {
+    console.log('\n## Retention cohorts (dated daily exports)\n');
+    console.log('| Cohort day | New browsers | D1 returns | D7 returns | Next-day restarts / finishers |\n|---|---|---|---|---|');
+    for (const c of retention.cohorts) {
+      console.log(`| ${c.date} | ${c.newBrowsers} | ${c.d1Mature ? c.d1 : 'immature'} | ${c.d7Mature ? c.d7 : 'immature'} | ${c.restarts === null ? 'immature' : `${c.restarts} / ${c.finishers}`} |`);
+    }
+    const line = (name: string, p: Pooled) => {
+      const ci = wilson(p.returns, p.cohort);
+      return p.cohort < 10 || !ci ? `${name}: ${p.returns} of ${p.cohort} (suppressed under 10)` : `${name}: ${p.returns} of ${p.cohort}, ${pct(p.returns / p.cohort)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})${p.cohort < min ? ', small sample' : ''}`;
+    };
+    console.log(`\n${line('Pooled D1 (mature cohorts)', retention.d1)}\n${line('Pooled D7 (mature cohorts)', retention.d7)}\n${line('Next-day restart per finisher', retention.restart)}`);
+  }
+
   if (days !== null) {
-    const c = capacity(allEvents(text), days);
-    console.log(`\nCapacity: about ${c.monthly.toLocaleString('en-US')} events a month at this rate (${(c.share * 100).toFixed(0)}% of the Hobby team allowance, before other projects on the team).${c.warn ? ' Over 60%: lower VITE_DIAGNOSTIC_SAMPLE (docs/MEASUREMENT.md, "Diagnostics sampling") before the next deploy.' : ''}`);
+    const c = capacityReport(allEvents(text), sampledEvents(text), days, sampleRate);
+    console.log(`\n## Capacity\n\nAbout ${c.monthly.toLocaleString('en-US')} events a month at this rate (${(c.share * 100).toFixed(0)}% of the 50,000 Hobby team allowance, before other projects on the team). Sampled diagnostics: ${c.sampledMonthly.toLocaleString('en-US')} of them, at VITE_DIAGNOSTIC_SAMPLE=${sampleRate}. ${c.level === 'ok' ? 'Under 60%: no change needed.' : `${c.level === 'warn' ? 'Warning, over 60%.' : 'Urgent, over 85%.'} ${c.advice}`} See docs/MEASUREMENT.md, "Diagnostics sampling".`);
   } else {
     console.log('\nCapacity: pass --days N (the export\'s date range) to project monthly events against the Hobby allowance.');
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { savePrivacy } from './privacy';
-import { analyticsHosts, analyticsOn, diagnosticSampleRate, eventPath, isPrimaryShare, privacySignal, resumeAnalytics, setCohort, setTrackSink, startAnalytics, totalBand, track, trackOnce, type TrackEvent } from './track';
+import { analyticsHosts, analyticsOn, diagnosticSampleRate, eventPath, isPrimaryShare, privacySignal, resumeAnalytics, setCohort, setPromoLink, setTrackSink, startAnalytics, totalBand, track, trackOnce, type TrackEvent } from './track';
 
 describe('eventPath', () => {
   it('maps every event to a fixed, low-cardinality path with no answers or ids', () => {
@@ -392,5 +392,98 @@ describe('growth sprint events', () => {
     expect(diagnosticSampleRate('0.25')).toBe(0.25);
     expect(diagnosticSampleRate('0')).toBe(0);
     for (const bad of ['2', '-1', 'ten', 'NaN']) expect(diagnosticSampleRate(bad)).toBe(1);
+  });
+});
+
+describe('campaign and promo-question events (Growth V2)', () => {
+  it('map to bounded paths: allow-listed campaign ids or other, allow-listed promo slugs', () => {
+    setCohort('beta');
+    expect(eventPath({ name: 'campaign', id: 'x-launch', step: 'landing' })).toBe('/e/campaign/x-launch/landing');
+    expect(eventPath({ name: 'campaign', id: 'other', step: 'start' })).toBe('/e/campaign/other/start');
+    // An id that is not on the allow-list can never become a path segment.
+    expect(eventPath({ name: 'campaign', id: 'Private Person', step: 'complete' })).toBe('/e/campaign/other/complete');
+    expect(eventPath({ name: 'promo', slug: 'biggest-blowout', step: 'open' })).toBe('/e/q/biggest-blowout/open');
+    expect(eventPath({ name: 'promo', slug: '../a?b', step: 'start' })).toBe('/e/q/invalid/start');
+    setCohort('s1');
+    expect(eventPath({ name: 'promo', slug: 'biggest-blowout', step: 'complete' })).toBe('/e/s1/q/biggest-blowout/complete');
+    expect(eventPath({ name: 'campaign', id: 'tiktok-1', step: 'start' })).toBe('/e/s1/campaign/tiktok-1/start');
+    setCohort('beta');
+  });
+
+  const withWindow = (search: string, run: (paths: () => string[]) => void) => {
+    const data = new Map<string, string>();
+    const sessionStorage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) };
+    vi.stubGlobal('window', {
+      location: { search, origin: 'https://www.statwindow.app' },
+      performance: { getEntriesByType: () => [{ type: 'navigate' }] },
+      sessionStorage,
+    });
+    vi.stubGlobal('document', { referrer: '' });
+    const calls: string[] = [];
+    const vercel = { inject: (() => undefined) as never, pageview: ((p: { path: string }) => void calls.push(p.path)) as never };
+    try {
+      expect(startAnalytics({ enabled: true, nav: {} as Navigator, vercel, privacy: { analytics: 'on', scores: 'unset', key: null, sent: [], done: [], asked: false } })).toBe(true);
+      run(() => calls);
+    } finally {
+      setPromoLink(null);
+      setTrackSink(() => {});
+      vi.unstubAllGlobals();
+    }
+  };
+
+  it('a tagged arrival lands once and credits daily and challenge starts and finishes, never practice', () => {
+    withWindow('?utm_source=x&utm_campaign=x-launch', (paths) => {
+      expect(paths()).toEqual(['/', '/e/referral/x/landing', '/e/campaign/x-launch/landing']);
+      track({ name: 'run_start', mode: 'practice' });
+      track({ name: 'run_start', mode: 'daily' });
+      track({ name: 'run_complete', mode: 'daily', total: 250 });
+      expect(paths().slice(3)).toEqual([
+        '/e/start/practice',
+        '/e/start/daily', '/e/referral/x/start', '/e/campaign/x-launch/start',
+        '/e/complete/daily/200-299', '/e/referral/x/complete', '/e/campaign/x-launch/complete',
+      ]);
+    });
+  });
+
+  it('an unknown campaign is counted as other and its raw value is never sent', () => {
+    withWindow('?utm_campaign=jane-doe-private', (paths) => {
+      expect(paths()).toEqual(['/', '/e/campaign/other/landing']);
+      expect(paths().join(' ')).not.toContain('jane');
+    });
+  });
+
+  it('a question link counts its own open, reveal and the daily start it leads to, once', () => {
+    withWindow('?q=biggest-blowout&utm_source=question', (paths) => {
+      setPromoLink('biggest-blowout');
+      track({ name: 'warmup', where: 'link', step: 'open' });
+      track({ name: 'warmup', where: 'link', step: 'start' });
+      track({ name: 'warmup', where: 'link', step: 'complete' });
+      track({ name: 'warmup', where: 'link', step: 'play' });
+      track({ name: 'run_start', mode: 'daily' });
+      track({ name: 'run_start', mode: 'challenge' });
+      expect(paths().filter((p) => p.startsWith('/e/q/'))).toEqual(['/e/q/biggest-blowout/open', '/e/q/biggest-blowout/complete', '/e/q/biggest-blowout/start']);
+    });
+  });
+
+  it('home warm-up events and a cleared or malformed promo link send no per-question event', () => {
+    withWindow('', (paths) => {
+      track({ name: 'warmup', where: 'home', step: 'complete' });
+      setPromoLink('Not A Slug!');
+      track({ name: 'warmup', where: 'link', step: 'open' });
+      setPromoLink('biggest-blowout');
+      setPromoLink(null);
+      track({ name: 'run_start', mode: 'daily' });
+      expect(paths().filter((p) => p.startsWith('/e/q/'))).toEqual([]);
+    });
+  });
+
+  it('turning play counts off clears the campaign with the referral channel', () => {
+    withWindow('?utm_campaign=reddit-nba', (paths) => {
+      savePrivacy({ analytics: 'off', scores: 'unset', key: null, sent: [], done: [], asked: false });
+      track({ name: 'run_start', mode: 'daily' });
+      savePrivacy({ analytics: 'on', scores: 'unset', key: null, sent: [], done: [], asked: false });
+      track({ name: 'run_start', mode: 'daily' });
+      expect(paths()).toEqual(['/', '/e/campaign/reddit-nba/landing', '/e/start/daily']);
+    });
   });
 });

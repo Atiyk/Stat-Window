@@ -8,7 +8,8 @@
  * - People get the same document with an immediate refresh into the game at `/?day=…`, the
  *   existing challenge link, so the app, its validation and its integrity rules are unchanged.
  * - Every parameter is validated with the app's own parser. A malformed, future or unpublished
- *   day gets the generic preview and the plain game. Nothing about an answer is read: the
+ *   day gets the generic preview; people still go to the game with that day, which explains the
+ *   link can't be opened and shows today's. Nothing about an answer is read: the
  *   function only checks that the day file exists; it never opens it.
  * - Images are deterministic for their (canonical) query, so the CDN caches them for a year.
  *   A non-canonical image query is redirected to its canonical form before any rendering,
@@ -243,7 +244,11 @@ export async function handleShare(request: Request, deps: ShareDeps): Promise<Re
     });
 
   if (!parsed.ok) {
-    return page({ url: `${deps.origin}/`, title: GENERIC.title, description: GENERIC.description, image: fallbackImage, imageAlt: GENERIC.imageAlt, target: '/', large: true }, 300);
+    // A link with a day the game can't open (future, retired beta, unpublished, malformed) still
+    // goes to the game, which says why and counts the arrival. Anything else goes home.
+    const params = new URLSearchParams(search);
+    const target = search.length <= 300 && params.getAll('day').length === 1 ? gameHref(search) : '/';
+    return page({ url: `${deps.origin}/`, title: GENERIC.title, description: GENERIC.description, image: fallbackImage, imageAlt: GENERIC.imageAlt, target, large: true }, 300);
   }
   const target = gameHref(search);
   const self = `${deps.origin}/c?${new URLSearchParams(search).toString()}`;

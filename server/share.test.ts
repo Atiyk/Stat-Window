@@ -40,6 +40,42 @@ describe('challenge page', () => {
     expect(res.headers.get('vary')).toBe('User-Agent');
   });
 
+  it('keeps the share-method tag on the way into the game but out of the preview image', async () => {
+    const tagged = await (await handleShare(get(`/c?${LINK}&m=copy`), deps())).text();
+    const plain = await (await handleShare(get(`/c?${LINK}`), deps())).text();
+    expect(meta(tagged, 'og:image')).toBe(meta(plain, 'og:image'));
+    expect(meta(tagged, 'og:title')).toBe('Beat my Stat Window score of 245/500');
+    const person = await (await handleShare(get(`/c?${LINK}&m=copy`, SAFARI), deps())).text();
+    expect(person).toContain('url=/?day=2026-12-02&amp;vs=245&amp;time=58213&amp;v=2&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;m=copy&amp;via=card">');
+  });
+
+  it('opens a past day’s link on that day, with its score', async () => {
+    const res = await handleShare(get('/c?day=2026-11-30&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3&m=share', SAFARI), deps());
+    const html = await res.text();
+    expect(meta(html, 'og:title')).toBe('Beat my Stat Window score of 245/500');
+    expect(html).toContain('url=/?day=2026-11-30&amp;');
+  });
+
+  it('opens an untimed practice link (no score) on its day with the plain title', async () => {
+    const html = await (await handleShare(get('/c?day=2026-11-30&m=copy', SAFARI), deps())).text();
+    expect(meta(html, 'og:title')).toBe('Play Stat Window No. 3');
+    expect(html).toContain('url=/?day=2026-11-30&amp;m=copy&amp;via=card">');
+  });
+
+  it('sends people with a link the game cannot open to the game anyway, so it can say why', async () => {
+    for (const q of ['day=2026-12-03&vs=245&v=2&r=84.61.0.100.0&m=copy', 'day=2026-11-20&vs=245', 'day=2026-02-30&vs=1']) {
+      const html = await (await handleShare(get(`/c?${q}`, SAFARI), deps())).text();
+      expect(meta(html, 'og:image'), q).toBe('https://www.statwindow.app/og.png');
+      const target = new URLSearchParams(html.match(/url=\/\?([^"]*)"/)![1]!.replaceAll('&amp;', '&'));
+      expect(target.get('day'), q).toBe(new URLSearchParams(q).get('day'));
+      expect(target.get('via'), q).toBe('card');
+    }
+    // No day at all, or a query too long to be one of ours: the home page.
+    for (const q of ['vs=300', `day=2026-12-02&utm=${'x'.repeat(400)}`]) {
+      expect(await (await handleShare(get(`/c?${q}`, SAFARI), deps())).text(), q).toContain('<meta http-equiv="refresh" content="0; url=/">');
+    }
+  });
+
   it('recognises link-preview fetchers, including iMessage, and not ordinary browsers', () => {
     for (const ua of [TWITTERBOT, IMESSAGE, 'WhatsApp/2.23.20.0', 'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)', 'Slackbot-LinkExpanding 1.0', 'TelegramBot (like TwitterBot)', 'LinkedInBot/1.0']) expect(isCrawler(ua)).toBe(true);
     for (const ua of [SAFARI, null, '']) expect(isCrawler(ua)).toBe(false);

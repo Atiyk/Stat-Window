@@ -20,9 +20,9 @@ import { formatDay } from '../src/lib/format.ts';
 import { buildShareModel, previewTitle, PREVIEW_DESCRIPTION, statLine, type ShareModel } from '../src/share/model.ts';
 import { decodeRounds } from '../src/share/outcome.ts';
 import type { ShareFormat } from '../src/share/render.ts';
-import { PROMO_SLUG, promoBySlug } from '../src/content/promo.ts';
+import { PROMO_SLUG, promoBySlug, type PromoQuestion } from '../src/content/promo.ts';
 import { referralChannel } from '../src/lib/referral.ts';
-import { questionCardAlt, questionCardModel, type QuestionCardModel } from '../src/share/question-card.ts';
+import { QUESTION_CARD_SIZE, questionCardAlt, questionCardModel, type QuestionCardModel } from '../src/share/question-card.ts';
 
 export type ShareDeps = {
   origin: string;
@@ -160,6 +160,20 @@ export const QUESTION_CARD_VERSION = '1';
 
 export const questionCardPath = (slug: string): string => `/q/${slug}/card.png?v=${QUESTION_CARD_VERSION}`;
 
+/** A question link's preview metadata, as crawlers see it (also exported by the Social Content Studio). */
+export function questionPreview(promo: PromoQuestion, origin: string) {
+  const card = questionCardModel(promo.example.question);
+  return {
+    url: `${origin}/q/${promo.slug}`,
+    title: `${card.prompt} · Stat Window`,
+    description: QUESTION.description,
+    image: `${origin}${questionCardPath(promo.slug)}`,
+    imageAlt: questionCardAlt(card),
+    width: QUESTION_CARD_SIZE.width,
+    height: QUESTION_CARD_SIZE.height,
+  };
+}
+
 /**
  * A question link's preview image, `/q/<slug>/card.png?v=<version>` (rewritten here as
  * `?_k=qcard&slug=<slug>`). Only an allow-listed slug is ever rendered, from the spoiler-safe card
@@ -217,15 +231,14 @@ export function handleQuestion(request: Request, url: URL, origin: string): Resp
   }
   const query = target.toString();
   const href = query ? `/?${query}` : '/';
-  const self = promo ? `${origin}/q/${promo.slug}` : `${origin}/`;
-  const card = promo ? questionCardModel(promo.example.question) : null;
+  const preview = promo ? questionPreview(promo, origin) : null;
   const html = sharePage({
     origin,
-    url: self,
-    title: card ? `${card.prompt} · Stat Window` : GENERIC.title,
-    description: promo ? QUESTION.description : GENERIC.description,
-    image: promo ? `${origin}${questionCardPath(promo.slug)}` : `${origin}/og.png`,
-    imageAlt: card ? questionCardAlt(card) : GENERIC.imageAlt,
+    url: preview?.url ?? `${origin}/`,
+    title: preview?.title ?? GENERIC.title,
+    description: preview?.description ?? GENERIC.description,
+    image: preview?.image ?? `${origin}/og.png`,
+    imageAlt: preview?.imageAlt ?? GENERIC.imageAlt,
     target: href,
     refresh: !crawler,
     large: true,

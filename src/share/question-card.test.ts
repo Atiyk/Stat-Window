@@ -62,6 +62,17 @@ describe('question card model', () => {
     expect(text).toContain('?');
   });
 
+  it('drops the centre label rather than let a long unit run into it', () => {
+    const base = { prompt: 'How many?', context: 'NBA', low: '0', high: '100', unit: 'points' };
+    const short = recorder();
+    paintQuestionCard(short.ctx, base);
+    expect(short.drawn).toContain('Guess the range');
+    const long = recorder();
+    paintQuestionCard(long.ctx, { ...base, high: '10,000', unit: 'regular-season minutes played' });
+    expect(long.drawn).not.toContain('Guess the range');
+    expect(long.drawn).toContain(' regular-season minutes played');
+  });
+
   it('is the 1200×630 Open Graph size', () => {
     expect(QUESTION_CARD_SIZE).toEqual({ width: 1200, height: 630 });
   });

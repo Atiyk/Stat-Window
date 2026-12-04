@@ -151,9 +151,16 @@ export function paintQuestionCard(ctx: Ctx, m: QuestionCardModel, family = SHARE
   setFont(ctx, 760, 38, family);
   ctx.fillStyle = C.ink;
   ctx.fillText(m.high, W - pad - unitW, labelY);
+  const highLeft = W - pad - unitW - ctx.measureText(m.high).width;
+  const lowRight = pad + ctx.measureText(m.low).width;
   setFont(ctx, 650, 30, family);
-  ctx.fillStyle = C.soft;
-  ctx.textAlign = 'center';
-  ctx.fillText('Guess the range', pad + inner / 2, labelY);
+  const cue = 'Guess the range';
+  const half = ctx.measureText(cue).width / 2 + 24;
+  // Only when it clears both scale labels.
+  if (lowRight < W / 2 - half && highLeft > W / 2 + half) {
+    ctx.fillStyle = C.soft;
+    ctx.textAlign = 'center';
+    ctx.fillText(cue, W / 2, labelY);
+  }
   ctx.restore();
 }

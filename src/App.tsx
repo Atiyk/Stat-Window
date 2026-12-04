@@ -26,7 +26,7 @@ import { Round } from './ui/Round';
 import { Onboarding } from './ui/Onboarding';
 import { PracticeTimingChoice } from './ui/PracticeTimingChoice';
 import { Home } from './ui/Home';
-import { promoBySlug, type PromoQuestion } from './content/promo';
+import type { PromoQuestion } from './content/promo';
 import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { hasFinishedOfficialRun } from './ui/use-history';
@@ -38,6 +38,9 @@ import './ui/InstallPrompt';
 // and the round. The results chunk is fetched as soon as a game starts (see Game), never on demand
 // at the final lock, so finishing a game never waits on the network.
 const loadResults = () => import('./ui/Results');
+// Lazy boundary: the question-link inventory (src/content/promo.ts) loads only for a /q/<slug>
+// arrival; the home's own warm-up comes from src/content/home-warmup.ts in the main chunk.
+const loadPromo = () => import('./content/promo');
 const Results = lazy(() => loadResults().then((m) => ({ default: m.Results })));
 const Scouting = lazy(() => import('./ui/Scouting').then((m) => ({ default: m.Scouting })));
 
@@ -206,6 +209,9 @@ export function App() {
   // A standalone question link (/q/<slug>, read as ?q=<slug>): one untimed warm-up before today's game.
   const [promo, setPromo] = useState<PromoQuestion | null>(null);
   const [badQuestion, setBadQuestion] = useState(false);
+  // A question link whose inventory chunk is still loading: nothing playable shows until it lands.
+  const [promoLoading, setPromoLoading] = useState(false);
+  const promoRequest = useRef(0);
 
   const open = useCallback(
     async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined; grades?: string | null }; timing?: PracticeTiming; practice?: boolean; autoStart?: boolean } = {}) => {
@@ -272,19 +278,35 @@ export function App() {
     setBadLink(false);
     setRetiredLink(false);
     setBadQuestion(false);
+    const promoRun = ++promoRequest.current;
     if (params.has('q') && link.kind === 'none' && practice === null) {
-      const found = promoBySlug(params.get('q'));
-      setPromoLink(found?.slug ?? null); // per-question link counts (Growth V2, src/lib/track.ts)
-      trackOnce(`warmup:link:${found ? 'open' : 'invalid'}:${found?.slug ?? ''}:${dayNow}`, dayNow, { name: 'warmup', where: 'link', step: found ? 'open' : 'invalid' });
-      setPromo(found);
-      if (!found) {
-        setBadQuestion(true);
-        window.history.replaceState(null, '', withoutParams(window.location, ['q']));
-      }
+      const slug = params.get('q');
+      setPromo(null);
+      setPromoLoading(true);
+      const settle = (found: PromoQuestion | null, known: boolean) => {
+        if (promoRun !== promoRequest.current) return;
+        setPromoLoading(false);
+        if (known) {
+          setPromoLink(found?.slug ?? null); // per-question link counts (Growth V2, src/lib/track.ts)
+          trackOnce(`warmup:link:${found ? 'open' : 'invalid'}:${found?.slug ?? ''}:${dayNow}`, dayNow, { name: 'warmup', where: 'link', step: found ? 'open' : 'invalid' });
+        }
+        setPromo(found);
+        if (!found) {
+          setBadQuestion(true);
+          window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+        }
+      };
+      // A missing module means main.tsx's vite:preloadError handler is reloading onto a new
+      // deploy: keep waiting. A failure it did not take (a second miss) falls back to today.
+      loadPromo().then(
+        (m) => { if (m) settle(m.promoBySlug(slug), true); },
+        () => settle(null, false),
+      );
       // Today's slate still loads underneath, so Play is instant and the number is right.
       void open(dayNow);
       return;
     }
+    setPromoLoading(false);
     setPromo(null);
     setPromoLink(null);
     if (link.kind !== 'none') {
@@ -489,7 +511,9 @@ export function App() {
             <button type="button" className="btn-link" onClick={() => setBadQuestion(false)}>Dismiss</button>
           </p>
         )}
-        {view === 'daily' && promo ? (
+        {view === 'daily' && promoLoading ? (
+          <p className="loading" aria-live="polite">Loading the question…</p>
+        ) : view === 'daily' && promo ? (
           <div className="ready-card warm-up-page">
             <WarmUp example={promo.example} where="link" today={today}
               playLabel={todayDone(store, today) ? 'See today’s result' : 'Play today’s game'}

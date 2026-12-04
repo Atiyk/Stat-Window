@@ -17,6 +17,8 @@ describe('eventPath', () => {
       [{ name: 'share', mode: 'daily', method: 'clipboard' }, '/e/share/daily/clipboard'],
       [{ name: 'challenge_open', kind: 'past', withScore: true }, '/e/challenge-open/past/with-score'],
       [{ name: 'challenge_open', kind: 'today', withScore: true, withRounds: true }, '/e/challenge-open/today/with-score/with-rounds'],
+      [{ name: 'challenge_open', kind: 'today', withScore: true, withRounds: true, viaCard: true, method: 'copy' }, '/e/challenge-open/today/with-score/with-rounds/card/m-copy'],
+      [{ name: 'challenge_open', kind: 'past', withScore: false, method: 'link' }, '/e/challenge-open/past/m-link'],
       [{ name: 'scouting_open', source: 'results' }, '/e/scouting/open/results'],
       [{ name: 'weekly_open', source: 'home' }, '/e/weekly/open/home'],
       [{ name: 'weekly_share', method: 'native' }, '/e/weekly/share/native'],

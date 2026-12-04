@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { isMixedSportDay } from './content/cutover';
 import { inventoryDays, loadSlate } from './content/inventory';
 import type { Slate } from './content/schema';
-import { parseChallenge } from './engine/challenge';
+import { linkMethodOf, parseChallenge } from './engine/challenge';
 import { correctCount, decodeRounds } from './share/outcome';
 import { RangeLedger } from './ui/RangeLedger';
 import './ui/share.css';
@@ -134,7 +134,7 @@ function withoutParams(loc: Pick<Location, 'pathname' | 'search' | 'hash'>, name
   return `${loc.pathname}${rest ? `?${rest}` : ''}${loc.hash}`;
 }
 
-const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'practice', 'practice-timing', 'q'] as const;
+const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'm', 'practice', 'practice-timing', 'q'] as const;
 const withoutGameLink = (loc: Pick<Location, 'pathname' | 'search' | 'hash'>) => withoutParams(loc, gameParams);
 
 const daysBetween = (a: string, b: string) => puzzleNumber(b) - puzzleNumber(a);
@@ -295,6 +295,8 @@ export function App() {
         withRounds: link.kind === 'day' && link.rounds !== undefined,
         // Arrived through a personalized /c link (its preview showed this score).
         viaCard: params.get('via') === 'card',
+        // Which share action made the link (copy, share sheet, X, Copy link); fixed set, else omitted.
+        method: linkMethodOf(search),
       });
     }
     if (link.kind === 'day') {

@@ -81,7 +81,7 @@ test('untimed practice restores its round, scores normally and stays outside off
   expect(shared).toMatch(resultTextPattern(1, '\\d+', 'Untimed practice'));
   // Untimed practice still shares the puzzle only, with no score to beat, through Copy link.
   await page.getByRole('button', { name: 'Copy link' }).click();
-  expect(await page.locator('body').getAttribute('data-practice-share')).toMatch(/\/c\?day=2026-11-15$/);
+  expect(await page.locator('body').getAttribute('data-practice-share')).toMatch(/\/c\?day=2026-11-15&m=link$/);
 
   await page.reload();
   await expect(page.locator('.results-context')).toContainText('Untimed practice');

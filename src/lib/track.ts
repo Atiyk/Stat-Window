@@ -15,6 +15,7 @@
 import { inject, pageview } from '@vercel/analytics';
 import { analyticsAllowed, loadPrivacy, type Privacy } from './privacy';
 import { PRODUCTION_HOSTS } from './site';
+import type { ShareLinkMethod } from '../engine/challenge';
 import { beginReferralSession, clearReferralSession, readReferralSession, type ReferralChannel } from './referral';
 import { beginCampaignSession, CAMPAIGNS, clearCampaignSession, readCampaignSession, type CampaignStep } from './campaigns';
 
@@ -63,7 +64,8 @@ export type TrackEvent = (
   | { name: 'share'; mode: PlayMode; method: ShareMethod }
   /** The primary Share button was pressed, and the path it initiated. */
   | { name: 'share_tap'; mode: PlayMode; path: ShareTapPath }
-  | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean; viaCard?: boolean }
+  /** method: which share action made the link (`m` on /c links, a fixed set; src/engine/challenge.ts). */
+  | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean; viaCard?: boolean; method?: ShareLinkMethod | null }
   /** Fixed error categories. Error text, URLs, stacks and payloads are never sent. */
   | { name: 'failure'; source: 'game' | 'comparison' }
   /** A privacy choice made in the app. */
@@ -176,7 +178,7 @@ function basePath(e: TrackEvent): string {
     case 'share_tap':
       return `/e/tap-share/${e.mode}/${e.path}`;
     case 'challenge_open':
-      return `/e/challenge-open/${e.kind}${e.withScore ? '/with-score' : ''}${e.withScore && e.withRounds ? '/with-rounds' : ''}${e.viaCard ? '/card' : ''}`;
+      return `/e/challenge-open/${e.kind}${e.withScore ? '/with-score' : ''}${e.withScore && e.withRounds ? '/with-rounds' : ''}${e.viaCard ? '/card' : ''}${e.method ? `/m-${e.method}` : ''}`;
     case 'failure':
       return `/e/failure/${e.source}`;
     case 'privacy':

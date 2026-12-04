@@ -75,7 +75,7 @@ test('question link at 320×568: nothing covers the brackets’ grips or the sca
   await expect(w.getByRole('heading', { level: 1 })).toBeInViewport();
   const overlap = await page.evaluate(() => {
     const bar = document.querySelector('.warm-up--link .action-bar')!.getBoundingClientRect();
-    const covered = [...document.querySelectorAll('.warm-up--link :is(.bracket-grip, .ruler-ticks)')]
+    const covered = Array.from(document.querySelectorAll('.warm-up--link :is(.bracket-grip, .ruler-ticks)'))
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.bottom > bar.top && r.top < bar.bottom);
     return covered.length;

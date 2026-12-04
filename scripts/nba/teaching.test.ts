@@ -9,22 +9,28 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PLAYER_FORMATS } from '../../src/content/formats.ts';
 import { CORE_INTRO, FORMAT_GUIDE, TEACHING_EXAMPLES, TEACHING_PLAYED_BY, type TeachingExample } from '../../src/content/teaching.ts';
-import { PROMO_ONLY_EXAMPLES, PROMO_QUESTIONS } from '../../src/content/promo.ts';
+import { PROMO_EXCLUDED_FACTS, PROMO_ONLY_EXAMPLES, PROMO_PLAYED_BY, PROMO_QUESTIONS } from '../../src/content/promo.ts';
 import { formatIssues, type FormatFact, type FormatSpec } from './formats.ts';
 import { loadNbaData } from './model.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
 
 const data = loadNbaData();
-/** Guide examples plus the link-only promo examples: both obey the same played-by rules. */
+/**
+ * Guide examples plus the link-only promo examples: both obey the same played-by rules. The
+ * guide is held to TEACHING_PLAYED_BY; link-only promo examples may use any daily played on or
+ * before PROMO_PLAYED_BY (a later, also finished, day).
+ */
 const CHECKED = [...TEACHING_EXAMPLES, ...PROMO_ONLY_EXAMPLES];
+const PROMO_IDS = new Set(PROMO_ONLY_EXAMPLES.map((e) => e.id));
+const cutoffFor = (e: TeachingExample): string => (PROMO_IDS.has(e.id) ? PROMO_PLAYED_BY : TEACHING_PLAYED_BY);
 const byId = new Map(data.facts.map((f) => [f.id, f] as const));
 const scheduled = new Map<string, string>();
 for (const d of data.calendar.days) for (const id of d.questions) scheduled.set(id, d.date);
 const reserve = new Set([...data.calendar.reserve, ...Object.keys(data.calendar.reserveNotBefore ?? {})]);
-/** Facts a player has already seen as a daily question during the public beta. */
-const played = new Set([...scheduled].filter(([, day]) => day <= TEACHING_PLAYED_BY).map(([id]) => id));
+/** Facts a player has already seen as a daily question on or before a cutoff. */
+const playedBy = (cutoff: string) => new Set([...scheduled].filter(([, day]) => day <= cutoff).map(([id]) => id));
 /** Everything a scheduled-later or reserve question depends on, as sets of fact ids. */
-const futureFacts = data.facts.filter((f) => reserve.has(f.id) || (scheduled.get(f.id) ?? '') > TEACHING_PLAYED_BY);
+const futureFactsAfter = (cutoff: string) => data.facts.filter((f) => reserve.has(f.id) || (scheduled.get(f.id) ?? '') > cutoff);
 
 function factsUsed(e: TeachingExample): string[] {
   const b = e.basis;
@@ -67,18 +73,29 @@ describe('the played-by cutoff is a finished day', () => {
   // day that has already ended in Eastern time, checked against the real clock.
   it('is strictly before today, Eastern', () => {
     expect(TEACHING_PLAYED_BY < puzzleDay(new Date())).toBe(true);
+    expect(PROMO_PLAYED_BY < puzzleDay(new Date())).toBe(true);
   });
 });
 
 describe('teaching examples are built only from verified, already-played beta facts', () => {
   it.each(CHECKED.map((e) => [e.id, e] as const))('%s', (_id, e) => {
     const used = factsUsed(e);
+    const cutoff = cutoffFor(e);
+    const played = playedBy(cutoff);
     expect(used.length, 'an example must name the facts it uses').toBeGreaterThan(0);
     for (const id of used) {
       expect(byId.has(id), `${id} is a verified fact`).toBe(true);
-      expect(played.has(id), `${id} was played as a daily on or before ${TEACHING_PLAYED_BY}`).toBe(true);
+      expect(played.has(id), `${id} was played as a daily on or before ${cutoff}`).toBe(true);
       expect(reserve.has(id), `${id} is in the Survival reserve`).toBe(false);
-      expect(scheduled.get(id)! <= TEACHING_PLAYED_BY, `${id} is scheduled on ${scheduled.get(id)}`).toBe(true);
+      expect(scheduled.get(id)! <= cutoff, `${id} is scheduled on ${scheduled.get(id)}`).toBe(true);
+    }
+    // A link-only promo question is the played daily verbatim: prompt, context and reveal.
+    if (PROMO_IDS.has(e.id) && e.basis.fact) {
+      const f = byId.get(e.basis.fact)!;
+      expect(e.question.prompt).toBe(f.question.prompt);
+      expect(e.question.context).toBe(f.question.context);
+      expect(e.question.note).toBe(f.question.reveal);
+      expect(e.question.source.derivation ?? null).toBe(f.source.derivation ?? null);
     }
     // Same numbers, derivations and source support as the fact database.
     // The walkthrough's chart is a deliberate cluster (its lesson), so only the near-collision gate is waived.
@@ -121,7 +138,7 @@ describe('teaching examples are built only from verified, already-played beta fa
   it('no example repeats a scheduled or reserve question, its answer fact or its derivation', () => {
     for (const e of CHECKED) {
       const used = new Set(factsUsed(e));
-      for (const f of futureFacts) {
+      for (const f of futureFactsAfter(cutoffFor(e))) {
         expect(used.has(f.id), `${e.id} uses future fact ${f.id}`).toBe(false);
         const of = f.question.format?.derive?.of;
         if (of && e.basis.derive) {
@@ -158,6 +175,13 @@ describe('teaching examples are built only from verified, already-played beta fa
 });
 
 describe('standalone question links', () => {
+  it('leaves out played facts whose reveal hints at an upcoming or reserve answer', () => {
+    // Wilt's 169–147 reveal gives 216 (2026-12-26) and 316 (reserve) by arithmetic; Kawhi's
+    // "roughly 30 a game" gives away 30.5 (2027-01-04). Keep them out of links.
+    for (const id of PROMO_EXCLUDED_FACTS) expect(byId.has(id), id).toBe(true);
+    for (const e of PROMO_ONLY_EXAMPLES) for (const id of factsUsed(e)) expect(PROMO_EXCLUDED_FACTS, `${e.id} uses ${id}`).not.toContain(id);
+  });
+
   it('every promo question is the walkthrough or a checked example, with a unique, answer-free slug', () => {
     const allowed = new Set([CORE_INTRO.id, ...CHECKED.map((e) => e.id)]);
     const slugs = PROMO_QUESTIONS.map((p) => p.slug);

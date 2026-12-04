@@ -275,3 +275,88 @@ This last future-only Q5 numerical-quality batch replaces obscure Finals viewing
 **Canonical registry completeness blocker (2026-11-22):** [Actions 45077673197](https://github.com/Atiyk/Stat-Window/actions/runs/45077673197) failed `content:publish` because `data/nba/franchises.json` had **29** entries and omitted the NBA's Los Angeles Clippers entirely. Since the new source-supported Clippers 2019 Q5 cannot honestly be attributed to an absent team, added **LAC**, current name `Los Angeles Clippers`, former names `Buffalo Braves`, `San Diego Clippers`; both historical identity transitions are explicitly documented at https://en.wikipedia.org/wiki/Los_Angeles_Clippers . This is a positive canonical NBA team-list completeness correction to 30 franchises, not a fabricated mapping or relaxing the validator. All existing IDs and historical source records untouched; publisher, source, trivia, downstream tests to rerun on the changed exact worker SHA.
 
 **Exact beta boundary recalibration without rule change (2026-11-22):** [Action 45077780112](https://github.com/Atiyk/Stat-Window/actions/runs/45077780112) passed the canonical publisher, 30-team franchise registry validation, NBA SQLite/report, regenerated Survival, historic lock through November22, all source/rights/factory/trivia and typecheck, with editorial audit 0/66 weak Q1 and 0/66 weak Q5. It failed only the old content-dependent survival gate assertion because correctly retained new reserve embargoes reduce the December 5 eligible set from 100 to **98**: 16 easy, 25 medium, 42 hard, 15 expert; the minimum total is 100, unchanged. December 6 has **103**: 17 easy, 26 medium, 44 hard, 16 expert, meeting min-total 100 and per-tier 12/12/24/12 unchanged. Independently reconstructed `buildCatalog`/`eligiblePool` in a separate audit and verified that the previous source SHA first passed on Dec5 and the new complete source SHA first passes on Dec6. Updated test **with stronger two-sided boundary checks**: Dec5 explicitly fails beta, Dec6 passes beta, scanned earliest passing date exactly Dec6. This is a more conservative safe eligibility, NOT a loosening of supply rules or earlier exposure of future questions. Re-run the complete CI on the exact source SHA and demand full pass before handoff.
+
+## Q1 casual-fan audit of unpublished slates — 2026-12-04
+
+Scope: the opening question of every NBA slate from 2026-12-05 to 2027-01-27 (54 days), read the way a casual fan meets it with a 24-second clock. This is an editor's read, not player testing. Each Q1 is scored 1 (weak) to 3 (strong) on five things:
+
+- **Fam**: would a casual fan know the player, team or moment?
+- **Read**: can the prompt be read and understood in about five seconds?
+- **Ctx**: does the prompt or context line give enough to start an estimate?
+- **Est**: can a fan get a sensible window without knowing the exact number?
+- **Input**: how easy is the answer to enter (3 = whole number on a plain scale; 2 = decimals or a percent; 1 = a derived figure such as a gain or share)?
+
+All 54 already pass the automated Q1 gate (interest ≥4, recognizability ≥4, estimability ≥3). The table records what the gate cannot see.
+
+| Date | Q1 fact | Fmt | Fam | Read | Ctx | Est | Input | Note |
+|---|---|---|---|---|---|---|---|---|
+| 12-05 | nba-hornets08-season-wins | chart | 2 | 2 | 3 | 3 | 3 | CP3 is known; the 2007–08 Hornets less so. The chart carries it. |
+| 12-06 | nba-celtics86-wins | ref | 3 | 3 | 3 | 3 | 3 | Bird's Celtics with a 60-win anchor. Good opener. |
+| 12-07 | nba-pacers98-season-wins | ref | 2 | 2 | 3 | 3 | 3 | Prints 67, yesterday's Q1 answer; fine after the day ends. Bird as coach is a lesser-known angle. |
+| 12-08 | nba-detroit04-regular-wins | ref | 2 | 3 | 3 | 3 | 3 | Fine. |
+| 12-09 | nba-gsw16-start | chart | 3 | 2 | 3 | 3 | 3 | Strong subject; the prompt opens on Houston and Seattle before the Warriors. |
+| 12-10 | nba-sonics79-season-wins | recall | 1 | 3 | 2 | 2 | 3 | Weakest familiarity in the set: a 1979 title team with no star named. |
+| 12-11 | nba-bulls96-combined-wins | recall | 3 | 3 | 3 | 3 | 3 | 72 plus 15 is a natural sum. Good opener. |
+| 12-12 | nba-rodman-reb-titles | recall | 3 | 3 | 2 | 2 | 3 | Rodman is known; the streak length is a guess for younger fans. |
+| 12-13 | nba-curry22-g4 | ref | 3 | 2 | 3 | 3 | 3 | Good. |
+| 12-14 | nba-lebron13-g7 | chart | 3 | 3 | 3 | 3 | 3 | Good. |
+| 12-15 | nba-hawks15-regular-wins | recall | 1 | 3 | 2 | 2 | 3 | The 60-win Hawks are a "remember them?" team. Context says "surprise top seed", which helps. |
+| 12-16 | nba-heat20-regular-wins | chart | 3 | 1 | 2 | 2 | 3 | Long prompt with a 73-game caveat to process under the clock. |
+| 12-17 | nba-jokic-draft-pick | recall | 3 | 3 | 3 | 2 | 3 | Good hook; a wide 15–80 scale keeps it fair. |
+| 12-18 | nba-giannis21-g6 | chart | 3 | 3 | 3 | 3 | 3 | Strong. |
+| 12-19 | nba-nuggets23-regular-wins | chart | 3 | 3 | 3 | 3 | 3 | Fine. |
+| 12-20 | nba-spurs14-season-wins | chart | 2 | 3 | 3 | 3 | 3 | Fine. |
+| 12-21 | nba-bucks21-regular-wins | chart | 3 | 2 | 2 | 2 | 3 | The 72-game season trips people who anchor on 82. The prompt says so, but it is one more thing to read. |
+| 12-22 | nba-jackson10-titles | ref | 3 | 3 | 3 | 3 | 3 | Good. |
+| 12-23 | nba-suns84-season-wins | chart | 1 | 2 | 2 | 3 | 3 | 1983–84 Suns with no star named; the chart saves it. |
+| 12-24 | nba-sixers01-regular-wins | recall | 3 | 3 | 3 | 3 | 3 | Good. |
+| 12-25 | nba-jordan98-g6 | chart | 3 | 3 | 3 | 3 | 3 | Ideal Christmas opener. |
+| 12-26 | nba-sonics94-regular-wins | recall | 2 | 3 | 2 | 3 | 3 | Fine. The 12-03 reference reveal already called it a league-best season. |
+| 12-27 | nba-sixers73-wins | recall | 1 | 3 | 1 | 1 | 3 | Nothing in the prompt or context says this is the worst team ever, so a casual fan centers near 41 and misses badly. |
+| 12-28 | nba-cavs16-g5-41 | chart | 3 | 2 | 3 | 3 | 3 | **Answer already public.** The 2026-11-23 Q5 source quote said "each scored 41", and the live `lebron-kyrie-game-5` link shows that quote. |
+| 12-29 | nba-lebron18-g1 | ref | 3 | 2 | 3 | 3 | 3 | Fine. |
+| 12-30 | nba-suns05-season-win-gain | ref | 2 | 2 | 2 | 2 | 1 | Asks for a gain between two seasons: harder to enter and reason about than a total. |
+| 12-31 | nba-cavs09-record-wins | chart | 3 | 3 | 3 | 3 | 3 | Strong. |
+| 01-01 | nba-westbrook17-td | recall | 3 | 3 | 3 | 2 | 3 | Good. |
+| 01-02 | nba-heat13-streak | chart | 3 | 3 | 3 | 3 | 3 | Good. |
+| 01-03 | nba-lakers72-streak | ref | 2 | 2 | 3 | 3 | 3 | Old team, but the reference helps. |
+| 01-04 | nba-kawhi19-playoffs-ppg | recall | 3 | 3 | 3 | 3 | 2 | **Hinted by a played reveal.** The 2026-11-25 Q5 reveal said Kawhi "averaged roughly 30 a game". |
+| 01-05 | nba-jordan86-63 | ref | 3 | 2 | 3 | 3 | 3 | Strong. |
+| 01-06 | nba-spurs14-march-wins | recall | 2 | 3 | 2 | 3 | 3 | Month splits are niche, but "unbeaten" bounds it. |
+| 01-07 | nba-rose11-season-ppg | recall | 3 | 3 | 3 | 3 | 2 | Good. |
+| 01-08 | nba-kobe06-second-half-55 | ref | 3 | 3 | 3 | 3 | 3 | Strong. |
+| 01-09 | nba-nash05-regular-apg | ref | 3 | 3 | 3 | 3 | 2 | Good. |
+| 01-10 | nba-giannis21-playoffs-ppg | recall | 3 | 3 | 3 | 3 | 2 | Good. |
+| 01-11 | nba-mitchell23-seventy-one | ref | 2 | 2 | 3 | 3 | 3 | Fine. |
+| 01-12 | nba-cavs09-home-wins | ref | 2 | 3 | 3 | 3 | 3 | Home wins are a niche split; a narrow 19–41 scale and the reference keep it fair. |
+| 01-13 | nba-jokic23-finals-average | ref | 3 | 3 | 3 | 3 | 2 | Good. |
+| 01-14 | nba-hawks15-january-wins | recall | 1 | 3 | 2 | 3 | 3 | Niche team and a month split. |
+| 01-15 | nba-iverson01-season-ppg | recall | 3 | 3 | 3 | 3 | 2 | Good. |
+| 01-16 | nba-miller95-8-points | recall | 3 | 3 | 3 | 3 | 3 | Famous; "8.9 seconds" in the prompt nudges toward 8, which is fine for an opener. |
+| 01-17 | nba-luka24-73-hawks | ref | 3 | 2 | 3 | 3 | 3 | Strong. |
+| 01-18 | nba-lebron16-finals-ppg | chart | 3 | 3 | 3 | 3 | 2 | Good. |
+| 01-19 | nba-embiid24-70-spurs | ref | 3 | 2 | 3 | 3 | 3 | Good. |
+| 01-20 | nba-jokic23-playoff-triple-doubles | recall | 3 | 3 | 3 | 2 | 3 | Good. |
+| 01-21 | nba-klay15-quarter-37 | recall | 3 | 3 | 3 | 3 | 3 | **Repeat of a played question.** The 2026-11-16 launch day asked the same quarter (`nba-klay-quarter`, 37). |
+| 01-22 | nba-curry23-game7-fifty | chart | 3 | 3 | 3 | 3 | 3 | Strong. |
+| 01-23 | nba-paul08-regular-apg | recall | 2 | 3 | 2 | 2 | 2 | Assists per game for a 2008 season is a harder opener. |
+| 01-24 | nba-curry16-season-threes-402 | recall | 3 | 3 | 3 | 3 | 3 | **Answer already public.** The 2026-11-24 Q5 reveal said "Curry supplied 402." |
+| 01-25 | nba-lillard23-seventy-one | recall | 3 | 3 | 2 | 3 | 3 | Fine. |
+| 01-26 | nba-wemby24-five-five-points | recall | 3 | 1 | 3 | 3 | 3 | The five-by-five definition makes the prompt long. |
+| 01-27 | nba-tatum23-game7-51 | ref | 3 | 2 | 3 | 3 | 3 | Strong. |
+
+### Findings
+
+1. **Three openers repeat an answer players have already seen** (12-28, 01-21, 01-24), and a fourth is strongly hinted (01-04). The current gates do not flag them; each is a separate fact id with its own wording. They need replacement facts from the Question Factory with independent source review. Moving them to another day does not help, because the answer is already public.
+2. **Five openers rely on a team a casual fan may not place**: 12-10 (1979 Sonics), 12-15 and 01-14 (2015 Hawks), 12-23 (1984 Suns), 01-06 (Spurs' March). They pass the rating gate, but each would be a better Q2 or Q3.
+3. **12-27 (1972–73 76ers) needs context.** Without "worst record in NBA history" or something like it in the context line, the estimate starts at the wrong end of the scale. Changing context text on a future question is allowed; it is a factory edit with source review, not a resequencing.
+4. **12-30 asks for a derived gain** with input complexity 1. A plain total would make a gentler opener.
+5. Readability: 12-16, 12-21 and 01-26 carry long qualifiers. Shortening them is copy work for the question owner.
+
+### Decision: recommend only, no resequencing in this pass
+
+Every day from 2026-12-05 on is unpublished, so the lock rules would allow changes. I did not change any slate. The real problems (findings 1 and 3) need new or edited verified facts, not a new order. Swapping a weak Q1 with a stronger Q2 on the same day changes that day's format sequence, which then has to differ from both neighbours under the 2/2/1 rule, and the promoted question has to clear the Q1 rating gate. Each swap also regenerates day files, locks and the Survival catalog. That is worth doing together with the replacements in one reviewed factory batch, not as a piecemeal reorder. Gates at the time of this audit (no content changed): `npm run content:check`, `npm run factory:check` and `npm run content:publish:check` all pass.
+
+Suggested order of work for the next content batch: replace 12-28, 01-21 and 01-24 first, then 01-04; give 12-27 a context line; then consider same-day Q1/Q2 swaps for 12-10, 12-15, 12-23 and 01-14, checking each swap with `validateNba`.
+
+Related promo-link note: the `lebron-kyrie-game-5` link (live since before this sprint) keeps the 12-28 answer visible through its source quote. Replacing 12-28 resolves that too. The new links added on 2026-12-04 leave out Wilt's 100 (its 169–147 reveal works out the 12-26 answer) and Kawhi's 2019 playoff points (its reveal hints at 01-04).

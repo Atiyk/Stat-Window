@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allEvents, capacity, diffInterval, parseCounts, readout, sum } from './analytics-readout.ts';
+import { allEvents, capacity, capacityReport, diffInterval, eventsPerGame, parseCounts, readout, retentionCohorts, sampledEvents, scorecard, sum, wilson } from './analytics-readout.ts';
 
 describe('analytics readout', () => {
   const sample = [
@@ -127,5 +127,167 @@ describe('activation funnel and capacity', () => {
     expect(allEvents('/,1000\n/e/start/daily,200\n"/e/qa/home/view/new","1,000"\nnot a row')).toBe(2200);
     expect(capacity(2200, 7)).toEqual({ monthly: 9429, share: 9429 / 50_000, warn: false });
     expect(capacity(10_500, 7).warn).toBe(true);
+  });
+});
+
+describe('growth funnel additions (Growth V2)', () => {
+  it('reads campaign, per-question link and share tap rows, and lists every challenge-arrival path', () => {
+    const rows = readout(parseCounts([
+      '/e/s1/campaign/x-launch/landing,40', '/e/s1/campaign/x-launch/start,20', '/e/s1/campaign/x-launch/complete,16',
+      '/e/s1/q/biggest-blowout/open,50', '/e/s1/q/biggest-blowout/complete,40', '/e/s1/q/biggest-blowout/start,20',
+      '/e/s1/q/kobe-record-threes/open,10', '/e/s1/q/kobe-record-threes/start,1',
+      '/e/s1/tap-share/daily/file,30', '/e/s1/tap-share/daily/copy,10', '/e/s1/share/daily/native-image,20', '/e/s1/share/daily/clipboard,8', '/e/s1/share/daily/cancelled,9',
+      '/e/s1/challenge-open/today/with-score/card,3', '/e/s1/challenge-open/today/with-score/card/m-x,2',
+    ].join('\n')), 30, 's1');
+    const get = (m: string) => rows.find((r) => r.metric === m)!;
+    expect(get('campaign x-launch: starts per landing')).toMatchObject({ numerator: 20, denominator: 40, rate: '50.0%' });
+    expect(get('campaign x-launch: finishes per landing')).toMatchObject({ numerator: 16, denominator: 40 });
+    expect(get('question links (all slugs): daily starts per open')).toMatchObject({ numerator: 21, denominator: 60, rate: '35.0%' });
+    expect(get('question links (all slugs): reveals per open')).toMatchObject({ numerator: 40, denominator: 60 });
+    expect(get('question biggest-blowout: daily starts per open')).toMatchObject({ numerator: 20, denominator: 50, rate: '40.0%' });
+    expect(get('question kobe-record-threes: daily starts per open').rate).toMatch(/^not enough data/);
+    expect(get('daily: primary share outcomes per share tap')).toMatchObject({ numerator: 28, denominator: 40, rate: '70.0%' });
+    expect(get('challenge arrivals: challenge-open/today/with-score/card/m-x')).toMatchObject({ numerator: 2, rate: 'count only' });
+  });
+});
+
+describe('Wilson interval', () => {
+  it('matches known values and stays inside 0..1 at the edges', () => {
+    const a = wilson(7, 10)!;
+    expect(a.lo).toBeCloseTo(0.3968, 3);
+    expect(a.hi).toBeCloseTo(0.8922, 3);
+    expect(wilson(0, 10)!.lo).toBe(0);
+    expect(wilson(10, 10)!.hi).toBeCloseTo(1, 10);
+    expect(wilson(1, 0)).toBeNull();
+    expect(wilson(5, 4)).toBeNull();
+  });
+});
+
+describe('growth scorecard', () => {
+  const big = parseCounts([
+    '/e/s1/home/view/new,200', '/e/s1/home/play/new,80', '/e/s1/warmup/home/play,10',
+    '/e/s1/start/daily,150', '/e/s1/sample/start/daily,150', '/e/s1/sample/first-touch/daily,147',
+    '/e/s1/complete/daily/200-299,100', '/e/s1/complete/daily/300-399,10',
+    '/e/s1/share/daily/clipboard,20', '/e/s1/share/daily/native,10', '/e/s1/share/daily/cancelled,30', '/e/s1/share/daily/x,2',
+    '/e/s1/visit/new,300', '/e/s1/visit/return/gap-1/day1,60',
+    '/e/s1/q/biggest-blowout/open,40', '/e/s1/q/biggest-blowout/start,4',
+  ].join('\n'));
+  const card = scorecard(big, 's1');
+  const get = (m: string) => card.find((r) => r.metric.startsWith(m))!;
+
+  it('labels every target provisional and every row measured, estimated or not supplied', () => {
+    expect(card.map((r) => r.metric)).toEqual([
+      'New-player activation', 'First interaction among starters', 'Daily completion', 'Share outcomes per completion', 'D1 return', 'D7 return', 'Question link to daily start',
+    ]);
+    for (const r of card) {
+      expect(r.target).toMatch(/provisional/);
+      expect(['measured', 'estimated', 'not supplied']).toContain(r.basis);
+    }
+  });
+  it('compares the 95% interval with the target, never the point alone', () => {
+    // 90/200 = 45%, interval about 38-52%: inside the 40-50% band, but not clearly.
+    expect(get('New-player activation')).toMatchObject({ numerator: 90, denominator: 200, basis: 'measured', status: 'inconclusive (interval overlaps target)' });
+    expect(get('New-player activation').rate).toMatch(/^45\.0% \(95% CI 38\.\d–5\d\.\d\)$/);
+    // 147/150 = 98%, interval about 94-99%: meets 90%+.
+    expect(get('First interaction among starters')).toMatchObject({ basis: 'measured', status: 'meets target' });
+    // 110/150 = 73%: interval entirely under 80%.
+    expect(get('Daily completion')).toMatchObject({ numerator: 110, status: 'below target' });
+    // Outcomes exclude cancels and failures: (20 + 10 + 2) / 110.
+    expect(get('Share outcomes per completion')).toMatchObject({ numerator: 32, denominator: 110 });
+    expect(get('Question link to daily start')).toMatchObject({ numerator: 4, denominator: 40, basis: 'measured', status: 'below target' });
+  });
+  it('estimates D1 from one export and says so; D7 with no rows is not supplied', () => {
+    expect(get('D1 return')).toMatchObject({ numerator: 60, denominator: 300, basis: 'estimated' });
+    expect(get('D1 return').status).toMatch(/estimated/);
+    expect(get('D7 return')).toMatchObject({ basis: 'not supplied', status: 'no data' });
+  });
+  it('suppresses rates under 10 and qualifies rates under 30', () => {
+    const small = scorecard(parseCounts('/e/home/view/new,14\n/e/home/play/new,7\n/e/start/daily,8\n/e/complete/daily,7'), 'beta');
+    const s = (m: string) => small.find((r) => r.metric.startsWith(m))!;
+    expect(s('New-player activation').rate).toMatch(/^50\.0% \(95% CI 26\.\d–73\.\d\), small sample$/);
+    expect(s('New-player activation').status).toBe('not assessed (n < 30)');
+    expect(s('Daily completion').rate).toBe('suppressed (n = 8 < 10)');
+    expect(s('Daily completion').status).toBe('not assessed (n < 10)');
+  });
+  it('falls back to labelled estimates when the measured denominator is missing', () => {
+    const c = scorecard(parseCounts('/e/start/daily,40\n/e/sample/first-touch/daily,38\n/e/warmup/link/open,40\n/e/warmup/link/play,16'), 'beta');
+    expect(c.find((r) => r.metric === 'First interaction among starters')).toMatchObject({ numerator: 38, denominator: 40, basis: 'estimated' });
+    expect(c.find((r) => r.metric === 'Question link to daily start')).toMatchObject({ numerator: 16, denominator: 40, basis: 'estimated' });
+  });
+  it('flags a downstream count above its denominator instead of a rate', () => {
+    const c = scorecard(parseCounts('/e/start/daily,30\n/e/complete/daily/200-299,31'), 'beta');
+    expect(c.find((r) => r.metric === 'Daily completion')!.status).toMatch(/data quality/);
+  });
+  it('uses a mature cohort readout for D1 and D7 when one is supplied', () => {
+    const c = scorecard(big, 's1', { retention: { d1: { returns: 30, cohort: 100 }, d7: { returns: 12, cohort: 100 } } });
+    expect(c.find((r) => r.metric === 'D1 return')).toMatchObject({ numerator: 30, denominator: 100, basis: 'measured' });
+    expect(c.find((r) => r.metric === 'D7 return')).toMatchObject({ numerator: 12, denominator: 100, basis: 'measured' });
+  });
+});
+
+describe('retention cohorts from dated daily exports', () => {
+  const day = (d: string, rows: string[]) => ({ date: d, counts: parseCounts(rows.join('\n')) });
+  const days = [
+    day('2026-12-01', ['/e/s1/visit/new,40', '/e/s1/streak/daily/1,20']),
+    day('2026-12-02', ['/e/s1/visit/new,50', '/e/s1/visit/return/gap-1/day1,12', '/e/s1/return-start/daily/gap-1,8', '/e/s1/streak/daily/1,25']),
+    day('2026-12-03', ['/e/s1/visit/new,30', '/e/s1/visit/return/gap-1/day1,10', '/e/s1/return-start/daily/gap-1,5']),
+    day('2026-12-08', ['/e/s1/visit/new,10', '/e/s1/visit/return/gap-7plus/day7,6']),
+  ];
+  it('pairs each cohort day with the export one and seven days later, and marks the rest immature', () => {
+    const r = retentionCohorts(days, 's1');
+    const d1 = r.cohorts.find((c) => c.date === '2026-12-01')!;
+    expect(d1).toMatchObject({ newBrowsers: 40, d1: 12, d1Mature: true, d7: 6, d7Mature: true, restarts: 8, finishers: 20 });
+    expect(r.cohorts.find((c) => c.date === '2026-12-03')).toMatchObject({ d1Mature: false, d1: null, d7Mature: false });
+    // Pooled over mature cohorts only: (12 + 10) / (40 + 50).
+    expect(r.d1).toEqual({ returns: 22, cohort: 90 });
+    expect(r.d7).toEqual({ returns: 6, cohort: 40 });
+    expect(r.restart).toEqual({ returns: 13, cohort: 45 });
+  });
+  it('rejects bad or duplicate dates', () => {
+    expect(() => retentionCohorts([day('2026-13-01', [])], 's1')).toThrow();
+    expect(() => retentionCohorts([day('2026-12-01', []), day('2026-12-01', [])], 's1')).toThrow();
+  });
+});
+
+describe('capacity model (exact per-game event counts from the code)', () => {
+  it('counts a new player through the home: 9 unsampled, 16 sampled, plus 2 per share', () => {
+    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: false })).toBe(9);
+    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: true })).toBe(16);
+    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: true, shares: 1 })).toBe(18);
+    expect(eventsPerGame({ player: 'return', entry: 'home', sampled: true })).toBe(16);
+    expect(eventsPerGame({ player: 'new', entry: 'warmup', sampled: false })).toBe(11);
+  });
+  it('matches the e2e queue of a campaign-tagged question link (20 unsampled, 27 sampled)', () => {
+    const p = { player: 'new', entry: 'question', referral: true, campaign: true } as const;
+    expect(eventsPerGame({ ...p, sampled: false })).toBe(20);
+    expect(eventsPerGame({ ...p, sampled: true })).toBe(27);
+  });
+  it('splits sampled diagnostics out of the projection and names the knob and value to use', () => {
+    const text = '/,3000\n/e/start/daily,3000\n/e/sample/start/daily,3000\n/e/sample/lock/daily/r1/hit,3000\n/e/s1/sample/first-touch/daily,3000';
+    expect(sampledEvents(text)).toBe(9000);
+    const ok = capacityReport(allEvents(text), sampledEvents(text), 30, 1);
+    expect(ok).toMatchObject({ monthly: 15000, sampledMonthly: 9000, level: 'ok' });
+    const warn = capacityReport(32_000, 14_000, 30, 1);
+    expect(warn.level).toBe('warn');
+    expect(warn.advice).toContain('VITE_DIAGNOSTIC_SAMPLE=0.25');
+    expect(warn.ifRate(0.25)).toBe(32_000 - 14_000 + 3_500);
+    const urgent = capacityReport(46_000, 20_000, 30, 1);
+    expect(urgent.level).toBe('urgent');
+    expect(urgent.advice).toContain('VITE_DIAGNOSTIC_SAMPLE=0');
+  });
+});
+
+describe('missing denominators', () => {
+  it('says the denominator rows are missing instead of a data quality warning', () => {
+    const rows = readout(parseCounts('/e/s1/sample/first-touch/daily,10\n/e/s1/share/daily/clipboard,2'), 30, 's1');
+    expect(rows.find((r) => r.metric === 'sampled daily: first touch per start')!.rate).toBe('no denominator rows (missing, not zero)');
+    expect(rows.find((r) => r.metric === 'daily: primary share outcomes per share tap')!.rate).toBe('no denominator rows (missing, not zero)');
+  });
+});
+
+describe('scorecard with a missing numerator', () => {
+  it('does not grade a zero that may only be a missing export row', () => {
+    const c = scorecard(parseCounts('/e/start/daily,40'), 'beta');
+    expect(c.find((r) => r.metric === 'Daily completion')!.status).toBe('not assessed (no numerator rows: zero, or not in the export)');
   });
 });

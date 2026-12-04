@@ -1,0 +1,147 @@
+/**
+ * Social Content Studio command line (docs/SOCIAL-STUDIO.md).
+ *
+ *   npm run social -- list
+ *   npm run social -- show <slug> [--campaign <id>] [--json]
+ *   npm run social -- links <slug> [--channel <channel>] [--campaign <id>]
+ *   npm run social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
+ *   npm run social -- cards --out <dir> [--slug <slug>]
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { PROMO_QUESTIONS, type PromoQuestion } from '../../src/content/promo.ts';
+import { CAMPAIGNS } from '../../src/lib/campaigns.ts';
+import { questionCardModel } from '../../src/share/question-card.ts';
+import { campaignLink, parseArgs, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
+
+const HELP = `Social Content Studio: links, previews and metadata for question links (/q/<slug>).
+
+  list                                   every live question: slug, format, verification, hook
+  show <slug> [--campaign id] [--json]   one question in full
+  links <slug> [--channel c] [--campaign id]
+                                         tagged link for one channel, or for every social channel
+  export --json [--out file] [--campaign id] [--cards dir]
+                                         everything, as JSON (stdout unless --out); --cards also renders previews
+  cards --out dir [--slug slug]          render 1200x630 preview PNGs, one per question
+
+Channels: ${SOCIAL_CHANNELS.join(', ')} (any fixed referral channel is accepted by links).
+Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count as "other".`;
+
+const str = (v: string | true | undefined): string | undefined => (typeof v === 'string' ? v : undefined);
+
+function warn(lines: readonly string[]): void {
+  for (const l of lines) process.stderr.write(`warning: ${l}\n`);
+}
+
+function find(slug: string | undefined): PromoQuestion {
+  const p = PROMO_QUESTIONS.find((q) => q.slug === slug);
+  if (!p) throw new Error(`Unknown slug "${slug ?? ''}". Run \`npm run social -- list\` for the live ones.`);
+  return p;
+}
+
+async function renderCards(dir: string, promos: readonly PromoQuestion[]): Promise<string[]> {
+  const { renderQuestionCardPng } = await import('../../server/question-card-render.ts');
+  mkdirSync(dir, { recursive: true });
+  const files: string[] = [];
+  for (const p of promos) {
+    const file = resolve(dir, `${p.slug}.png`);
+    writeFileSync(file, await renderQuestionCardPng(questionCardModel(p.example.question)));
+    files.push(file);
+  }
+  return files;
+}
+
+function describe(e: StudioEntry): string {
+  const list = (xs: readonly string[]) => (xs.length ? xs.join(', ') : '(none)');
+  return [
+    `${e.slug}`,
+    `  url          ${e.url}`,
+    `  prompt       ${e.prompt}`,
+    `  context      ${e.context}`,
+    `  format       ${e.format ?? '(none)'}`,
+    `  hook         ${e.hook ?? '(none)'}`,
+    `  topics       ${list(e.topics)}`,
+    `  players      ${list(e.players)}`,
+    `  teams        ${list(e.teams)}`,
+    `  related      ${e.related ? `${e.related.slug}  ${e.related.url}` : '(none)'}`,
+    `  verification ${e.verification.status}${e.verification.on ? ` on ${e.verification.on} by ${e.verification.by}` : ''}`,
+    ...e.verification.sources.map((s) => `  source       ${s.name}  ${s.url}`),
+    `  preview      ${e.preview.title}`,
+    `               ${e.preview.description}`,
+    `  image        ${e.preview.image}  (${e.preview.width}x${e.preview.height})`,
+    `  image alt    ${e.preview.imageAlt}`,
+    '  links',
+    ...Object.entries(e.links).map(([c, u]) => `    ${c.padEnd(10)} ${u}`),
+  ].join('\n');
+}
+
+async function main(argv: readonly string[]): Promise<void> {
+  const { command, positional, flags } = parseArgs(argv);
+  const campaign = str(flags.campaign);
+  if (flags.campaign === true) throw new Error('--campaign needs an id');
+  switch (command) {
+    case 'list': {
+      const rows = PROMO_QUESTIONS.map((p) => studioEntry(p, { campaigns: CAMPAIGNS }));
+      const w = Math.max(...rows.map((r) => r.slug.length));
+      for (const r of rows) {
+        console.log(`${r.slug.padEnd(w)}  ${(r.format ?? '-').padEnd(13)}  ${r.verification.status.padEnd(10)}  ${r.hook ?? r.prompt}${r.related ? `  -> ${r.related.slug}` : ''}`);
+        warn(r.warnings.map((x) => `${r.slug}: ${x}`));
+      }
+      console.log(`\n${rows.length} live question${rows.length === 1 ? '' : 's'}.`);
+      return;
+    }
+    case 'show': {
+      const e = studioEntry(find(positional[0]), { campaign, campaigns: CAMPAIGNS });
+      warn(e.warnings);
+      if (campaign) warn(campaignLink(e.slug, { channel: 'x', campaign }, CAMPAIGNS).warnings);
+      console.log(flags.json ? JSON.stringify(e, null, 2) : describe(e));
+      return;
+    }
+    case 'links': {
+      const p = find(positional[0]);
+      const channel = str(flags.channel);
+      if (flags.channel === true) throw new Error('--channel needs a channel name');
+      const channels = channel ? [channel] : [...SOCIAL_CHANNELS];
+      let warned = false;
+      for (const c of channels) {
+        const r = campaignLink(p.slug, { channel: c, campaign }, CAMPAIGNS);
+        if (!warned) { warn(r.warnings); warned = true; }
+        console.log(channel ? r.url : `${c.padEnd(10)} ${r.url}`);
+      }
+      return;
+    }
+    case 'export': {
+      const cardsDir = str(flags.cards);
+      if (cardsDir) await renderCards(cardsDir, PROMO_QUESTIONS);
+      const data = studioExport(PROMO_QUESTIONS, { campaign, campaigns: CAMPAIGNS, cardsDir: cardsDir ? resolve(cardsDir) : undefined });
+      warn(data.campaignWarnings);
+      for (const q of data.questions) warn(q.warnings.map((x) => `${q.slug}: ${x}`));
+      const json = `${JSON.stringify(data, null, 2)}\n`;
+      const out = str(flags.out);
+      if (out) {
+        writeFileSync(out, json);
+        process.stderr.write(`Wrote ${data.questions.length} questions to ${out}\n`);
+      } else process.stdout.write(json);
+      return;
+    }
+    case 'cards': {
+      const out = str(flags.out);
+      if (!out) throw new Error('cards needs --out <dir>');
+      const slug = str(flags.slug);
+      const files = await renderCards(out, slug ? [find(slug)] : PROMO_QUESTIONS);
+      for (const f of files) console.log(f);
+      return;
+    }
+    case 'help':
+    case '--help':
+      console.log(HELP);
+      return;
+    default:
+      throw new Error(`Unknown command "${command}".\n\n${HELP}`);
+  }
+}
+
+main(process.argv.slice(2)).catch((err: unknown) => {
+  process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
+  process.exitCode = 1;
+});

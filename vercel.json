@@ -146,6 +146,10 @@
       "destination": "/api/share?_k=card"
     },
     {
+      "source": "/q/:slug/card.png",
+      "destination": "/api/share?_k=qcard&slug=:slug"
+    },
+    {
       "source": "/q/:slug",
       "destination": "/api/share?_k=q&slug=:slug"
     },

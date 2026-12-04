@@ -1,0 +1,62 @@
+# Social Content Studio
+
+A small command line for posting question links (`/q/<slug>`). It gives you the links, the preview each one unfurls to and the metadata for each question in `src/content/promo.ts`, so nobody has to build a URL by hand.
+
+```sh
+npm run social -- list
+npm run social -- show biggest-blowout
+npm run social -- links biggest-blowout --channel x --campaign finals-week
+npm run social -- export --json --out social.json --campaign finals-week --cards build/social-cards
+npm run social -- cards --out build/social-cards
+```
+
+## Commands
+
+- `list` prints every live question with its slug, format, verification status and hook (or the prompt when it has no hook). If a question names a `related` slug, it shows `-> <slug>`.
+- `show <slug>` prints one question in full: canonical URL, prompt, context, hook, topics, players, teams, related link, verification record and sources, preview title, description, image URL and alt text, plus a tagged link for each social channel. Add `--json` for the same data as JSON, or `--campaign <id>` to tag the links.
+- `links <slug>` prints the tagged link for every social channel. With `--channel <c>` it prints just that one, which is easy to copy.
+- `export --json` writes everything as one JSON document (format below) to stdout, or to a file with `--out <file>`. `--cards <dir>` also renders the preview PNGs and records each file's path.
+- `cards --out <dir>` renders each question's 1200×630 preview card. This is the same image crawlers get from `/q/<slug>/card.png`. Add `--slug <slug>` to render one.
+
+## Links and attribution
+
+- The canonical link is `https://www.statwindow.app/q/<slug>`.
+- A channel link adds `utm_source=<channel>`. The channel has to be a fixed referral channel from `src/lib/referral.ts`. The social set is `x`, `threads`, `bluesky`, `reddit`, `facebook`, `video` (TikTok, Reels, Shorts), `groupchat`, `email` and `creator`. Aliases such as `twitter` are refused, so every link uses one spelling.
+- `--campaign <id>` adds `utm_campaign`. The id must match `CAMPAIGN_ID`: lowercase letters, digits and single hyphens, at most 40 characters. If the id isn't in `CAMPAIGNS` (`src/lib/campaigns.ts`), the tool warns you, because analytics will count it as `other`. Add the id there before the post goes out.
+- The `/q` hop keeps `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` when it sends people on to `/?q=<slug>` (tested in `server/share.test.ts`).
+
+## Spoilers
+
+Nothing the studio prints or exports contains the answer, the reveal note, the "why" line or the source quote. That last one is left out because the quote states the figure. Sources are listed by name and URL only. The preview card shows the prompt, the context line and the empty range scale with a "?".
+
+If a video or post gives away a question's answer, set `related` on that entry in `promo.ts` to another live slug. Point viewers to the related link, not the one you just spoiled. `list`, `show` and `export` warn when `related` names a slug that isn't live, or points at itself.
+
+## Export format (version 1)
+
+```jsonc
+{
+  "version": 1,
+  "origin": "https://www.statwindow.app",
+  "campaign": "finals-week",            // or null
+  "campaignWarnings": ["..."],
+  "channels": ["x", "threads", ...],
+  "questions": [{
+    "slug": "biggest-blowout",
+    "url": "https://www.statwindow.app/q/biggest-blowout",
+    "prompt": "...", "context": "...", "format": "recall",
+    "hook": null, "topics": [], "players": [], "teams": [], "subjects": ["Memphis Grizzlies", "..."],
+    "related": null,                    // or { "slug", "url" }
+    "preview": { "title", "description", "image", "imageAlt", "width": 1200, "height": 630 },
+    "previewFile": null,                // absolute PNG path when --cards was given
+    "links": { "x": "https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=finals-week", ... },
+    "verification": { "status": "verified", "on": "2026-12-03", "by": "...", "sources": [{ "name", "url" }] },
+    "warnings": []
+  }]
+}
+```
+
+## Preview card
+
+`src/share/question-card.ts` draws the card and `server/question-card-render.ts` renders it with `@napi-rs/canvas` in DM Sans. The share function serves it at `/q/<slug>/card.png?v=<QUESTION_CARD_VERSION>` and caches it for a year. If you change how the card looks, bump `QUESTION_CARD_VERSION` in `server/share.ts`: cached copies are keyed by version and slug, and old URLs redirect to the new one. Only allow-listed slugs are rendered. Unknown slugs, an exhausted render budget or a render error fall back to `/og.png`.
+
+Code: `scripts/social/studio.ts` holds the pure functions, tested in `studio.test.ts`. `scripts/social/cli.ts` is the command line. `scripts/social/resolve-ts.mjs` lets Node run the app's extensionless TypeScript imports.

@@ -65,7 +65,7 @@ test('a race link reveals the friend round by round, then compares every round',
   // The recipient's own link is a race link too, with no answers or question text in it.
   const text = await sharedText(page);
   const url = new URL(text.match(/https?:\/\/\S+/)![0]);
-  expect([...url.searchParams.keys()].sort()).toEqual(['day', 'g', 'r', 'time', 'v', 'vs']);
+  expect([...url.searchParams.keys()].sort()).toEqual(['day', 'g', 'm', 'r', 'time', 'v', 'vs']);
   const rounds = url.searchParams.get('r')!.split('.').map(Number);
   expect(rounds.reduce((a, b) => a + b, 0)).toBe(Number(url.searchParams.get('vs')));
   expect(errors).toEqual([]);

@@ -91,3 +91,21 @@ export function challengeUrl(origin: string, day: string, total?: number, answer
   }
   return u.toString();
 }
+
+/**
+ * How a personalized link left the sender's screen: Copy result (`copy`), the native Share
+ * sheet (`share`), the X composer (`x`) or Copy link (`link`). One short, fixed tag (`&m=copy`)
+ * so arrivals can be split by share method. It never changes what a link opens: parseChallenge
+ * ignores it, and the server leaves it out of the preview image's canonical query.
+ */
+export const SHARE_LINK_METHODS = ['copy', 'share', 'x', 'link'] as const;
+export type ShareLinkMethod = typeof SHARE_LINK_METHODS[number];
+export const SHARE_METHOD_PARAM = 'm';
+
+/** The link's share method, or null when it is missing, repeated or not one of the fixed set. */
+export function linkMethodOf(search: string): ShareLinkMethod | null {
+  let values: string[];
+  try { values = new URLSearchParams(search).getAll(SHARE_METHOD_PARAM); } catch { return null; }
+  if (values.length !== 1) return null;
+  return (SHARE_LINK_METHODS as readonly string[]).includes(values[0]!) ? values[0] as ShareLinkMethod : null;
+}

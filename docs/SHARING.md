@@ -1,6 +1,6 @@
 # One-tap sharing (V5.3)
 
-> **Superseded in part by [RESULTS-V2.md](RESULTS-V2.md):** the results screen order, the primary action (now **Copy result**, with **Share** beside it), the copied text (format E) and the share card's signature row are described there. The renderer, `/c` links, link previews, recipient gate and platform limits below are unchanged.
+> **Superseded in part by [RESULTS-V2.md](RESULTS-V2.md):** the results screen order, the primary action (now **Copy result**, with **Share** beside it), the copied text (format E, which since version e2 ends on the personalized `/c` link) and the share card's signature row are described there. The renderer, link previews, recipient gate and platform limits below are unchanged.
 
 Finishing a game should end on a result worth posting: a personalized scorecard, one Share button, and a link whose preview shows that exact score. This document records what was built, why, and what the platforms do and do not allow.
 
@@ -78,7 +78,9 @@ New links look like this:
 
 `https://www.statwindow.app/c?day=2026-12-02&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3`
 
-The parameters are the existing challenge link plus `g`. `vercel.json` rewrites `/c` and `/c/card.png` to `api/share.js`:
+The parameters are the existing challenge link plus `g`. Links made since copied format e2 also end with `&m=copy`, `share`, `x` or `link`: which button produced them (`SHARE_LINK_METHODS`, `src/engine/challenge.ts`). `parseChallenge` ignores `m`, the preview image's canonical query leaves it out (so image caching is unchanged), and the refresh passes it on to the app as `/?…&m=copy&via=card`. The day, `vs`, `time`, `v=2`, `r` and `g` are kept in every link: `r` and `g` draw the ledger on the preview card and the recipient gate, `time` breaks race ties, and links older than e2 keep working unchanged.
+
+`vercel.json` rewrites `/c` and `/c/card.png` to `api/share.js`:
 
 - **Crawlers** (X, iMessage, which sends a facebookexternalhit/Twitterbot user agent, WhatsApp, Discord, Slack, Telegram, LinkedIn, Facebook) get HTML with:
   - `og:title` "Beat my Stat Window score of 245/500"
@@ -89,7 +91,7 @@ The parameters are the existing challenge link plus `g`. `vercel.json` rewrites 
   No JavaScript is needed.
 - **Cache split.** The page sends `Vary: User-Agent`. Vercel's CDN adds request headers named in `Vary` to the cache key ([CDN cache docs](https://vercel.com/docs/caching/cdn-cache#vary-header)), so a crawler's copy is never served to a person. The cost is a fragmented page cache. Pages are about 1 ms of CPU and render no image, so that is acceptable. Not yet confirmed on a Vercel preview deploy.
 - **People** get the same page with a `meta refresh` to `/?day=…&via=card`, the existing in-app challenge link. The game's own parser, integrity rules and streak rules apply unchanged.
-- **Validation.** Every value goes through `parseChallenge`. Future, unpublished, retired-beta, malformed and tampered links get the generic preview and the plain game.
+- **Validation.** Every value goes through `parseChallenge`. Future, unpublished, retired-beta and malformed days get the generic preview; people are still sent to `/?day=…&via=card`, where the app says the link can't be opened (or that the beta game is retired) and opens today's game. Without a single `day`, or past 300 characters, they go to `/`. Tampered scores keep the day and drop the score.
   - The function only checks that `content/days/{day}.json` exists. It never reads it, so no answer can reach a preview.
   - Queries over 300 characters are rejected. Grades that contradict the scores are dropped.
 - **Image caching.** Image URLs are canonical (`day, vs, r, g, s, cv`, with seconds), so the CDN can keep each image for a year. `cv` is the card render version (`CARD_VERSION` in `server/share.ts`). Bump it when the card's look changes, so old cached images are replaced by a 301 to the new URL. Any other query is redirected with a 301 to its canonical form before rendering.

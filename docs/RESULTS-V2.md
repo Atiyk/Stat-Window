@@ -3,7 +3,7 @@
 Finishing a game now ends on one screen with a single focal point (the score), a single
 primary action (Copy result) and one visual language shared by the reveal, the results, the
 Window Log, the copied text, the share card and the weekly text. Builds on the one-tap sharing
-work in [SHARING.md](SHARING.md) (the card renderer, `/c` challenge links and link previews are unchanged).
+work in [SHARING.md](SHARING.md) (the card renderer and link previews are unchanged; since e2 the copied text ends on the `/c` link).
 
 Code: `src/share/performance.ts` (tiers, archetypes, Top X%), `src/share/result-text.ts`
 (copied text), `src/engine/distribution.ts` (chart geometry), `src/ui/WindowLog.tsx`,
@@ -23,7 +23,7 @@ Code: `src/share/performance.ts` (tiers, archetypes, Top X%), `src/share/result-
 
 `e2e/share.spec.ts` checks that the score, archetype, signature and Copy result are fully on the first screen at 320×568, 375×667, 390×844, 430×932, 768×1024, 1440×900 and 844×390, with 44 px targets and no sideways scroll.
 
-## Copied result (format E)
+## Copied result (format E, version e2)
 
 ```
 Stat Window #5 🏀
@@ -32,19 +32,24 @@ Stat Window #5 🏀
 🎯🏀🔥🧱🎯
 
 Beat my score:
-statwindow.app
+https://www.statwindow.app/c?day=2026-12-02&vs=312&time=58213&v=2&r=84.20.96.0.80&g=HHHH3&m=copy
 ```
 
-- One pure function, `resultText` (via `resultTextOf(model)`), feeds Copy result, the Share sheet and both of their fallbacks.
+- One pure function, `resultText` (via `resultTextOf(model, method)`), feeds Copy result, the Share sheet and both of their fallbacks.
+- The last line is the personalized `/c` challenge link (`shareLink`), the same link Copy link and Post on X send. A paste carries the day, the score to beat, the link preview card and attribution. Before e2 it ended on the bare `statwindow.app`, which sent friends to today's home page, without the score, even for an earlier game.
+- Always `https://www.statwindow.app`: the scheme makes Discord, Instagram DMs and other apps that ignore bare domains turn it into a link, and the canonical host skips a redirect hop.
+- `&m=` says which button produced the link (`copy`, `share`, `x`, `link`; `SHARE_LINK_METHODS` in `src/engine/challenge.ts`). It never changes what the link opens and is not part of the preview image's cache key.
+- The Share sheet gets `{ text }` only. The link is already in the text, so passing `url` as well would paste it twice in many apps.
 - `#5` is the official public number from `season.ts` (`No. 5` label). A beta game shown after the formal launch reads `Stat Window Beta #12 🏀`, as its label already does.
 - `Top X%` appears only when today's percentile is published (100+ eligible games); otherwise the line is just `312 PTS`. `X = max(1, 100 − p)`, where `p` is the same rounded midrank percentile the screen shows ("82nd percentile" → Top 18%). Never "Top 0%".
+- At most about 160 characters, link included.
 
-**Practice replays.** A practice or untimed practice game copies the same layout with the replay named where a percentile would sit: `312 PTS · Practice` / `312 PTS · Untimed practice`. Practice never has a percentile, so the line never carries both, and a friend can't mistake a replay for a ranked daily score. Product default for the owner to confirm.
+**Practice replays.** A practice game, including a challenge run on a day that isn't the player's own daily, copies the same layout with `312 PTS · Practice` where a percentile would sit, so a friend can't mistake a replay for a ranked score. Its link opens that same earlier day with the score to beat. Untimed practice copies `312 PTS · Untimed practice` and ends `Your turn:` plus a link with the day only (`/c?day=2026-11-30&m=copy`), because an untimed score is not a fair target.
 
 **Percentile wording.** "Top X%" is said only in the top half (`X ≤ 50`, `TOP_SHOWN_UP_TO`). Below the middle the phrase stops carrying information ("Top 100%" for the lowest score is true but reads as mockery), so the screen shows the plain percentile ("32nd percentile today") and the copied text and card drop the percentile, exactly as when none is published. The spec allows the line without a percentile; nothing is invented or rounded up. This is a product default for the owner to confirm; the alternative is "Bottom X%".
 - One mark per completed question, in play order. A game with another number of questions keeps its real count (never padded or truncated). A round whose outcome is unknown would show `▫️` rather than a guessed tier; the player's own saved games always have full data, so this only matters for decoded links.
-- Never in the text: question text, answers, windows, units, per-question points, the archetype, the headline, a time, a URL path or a preview host. Tests: `src/share/result-text.test.ts`.
-- **Trade-off, owner decision:** the copied text ends with `statwindow.app`, not the personalized `/c` link, so a paste no longer carries the challenge link or its preview card. The link is one tap away (Copy link, Post on X), and Share card still shares the image. Expect `/e/challenge-open/*/card` arrivals to drop relative to PR 44 if most players use Copy result.
+- Never in the text: question text, answers, windows, units, the archetype, the headline or a preview host. The link carries only what `/c` always carried: the day, the total, the time, the five round scores and their coarse grades.
+- Tests: `src/share/result-text.test.ts`, `src/share/share.test.ts`, `e2e/share.spec.ts`, `e2e/challenge.spec.ts`.
 
 ## Question tiers
 
@@ -117,7 +122,7 @@ Each question on its own scale (min to max), in play order: the window where the
 | Action | Where shown | What it does |
 | --- | --- | --- |
 | Copy result | always | Clipboard API; if refused or missing, the legacy `execCommand('copy')`; if both fail, the text appears selected in a box under the buttons. "Copied" and the toast appear only after a copy succeeded. Repeat taps copy again. |
-| Share | where `navigator.share` exists | `navigator.share({ text })` with the copied-result text only. Cancelling (`AbortError`) is silent. Any other failure copies instead (and says so), then falls back to the selectable box. |
+| Share | where `navigator.share` exists | `navigator.share({ text })` with the copied-result text only (its link tagged `m=share`). Cancelling (`AbortError`) is silent. Any other failure copies instead (and says so), then falls back to the selectable box. |
 | Share card / Save image | always | Phones that can share files: the 1080×1350 card (files only, no text). Elsewhere: downloads it. |
 | Story / Save Story | coarse pointers | As in PR 44. |
 | Post on X, Copy link | always | As in PR 44 (personalized `/c` link). |
@@ -136,7 +141,7 @@ The card (browser portrait and Story) now draws the signature in place of the ke
 | Share card tapped / shared / saved | `/e/tap-share/{mode}/file`, `/e/share/{mode}/native-image`, `/e/share/{mode}/image-saved` |
 | Continued play | existing `weekly_open`, `scouting_open`, `survival_start` (`practice_discover` fires from Home, not from results) |
 
-`native` means the share sheet closed with a target picked; none of these is a verified post. No clipboard content, answers or identifiers are sent. The format version (`RESULT_FORMAT_VERSION = 'e1'`) is not added to the paths, to keep the existing names stable; it can be appended later if a second format is tested.
+`native` means the share sheet closed with a target picked; none of these is a verified post. No clipboard content, answers or identifiers are sent. The format version (`RESULT_FORMAT_VERSION`, now `'e2'`) is not added to the paths, to keep the existing names stable. Arrivals from e2 links reach the app as `/?day=…&m=copy&via=card`, so `challenge-open/*/card` can be split by share method once the app counts `m`.
 
 **Series break, read before comparing.** Before V2, `clipboard` was mostly the desktop fallback and `native-image` was the primary phone share. Now `clipboard` is the primary Copy result on every device and `native-image` comes from the secondary Share card button. `isPrimaryShare` (the Survival experiment's "daily share" step) still counts `native`, `native-image` and `clipboard`, so the step is comparable in meaning ("shared the daily somehow") but not in mix; compare before and after this release as separate periods. `failed` covers copy, image and link failures alike (the tap path before it tells them apart). Saving an image without a share sheet records `image-saved` without a tap step.
 

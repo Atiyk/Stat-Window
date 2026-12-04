@@ -17,6 +17,19 @@ import { CORE_INTRO, FORMAT_GUIDE, type TeachingExample } from './teaching';
 export type PromoQuestion = {
   readonly slug: string;
   readonly example: TeachingExample;
+  /**
+   * Publishing metadata for the Social Content Studio (scripts/social). Optional so older
+   * entries stay valid; never contains the answer. `hook` is a short spoiler-free line for a
+   * caption or preview (at most 90 characters). `topics` are fixed editorial tags (e.g.
+   * 'finals', 'records', 'mvp', 'rivalries', 'teams', 'playoffs'); `players` and `teams` are
+   * names as written in the question's meta.subjects. `related` names another live slug to send
+   * viewers to when a post or video already reveals this question's answer.
+   */
+  readonly hook?: string;
+  readonly topics?: readonly string[];
+  readonly players?: readonly string[];
+  readonly teams?: readonly string[];
+  readonly related?: string;
 };
 
 const WIKI = 'Wikipedia contributors (CC BY-SA 4.0)';

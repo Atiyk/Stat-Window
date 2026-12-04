@@ -353,7 +353,7 @@ test('a standalone question link is measured as a link warm-up and its Play star
   await expect(page.getByRole('timer')).toHaveText('24s');
   expect(await page.evaluate(() => location.search)).toBe('');
   const seen = await views(page);
-  expect(seen.slice(0, 7)).toEqual(['/', '/e/visit/new', '/e/warmup/link/open', '/e/warmup/link/start', '/e/warmup/link/complete', '/e/warmup/link/play', '/e/start/daily']);
+  expect(seen.slice(0, 10)).toEqual(['/', '/e/visit/new', '/e/warmup/link/open', '/e/q/biggest-blowout/open', '/e/warmup/link/start', '/e/warmup/link/complete', '/e/q/biggest-blowout/complete', '/e/warmup/link/play', '/e/start/daily', '/e/q/biggest-blowout/start']);
   expect(seen).not.toContain('/e/home/view/new');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') || '{}'));
   expect(Object.keys(saved.runs ?? {})).toEqual([expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/)]);
@@ -366,7 +366,7 @@ test('skipping a question link counts the skip, then the home view and its Play 
   await page.locator('.home-play').click();
   await expect(page.locator('.question')).toBeVisible();
   await expect.poll(() => views(page)).toEqual([
-    '/', '/e/visit/new', '/e/warmup/link/open', '/e/warmup/link/skip', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/return-start/daily/first',
+    '/', '/e/visit/new', '/e/warmup/link/open', '/e/q/kobe-record-threes/open', '/e/warmup/link/skip', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/q/kobe-record-threes/start', '/e/return-start/daily/first',
   ]);
 });
 

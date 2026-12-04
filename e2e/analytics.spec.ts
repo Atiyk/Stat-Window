@@ -512,3 +512,48 @@ test('turning play counts off clears the channel and prevents queued views from 
   await expect.poll(() => views(page)).toContain('/e/start/daily');
   expect((await views(page)).filter(path => path.includes('/referral/'))).toEqual(['/e/referral/reddit/landing']);
 });
+
+test('a campaign-tagged question link: one landing, per-question counts, and the start and finish it led to', async ({ page }) => {
+  await page.clock.setFixedTime(NBA_FIRST);
+  await page.goto('/q/biggest-blowout?utm_source=x&utm_campaign=x-launch');
+  const w = page.locator('.warm-up--link');
+  await w.getByRole('slider', { name: 'Low end of your window' }).focus();
+  await page.keyboard.press('PageUp');
+  await w.getByRole('button', { name: 'Lock it in' }).click();
+  await expect(w.locator('.reveal-answer')).toContainText('73');
+  await w.getByRole('button', { name: 'Play today’s game' }).click();
+  await expect(page.locator('.question')).toBeVisible();
+  for (let r = 1; r <= 5; r++) {
+    await lockAndSettle(page);
+    await next(page);
+  }
+  await expect(page.locator('.results-score')).toBeVisible();
+  // The whole queue for a new, unsampled browser (the e2e build samples 10%; Math.random is 0.9).
+  await expect.poll(() => views(page)).toEqual([
+    '/', '/e/referral/x/landing', '/e/campaign/x-launch/landing', '/e/visit/new',
+    '/e/warmup/link/open', '/e/q/biggest-blowout/open', '/e/warmup/link/start', '/e/warmup/link/complete', '/e/q/biggest-blowout/complete', '/e/warmup/link/play',
+    '/e/start/daily', '/e/referral/x/start', '/e/campaign/x-launch/start', '/e/q/biggest-blowout/start', '/e/return-start/daily/first',
+    expect.stringMatching(/^\/e\/complete\/daily\//), '/e/referral/x/complete', '/e/campaign/x-launch/complete', '/e/streak/daily/1', '/e/results/daily',
+  ]);
+  // A reload of the finished day sends no second per-question count, start or finish. (Tagged-reload
+  // landings are covered above with a real navigation type; Playwright's fake clock hides it here.)
+  await page.reload();
+  await expect(page.locator('.results-score')).toBeVisible();
+  await page.waitForTimeout(300);
+  expect((await views(page)).filter((p) => !/^\/e\/(referral|campaign)\/[a-z0-9-]+\/landing$/.test(p))).toEqual(['/']);
+});
+
+test('skipping a question link still credits the daily start to that question', async ({ page }) => {
+  await page.clock.setFixedTime(NBA_FIRST);
+  await page.goto('/q/kobe-record-threes');
+  await page.locator('.warm-up--link').getByRole('button', { name: 'Skip to today’s game' }).click();
+  await page.locator('.home-play').click();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect.poll(async () => (await views(page)).filter((p) => p.startsWith('/e/q/'))).toEqual(['/e/q/kobe-record-threes/open', '/e/q/kobe-record-threes/start']);
+});
+
+test('an unknown campaign tag counts as other and never reaches a path', async ({ page }) => {
+  await openAt(page, NBA_FIRST, '/?qa=1&utm_campaign=Jane-Doe-Private');
+  await expect.poll(async () => (await views(page)).filter((p) => p.includes('/campaign/'))).toEqual(['/e/qa/campaign/other/landing', '/e/qa/campaign/other/start']);
+  expect((await views(page)).some((p) => /jane/i.test(p))).toBe(false);
+});

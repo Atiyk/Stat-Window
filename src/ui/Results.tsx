@@ -74,6 +74,8 @@ type Props = {
   onWeekly?: (() => void) | undefined;
   /** A quiet link to the Scouting Report. Official runs only. */
   onScouting?: (() => void) | undefined;
+  /** A new player's first-week strip (FirstWeek.tsx; renders nothing after day seven). Under the return line, today's official daily only. */
+  firstWeek?: ReactNode;
 };
 
 /** "7:00 PM" in the player's own time zone, or null when that zone is UTC anyway. */
@@ -92,7 +94,7 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
   return `Tied at ${total} points. Rematch?`;
 }
 
-export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting }: Props) {
+export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null }: Props) {
   const total = totalPoints(results);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
@@ -728,6 +730,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           <button type="button" className="btn-link" onClick={openReminders}>Get a reminder</button>
         </p>
       )}
+      {returnLine && firstWeek}
       <PerformanceLegend />
       <div className="results-folds">
         {fold('Your answers', <>

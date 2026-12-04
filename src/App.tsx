@@ -29,6 +29,7 @@ import { Home } from './ui/Home';
 import { promoBySlug, type PromoQuestion } from './content/promo';
 import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
+import { FirstWeek } from './ui/FirstWeek';
 import { hasFinishedOfficialRun } from './ui/use-history';
 // Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
 // Results chunk could load too late to catch it.
@@ -841,6 +842,7 @@ function Game(props: {
         weekly={<WeekGlance store={store} today={today} config={SEASON} onOpen={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }} link={false} />}
         onWeekly={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }}
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
+        firstWeek={<FirstWeek store={store} today={today} config={SEASON} />}
       />
       </Suspense>
     );

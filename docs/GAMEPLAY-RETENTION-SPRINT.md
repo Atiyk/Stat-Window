@@ -49,3 +49,63 @@ The public baseline passed desktop and mobile playthroughs from the Warriors tut
 Independent candidate review is required across gameplay, engineering and accessibility, editorial, and release. Physical installation, iOS VoiceOver, and Android TalkBack require device testing. The iPhone WebKit profile tests installation guidance, standalone suppression, and the browser-side install event path. The browser’s OS install sheet and sharing targets are outside headless automation.
 
 The production leaderboard stays deferred. The project’s Vercel build regenerates API bundles from the checked-in server source and then runs `api:check`. That order matches the baseline and CI. The production baseline deployment is an eligible rollback target. Untimed practice uses its own browser storage key, so rolling back the frontend preserves those records for a future update.
+
+## 2026-12-04: first-week progress, personal competition, friend competitions (Growth V2, workstream C)
+
+### What a new player saw (before)
+
+Walked as a player starting on Thursday 2026-12-03 (after the season launch), with real slates and saved runs, after games 1, 2, 3 and 7, on the results screen and on the next day's home, at 390×844 and 1440×900. Screenshots: `growth-v2/screens/c-before-*.png` and `c-after-*.png` in the project files.
+
+- **Already there:** yesterday's score and the streak on the returning home, "Tomorrow's game opens in …" with one goal and a reminder link on results, a personal-best or 3/7/30-day line under the score (fresh completions only), the calendar-week glance on the home and in the results stats fold, the Weekly Scoreboard, and the Scouting Report.
+- **The gap:** a new player could see *today's* reason to come back (beat yesterday, extend the streak), but not what the days add up to. The home's week glance is the calendar week, so:
+  - a Thursday starter's first home showed Monday to Wednesday as "–", the same mark as a missed day, before they had ever played;
+  - a player who played seven days in a row from Thursday saw "3 of 7 games" on day 8, because the week reset on Monday;
+  - on results, the week sat inside a closed "Your stats" fold.
+- **Answer to "does a player understand what returning tomorrow contributes to?":** to the streak, yes; to anything longer, not really during the first week.
+
+### What changed (one improvement)
+
+`src/ui/FirstWeek.tsx`, `src/ui/first-week.css`, and `firstWeekStart` and `firstWeekView` in `src/engine/weekly.ts`.
+
+For a player's first seven puzzle days, counted from their first official daily this season, the home and the results screen show **Your first week · Day N of 7**. It is the existing `WeekStrip`, drawn with `buildWeek` from that first day instead of a Monday. Under it is one line: "3 games · best 353 · average 297". With a missed day it reads "4 of 5 days · best … · average …", and after one game "1 game · 328 points".
+
+- **Home:** it replaces the calendar-week glance for those seven days.
+- **Results:** it sits under the "Tomorrow's game opens" line, on today's official daily only.
+- **Day 7:** adds "Tomorrow your record switches to calendar weeks, Monday to Sunday."
+- **Day 8:** it is gone, and the normal "This week" glance and Weekly Scoreboard carry on. Nothing new is stored.
+
+Rules it keeps:
+
+- **What counts:** only verified official dailies count. Practice is a separate store, and runs that can't be verified show "?". Days are Eastern puzzle days.
+- **Accessibility:** every slot has a text equivalent ("Saturday Dec 5: not played"), and the section is a named region. There is no motion. It fits 320 px at 200% text without sideways scroll.
+
+It adds no reward, badge or new metric. Best and average are the same numbers the Weekly Scoreboard already computes.
+
+### Competition at today's scale (C2)
+
+Percentiles stay hidden under 100 games (`PERCENTILE_MIN_SAMPLE`, unchanged). Results already compare against the player's own history in three places: a new personal best (by how many points), the streak milestone, and "Beat {total} tomorrow". The first-week line adds a best and average a new player can measure today against, and the strip shows yesterday's bar beside today's. No other copy changed. A "vs your average" line under the score was considered and left out: it would compete with the personal-best line in the header and repeat the strip.
+
+### Friend competitions (C3): assessment, not built
+
+**Idea:** a weekly challenge link. `/c?week=2026-11-30&s=312.0.401.-.288.350.-` would carry one player's seven daily scores, so a friend could compare weeks or run best-of-7 using the existing per-day friend race.
+
+- **Feasibility:** high, and it needs no server or storage.
+  - The `/c` parser already validates a day and up to five round scores (`parseChallenge`, `parseRounds`), and the weekly share text already lists the seven scores.
+  - A parser for a week plus seven `0–500` or `-` values, and a compare view reusing `WeekStrip` side by side, is about a day's work with tests.
+- **Repeat use:** weak at the current scale.
+  - A week link is a snapshot. A friend opening it on Wednesday sees two or three days, and the link never updates unless re-sent.
+  - Per-day `/c` races already give the head-to-head each day, which is when people actually play.
+- **Abuse:** the scores in the URL are self-reported and unverified, the same as `vs` today. A forged week link is easy, so it could only ever show "their link says", never a winner badge. That is acceptable but adds no trust over the daily links.
+- **Storage and privacy:**
+  - Nothing is stored.
+  - The link reveals a week of a player's own scores and which days they skipped. That is more than a daily link reveals, so the sender must choose to share it.
+  - No identifiers are involved.
+- **Complexity:** a new route parameter, a new compare surface, share-text changes and analytics paths. That is more surface to explain than it is worth while the daily race is the core loop.
+
+**Recommendation:** don't build it now. The weekly share text already does the social part ("Mon 312 🌟 … Total 1,651 · 5 of 7 games played"). Revisit when daily challenge opens show repeat pairs (the same link recipient playing on three or more days in a week). Then a stateless best-of-7 that sums the existing daily race results would be the lightweight version.
+
+### Tests
+
+- **Unit:** `src/engine/weekly.test.ts` covers the first-week start, the eighth-day handover, a missed day across a Monday, and the summary wording.
+- **Browser:** `e2e/first-week.spec.ts` covers the home on day 2, results after game 3, a missed day, the day-7 note, day 8, practice only, just after Eastern midnight, and 320 px at 200% text, on the desktop and mobile projects.
+- **Expectations in specs this workstream does not own:** `e2e/home-stats.spec.ts` (returning player, first seen Monday) and `e2e/home-launch.spec.ts` (Day 2, midnight Eastern) asserted the calendar glance on a player's first-week home. They need to assert "Your first week · Day N of 7" instead.

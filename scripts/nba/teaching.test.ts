@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PLAYER_FORMATS } from '../../src/content/formats.ts';
 import { CORE_INTRO, FORMAT_GUIDE, TEACHING_EXAMPLES, TEACHING_PLAYED_BY, type TeachingExample } from '../../src/content/teaching.ts';
-import { PROMO_ONLY_EXAMPLES, PROMO_PLAYED_BY, PROMO_QUESTIONS } from '../../src/content/promo.ts';
+import { PROMO_EXCLUDED_FACTS, PROMO_ONLY_EXAMPLES, PROMO_PLAYED_BY, PROMO_QUESTIONS } from '../../src/content/promo.ts';
 import { formatIssues, type FormatFact, type FormatSpec } from './formats.ts';
 import { loadNbaData } from './model.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
@@ -175,6 +175,13 @@ describe('teaching examples are built only from verified, already-played beta fa
 });
 
 describe('standalone question links', () => {
+  it('leaves out played facts whose reveal hints at an upcoming or reserve answer', () => {
+    // Wilt's 169–147 reveal gives 216 (2026-12-26) and 316 (reserve) by arithmetic; Kawhi's
+    // "roughly 30 a game" gives away 30.5 (2027-01-04). Keep them out of links.
+    for (const id of PROMO_EXCLUDED_FACTS) expect(byId.has(id), id).toBe(true);
+    for (const e of PROMO_ONLY_EXAMPLES) for (const id of factsUsed(e)) expect(PROMO_EXCLUDED_FACTS, `${e.id} uses ${id}`).not.toContain(id);
+  });
+
   it('every promo question is the walkthrough or a checked example, with a unique, answer-free slug', () => {
     const allowed = new Set([CORE_INTRO.id, ...CHECKED.map((e) => e.id)]);
     const slugs = PROMO_QUESTIONS.map((p) => p.slug);

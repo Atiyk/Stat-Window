@@ -164,24 +164,11 @@ function promoExample(e: {
 /*
  * Link-only examples added for Growth V2, each copied from a daily played on or before
  * PROMO_PLAYED_BY (date in the comment on each list entry below). None is in the Survival reserve.
+ * Left out on purpose although played: Wilt's 100 (its 169–147 reveal works out a future answer
+ * and a reserve one) and Kawhi's 2019 playoff points (its reveal, "roughly 30 a game", all but
+ * gives away a future scoring-average question). PROMO_EXCLUDED_FACTS records them for the test.
  */
-
-const WILT_100 = promoExample({
-  id: 'teach-promo-wilt-knicks-1962',
-  basis: { fact: 'nba-wilt-100' },
-  question: {
-    prompt: 'How many points did Wilt Chamberlain score against the Knicks on March 2, 1962?',
-    context: 'Philadelphia Warriors vs New York Knicks · 1961–62',
-    answer: 100,
-    unit: { singular: 'point', plural: 'points' },
-    min: 0,
-    max: 120,
-    step: 1,
-    note: '100, in a 169–147 win.',
-    source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game', quote: 'by scoring 100 points for the Philadelphia Warriors in a 169–147 win over the New York Knicks on March 2, 1962' },
-    meta: { format: 'recall', family: 'points-game', era: '1960s', subjects: ['Wilt Chamberlain', 'Philadelphia Warriors', 'New York Knicks'], supports: [] },
-  },
-});
+export const PROMO_EXCLUDED_FACTS: readonly string[] = ['nba-wilt-100', 'nba-kawhi19-playoff-points-732'];
 
 const WILT_AVERAGE = promoExample({
   id: 'teach-promo-wilt-1962-scoring-average',
@@ -540,23 +527,6 @@ const KORVER_THREES = promoExample({
   },
 });
 
-const KAWHI_PLAYOFF_POINTS = promoExample({
-  id: 'teach-promo-kawhi-2019-playoff-points',
-  basis: { fact: 'nba-kawhi19-playoff-points-732' },
-  question: {
-    prompt: "Across the Raptors' full 2019 title run, how many points did Kawhi Leonard score in the playoffs?",
-    context: 'Kawhi Leonard · Toronto Raptors · 2019 postseason',
-    answer: 732,
-    unit: { singular: 'point', plural: 'points' },
-    min: 350,
-    max: 950,
-    step: 2,
-    note: '732 playoff points. Kawhi averaged roughly 30 a game across the title run.',
-    source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/Kawhi_Leonard', quote: 'Leonard scored 732 points during the 2019 playoffs; this was the third-best scoring total for a single NBA postseason in league history' },
-    meta: { format: 'recall', family: 'points-season-total', era: '2010s', subjects: ['Kawhi Leonard', 'Toronto Raptors'], supports: [] },
-  },
-});
-
 const LILLARD_WINNER = promoExample({
   id: 'teach-promo-lillard-thunder-buzzer-beater',
   basis: { fact: 'nba-lillard19-okc-winner-distance' },
@@ -664,7 +634,6 @@ export const PROMO_ONLY_EXAMPLES: readonly TeachingExample[] = [
   GRIZZLIES_MARGIN,
   LEBRON_KYRIE_G5,
   MAGIC_ROOKIE_G6,
-  WILT_100,
   WILT_AVERAGE,
   WILT_CROWD,
   BAYLOR_RECORD,
@@ -686,7 +655,6 @@ export const PROMO_ONLY_EXAMPLES: readonly TeachingExample[] = [
   RAY_ALLEN_THREES,
   WARRIORS_TEAM_THREES,
   KORVER_THREES,
-  KAWHI_PLAYOFF_POINTS,
   LILLARD_WINNER,
   GIANNIS_BLOCKS,
   LUKA_REBOUNDS,
@@ -768,23 +736,13 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
   },
   // 2026-11-17
   {
-    slug: 'wilt-knicks-1962',
-    example: WILT_100,
-    hook: 'Wilt Chamberlain against the Knicks on March 2, 1962. How many points did he score?',
-    topics: ['records', 'scoring', 'classic'],
-    players: ['Wilt Chamberlain'],
-    teams: ['Philadelphia Warriors', 'New York Knicks'],
-    related: 'wilt-big-night-crowd',
-  },
-  // 2026-11-17
-  {
     slug: 'wilt-1962-scoring-average',
     example: WILT_AVERAGE,
     hook: 'Nobody has topped Wilt’s 1961–62 scoring season. What did he average?',
     topics: ['records', 'scoring', 'classic'],
     players: ['Wilt Chamberlain'],
     teams: ['Philadelphia Warriors'],
-    related: 'wilt-knicks-1962',
+    related: 'wilt-big-night-crowd',
   },
   // 2026-11-17
   {
@@ -804,7 +762,7 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
     topics: ['records', 'scoring', 'classic'],
     players: ['Elgin Baylor'],
     teams: ['Los Angeles Lakers'],
-    related: 'wilt-knicks-1962',
+    related: 'wilt-1962-scoring-average',
   },
   // 2026-11-22
   {
@@ -986,16 +944,6 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
     teams: ['Atlanta Hawks'],
     related: 'warriors-2016-team-threes',
   },
-  // 2026-11-25
-  {
-    slug: 'kawhi-2019-playoff-points',
-    example: KAWHI_PLAYOFF_POINTS,
-    hook: 'Kawhi carried Toronto to the 2019 title. How many playoff points did he score?',
-    topics: ['playoffs', 'scoring', 'mvp', 'modern'],
-    players: ['Kawhi Leonard'],
-    teams: ['Toronto Raptors'],
-    related: 'lillard-thunder-buzzer-beater',
-  },
   // 2026-12-01
   {
     slug: 'lillard-thunder-buzzer-beater',
@@ -1004,7 +952,7 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
     topics: ['playoffs', 'shooting', 'modern'],
     players: ['Damian Lillard'],
     teams: ['Portland Trail Blazers', 'Oklahoma City Thunder'],
-    related: 'kawhi-2019-playoff-points',
+    related: 'jimmy-butler-bucks-game-4',
   },
   // 2026-11-28
   {

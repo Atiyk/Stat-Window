@@ -12,6 +12,7 @@ import { CANONICAL_ORIGIN } from '../src/lib/site.ts';
 import { FORMAT_SIZE, paintShareCard, type ShareFormat } from '../src/share/render.ts';
 import type { ShareModel } from '../src/share/model.ts';
 import { handleShare, renderBudget, type ShareDeps } from './share.ts';
+import { renderQuestionCardPng } from './question-card-render.ts';
 
 const FONT = path.join(process.cwd(), 'node_modules', '@fontsource-variable', 'dm-sans', 'files', 'dm-sans-latin-wght-normal.woff2');
 let fontReady = false;
@@ -50,6 +51,7 @@ const deps: ShareDeps = {
     return ok;
   },
   render,
+  renderQuestion: (model) => renderQuestionCardPng(model),
   allowRender: renderBudget(120),
 };
 

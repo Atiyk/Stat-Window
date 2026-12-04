@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseChallenge } from '../engine/challenge';
+import { linkMethodOf, parseChallenge, SHARE_LINK_METHODS } from '../engine/challenge';
 import { RULES, HEADLINE_MAX, shareCopy } from './copy';
 import { buildShareModel, previewTitle, resultTextOf, shareLink, statLine, xIntentUrl } from './model';
 import { decodeRounds, encodeGrades, shareRounds, widthShare, type ShareRound } from './outcome';
@@ -132,7 +132,7 @@ describe('share link, text and composer', () => {
     expect(statLine(fromLink)).toBe(statLine(mdl));
   });
 
-  it('copies the competitive-minimalist result: number, total, marks, challenge, address', () => {
+  it('copies the competitive-minimalist result: number, total, marks, challenge, personalized link', () => {
     expect(resultTextOf(mdl)!.split('\n')).toEqual([
       'Stat Window #5 🏀',
       '',
@@ -140,9 +140,48 @@ describe('share link, text and composer', () => {
       mdl.signature,
       '',
       'Beat my score:',
-      'statwindow.app',
+      'https://www.statwindow.app/c?day=2026-12-02&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3&m=copy',
     ]);
     expect(mdl.signature).toBe('🎯👌🧱🔥🧱');
+  });
+
+  it('tags each link with how it was shared, from one fixed set, without changing what it opens', () => {
+    for (const method of SHARE_LINK_METHODS) {
+      const url = new URL(shareLink(ORIGIN, mdl, method));
+      expect(url.searchParams.get('m')).toBe(method);
+      expect(linkMethodOf(url.search)).toBe(method);
+      expect(parseChallenge(url.search, '2026-12-02', ['2026-12-02'])).toEqual(parseChallenge(new URL(shareLink(ORIGIN, mdl)).search, '2026-12-02', ['2026-12-02']));
+    }
+    expect(SHARE_LINK_METHODS).toEqual(['copy', 'share', 'x', 'link']);
+    expect(new URL(shareLink(ORIGIN, mdl)).searchParams.has('m')).toBe(false);
+    expect(resultTextOf(mdl, 'share')!.split('\n').at(-1)).toBe(shareLink(ORIGIN, mdl, 'share'));
+  });
+
+  it('reads only a known share method back from a link', () => {
+    expect(linkMethodOf('?day=2026-12-02&m=x')).toBe('x');
+    for (const q of ['?day=2026-12-02', '?m=COPY', '?m=email', '?m=copy&m=x', `?m=${'c'.repeat(50)}`]) expect(linkMethodOf(q), q).toBeNull();
+  });
+
+  it('names a practice replay of an earlier day as practice, links that same day, and shows no percentile', () => {
+    const past = buildShareModel({ day: '2026-11-30', label: 'No. 3', dateLabel: 'Nov 30', rounds, timeMs: 58_213, practice: true, context: 'Challenge', top: 12 });
+    const lines = resultTextOf(past)!.split('\n');
+    expect(lines[0]).toBe('Stat Window #3 🏀');
+    expect(lines[2]).toBe('245 PTS · Practice');
+    expect(lines[5]).toBe('Beat my score:');
+    expect(new URL(lines[6]!).searchParams.get('day')).toBe('2026-11-30');
+  });
+
+  it('copies untimed practice as the puzzle only: no score in the link, and no score to beat', () => {
+    const untimed = buildShareModel({ day: '2026-11-30', label: 'Beta No. 3', dateLabel: 'Nov 30', rounds, timeMs: 1, untimed: true, practice: true });
+    expect(resultTextOf(untimed)!.split('\n')).toEqual([
+      'Stat Window Beta #3 🏀',
+      '',
+      '245 PTS · Untimed practice',
+      untimed.signature,
+      '',
+      'Your turn:',
+      'https://www.statwindow.app/c?day=2026-11-30&m=copy',
+    ]);
   });
 
   it('prefills an X post under 280 characters with caption, score, challenge and link', () => {

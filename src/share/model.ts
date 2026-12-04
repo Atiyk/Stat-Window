@@ -4,7 +4,8 @@
  * per finished game; it holds nothing a recipient should not see.
  */
 import { MAX_TOTAL, formatAnswerTime } from '../engine/summary';
-import { challengeUrl } from '../engine/challenge';
+import { challengeUrl, SHARE_METHOD_PARAM, type ShareLinkMethod } from '../engine/challenge';
+import { CANONICAL_ORIGIN } from '../lib/site';
 import { shareCopy } from './copy';
 import { correctCount, encodeGrades, type ShareRound } from './outcome';
 import { archetypeOf, signature, type Archetype } from './performance';
@@ -22,6 +23,11 @@ export type ShareModel = {
   readonly correct: number | null;
   readonly timeMs: number | null;
   readonly untimed: boolean;
+  /**
+   * Not an official result: a practice replay, or a challenge run on a day that is not the
+   * player's own daily. The copied text says "Practice" instead of a percentile.
+   */
+  readonly practice: boolean;
   /** "Practice", "Past daily"… shown small on the card; null for today's daily or a challenge of it. */
   readonly context: string | null;
   readonly headline: string;
@@ -41,6 +47,7 @@ export function buildShareModel(input: {
   rounds: readonly ShareRound[];
   timeMs: number | null;
   untimed?: boolean;
+  practice?: boolean;
   context?: string | null;
   top?: number | null;
 }): ShareModel {
@@ -57,6 +64,7 @@ export function buildShareModel(input: {
     correct: correctCount(input.rounds),
     timeMs,
     untimed,
+    practice: untimed || (input.practice ?? false),
     context: input.context ?? null,
     headline: copy.headline,
     closer: copy.closer,
@@ -77,28 +85,30 @@ export function statLine(m: ShareModel): string {
 /**
  * The personalized challenge link. `/c` serves crawlers a preview of this exact score and
  * sends people straight into the same five questions. The parameters are the existing
- * challenge-link format (`day`, `vs`, `time`, `v=2`, `r`) plus `g`, the spoiler-free round grades.
+ * challenge-link format (`day`, `vs`, `time`, `v=2`, `r`) plus `g`, the spoiler-free round grades,
+ * and last, when given, `m`: how the link was shared (challenge.ts SHARE_LINK_METHODS).
  * Untimed practice shares the puzzle without a score to beat.
  */
-export function shareLink(origin: string, m: ShareModel): string {
+export function shareLink(origin: string, m: ShareModel, method?: ShareLinkMethod): string {
   const scores = m.rounds.map((r) => r.points);
   const url = new URL(m.untimed ? challengeUrl(origin, m.day) : challengeUrl(origin, m.day, m.total, m.timeMs, scores));
   url.pathname = '/c';
-  if (m.untimed) return url.toString();
-  const grades = encodeGrades(m.rounds);
+  const grades = m.untimed ? null : encodeGrades(m.rounds);
   if (grades && url.searchParams.has('r')) url.searchParams.set('g', grades);
+  if (method) url.searchParams.set(SHARE_METHOD_PARAM, method);
   return url.toString();
 }
 
 /**
- * The copied result for this game (result-text.ts): the one text Copy result and the native
- * Share sheet send. Null only if the public label is not one season.ts produces.
+ * The copied result for this game (result-text.ts): the one text Copy result (`copy`) and the
+ * native Share sheet (`share`) send, ending on this game's challenge link on the production
+ * origin. Null only if the public label is not one season.ts produces.
  */
-export function resultTextOf(m: ShareModel): string | null {
+export function resultTextOf(m: ShareModel, method: ShareLinkMethod = 'copy'): string | null {
   const no = parsePublicLabel(m.label);
   if (!no) return null;
-  const note = m.context === 'Practice' || m.context === 'Untimed practice' ? m.context : null;
-  return resultText({ number: no.number, beta: no.beta, total: m.total, top: note ? null : m.top, rounds: m.rounds, note });
+  const note = m.untimed ? 'Untimed practice' : m.practice || m.context === 'Practice' ? 'Practice' : null;
+  return resultText({ number: no.number, beta: no.beta, total: m.total, top: note ? null : m.top, rounds: m.rounds, note, url: shareLink(CANONICAL_ORIGIN, m, method) });
 }
 
 /** The X composer: caption, score and challenge; X adds the link (and fetches its card) from `url`. */

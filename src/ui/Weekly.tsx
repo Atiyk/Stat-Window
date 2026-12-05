@@ -8,6 +8,7 @@ import { useOfficialHistory } from './use-history';
 import { weeklyCardBlob, type CardFormat } from './share-card';
 import './results-polish.css';
 import './weekly.css';
+import { dataUrlOf } from './data-url';
 
 const SHORT_STATE: Record<Exclude<DayState['kind'], 'completed'>, string> = {
   unplayed: '–',
@@ -156,14 +157,6 @@ function WeekBody({ week, unavailable }: { week: Week; unavailable: number }) {
 
 type Prepared = { model: WeeklyCardModel; format: CardFormat; preview: string | null; url: string | null; file: File | null };
 
-function previewSource(blob: Blob): Promise<string | null> {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : null);
-    reader.readAsDataURL(blob);
-  });
-}
-
 /** Share the week as text, or as an image: preview, download, or the native share sheet. */
 function WeekShare({ week }: { week: Week }) {
   const [fallback, setFallback] = useState<{ text: string } | null>(null);
@@ -198,7 +191,7 @@ function WeekShare({ week }: { week: Week }) {
     void weeklyCardBlob(model, format).then(async (blob) => {
       if (!live) return;
       // The deployed image policy allows data URLs. Keep blob URLs for downloads.
-      const preview = blob ? await previewSource(blob).catch(() => null) : null;
+      const preview = blob ? await dataUrlOf(blob).catch(() => null) : null;
       if (!live) return;
       let file: File | null = null;
       if (blob && canShareFile) {

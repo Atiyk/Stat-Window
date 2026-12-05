@@ -1,13 +1,16 @@
 /**
  * Social Content Studio command line (docs/SOCIAL-STUDIO.md).
  *
- *   npm run social -- list
- *   npm run social -- show <slug> [--campaign <id>] [--json]
- *   npm run social -- links <slug> [--channel <channel>] [--campaign <id>]
- *   npm run social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
- *   npm run social -- cards --out <dir> [--slug <slug>]
+ *   npm run -s social -- list
+ *   npm run -s social -- check "<subject or text>" [--json] [--today YYYY-MM-DD]
+ *   npm run -s social -- show <slug> [--campaign <id>] [--json]
+ *   npm run -s social -- links <slug> [--channel <channel>] [--campaign <id> | --placement <id>]
+ *   npm run -s social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
+ *   npm run -s social -- cards --out <dir> [--slug <slug>]
+ *
+ * `-s` keeps npm's banner off stdout, so `--json` output parses.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PROMO_HELD, PROMO_QUESTIONS, promoHeld, type PromoQuestion } from '../../src/content/promo.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
@@ -16,20 +19,34 @@ import { puzzleDay } from '../../src/engine/daily.ts';
 const promotable = () => PROMO_QUESTIONS.filter((p) => !promoHeld(p.slug, puzzleDay(new Date())));
 import { CAMPAIGNS } from '../../src/lib/campaigns.ts';
 import { questionCardModel } from '../../src/share/question-card.ts';
-import { campaignLink, parseArgs, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
+import { checkSubject, type CheckDay } from './spoiler-check.ts';
+import { campaignLink, isPlacement, parseArgs, PLACEMENTS, placementLink, type PlacementId, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
 
 const HELP = `Social Content Studio: links, previews and metadata for question links (/q/<slug>).
 
   list                                   every live question: slug, format, verification, hook
-  show <slug> [--campaign id] [--json]   one question in full
+  check "<subject or text>" [--json] [--today YYYY-MM-DD]
+                                         spoiler gate: does the subject touch an upcoming official day?
+                                         prints a count, the last day and a rule (never a prompt or answer);
+                                         exit 2 on a match, 0 when clear; suggests related live links
+  show <slug> [--campaign id | --placement id] [--json]
+                                         one question in full
   links <slug> [--channel c] [--campaign id]
                                          tagged link for one channel, or for every social channel
+  links <slug> --placement id            one link for a fixed placement (sets channel and campaign)
   export --json [--out file] [--campaign id] [--cards dir]
                                          everything, as JSON (stdout unless --out); --cards also renders previews
   cards --out dir [--slug slug]          render 1200x630 preview PNGs, one per question
 
 Channels: ${SOCIAL_CHANNELS.join(', ')} (any fixed referral channel is accepted by links).
-Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count as "other".`;
+Placements: ${Object.entries(PLACEMENTS).map(([id, c]) => `${id} (${c})`).join(', ')}.
+Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count as "other".
+Run it as \`npm run -s social -- …\`: without -s, npm prints a banner on stdout and --json no longer parses.`;
+
+const DAYS_DIR = new URL('../../content/days/', import.meta.url);
+/** Official day files (read only for the spoiler gate; nothing from them is printed). */
+const loadDays = (): CheckDay[] => readdirSync(DAYS_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+  .map((f) => JSON.parse(readFileSync(new URL(f, DAYS_DIR), 'utf8')) as CheckDay);
 
 const str = (v: string | true | undefined): string | undefined => (typeof v === 'string' ? v : undefined);
 
@@ -39,7 +56,7 @@ function warn(lines: readonly string[]): void {
 
 function find(slug: string | undefined): PromoQuestion {
   const p = PROMO_QUESTIONS.find((q) => q.slug === slug);
-  if (!p) throw new Error(`Unknown slug "${slug ?? ''}". Run \`npm run social -- list\` for the live ones.`);
+  if (!p) throw new Error(`Unknown slug "${slug ?? ''}". Run \`npm run -s social -- list\` for the live ones.`);
   return p;
 }
 
@@ -83,7 +100,34 @@ async function main(argv: readonly string[]): Promise<void> {
   const { command, positional, flags } = parseArgs(argv);
   const campaign = str(flags.campaign);
   if (flags.campaign === true) throw new Error('--campaign needs an id');
+  const placement = str(flags.placement);
+  if (flags.placement === true) throw new Error(`--placement needs an id: ${Object.keys(PLACEMENTS).join(', ')}`);
+  if (placement !== undefined) {
+    if (!isPlacement(placement)) throw new Error(`Unknown placement "${placement}". Use one of: ${Object.keys(PLACEMENTS).join(', ')}.`);
+    if (campaign !== undefined) throw new Error('--placement sets the campaign itself: drop --campaign.');
+    const channel = str(flags.channel);
+    if (channel !== undefined && channel !== PLACEMENTS[placement]) throw new Error(`--placement ${placement} posts on channel "${PLACEMENTS[placement]}", not "${channel}": drop --channel.`);
+  }
   switch (command) {
+    case 'check': {
+      const text = positional.join(' ').trim();
+      if (!text) throw new Error('check needs a subject or text, e.g. check "Kobe 81"');
+      const today = str(flags.today) ?? puzzleDay(new Date());
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error('--today needs YYYY-MM-DD');
+      const r = checkSubject(text, { days: loadDays(), today, promos: PROMO_QUESTIONS });
+      if (flags.json) console.log(JSON.stringify(r, null, 2));
+      else {
+        console.log(r.clear
+          ? 'Clear: no upcoming official day touches this subject.'
+          : `Spoiler risk: ${r.upcoming} upcoming official day${r.upcoming === 1 ? '' : 's'} touch${r.upcoming === 1 ? 'es' : ''} this subject (the last on ${r.lastAffected}).\nRule: ${r.rule}`);
+        if (r.related.length) {
+          console.log('\nRelated live questions:');
+          for (const x of r.related) console.log(`  ${x.slug}  ${x.url}`);
+        }
+      }
+      if (!r.clear) process.exitCode = 2;
+      return;
+    }
     case 'list': {
       const rows = PROMO_QUESTIONS.map((p) => studioEntry(p, { campaigns: CAMPAIGNS }));
       const w = Math.max(...rows.map((r) => r.slug.length));
@@ -98,11 +142,14 @@ async function main(argv: readonly string[]): Promise<void> {
       const e = studioEntry(find(positional[0]), { campaign, campaigns: CAMPAIGNS });
       warn(e.warnings);
       if (campaign) warn(campaignLink(e.slug, { channel: 'x', campaign }, CAMPAIGNS).warnings);
-      console.log(flags.json ? JSON.stringify(e, null, 2) : describe(e));
+      const chosen = placement ? { id: placement, channel: PLACEMENTS[placement as PlacementId], url: placementLink(e.slug, placement, CAMPAIGNS) } : null;
+      if (flags.json) console.log(JSON.stringify(chosen ? { ...e, placement: chosen } : e, null, 2));
+      else console.log(describe(e) + (chosen ? `\n  placement    ${chosen.id} (${chosen.channel})  ${chosen.url}` : ''));
       return;
     }
     case 'links': {
       const p = find(positional[0]);
+      if (placement) { console.log(placementLink(p.slug, placement, CAMPAIGNS)); return; }
       const channel = str(flags.channel);
       if (flags.channel === true) throw new Error('--channel needs a channel name');
       const channels = channel ? [channel] : [...SOCIAL_CHANNELS];

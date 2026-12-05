@@ -45,10 +45,29 @@ export const CAMPAIGNS: readonly Campaign[] = [
   { id: 'groupchat-1', note: 'Links handed out for group chats.' },
   { id: 'directory-1', note: 'A daily-games directory listing.' },
   { id: 'newsletter-1', note: 'A newsletter mention.' },
+  // V6: fixed platform-by-placement ids, seeded once so a post never needs a code edit. Per-post
+  // identity comes from the question slug (/e/q/<slug>/...), not from a per-post campaign id.
+  { id: 'ig-bio', note: 'Instagram profile link.' },
+  { id: 'ig-story', note: 'Instagram story link sticker.' },
+  { id: 'tt-bio', note: 'TikTok profile link.' },
+  { id: 'yt-short', note: 'YouTube Short description or pinned comment.' },
+  { id: 'x-post', note: 'An X post.' },
+  { id: 'x-reply', note: 'An X reply.' },
+  { id: 'threads-post', note: 'A Threads post.' },
+  { id: 'bsky-post', note: 'A Bluesky post.' },
+  { id: 'reddit-post', note: 'A Reddit post.' },
+  { id: 'reddit-comment', note: 'A Reddit comment.' },
+  { id: 'dm', note: 'A direct message or group chat.' },
+  // V6: one id per static SEO page, for its play links (the SEO workstream tags its links).
+  { id: 'seo-nba-trivia', note: 'NBA trivia SEO page.' },
+  { id: 'seo-finals', note: 'NBA Finals trivia SEO page.' },
+  { id: 'seo-history', note: 'NBA history SEO page.' },
+  { id: 'seo-stats', note: 'NBA stats SEO page.' },
+  { id: 'seo-how-to-play', note: 'How to play page.' },
 ];
 
-/** Hard cap on CAMPAIGNS (unit-tested), so the analytics path count stays bounded. */
-export const MAX_CAMPAIGNS = 24;
+/** Hard cap on CAMPAIGNS (unit-tested), so the analytics path count stays bounded: (32 + other) x 3 = 99 paths per cohort. */
+export const MAX_CAMPAIGNS = 32;
 export const CAMPAIGN_STEPS = ['landing', 'start', 'complete'] as const;
 export type CampaignStep = typeof CAMPAIGN_STEPS[number];
 

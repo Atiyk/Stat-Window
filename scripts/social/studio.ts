@@ -7,7 +7,7 @@
  */
 import { PROMO_HELD, PROMO_QUESTIONS, promoBySlug, promoHeld, type PromoQuestion } from '../../src/content/promo.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
-import { CAMPAIGN_ID, type Campaign } from '../../src/lib/campaigns.ts';
+import { CAMPAIGN_ID, CAMPAIGNS, type Campaign } from '../../src/lib/campaigns.ts';
 import { REFERRAL_CHANNELS, type ReferralChannel } from '../../src/lib/referral.ts';
 import { CANONICAL_ORIGIN } from '../../src/lib/site.ts';
 import { questionPreview } from '../../server/share.ts';
@@ -29,7 +29,7 @@ function checkCampaign(campaign: string | undefined, campaigns: readonly Campaig
 /** A /q link tagged for one channel (utm_source) and optionally one campaign (utm_campaign). */
 export function campaignLink(slug: string, opts: { channel: string; campaign?: string | undefined }, campaigns: readonly Campaign[]): { url: string; warnings: string[] } {
   const promo = promoBySlug(slug);
-  if (!promo || promo.slug !== slug) throw new Error(`Unknown slug "${slug}". Run \`npm run social -- list\` for the live ones.`);
+  if (!promo || promo.slug !== slug) throw new Error(`Unknown slug "${slug}". Run \`npm run -s social -- list\` for the live ones.`);
   if (!(REFERRAL_CHANNELS as readonly string[]).includes(opts.channel)) {
     throw new Error(`Unknown channel "${opts.channel}". Use one of: ${REFERRAL_CHANNELS.join(', ')}.`);
   }
@@ -37,6 +37,29 @@ export function campaignLink(slug: string, opts: { channel: string; campaign?: s
   const params = new URLSearchParams({ utm_source: opts.channel });
   if (opts.campaign !== undefined) params.set('utm_campaign', opts.campaign);
   return { url: `${canonicalUrl(promo.slug)}?${params}`, warnings };
+}
+
+/**
+ * Fixed platform-by-placement campaign ids (src/lib/campaigns.ts) and the referral channel each
+ * one implies, so `--placement` always sets utm_source and utm_campaign consistently. Per-post
+ * identity is the question slug. The seo-* ids are for the static SEO pages, not posts.
+ */
+export const PLACEMENTS = {
+  'ig-bio': 'video', 'ig-story': 'video', 'tt-bio': 'video', 'yt-short': 'video',
+  'x-post': 'x', 'x-reply': 'x', 'threads-post': 'threads', 'bsky-post': 'bluesky',
+  'reddit-post': 'reddit', 'reddit-comment': 'reddit', dm: 'groupchat',
+} as const satisfies Record<string, SocialChannel>;
+export type PlacementId = keyof typeof PLACEMENTS;
+
+export function isPlacement(id: string): id is PlacementId {
+  return Object.prototype.hasOwnProperty.call(PLACEMENTS, id);
+}
+
+/** The /q link for one placement: utm_source is the placement's channel, utm_campaign the placement id. */
+export function placementLink(slug: string, placement: string, campaigns: readonly Campaign[]): string {
+  if (!isPlacement(placement)) throw new Error(`Unknown placement "${placement}". Use one of: ${Object.keys(PLACEMENTS).join(', ')}.`);
+  if (!campaigns.some((c) => c.id === placement)) throw new Error(`Placement "${placement}" is not in CAMPAIGNS (src/lib/campaigns.ts).`);
+  return campaignLink(slug, { channel: PLACEMENTS[placement], campaign: placement }, campaigns).url;
 }
 
 export type StudioEntry = {
@@ -58,6 +81,8 @@ export type StudioEntry = {
   /** Set while the question is held from promotion (it prints an upcoming answer): don't post it before this day. */
   heldUntil: string | null;
   links: Record<SocialChannel, string>;
+  /** One link per fixed placement id (utm_source = its channel, utm_campaign = the id). Added in V6; version 1 readers can ignore it. */
+  placements: Record<PlacementId, string>;
   verification: { status: 'verified' | 'unverified'; on: string | null; by: string | null; sources: { name: string; url: string }[] };
   warnings: string[];
 };
@@ -95,6 +120,7 @@ export function studioEntry(p: PromoQuestion, opts: StudioOptions): StudioEntry 
     heldUntil,
     previewFile: opts.cardsDir ? `${opts.cardsDir.replace(/\/+$/, '')}/${p.slug}.png` : null,
     links,
+    placements: Object.fromEntries(Object.keys(PLACEMENTS).map((id) => [id, placementLink(p.slug, id, CAMPAIGNS)])) as Record<PlacementId, string>,
     verification: {
       status: q.verified && q.source.url ? 'verified' : 'unverified',
       on: q.verified?.on ?? null,

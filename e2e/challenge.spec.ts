@@ -168,6 +168,14 @@ test('a first-time recipient lands on a gate that says a friend challenged them,
   await expect(page.locator('.ready-card')).toContainText('The same five NBA questions your friend played, 24 seconds each. An earlier game (Nov 15): it won’t change your streak or stats.');
 });
 
+test('the friend’s rounds on a challenge gate are read aloud as their windows, not yours', async ({ page }) => {
+  await page.clock.setFixedTime(DAY2);
+  await page.goto('/?day=2026-11-16&vs=248&time=45000&v=2&r=94.16.3.68.67&g=HHHHH');
+  const rows = page.locator('.challenge-card .sr-only');
+  await expect(rows.first()).toContainText('their window');
+  await expect(page.locator('.challenge-card')).not.toContainText('your window');
+});
+
 // The gate's copy must match where the run is saved. A link for today counts as the daily; a link
 // opened after its day is practice (the friend's score is still the target). Both go THROUGH the gate.
 test('a challenge gate says a same-day link counts as the daily, then the run does', async ({ page }) => {

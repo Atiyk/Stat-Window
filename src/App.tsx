@@ -889,7 +889,7 @@ function Game(props: {
     const friendCard = friendRounds && !untimedPractice ? (
       <div className="challenge-card">
         <p className="challenge-card__score">Your friend’s game{friendStats ? <><span className="challenge-card__sep"> · </span><span className="challenge-card__stats">{friendStats}</span></> : ''}</p>
-        <RangeLedger rounds={friendRounds} compact />
+        <RangeLedger rounds={friendRounds} compact owner="friend" />
       </div>
     ) : null;
     const puzzle = isToday ? 'today’s puzzle' : `${formatDay(session.day)} puzzle`;

@@ -17,7 +17,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20  # was 15: the job reached 13–14 min on main and #49 and hit the limit on #50 and #51 during its last step
     services:
       # A real Redis for server/redis.test.ts (the score API's Lua scripts). Free, runs inside the job.
       redis:
@@ -73,7 +73,7 @@ jobs:
       - name: Survival behind its flag (VITE_SURVIVAL=preview and =on builds; production stays off)
         run: npm run test:e2e:survival
 
-  # Safari coverage (iPhone 13 on WebKit) in its own job, so it runs in parallel and the main job keeps its 15-minute budget.
+  # Safari coverage (iPhone 13 on WebKit) in its own job, so it runs in parallel and the main job keeps its 20-minute budget.
   webkit:
     runs-on: ubuntu-latest
     timeout-minutes: 30

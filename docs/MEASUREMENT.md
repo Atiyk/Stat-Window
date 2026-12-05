@@ -47,12 +47,13 @@ Note on the Content-Security-Policy in `vercel.json` (`script-src 'self'`, `conn
 Copy the Pages list for a date range (path and count per line, CSV or tab separated) into a file and run:
 
 ```bash
-node --experimental-strip-types scripts/analytics-readout.ts pages.csv --cohort s1
+node --experimental-strip-types scripts/analytics-readout.ts pages.csv            # cohort auto-detected
+npm run growth:report -- pages.csv --days 7                                      # the daily growth report
 ```
 
-It prints the funnel below with the equation used for each line, and says "not enough data" for any rate whose denominator is under 30. With today's traffic, expect that for every line. It also prints the Survival rows and, once each arm has 200 exposures, the experiment's difference with a 95% interval.
+The readout picks the cohort with the most events (s1 in production) and says which one it read; `--cohort beta|s1|qa` overrides it, and an empty cohort names the one that has rows. `--json` prints the same data as JSON, `--compare <prior export>` (or `--daily <folder>` with 14 consecutive days) adds a period comparison. `docs/GROWTH-REPORTING.md` has the inputs and the full report. It prints the funnel below with the equation used for each line, and says "not enough data" for any rate whose denominator is under 30. With today's traffic, expect that for every line. It also prints the Survival rows and, once each arm has 200 exposures, the experiment's difference with a 95% interval.
 
-Example beta export with synthetic counts. Read it with `--cohort beta`. The command also accepts `--cohort qa`.
+Example beta export with synthetic counts (auto-detected as beta, since it has no season prefix).
 
 ```text
 $ cat pages.csv
@@ -234,8 +235,18 @@ Use `https://www.statwindow.app/?utm_source=reddit&utm_medium=social&utm_campaig
 
 ## Campaigns and question links (Growth V2)
 
-**Campaigns.** `utm_campaign` is read against the allow-list `CAMPAIGNS` in `src/lib/campaigns.ts` (seeded with generic ids: `organic`, `x-launch`, `x-1`, `reddit-nba`, `reddit-1`, `threads-1`, `bluesky-1`, `tiktok-1`, `instagram-1`, `youtube-1`, `creator-1`, `creator-2`, `discord-1`, `groupchat-1`, `directory-1`, `newsletter-1`). An id on the list is sent as is; any other value, malformed or not, is sent as `other`, so a typed or hostile tag can never create a path. A missing or blank tag sends nothing. The list is capped at 24 ids (unit-tested), so campaign paths are at most 25 × 3 = 75 per cohort prefix. Never put a person's handle or other personal data in an id; to use a new id, add it to the list and redeploy before posting the link, or its arrivals count as `other`.
+**Campaigns.** `utm_campaign` is read against the allow-list `CAMPAIGNS` in `src/lib/campaigns.ts` (seeded with generic ids: `organic`, `x-launch`, `x-1`, `reddit-nba`, `reddit-1`, `threads-1`, `bluesky-1`, `tiktok-1`, `instagram-1`, `youtube-1`, `creator-1`, `creator-2`, `discord-1`, `groupchat-1`, `directory-1`, `newsletter-1`), plus, since V6, fixed platform-by-placement ids seeded once so a post never needs a code edit (`ig-bio`, `ig-story`, `tt-bio`, `yt-short`, `x-post`, `x-reply`, `threads-post`, `bsky-post`, `reddit-post`, `reddit-comment`, `dm`; the Social Studio's `--placement <id>` sets the matching `utm_source` and `utm_campaign`) and one id per static SEO page (`seo-nba-trivia`, `seo-finals`, `seo-history`, `seo-stats`, `seo-how-to-play`). Per-post identity is the question slug (`/e/q/<slug>/…`), never a per-post campaign id; keep any post-to-slug log outside the repo. An id on the list is sent as is; any other value, malformed or not, is sent as `other`, so a typed or hostile tag can never create a path. A missing or blank tag sends nothing. The list is capped at 32 ids (unit-tested; all 32 are used), so campaign paths are at most 33 × 3 = 99 per cohort prefix. Raising the cap again needs a reason and a path-budget check. Never put a person's handle or other personal data in an id; to use a new id, add it to the list and redeploy before posting the link, or its arrivals count as `other`.
 
 The tab keeps the campaign for the rest of the Eastern puzzle day in session storage (`stat-window:campaign:<cohort>`), with the referral rules: reloads, history restores, untagged internal navigation and the `/q` hop (which forwards `utm_*`) keep it; a new tagged arrival replaces it; a new `utm_source` without a campaign, an external arrival, a new day, another cohort, or play counts switched off clear it. Example link: `https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=x-launch`. Read it as `campaign/<id>/start` ÷ `campaign/<id>/landing` per id; it counts events, not people.
 
 **Question links.** `/e/q/<slug>/{open,complete,start}` adds a per-question breakdown next to the aggregate `warmup/link/*` series (which is unchanged). The slug comes only from `promoBySlug`, so only allow-listed slugs (about 25–40 after the Growth V2 inventory) can appear: at most 40 × 3 = 120 paths per cohort. `start` is the conversion: the first fresh official daily start in the same page load after the link opened, whether through the warm-up's Play or Skip then the home's Play; it is sent once and then forgotten. A completed or already-started daily sends no `start`. `play` is deliberately not split per slug: it is almost always followed by `start`, so it would add volume without information. Per-slug volume: up to 3 extra events per question-link journey.
+
+### SEO page views
+
+The five static guide pages (the four quiz pages and how-to-play) load `public/seo-count.js`, a same-origin module allowed by the CSP (`script-src 'self'`, `connect-src 'self'`). It follows the app's gating: exact production hosts only (`PRODUCTION_HOSTS`), off under GPC/DNT unless the in-app switch is on, off when the stored choice (`stat-window:privacy:v1`) is off, `/e/qa/` for QA browsers. It loads `/_vercel/insights/script.js` with automatic page views off, strips the query in `beforeSend`, drops the first referrer-bearing attempt as the app does, and sends one virtual page view:
+
+| Path | Fired when |
+| --- | --- |
+| `/e/s1/seo/{nba-trivia,finals,history,stats,how-to-play}/view` | a guide page is opened (each load, reloads included) |
+
+Pages come from a fixed allow-list, so this adds 5 paths per cohort prefix. Capacity: one event per guide-page view, against the 50,000-a-month Hobby pool; at about 10 guide views a day that is about 300 a month. Read the funnel per page as `seo/<page>/view` → `campaign/seo-<page>/landing` (clicks into the app, tagged `utm_campaign=seo-nba-trivia`, `seo-finals`, `seo-history`, `seo-stats`, `seo-how-to-play`) → `campaign/seo-<page>/start`. The cohort is the constant `SEO_COHORT` in the script; `src/lib/seo-count.test.ts` fails when the app's season changes and it needs updating. Production receipt of these views is not yet verified.

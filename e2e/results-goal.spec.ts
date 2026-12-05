@@ -72,3 +72,16 @@ test('a score above the only earlier game is not called a personal best', async 
   await expect(page.locator('.results-verdict')).toHaveText(`${gain} points better than your last game.`);
   await expect(page.getByText(/personal best/i)).toHaveCount(0);
 });
+
+test.describe('in a non-Eastern time zone', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+  test('the visible next-game line says when tomorrow opens on the local clock', async ({ page }) => {
+    await results(page, day(2), { [day(1)]: run(day(1), 3), [day(2)]: run(day(2), 3) });
+    await expect(page.locator('.results-next')).toContainText(/^Tomorrow’s game opens at 9:00\sPM your time, in \d+h \d\dm \d\ds\./);
+  });
+});
+
+test('in UTC the visible next-game line names the Eastern opening time', async ({ page }) => {
+  await results(page, day(2), { [day(1)]: run(day(1), 3), [day(2)]: run(day(2), 3) });
+  await expect(page.locator('.results-next')).toContainText(/^Tomorrow’s game opens at 12:00 AM Eastern, in \d+h \d\dm \d\ds\./);
+});

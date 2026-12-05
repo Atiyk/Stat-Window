@@ -740,7 +740,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {tip && <p className="results-tip">{tip}</p>}
       {returnLine && (
         <p className="results-next">
-          Tomorrow’s game opens in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
+          Tomorrow’s game opens at {local ? `${local} your time` : '12:00 AM Eastern'}, in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
           <button type="button" className="btn-link" onClick={openReminders}>Get a reminder</button>
         </p>
       )}

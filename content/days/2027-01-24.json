@@ -7,62 +7,62 @@
   },
   "questions": [
     {
-      "id": "nba-curry16-season-threes-402",
+      "id": "nba-jordan-career-ppg",
       "sport": "NBA",
-      "prompt": "In the Warriors' record 73-win 2015–16 season, how many three-pointers did Stephen Curry make?",
-      "context": "Stephen Curry · Golden State · 2015–16 regular season",
-      "answer": 402,
+      "prompt": "Michael Jordan holds the NBA record for career scoring average. What was it, in points per game?",
+      "context": "Michael Jordan · regular season · career",
+      "answer": 30.1,
       "unit": {
-        "singular": "three-pointer",
-        "plural": "three-pointers"
+        "singular": "point per game",
+        "plural": "points per game"
       },
-      "min": 200,
-      "max": 520,
-      "step": 1,
-      "note": "402 threes. Curry became the first NBA player to make 400 in one season.",
+      "min": 22,
+      "max": 36,
+      "step": 0.1,
+      "note": "30.1, and he led the league in scoring a record 10 times.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-        "quote": "he finished with 402"
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "He holds the NBA records for career regular season scoring average (30.1 points per game)"
       },
       "verified": {
-        "on": "2026-11-16",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Golden State finished the regular season 73–9.",
+          "text": "Chicago drafted him third overall in 1984.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "finishing with a record of 73–9"
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "The Chicago Bulls selected Jordan with the third overall pick of the 1984 NBA draft"
           }
         },
         {
-          "text": "Curry became the first player to make 400 threes in a season.",
+          "text": "His 63 points at Boston in the 1986 playoffs broke Elgin Baylor's playoff record.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "the first player in NBA history to hit 400 threes in a single season"
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "Jordan scored a playoff career-high 63 points, breaking Elgin Baylor's single-game playoff scoring record."
           }
         },
         {
-          "text": "Curry averaged 30.1 points per game that season.",
+          "text": "He won six championships, all with the Chicago Bulls.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "Curry finished the season averaging 30.1 points per game"
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "winning six NBA championships with the Chicago Bulls"
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "threes-season",
-        "era": "2010s",
+        "family": "scoring-average",
+        "era": "2000s",
         "subjects": [
-          "Stephen Curry",
-          "Golden State Warriors"
+          "Michael Jordan",
+          "Chicago Bulls"
         ],
         "supports": []
       }

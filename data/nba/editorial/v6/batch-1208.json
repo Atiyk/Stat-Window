@@ -1,0 +1,50 @@
+{
+ "batch": "v6-1208",
+ "editor": "e-editorial (V6)",
+ "decisions": [
+  {
+   "day": "2026-12-08",
+   "slot": 2,
+   "id": "nba-wilt62-100-ft-share-v5",
+   "verdict": "replaced",
+   "revisit": true,
+   "quarantine": true,
+   "note": "V6 spoiler fix: the 28% answer was printed before its day (the in-app reference guide and the dirk-perfect-free-throws promo print Wilt's 28 free throws in his 100-point game, and 11-17 Q3 revealed 28 of 32). Every reserve fact is already listed in the Survival catalog, so a new Wikipedia-sourced recall/medium fact takes the slot: Dirk's one-franchise career is recognizable and estimable from his 1998 draft and 2019 retirement, and it breaks up a run of Wilt 100-point questions.",
+   "newFact": {
+    "id": "nba-dirk-dallas-21-seasons",
+    "family": "seasons-count",
+    "scope": "career",
+    "season": "2018-19",
+    "eventDate": null,
+    "franchise": "DAL",
+    "player": "Dirk Nowitzki",
+    "answer": 21,
+    "unit": {"singular": "season", "plural": "seasons"},
+    "claim": "Dirk Nowitzki played 21 seasons, his entire career, for the Dallas Mavericks.",
+    "verifiedOn": "2026-12-05",
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+     "quote": "Nowitzki is the only player to ever play for a single NBA franchise for 21 seasons.",
+     "derivation": null,
+     "asOf": "2026-12-05"
+    },
+    "question": {
+     "prompt": "Dirk Nowitzki played his whole NBA career for the Dallas Mavericks. How many seasons did it last?",
+     "context": "Dirk Nowitzki · Dallas Mavericks · full career",
+     "reveal": "21, and no other player has spent that many seasons with one franchise.",
+     "min": 8,
+     "max": 30,
+     "step": 1,
+     "difficulty": "medium",
+     "difficultyReason": "Fans know Dirk played for a very long time; the decision is how long, from a late-1990s start to a 2019 farewell.",
+     "ratings": {"interest": 4, "recognizability": 5, "estimability": 4, "surprise": 3},
+     "funFacts": [
+      {"text": "Milwaukee drafted him ninth overall, then sent him to Dallas in a multi-team trade.", "source": {"name": "Wikipedia contributors (CC BY-SA 4.0)", "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki", "quote": "The Milwaukee Bucks selected Nowitzki with the ninth pick in the draft"}},
+      {"text": "He was voted the league's MVP for the 2006–07 season.", "source": {"name": "Wikipedia contributors (CC BY-SA 4.0)", "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki", "quote": "He was voted NBA MVP of the 2006–07 NBA season"}},
+      {"text": "When he retired he stood sixth on the NBA's all-time scoring list.", "source": {"name": "Wikipedia contributors (CC BY-SA 4.0)", "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki", "quote": "Following his retirement, Nowitzki stood sixth on the NBA all-time scoring list."}}
+     ]
+    }
+   }
+  }
+ ]
+}

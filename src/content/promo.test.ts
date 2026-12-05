@@ -172,6 +172,8 @@ describe('upcoming answers', () => {
     'wade-2006-free-throws@2026-12-06': 'Wade’s 43 vs Luka’s 43 in 2020',
     'celtics-2008-clincher@2027-01-14': '26 points apiece vs 26 playoff games',
     'jokic-murray-finals-game-3@2027-01-20': '10 assists vs Jokić’s playoff triple-double count',
+    'wade-2006-free-throws@2026-12-08': 'Wade’s 21 free throws vs Dirk’s 21 seasons in Dallas',
+    'luka-knicks-triple-double@2026-12-08': 'Luka’s 21 rebounds vs Dirk’s 21 seasons in Dallas',
   };
 
   it('every promo that prints an upcoming answer is held from promotion until after that day', () => {
@@ -181,8 +183,10 @@ describe('upcoming answers', () => {
       expect(until! > c.day, `${c.slug} hold must outlast ${c.day}`).toBe(true);
     }
   });
-  it('finds the two known clashes (12-08 Wilt free throws, 12-28 LeBron and Kyrie)', () => {
-    expect(clashes.map((c) => `${c.slug}@${c.day}`)).toEqual(expect.arrayContaining(['dirk-perfect-free-throws@2026-12-08', 'lebron-kyrie-game-5@2026-12-28']));
+  it('the two V2 clashes are fixed at the source: 12-08 Q2 and 12-28 Q1 were replaced (V6)', () => {
+    const found = clashes.map((c) => `${c.slug}@${c.day}`);
+    expect(found).not.toContain('dirk-perfect-free-throws@2026-12-08');
+    expect(found).not.toContain('lebron-kyrie-game-5@2026-12-28');
   });
   it('a held promo is not promotable until its date, and nothing relates to it meanwhile', () => {
     expect(promoHeld('dirk-perfect-free-throws', '2026-12-05')).toBe(true);

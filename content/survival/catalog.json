@@ -30,8 +30,7 @@
       "notBefore": "2027-01-07",
       "leaks": [
         "nba-wilt-100",
-        "nba-wilt-60-point-games",
-        "nba-wilt62-100-ft-share-v5"
+        "nba-wilt-60-point-games"
       ]
     },
     "nba-wilt-100-crowd": {
@@ -332,9 +331,8 @@
       "era": "2010s",
       "steps": 80,
       "day": "2026-11-23",
-      "notBefore": "2026-12-29",
+      "notBefore": "2026-12-05",
       "leaks": [
-        "nba-cavs16-g5-41",
         "nba-klay16-okc-game6-41"
       ]
     },
@@ -384,9 +382,8 @@
       "era": "2010s",
       "steps": 250,
       "day": "2026-11-24",
-      "notBefore": "2027-01-25",
+      "notBefore": "2027-01-11",
       "leaks": [
-        "nba-curry16-season-threes-402",
         "nba-curry22-allstar-sixteen-threes"
       ]
     },
@@ -936,7 +933,6 @@
       "day": "2026-12-04",
       "notBefore": "2027-01-08",
       "leaks": [
-        "nba-cavs16-g5-41",
         "nba-klay16-wcf-threes",
         "nba-butler23-56-bucks-upset"
       ]
@@ -1125,19 +1121,14 @@
       "day": "2026-12-08",
       "notBefore": "2026-12-09"
     },
-    "nba-wilt62-100-ft-share-v5": {
+    "nba-dirk-dallas-21-seasons": {
       "tier": "medium",
-      "family": "shooting-pct",
-      "franchise": "GSW",
-      "era": "1960s",
-      "steps": 55,
+      "family": "seasons-count",
+      "franchise": "DAL",
+      "era": "2010s",
+      "steps": 22,
       "day": "2026-12-08",
-      "notBefore": "2027-01-07",
-      "leaks": [
-        "nba-wilt-100",
-        "nba-wilt-100-ftm",
-        "nba-wilt-60-point-games"
-      ]
+      "notBefore": "2026-12-09"
     },
     "nba-horry05-g5": {
       "tier": "hard",
@@ -1276,8 +1267,7 @@
       "notBefore": "2026-12-11",
       "leaks": [
         "nba-wilt-100",
-        "nba-wilt-100-ftm",
-        "nba-wilt62-100-ft-share-v5"
+        "nba-wilt-100-ftm"
       ]
     },
     "nba-curry13-knicks-54": {
@@ -1703,9 +1693,8 @@
       "era": "1990s",
       "steps": 60,
       "day": "2026-12-17",
-      "notBefore": "2027-01-07",
+      "notBefore": "2026-12-18",
       "leaks": [
-        "nba-shaq00-g2-fta",
         "nba-jokic23-finals-g3-rebounds",
         "nba-giannis24-cup-final-rebounds-v5"
       ]
@@ -1803,11 +1792,11 @@
         "nba-cp3-2022-perfect-playoff-shots"
       ]
     },
-    "nba-floyd87-51": {
+    "nba-rasheed01-technicals": {
       "tier": "hard",
-      "family": "points-game",
-      "franchise": "GSW",
-      "era": "1980s",
+      "family": "technical-fouls",
+      "franchise": "POR",
+      "era": "2000s",
       "steps": 50,
       "day": "2026-12-19",
       "notBefore": "2026-12-20"
@@ -1872,10 +1861,9 @@
       "era": "2010s",
       "steps": 60,
       "day": "2026-12-20",
-      "notBefore": "2027-01-16",
+      "notBefore": "2026-12-21",
       "leaks": [
-        "nba-lebron13-g7",
-        "nba-curry13-msg-scoring-share-v5"
+        "nba-lebron13-g7"
       ]
     },
     "nba-gus79-finals-g4-points": {
@@ -2236,17 +2224,16 @@
         "nba-bucks71-bucks21-wins-gap-v51c"
       ]
     },
-    "nba-wilt62-others-points-v5": {
+    "nba-kenon76-steals-record": {
       "tier": "hard",
-      "family": "points-combined",
-      "franchise": "GSW",
-      "era": "1960s",
-      "steps": 120,
+      "family": "steals-game",
+      "franchise": "SAS",
+      "era": "1970s",
+      "steps": 20,
       "day": "2026-12-26",
       "notBefore": "2026-12-27",
       "leaks": [
-        "nba-wilt-100",
-        "nba-sixers67-ppg"
+        "nba-bird85-opener-steals"
       ]
     },
     "nba-ja22-warriors-game2-47": {
@@ -2326,19 +2313,19 @@
         "nba-kawhi19-philly-game7-41"
       ]
     },
-    "nba-cavs16-g5-41": {
+    "nba-thunder25-regular-wins": {
       "tier": "easy",
-      "family": "points-game",
-      "franchise": "CLE",
-      "era": "2010s",
-      "steps": 50,
+      "family": "wins-season",
+      "franchise": "OKC",
+      "era": "2020s",
+      "steps": 35,
       "day": "2026-12-28",
       "notBefore": "2026-12-29",
       "leaks": [
-        "nba-lebron13-g7",
-        "nba-klay16-okc-game6-41",
-        "nba-lebron11-finals-g4-eight",
-        "nba-lebron12-boston-g6-45"
+        "nba-celtics24-wins",
+        "nba-nuggets23-regular-wins",
+        "nba-raptors19-regular-wins",
+        "nba-bucks21-regular-wins"
       ]
     },
     "nba-alcindor71-ppg": {
@@ -2927,8 +2914,7 @@
       "day": "2027-01-06",
       "notBefore": "2027-01-07",
       "leaks": [
-        "nba-jordan93-g4-55",
-        "nba-floyd87-51"
+        "nba-jordan93-g4-55"
       ]
     },
     "nba-rose11-season-ppg": {
@@ -3436,18 +3422,17 @@
       "day": "2027-01-15",
       "notBefore": "2027-01-16"
     },
-    "nba-curry13-msg-scoring-share-v5": {
+    "nba-magic-career-apg": {
       "tier": "hard",
-      "family": "scoring-share",
-      "franchise": "GSW",
-      "era": "2010s",
-      "steps": 70,
+      "family": "assists-average",
+      "franchise": "LAL",
+      "era": "1990s",
+      "steps": 160,
       "day": "2027-01-15",
       "notBefore": "2027-01-16",
       "leaks": [
-        "nba-curry13-knicks-54",
-        "nba-heat13-turnaround-v5",
-        "nba-lebron09-g1-scoring-share-v5"
+        "nba-stockton90-apg",
+        "nba-avery99-finals-apg"
       ]
     },
     "nba-murray20-utah-g6-nine-threes": {
@@ -3945,17 +3930,14 @@
         "nba-mavs11-heat-finals-g2-comeback-fifteen"
       ]
     },
-    "nba-curry16-season-threes-402": {
+    "nba-jordan-career-ppg": {
       "tier": "easy",
-      "family": "threes-season",
-      "franchise": "GSW",
-      "era": "2010s",
-      "steps": 320,
+      "family": "scoring-average",
+      "franchise": "CHI",
+      "era": "2000s",
+      "steps": 140,
       "day": "2027-01-24",
-      "notBefore": "2027-01-25",
-      "leaks": [
-        "nba-curry22-allstar-sixteen-threes"
-      ]
+      "notBefore": "2027-01-25"
     },
     "nba-celtics02-4q-margin-v51d": {
       "tier": "medium",
@@ -5123,6 +5105,27 @@
       "leaks": [
         "nba-mitchell20-bubble-fiftyseven",
         "nba-murray20-utah-g6-nine-threes"
+      ]
+    },
+    "nba-floyd87-51": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "GSW",
+      "era": "1980s",
+      "steps": 50,
+      "day": null,
+      "notBefore": "2026-12-20"
+    },
+    "nba-curry16-season-threes-402": {
+      "tier": "easy",
+      "family": "threes-season",
+      "franchise": "GSW",
+      "era": "2010s",
+      "steps": 320,
+      "day": null,
+      "notBefore": "2027-01-25",
+      "leaks": [
+        "nba-curry22-allstar-sixteen-threes"
       ]
     }
   },
@@ -10181,6 +10184,128 @@
         "era": "2010s",
         "subjects": [
           "Denver Nuggets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-floyd87-51",
+      "sport": "NBA",
+      "prompt": "The 1987 Lakers lost one game in the West playoffs, when Sleepy Floyd scored how many in Oakland?",
+      "context": "1987 West semifinals · Game 4 · Warriors vs Lakers",
+      "answer": 51,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 80,
+      "step": 1,
+      "note": "51, sparing Golden State a sweep; it was the only game the 1987 Lakers lost in the West.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/1987_NBA_Finals",
+        "quote": "Their only loss was a Sleepy Floyd 51-point outburst in Game 4 in Oakland"
+      },
+      "verified": {
+        "on": "2026-11-16",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "The Lakers swept Denver in the opening round, starting their Western playoff run without a loss.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/1987_NBA_Finals",
+            "quote": "they swept the Denver Nuggets in the first round"
+          }
+        },
+        {
+          "text": "Floyd's outburst allowed Golden State to avoid a second-round sweep.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/1987_NBA_Finals",
+            "quote": "which allowed the Warriors to avoid a sweep"
+          }
+        },
+        {
+          "text": "Michael Cooper set a playoff mark with six made three-pointers against Boston in the Finals.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/1987_NBA_Finals",
+            "quote": "He hit six 3 pointers, a playoff record"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-game",
+        "era": "1980s",
+        "subjects": [
+          "Sleepy Floyd",
+          "Golden State Warriors"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-curry16-season-threes-402",
+      "sport": "NBA",
+      "prompt": "In the Warriors' record 73-win 2015–16 season, how many three-pointers did Stephen Curry make?",
+      "context": "Stephen Curry · Golden State · 2015–16 regular season",
+      "answer": 402,
+      "unit": {
+        "singular": "three-pointer",
+        "plural": "three-pointers"
+      },
+      "min": 200,
+      "max": 520,
+      "step": 1,
+      "note": "402 threes. Curry became the first NBA player to make 400 in one season.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+        "quote": "he finished with 402"
+      },
+      "verified": {
+        "on": "2026-11-16",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "Golden State finished the regular season 73–9.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "finishing with a record of 73–9"
+          }
+        },
+        {
+          "text": "Curry became the first player to make 400 threes in a season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "the first player in NBA history to hit 400 threes in a single season"
+          }
+        },
+        {
+          "text": "Curry averaged 30.1 points per game that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "Curry finished the season averaging 30.1 points per game"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "threes-season",
+        "era": "2010s",
+        "subjects": [
+          "Stephen Curry",
+          "Golden State Warriors"
         ],
         "supports": []
       }

@@ -60,8 +60,8 @@
       "prompt": "The 2023–24 Celtics set the record for offensive rating. How many points did they score per 100 possessions?",
       "context": "Boston Celtics · 2023–24 regular season",
       "reveal": "123.2.",
-      "min": 114.0,
-      "max": 146.0,
+      "min": 114,
+      "max": 146,
       "step": 0.1,
       "difficulty": "hard",
       "difficultyReason": "An analytics scale many casual fans do not track.",
@@ -97,8 +97,8 @@
       "prompt": "Dereck Lively II set the rookie record for field-goal percentage in 2023–24. What was it?",
       "context": "Dallas Mavericks · 2023–24",
       "reveal": "74.7%.",
-      "min": 35.0,
-      "max": 90.0,
+      "min": 35,
+      "max": 90,
       "step": 0.2,
       "difficulty": "expert",
       "difficultyReason": "Few anchors exist for a rookie this efficient.",
@@ -107,6 +107,322 @@
         "recognizability": 2,
         "estimability": 2,
         "surprise": 5
+      }
+    }
+  },
+  {
+    "verifiedOn": "2026-11-26",
+    "id": "nba-wilt62-100-ft-share-v5",
+    "family": "shooting-pct",
+    "scope": "regular-season",
+    "season": "1961-62",
+    "eventDate": "1962-03-02",
+    "franchise": "GSW",
+    "player": "Wilt Chamberlain",
+    "answer": 28,
+    "unit": {
+      "singular": "percent",
+      "plural": "percent"
+    },
+    "claim": "28% of Wilt Chamberlain's 100 points on March 2, 1962 came from free throws (28 made).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+      "quote": "by scoring 100 points for the Philadelphia Warriors in a 169–147 win over the New York Knicks on March 2, 1962",
+      "derivation": "28 free throws made ÷ 100 points × 100 = 28%.",
+      "asOf": null
+    },
+    "question": {
+      "prompt": "What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent.",
+      "context": "Wilt Chamberlain · Warriors vs Knicks · March 2, 1962",
+      "reveal": "28%: he made 28 of 32 free throws, far better than his roughly 50% career rate.",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "difficulty": "medium",
+      "format": {
+        "kind": "recall",
+        "derive": {
+          "op": "percent",
+          "of": [
+            "nba-wilt-100-ftm",
+            "nba-wilt-100"
+          ]
+        }
+      },
+      "difficultyReason": "Players weigh Wilt's poor free-throw reputation against a night when almost everything went in.",
+      "ratings": {
+        "interest": 5,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "funFacts": [
+        {
+          "text": "Wilt had switched to shooting his free throws underhanded that season, on his coach's advice.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "He had started shooting free throws underhanded that season per McGuire's suggestion."
+          }
+        },
+        {
+          "text": "His free-throw accuracy that night was far better than his roughly 50% career rate.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "the latter a far better rate than his roughly 50% career average."
+          }
+        },
+        {
+          "text": "The game was played at Hershey Sports Arena, an old gym originally built for ice hockey.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "nba-wilt62-others-points-v5",
+    "family": "points-combined",
+    "scope": "regular-season",
+    "season": "1961-62",
+    "eventDate": "1962-03-02",
+    "franchise": "GSW",
+    "player": null,
+    "answer": 216,
+    "unit": {
+      "singular": "point",
+      "plural": "points"
+    },
+    "claim": "In Wilt Chamberlain's 100-point game, the teams scored 316 combined, so everyone else scored 216.",
+    "verifiedOn": "2026-11-26",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+      "quote": "The teams broke the record for most combined points in a game (316).",
+      "derivation": "Combined 316 points − Wilt Chamberlain's 100 = 216.",
+      "asOf": null
+    },
+    "question": {
+      "prompt": "The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined?",
+      "context": "Philadelphia Warriors vs New York Knicks · March 2, 1962",
+      "reveal": "The teams combined for a record 316, with Philadelphia winning 169–147.",
+      "min": 120,
+      "max": 360,
+      "step": 2,
+      "difficulty": "hard",
+      "difficultyReason": "An era team-scoring average sets the pace; players subtract Wilt's 100 from their estimate of a shootout.",
+      "ratings": {
+        "interest": 5,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "format": {
+        "kind": "reference",
+        "references": [
+          "nba-sixers67-ppg"
+        ],
+        "derive": {
+          "op": "difference",
+          "of": [
+            "nba-wilt-100-combined",
+            "nba-wilt-100"
+          ]
+        }
+      },
+      "funFacts": [
+        {
+          "text": "The record shootout was played in Hershey, Pennsylvania, in a drafty old arena built for ice hockey.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+          }
+        },
+        {
+          "text": "No video of the game exists; it was never televised.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "The game was not televised, and no video footage of the game has been recovered"
+          }
+        },
+        {
+          "text": "In the fourth quarter, the Knicks fouled other Warriors on purpose to keep the ball away from Wilt.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "During the fourth quarter, the Knicks began fouling other players to keep the ball away from Chamberlain"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "nba-curry13-msg-scoring-share-v5",
+    "family": "scoring-share",
+    "scope": "regular-season",
+    "season": "2012-13",
+    "eventDate": "2013-02-27",
+    "franchise": "GSW",
+    "player": "Stephen Curry",
+    "answer": 51,
+    "unit": {
+      "singular": "percent",
+      "plural": "percent"
+    },
+    "claim": "Stephen Curry scored 54 of Golden State's 105 points (51%) in a 109–105 loss to the Knicks on February 27, 2013.",
+    "verifiedOn": "2026-11-26",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+      "quote": "On February 27, 2013, Stephen Curry scored 54 points but his Warriors lost to the Knicks, 109–105.",
+      "derivation": "Curry 54 of Golden State's 105 points: 54 / 105 × 100 = 51.4%, rounded to 51%.",
+      "asOf": null
+    },
+    "question": {
+      "prompt": "LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013?",
+      "context": "Golden State Warriors · at New York · February 27, 2013",
+      "reveal": "51%: 54 of the Warriors' 105 points, more than all his teammates combined.",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "difficulty": "hard",
+      "difficultyReason": "LeBron's 46% is the comparable one-man show; players judge whether Curry's famous night carried an even bigger share.",
+      "ratings": {
+        "interest": 4,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "format": {
+        "kind": "reference",
+        "references": [
+          "nba-lebron09-g1-scoring-share-v5"
+        ],
+        "derive": {
+          "op": "percent",
+          "values": [
+            54,
+            105
+          ]
+        }
+      },
+      "funFacts": [
+        {
+          "text": "Steph hit 11 three-pointers against New York.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+            "quote": "making a Warriors franchise-record 11 three-pointers on 11 of 13 shooting from 3-point range"
+          }
+        },
+        {
+          "text": "Curry shot 18-for-28 overall.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+            "quote": "He shot 18 for 28 from the field"
+          }
+        },
+        {
+          "text": "New York won despite Curry's scoring display.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+            "quote": "his Warriors lost to the Knicks, 109–105"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "nba-cavs16-g5-41",
+    "family": "points-game",
+    "scope": "finals",
+    "season": "2015-16",
+    "eventDate": "2016-06-13",
+    "franchise": "CLE",
+    "player": "LeBron James",
+    "answer": 41,
+    "unit": {
+      "singular": "point",
+      "plural": "points"
+    },
+    "claim": "41 apiece, the first teammates to both reach 40 in a Finals game.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+      "quote": "James and Irving each scored 41 points to become the first teammates in Finals history to score 40 or more",
+      "derivation": null,
+      "asOf": null
+    },
+    "question": {
+      "prompt": "The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many?",
+      "context": "2016 NBA Finals · Game 5 · at Golden State",
+      "reveal": "The first teammates to both score 40 in a Finals game, with Cleveland facing elimination.",
+      "min": 25,
+      "max": 75,
+      "step": 1,
+      "difficulty": "easy",
+      "difficultyReason": "LeBron's big nights from 37 to 45 frame the guess.",
+      "ratings": {
+        "interest": 4,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "funFacts": [
+        {
+          "text": "Draymond Green missed the game through suspension after a flagrant foul against LeBron.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "Green was suspended for Game 5"
+          }
+        },
+        {
+          "text": "Green watched the contest from a luxury box in the Oakland Athletics' stadium.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "Green watched the game from a luxury box in the nearby Oakland Alameda Coliseum"
+          }
+        },
+        {
+          "text": "Cleveland was facing elimination after Golden State had taken three of the first four games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "The Warriors won three of the first four games and led 3–1"
+          }
+        }
+      ],
+      "format": {
+        "kind": "missing-point",
+        "chart": {
+          "title": "LeBron's defining playoff nights",
+          "unit": "points",
+          "points": [
+            {
+              "label": "LeBron '11",
+              "fact": "nba-lebron11-finals-g4-eight"
+            },
+            {
+              "label": "LeBron '12",
+              "fact": "nba-lebron12-boston-g6-45"
+            },
+            {
+              "label": "LeBron '13",
+              "fact": "nba-lebron13-g7"
+            },
+            {
+              "label": "LeBron '16",
+              "fact": "nba-cavs16-g5-41"
+            }
+          ]
+        }
       }
     }
   }

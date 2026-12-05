@@ -250,7 +250,7 @@
     {
       "id": "nba-lebron09-g1-scoring-share-v5",
       "sport": "NBA",
-      "prompt": "Orlando beat Cleveland 107–106 in Game 1 of the 2009 East finals. What percent of the Cavs' points did LeBron score?",
+      "prompt": "Orlando beat Cleveland by one point in Game 1 of the 2009 East finals. What percent of the Cavs' points did LeBron score?",
       "context": "Cleveland Cavaliers · 2009 East finals · Game 1",
       "answer": 46,
       "unit": {

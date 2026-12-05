@@ -171,7 +171,7 @@ function ReturnGoal({ previous, streak, store, today, config }: { previous: Reac
   );
 }
 
-/** "Last game Dec 4: 301 · Your best: 400", from verified records only; the best is left out when it is the same game. */
+/** "Last game Dec 4: 301 · Your best: 400", from verified records only; the best is left out when the last game is the best. */
 function LastGame({ store, today, config }: { store: SaveStore; today: string; config: SeasonConfig }) {
   const history = useOfficialHistory(store, today, config);
   const records = history?.records.filter((r) => r.day < today) ?? [];
@@ -181,7 +181,7 @@ function LastGame({ store, today, config }: { store: SaveStore; today: string; c
   return (
     <p className="ready-previous">
       Last game {formatDay(last.day)}: <strong className="tabular">{last.total}</strong>
-      {records.length > 1 && <><span aria-hidden="true"> · </span>Your best: <strong className="tabular">{best}</strong></>}
+      {best > last.total && <><span aria-hidden="true"> · </span>Your best: <strong className="tabular">{best}</strong></>}
     </p>
   );
 }

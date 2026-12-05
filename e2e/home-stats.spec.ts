@@ -64,8 +64,8 @@ test.describe('returning player, daily not started', () => {
     await expect(goal.getByText(/Yesterday/)).toHaveCount(0);
   });
 
-  test('one earlier game: the last-game line has no separate best', async ({ page }) => {
-    const runs = { '2026-11-23': runFor('2026-11-23', 2) };
+  test('when the last game is the best, the line names it once', async ({ page }) => {
+    const runs = { '2026-11-22': runFor('2026-11-22', 6), '2026-11-23': runFor('2026-11-23', 2) };
     await seed(page, at(TODAY), runs);
     await page.goto('/');
     await expect(page.locator('.home-goal')).toHaveText(`Last game Nov 23: ${runs['2026-11-23']!.results.reduce((s, r) => s + r.points, 0)}`);

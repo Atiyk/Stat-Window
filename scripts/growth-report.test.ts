@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { parseCounts } from './analytics-readout.ts';
 import { campaignKind, growthReport, pageRows, recommend, renderGrowthReport } from './growth-report.ts';
 
-const DEC = '/mnt/project-files/growth-v2/pages-dec3-4-reconstructed.csv';
+const DEC = fileURLToPath(new URL('./fixtures/pages-dec3-4-reconstructed.csv', import.meta.url));
 const root = fileURLToPath(new URL('../', import.meta.url));
 
 describe('growth report', () => {

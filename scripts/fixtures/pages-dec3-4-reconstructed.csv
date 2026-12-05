@@ -1,0 +1,19 @@
+# RECONSTRUCTED from owner-reported production counts, 2026-12-03 to 2026-12-04 (2 days). Not a Vercel export.
+# Assumed season cohort s1. Completions are given as one aggregate row (score bands not reported).
+# Root visitors (20) are visitors, not page views, and are not a row. Rows not reported are absent, not zero.
+/,26
+/e/s1/home/view/new,14
+/e/s1/home/play/new,7
+/e/s1/home/view/return,4
+/e/s1/home/play/return,4
+/e/s1/start/daily,11
+/e/s1/sample/first-touch/daily,10
+/e/s1/complete/daily,9
+/e/s1/results/daily,9
+/e/s1/share/daily/clipboard,2
+/e/s1/warmup/home/start,1
+/e/s1/warmup/home/complete,1
+/e/s1/referral/x/landing,4
+/e/s1/referral/x/start,4
+/e/s1/referral/x/complete,2
+/e/s1/return-start/daily/gap-1,2

@@ -310,7 +310,7 @@ describe('cohort detection (V6)', () => {
     expect(detectCohort(parseCounts('/e/start/daily,7')).cohort).toBe('beta');
   });
   it('reads the reconstructed December 3-4 export as s1, not "analytics is off"', () => {
-    const text = readFileSync('/mnt/project-files/growth-v2/pages-dec3-4-reconstructed.csv', 'utf8');
+    const text = readFileSync(new URL('./fixtures/pages-dec3-4-reconstructed.csv', import.meta.url), 'utf8');
     expect(detectCohort(parseCounts(toPathCounts(text))).cohort).toBe('s1');
   });
 });
@@ -381,7 +381,7 @@ describe('period comparison (V6)', () => {
 });
 
 describe('readout as data (--json) and its markdown', () => {
-  const text = readFileSync('/mnt/project-files/growth-v2/pages-dec3-4-reconstructed.csv', 'utf8');
+  const text = readFileSync(new URL('./fixtures/pages-dec3-4-reconstructed.csv', import.meta.url), 'utf8');
   it('auto-detects s1 and says so; an explicit empty cohort names the one that has rows', () => {
     const r = buildReadout(text, { days: 2 });
     expect(r.cohort).toBe('s1');

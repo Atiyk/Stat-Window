@@ -213,7 +213,7 @@ test('a personalized /c link opens the recipient gate with the friend’s ledger
   await expect(gate.getByRole('heading', { level: 1 })).toHaveText('Beat 245/500');
   await expect(gate.locator('.challenge-card')).toContainText('Your friend’s game · 3/5 correct · 0:59');
   await expect(gate.locator('.range-row')).toHaveCount(5);
-  await expect(gate.getByRole('listitem').nth(2).locator('.sr-only')).toHaveText('Question 3: just outside your window, 0 points.');
+  await expect(gate.getByRole('listitem').nth(2).locator('.sr-only')).toHaveText('Question 3: just outside their window, 0 points.');
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
   await expect(page.locator('.question')).toBeVisible();
 });

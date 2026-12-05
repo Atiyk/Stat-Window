@@ -10,7 +10,7 @@ import { PracticeTimingChoice } from './PracticeTimingChoice';
 import { WarmUp } from './WarmUp';
 import { WeekGlance } from './Weekly';
 import { FirstWeek } from './FirstWeek';
-import { hasFinishedOfficialRun } from './use-history';
+import { hasFinishedOfficialRun, useOfficialHistory } from './use-history';
 import { SiteLinks } from './SiteLinks';
 import './home.css';
 
@@ -82,7 +82,7 @@ export function Home({ gameNumber, store, today, config, onStart, previous, stre
             ? 'Five new NBA questions, 24 seconds each.'
             : 'Guess a range for each answer. If the answer is inside, the tighter your range, the more you score.'}
         </p>
-        {hasHistory && <ReturnGoal previous={previous} streak={streak} />}
+        {hasHistory && <ReturnGoal previous={previous} streak={streak} store={store} today={today} config={config} />}
         <div className="home-actions">
           <button type="button" className="btn btn-primary home-play" onClick={() => play('home')}>Play today’s game</button>
         </div>
@@ -153,20 +153,35 @@ export function Home({ gameNumber, store, today, config, onStart, previous, stre
 
 /**
  * A returning player's reason to play today, from their own saved, verified days only:
- * yesterday's score to beat and the streak today would extend. Nothing is shown when neither
- * exists (no invented goals).
+ * yesterday's score to beat and the streak today would extend. A player who missed yesterday
+ * gets their last verified game and best instead. Nothing is shown when none exists (no invented goals).
  */
-function ReturnGoal({ previous, streak }: { previous: ReactNode; streak: number }) {
-  if (!previous && streak < 1) return null;
+function ReturnGoal({ previous, streak, store, today, config }: { previous: ReactNode; streak: number; store: SaveStore; today: string; config: SeasonConfig }) {
   return (
     <div className="home-goal">
-      {previous}
-      {streak >= 1 && (
-        <p className="home-streak">
-          <span className="tabular">{streak}</span> {streak === 1 ? 'day' : 'days'} in a row. Play today to make it <span className="tabular">{streak + 1}</span>.
-        </p>
-      )}
+      {streak >= 1 ? (
+        <>
+          {previous}
+          <p className="home-streak">
+            <span className="tabular">{streak}</span> {streak === 1 ? 'day' : 'days'} in a row. Play today to make it <span className="tabular">{streak + 1}</span>.
+          </p>
+        </>
+      ) : <LastGame store={store} today={today} config={config} />}
     </div>
   );
 }
 
+/** "Last game Dec 4: 301 · Your best: 400", from verified records only; the best is left out when the last game is the best. */
+function LastGame({ store, today, config }: { store: SaveStore; today: string; config: SeasonConfig }) {
+  const history = useOfficialHistory(store, today, config);
+  const records = history?.records.filter((r) => r.day < today) ?? [];
+  const last = records.at(-1);
+  if (!last) return null;
+  const best = Math.max(...records.map((r) => r.total));
+  return (
+    <p className="ready-previous">
+      Last game {formatDay(last.day)}: <strong className="tabular">{last.total}</strong>
+      {best > last.total && <><span aria-hidden="true"> · </span>Your best: <strong className="tabular">{best}</strong></>}
+    </p>
+  );
+}

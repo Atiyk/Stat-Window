@@ -37,6 +37,7 @@ import './results-polish.css';
 import { SiteLinks } from './SiteLinks';
 import { questionReportHref } from '../lib/feedback';
 import './home.css';
+import { dataUrlOf } from './data-url';
 
 type Props = {
   slate: Slate;
@@ -146,21 +147,19 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const xLink = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'x'), [model]);
   const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
   const assets = useShareAssets(model, filenameBase);
-  // An object URL for the prepared portrait, shown beside the results on wide screens.
+  // The prepared portrait as a data URL (the deployed CSP blocks blob: images), shown beside the results on wide screens.
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   useEffect(() => {
     const blob = assets.portrait?.blob;
-    if (!blob || typeof URL.createObjectURL !== 'function') return;
-    const url = URL.createObjectURL(blob);
-    setPreviewUrl(url);
-    // The next image replaces this one in place; revoke the old URL a moment later, never blanking the preview.
-    return () => {
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
+    if (!blob || typeof FileReader === 'undefined') return;
+    let live = true;
+    // The next image replaces this one in place, never blanking the preview.
+    void dataUrlOf(blob).then((url) => { if (live && url) setPreviewUrl(url); }).catch(() => undefined);
+    return () => { live = false; };
   }, [assets.portrait]);
   // Wide screens reserve the preview column from the first paint (a card-shaped placeholder), so the
   // results don't reflow sideways when the image is ready. Dropped only if the card can't be drawn.
-  const previewSlot = !assets.failed && typeof URL.createObjectURL === 'function';
+  const previewSlot = !assets.failed && typeof FileReader !== 'undefined';
   const now = useNow(1000);
   // The reminder slot is fixed when the screen opens, not every second.
   const remind = useMemo(() => {
@@ -428,9 +427,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const race = vs !== null && vsRounds && vsRounds.length === results.length;
 
   // A personal best or a streak milestone is news; otherwise the headline already says it.
-  const verdict = officialHighlight && ((officialHighlight.lastBest !== null && total > officialHighlight.lastBest) || officialHighlight.milestone)
-    ? postgameHighlight(results, officialHighlight)
-    : null;
+  const beatBest = officialHighlight && officialHighlight.lastBest !== null && total > officialHighlight.lastBest;
+  // With only one earlier game, beating it is not yet a "personal best": say what it is.
+  const verdict = beatBest && stats.played <= 2
+    ? `${total - officialHighlight.lastBest!} ${total - officialHighlight.lastBest! === 1 ? 'point' : 'points'} better than your last game.`
+    : officialHighlight && (beatBest || officialHighlight.milestone)
+      ? postgameHighlight(results, officialHighlight)
+      : null;
   const statText = statLine(model);
 
   const archetype = model.archetype;
@@ -694,10 +697,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
 
   // One practical note from this game's own windows (null when nothing specific applies).
   const tip = gameTip(slate.questions, results);
+  // A low score leads with the lesson: the same line, moved above the share block.
+  const tipFirst = tip !== null && total < 150;
   // Today's official game: a visible reason and time to come back, with the reminder one tap away.
   const returnLine = !practice && playMode === 'daily' && isToday;
-  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.`
-    : stats.played <= 1 ? 'Come back for five new questions.' : `Beat ${total} tomorrow.`;
+  // Not only a streak: the best score when today fell short of it, and never "Beat 0".
+  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.${stats.best > total ? ` Your best is ${stats.best}.` : ''}`
+    : stats.played <= 1 || total <= 0 ? 'Come back for five new questions.' : `Beat ${total} tomorrow.`;
   const nextFold = useRef<HTMLDetailsElement>(null);
   const openReminders = () => {
     const d = nextFold.current;
@@ -727,16 +733,18 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       <section className="results-main share-hero" aria-label="Your game">
         {head}
         {signatureRow}
+        {/* Inside the head, so the wide layout's grid rows (head, actions) stay as they were. */}
+        {tipFirst && <p className="results-tip results-tip--lead">{tip}</p>}
       </section>
       <div className="results-actions">
         {cta}
         {secondary}
       </div>
       <WindowLog questions={slate.questions} results={results} arrive={animateScorecard} />
-      {tip && <p className="results-tip">{tip}</p>}
+      {tip && !tipFirst && <p className="results-tip">{tip}</p>}
       {returnLine && (
         <p className="results-next">
-          Tomorrow’s game opens in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
+          Tomorrow’s game opens at {local ? `${local} your time` : '12:00 AM Eastern'}, in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
           <button type="button" className="btn-link" onClick={openReminders}>Get a reminder</button>
         </p>
       )}

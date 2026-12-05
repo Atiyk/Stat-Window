@@ -1,6 +1,6 @@
 # Stat Window Growth & Distribution V2: release report
 
-Branch `claude/growth-distribution-v2`, PR [#48](https://github.com/Atiyk/Stat-Window/pull/48). Base `main` at `07eb72b`. **Not merged and not deployed.** This sprint does not show that conversion improved. That needs post-release data (section 5).
+Branch `claude/growth-distribution-v2`. PR [#48](https://github.com/Atiyk/Stat-Window/pull/48) was merged by the owner on 2026-12-05 at `0242ff9`, before the critic fixes landed. Those fixes are in follow-up PR [#49](https://github.com/Atiyk/Stat-Window/pull/49) (critic PASS), which needs merging before Dec 8, 00:00 ET. Claude did not merge or deploy anything. This sprint does not show that conversion improved. That needs post-release data (section 5).
 
 ## 1. Executive summary
 
@@ -141,7 +141,7 @@ Limits: events are aggregate counts, not linked users. Browsers that have play c
   - The 2026-11-25 daily's Reed answer (27) conflicts with the 1970 Finals Wikipedia page. It stays published as-is: published answers are never rewritten.
 
 ## 8. Release readiness
-- **Branch:** `claude/growth-distribution-v2`. **Head:** `1e9dc07` (critic PASS was on `3181dcc`; `1e9dc07` adds a copy fix and one test).
+- **Branch:** `claude/growth-distribution-v2`. #48 was merged at `0242ff9`. #49 carries `3181dcc` (critic PASS), `1e9dc07` (a copy fix and one test), this report and a merge of `main`.
 - **Local tests on the integrated branch:**
   - Gates pass: `content:check`, `factory:check`, `content:publish:check`, `content:trivia:check`, `typecheck`, `api:check`, `brand:check`.
   - `vitest`: 1,025 passed, 31 skipped.
@@ -153,7 +153,7 @@ Limits: events are aggregate counts, not linked users. Browsers that have play c
   - Copy result autolinking in iMessage and WhatsApp;
   - `/q` previews unfurling;
   - `/q` and `/c` links opened inside Instagram, TikTok and X.
-- **Deploy:** merge PR #48 to `main`. The existing Vercel Git integration builds and deploys it. Then:
+- **Deploy:** merge PR #49 to `main`. The existing Vercel Git integration builds and deploys it. Then:
   - Check `/q/biggest-blowout/card.png?v=1` returns a PNG.
   - Run one `?qa=1` game to confirm analytics receipt.
   - Submit the sitemap in Search Console.

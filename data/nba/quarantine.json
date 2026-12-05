@@ -60,8 +60,8 @@
       "prompt": "The 2023–24 Celtics set the record for offensive rating. How many points did they score per 100 possessions?",
       "context": "Boston Celtics · 2023–24 regular season",
       "reveal": "123.2.",
-      "min": 114.0,
-      "max": 146.0,
+      "min": 114,
+      "max": 146,
       "step": 0.1,
       "difficulty": "hard",
       "difficultyReason": "An analytics scale many casual fans do not track.",
@@ -97,8 +97,8 @@
       "prompt": "Dereck Lively II set the rookie record for field-goal percentage in 2023–24. What was it?",
       "context": "Dallas Mavericks · 2023–24",
       "reveal": "74.7%.",
-      "min": 35.0,
-      "max": 90.0,
+      "min": 35,
+      "max": 90,
       "step": 0.2,
       "difficulty": "expert",
       "difficultyReason": "Few anchors exist for a rookie this efficient.",
@@ -108,6 +108,80 @@
         "estimability": 2,
         "surprise": 5
       }
+    }
+  },
+  {
+    "verifiedOn": "2026-11-26",
+    "id": "nba-wilt62-100-ft-share-v5",
+    "family": "shooting-pct",
+    "scope": "regular-season",
+    "season": "1961-62",
+    "eventDate": "1962-03-02",
+    "franchise": "GSW",
+    "player": "Wilt Chamberlain",
+    "answer": 28,
+    "unit": {
+      "singular": "percent",
+      "plural": "percent"
+    },
+    "claim": "28% of Wilt Chamberlain's 100 points on March 2, 1962 came from free throws (28 made).",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+      "quote": "by scoring 100 points for the Philadelphia Warriors in a 169–147 win over the New York Knicks on March 2, 1962",
+      "derivation": "28 free throws made ÷ 100 points × 100 = 28%.",
+      "asOf": null
+    },
+    "question": {
+      "prompt": "What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent.",
+      "context": "Wilt Chamberlain · Warriors vs Knicks · March 2, 1962",
+      "reveal": "28%: he made 28 of 32 free throws, far better than his roughly 50% career rate.",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "difficulty": "medium",
+      "format": {
+        "kind": "recall",
+        "derive": {
+          "op": "percent",
+          "of": [
+            "nba-wilt-100-ftm",
+            "nba-wilt-100"
+          ]
+        }
+      },
+      "difficultyReason": "Players weigh Wilt's poor free-throw reputation against a night when almost everything went in.",
+      "ratings": {
+        "interest": 5,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "funFacts": [
+        {
+          "text": "Wilt had switched to shooting his free throws underhanded that season, on his coach's advice.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "He had started shooting free throws underhanded that season per McGuire's suggestion."
+          }
+        },
+        {
+          "text": "His free-throw accuracy that night was far better than his roughly 50% career rate.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "the latter a far better rate than his roughly 50% career average."
+          }
+        },
+        {
+          "text": "The game was played at Hershey Sports Arena, an old gym originally built for ice hockey.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+          }
+        }
+      ]
     }
   }
 ]

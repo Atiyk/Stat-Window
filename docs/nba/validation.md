@@ -19,7 +19,7 @@ All gates pass: 0 errors.
 | Franchises | 30 |
 | Players | 121 |
 | Seasons | 62 |
-| Rejected examples logged | 23 |
+| Rejected examples logged | 24 |
 
 ## SQLite build
 
@@ -40,7 +40,7 @@ All gates pass: 0 errors.
 | daily_slate_questions | 360 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `83b112024240ae81da6164270bdad1f32ed6e8eed9062cdc7d0cffcca1cbfa71`.
+Canonical dump sha256 (status as of 2026-11-16): `0907dc9599b81b7d7011ae8da9414eb6c68eaf5b59647ef963f9678a27af95c3`.
 
 ## Difficulty
 
@@ -54,7 +54,7 @@ Canonical dump sha256 (status as of 2026-11-16): `83b112024240ae81da6164270bdad1
 Mean editorial ratings by slot (interest / recognizability / estimability / surprise):
 
 - Slot 1 (easy): 4.54 / 4.40 / 3.57 / 4.35
-- Slot 2 (medium): 3.90 / 3.63 / 3.33 / 4.56
+- Slot 2 (medium): 3.89 / 3.64 / 3.35 / 4.54
 - Slot 3 (hard): 3.83 / 3.39 / 2.85 / 4.76
 - Slot 4 (hard): 3.90 / 3.42 / 2.90 / 4.75
 - Slot 5 (expert): 4.79 / 4.63 / 3.71 / 4.96
@@ -68,15 +68,15 @@ Where each answer sits on its scale (0 = min, 9 = top tenth). A flat spread mean
 | 1 | 7 |
 | 2 | 43 |
 | 3 | 132 |
-| 4 | 70 |
-| 5 | 55 |
+| 4 | 69 |
+| 5 | 56 |
 | 6 | 93 |
 | 7 | 38 |
 | 8 | 16 |
 | 9 | 1 |
 
 Share of answers in the middle fifth: 29.2% (gate: at most 35%).
-Simulated "always centre the window" player: mean 52.82 points per question, best 90 (gate: no question above 90).
+Simulated "always centre the window" player: mean 52.83 points per question, best 90 (gate: no question above 90).
 Every answer sits strictly inside its scale and at least 8% away from either end; every scale has 5–400 whole steps.
 
 ## Editorial balance, by week
@@ -86,7 +86,7 @@ Every answer sits strictly inside its scale and at least 8% away from either end
 | 2026-11-17 to 2026-11-23 | 25 | 7 | BOS (7) |
 | 2026-11-24 to 2026-11-30 | 21 | 8 | DEN (4) |
 | 2026-12-01 to 2026-12-07 | 21 | 7 | LAL (4) |
-| 2026-12-08 to 2026-12-14 | 16 | 8 | GSW (10) |
+| 2026-12-08 to 2026-12-14 | 17 | 8 | GSW (9) |
 | 2026-12-15 to 2026-12-21 | 20 | 7 | MIA (4) |
 | 2026-12-22 to 2026-12-28 | 18 | 7 | PHI (5) |
 | 2026-12-29 to 2027-01-04 | 19 | 8 | CLE (5) |
@@ -104,12 +104,12 @@ Every rolling 7-day window is also checked: at least 6 families, at least 3 eras
 
 - 1940s: 1
 - 1950s: 4
-- 1960s: 31
+- 1960s: 30
 - 1970s: 36
 - 1980s: 35
 - 1990s: 65
 - 2000s: 92
-- 2010s: 120
+- 2010s: 121
 - 2020s: 70
 - timeless: 1
 
@@ -138,3 +138,4 @@ Every rolling 7-day window is also checked: at least 6 families, at least 3 eras
 - **nba-celtics24-ortg: The 2023–24 Celtics set the record for offensive rating. How many points did they score per 100 possessions? (123.2)**: quarantined after the 2026-11-16 audit. Offensive rating differs by stats provider and the record may be stale; quarantined 2026-11-16. Full record in data/nba/quarantine.json.
 - **nba-lively24-fg: Dereck Lively II set the rookie record for field-goal percentage in 2023–24. What was it? (74.7)**: quarantined after the 2026-11-16 audit. Rookie-record claim likely ignores league minimums; not supported by his own article. Quarantined 2026-11-16. Full record in data/nba/quarantine.json.
 - **56, in a 119–114 win.**: duplicate. V5 audit: the same 56-point Butler game as nba-butler23-56-bucks-upset (2026-11-26). Dropped from the 2026-12-02 slate and not kept as a Survival reserve, so the game is asked once.
+- **nba-wilt62-100-ft-share-v5: What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent. (28)**: quarantined by editorial batch v6-1208. V6 spoiler fix: the 28% answer was printed before its day (the in-app reference guide and the dirk-perfect-free-throws promo print Wilt's 28 free throws in his 100-point game, and 11-17 Q3 revealed 28 of 32). Every reserve fact is already listed in the Survival catalog, so a new Wikipedia-sourced recall/medium fact takes the slot: Dirk's one-franchise career is recognizable and estimable from his 1998 draft and 2019 retirement, and it breaks up a run of Wilt 100-point questions. Removed from 2026-12-08 Q2; not returned to the Survival reserve. Full record in data/nba/quarantine.json.

@@ -30,8 +30,7 @@
       "notBefore": "2027-01-07",
       "leaks": [
         "nba-wilt-100",
-        "nba-wilt-60-point-games",
-        "nba-wilt62-100-ft-share-v5"
+        "nba-wilt-60-point-games"
       ]
     },
     "nba-wilt-100-crowd": {
@@ -1125,19 +1124,14 @@
       "day": "2026-12-08",
       "notBefore": "2026-12-09"
     },
-    "nba-wilt62-100-ft-share-v5": {
+    "nba-dirk-dallas-21-seasons": {
       "tier": "medium",
-      "family": "shooting-pct",
-      "franchise": "GSW",
-      "era": "1960s",
-      "steps": 55,
+      "family": "seasons-count",
+      "franchise": "DAL",
+      "era": "2010s",
+      "steps": 22,
       "day": "2026-12-08",
-      "notBefore": "2027-01-07",
-      "leaks": [
-        "nba-wilt-100",
-        "nba-wilt-100-ftm",
-        "nba-wilt-60-point-games"
-      ]
+      "notBefore": "2026-12-09"
     },
     "nba-horry05-g5": {
       "tier": "hard",
@@ -1276,8 +1270,7 @@
       "notBefore": "2026-12-11",
       "leaks": [
         "nba-wilt-100",
-        "nba-wilt-100-ftm",
-        "nba-wilt62-100-ft-share-v5"
+        "nba-wilt-100-ftm"
       ]
     },
     "nba-curry13-knicks-54": {

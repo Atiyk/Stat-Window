@@ -417,12 +417,14 @@
   {
    "day": "2026-12-08",
    "slot": 2,
-   "id": "nba-wilt62-100-ft-share-v5",
-   "verdict": "reframed",
+   "id": "nba-dirk-dallas-21-seasons",
+   "replaced": "nba-wilt62-100-ft-share-v5",
+   "verdict": "replaced",
    "format": "recall",
-   "note": "Wade's free-throw share was an unrelated game. As a recall question with the derivation kept, the player reasons from Wilt's famously poor foul shooting, which is the real twist.",
-   "batch": "v52-A",
-   "editor": "editor-A"
+   "note": "V6 spoiler fix: the 28% answer was printed before its day (the in-app reference guide and the dirk-perfect-free-throws promo print Wilt's 28 free throws in his 100-point game, and 11-17 Q3 revealed 28 of 32). Every reserve fact is already listed in the Survival catalog, so a new Wikipedia-sourced recall/medium fact takes the slot: Dirk's one-franchise career is recognizable and estimable from his 1998 draft and 2019 retirement, and it breaks up a run of Wilt 100-point questions.",
+   "batch": "v6-1208",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-A"
   },
   {
    "day": "2026-12-08",

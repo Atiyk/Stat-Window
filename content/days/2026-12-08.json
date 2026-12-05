@@ -69,68 +69,64 @@
       }
     },
     {
-      "id": "nba-wilt62-100-ft-share-v5",
+      "id": "nba-dirk-dallas-21-seasons",
       "sport": "NBA",
-      "prompt": "What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent.",
-      "context": "Wilt Chamberlain · Warriors vs Knicks · March 2, 1962",
-      "answer": 28,
+      "prompt": "Dirk Nowitzki played his whole NBA career for the Dallas Mavericks. How many seasons did it last?",
+      "context": "Dirk Nowitzki · Dallas Mavericks · full career",
+      "answer": 21,
       "unit": {
-        "singular": "percent",
-        "plural": "percent"
+        "singular": "season",
+        "plural": "seasons"
       },
-      "min": 5,
-      "max": 60,
+      "min": 8,
+      "max": 30,
       "step": 1,
-      "note": "28%: he made 28 of 32 free throws, far better than his roughly 50% career rate.",
+      "note": "21, and no other player has spent that many seasons with one franchise.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-        "quote": "by scoring 100 points for the Philadelphia Warriors in a 169–147 win over the New York Knicks on March 2, 1962",
-        "derivation": "28 free throws made ÷ 100 points × 100 = 28%."
+        "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+        "quote": "Nowitzki is the only player to ever play for a single NBA franchise for 21 seasons."
       },
       "verified": {
-        "on": "2026-11-26",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "medium",
       "funFacts": [
         {
-          "text": "Wilt had switched to shooting his free throws underhanded that season, on his coach's advice.",
+          "text": "Milwaukee drafted him ninth overall, then sent him to Dallas in a multi-team trade.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-            "quote": "He had started shooting free throws underhanded that season per McGuire's suggestion."
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "The Milwaukee Bucks selected Nowitzki with the ninth pick in the draft"
           }
         },
         {
-          "text": "His free-throw accuracy that night was far better than his roughly 50% career rate.",
+          "text": "He was voted the league's MVP for the 2006–07 season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-            "quote": "the latter a far better rate than his roughly 50% career average."
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "He was voted NBA MVP of the 2006–07 NBA season"
           }
         },
         {
-          "text": "The game was played at Hershey Sports Arena, an old gym originally built for ice hockey.",
+          "text": "When he retired he stood sixth on the NBA's all-time scoring list.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-            "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "Following his retirement, Nowitzki stood sixth on the NBA all-time scoring list."
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "shooting-pct",
-        "era": "1960s",
+        "family": "seasons-count",
+        "era": "2010s",
         "subjects": [
-          "Wilt Chamberlain",
-          "Golden State Warriors"
+          "Dirk Nowitzki",
+          "Dallas Mavericks"
         ],
-        "supports": [
-          "nba-wilt-100-ftm",
-          "nba-wilt-100"
-        ]
+        "supports": []
       }
     },
     {

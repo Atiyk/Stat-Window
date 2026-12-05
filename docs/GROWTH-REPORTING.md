@@ -1,41 +1,52 @@
-# V5.7 growth report (import-based)
+# Growth report
 
-The report uses the existing Vercel Web Analytics pageview counts. It requires Node.js and no additional service.
+One command turns an analytics export into the daily growth report, as Markdown and JSON. It needs Node.js and nothing else: no service, no token, no new account.
 
-1. In the project’s Analytics dashboard, select Production and one complete Eastern-aligned day or a window of up to seven days. Confirm the export’s timezone and allow for reporting lag. In Pages, open the three-dot menu and export as CSV. Normalize it to UTF-8 `path,count` with one row per path, using **pageviews**. Include `/` and the fixed `/e/…` paths. If the export only contains visitors, use the API workflow below. Vercel’s panel export includes up to 250 entries. Missing paths are not assumed zero.
-2. Run `node scripts/growth-report.mjs pages.csv --period daily --from 2026-11-28 --to 2026-11-28`. For a weekly report use `--period weekly` and the actual first and last dates. An opening partial week is allowed.
-3. For a comparable prior window, add `--previous prior.csv --previous-from YYYY-MM-DD --previous-to YYYY-MM-DD`. The prior window must end the day before the current report and match its length. For CSV, confirm these declared dates against the export. For current team usage, add `--usage N` using the team-month number in Vercel.
-4. Growth scorecard and retention (Growth V2): `node --experimental-strip-types scripts/analytics-readout.ts pages.csv --cohort s1 --days 7` prints the funnel, then a "Growth scorecard" (observed counts and rates against provisional targets, with 95% intervals, suppression under 10 and no grading under 30, each row labelled measured, estimated or not supplied), then capacity with the exact `VITE_DIAGNOSTIC_SAMPLE` value to set if the month is at risk. For D1/D7 cohorts, export one file per Eastern day named `YYYY-MM-DD.csv` into a folder and add `--daily <folder>`; cohorts without the export one (or seven) days later are marked immature and left out. Pass `--sample-rate R` if the export was collected at a rate other than 1. Definitions and caveats: `docs/MEASUREMENT.md`, "Growth scorecard" and "Retention cohorts". A worked example from the reconstructed December 3–4 counts is kept with the Growth V2 sprint notes (not live data).
-5. Use `scripts/analytics-readout.ts` for detailed diagnostics. The statistical safeguards proposed in PR #8 were applied to the current implementation. Impossible funnel counts suppress percentages, and an experiment interval requires enough data with neither arm at a boundary. D1 and D7 show event counts because the exports do not link those counts to an acquisition cohort.
-
-## Optional API import
-
-The connected Vercel Web Analytics API can query read-only production aggregates. Use `visits/aggregate` or the equivalent aggregate pageviews tool, group by `requestPath`, and use the filter `environment eq 'production' and (requestPath eq '/' or startswith(requestPath, '/e/s1/'))` with a limit of 100. Request from the first Eastern midnight through one millisecond before the following Eastern midnight after the last day. In November, for example, the first official day begins at `2026-11-28T05:00:00.000Z` and ends at `2026-11-29T04:59:59.999Z`. The provider returns the upper edge rounded to the hour. The report checks that the returned window matches the declared dates, including across daylight-saving changes.
-
-Save the response as `analytics.json` and pass it in place of `pages.csv`. If the API groups paths under `Others`, use a complete CSV instead. The existing connected aggregate query was verified. The report reads local files and needs no access token. Reports should stay private. No recurring job or delivery is configured.
-
-[Vercel Pages export](https://vercel.com/docs/analytics/using-web-analytics) · [Vercel Web Analytics API](https://vercel.com/docs/analytics/web-analytics-api)
-
-## Illustrative output (not live data)
-
+```sh
+npm run -s growth:report -- pages.csv --days 1                       # Markdown to stdout
+npm run -s growth:report -- pages.csv --days 1 --json                # the same report as JSON
+npm run -s growth:report -- pages.csv --days 1 --out reports/2026-12-05   # writes .md and .json
+npm run -s growth:report -- --daily exports/                         # the latest 7 daily files
 ```
-# Stat Window daily growth report: 2026-11-28 to 2026-11-28
-Official s1 events only; root page views include beta and QA. Missing rows are not assumed to be zero.
 
-Game-root page views (not unique visits): 80
-New browser events: not supplied / no matching row | returning browser-day events: 2
-Daily starts: 40 | finishes: 30 | aggregate finish ratio: 75% (aggregate, not joined)
-Trend: unavailable (no preceding equal-length export).
-share/daily: native 4 | clipboard not supplied / no matching row | native-image not supplied / no matching row | image-saved not supplied / no matching row | cancelled not supplied / no matching row | failed not supplied / no matching row
-weekly/share: native not supplied / no matching row | clipboard not supplied / no matching row | native-image not supplied / no matching row | image-saved not supplied / no matching row | cancelled not supplied / no matching row | failed not supplied / no matching row
-Challenge: playable arrivals not supplied / no matching row; starts not supplied / no matching row; finishes not supplied / no matching row (not joined recipients).
-Referral landing / start / complete: unavailable (aggregate events, not unique players).
-Return indicators: D1 2; D7 not supplied / no matching row (event counts only; no day-aligned cohort denominator). Weekly opens: not supplied / no matching row.
-Sampled question signals (~10%): unavailable.
-Game failures: not supplied / no matching row; comparison failures: not supplied / no matching row. Team monthly analytics usage: unavailable (enter provider usage, not export totals).
-Cautions: browser events ≠ people; share outcomes ≠ delivery; same-period counts are not individually linked. Export lag, missing rows, blocked storage and opt-out may bias results.
-Next action: Review the most active referral channels and keep the launch baseline stable.
-```
+It replaces `scripts/growth-report.mjs`, which missed the facebook, bluesky, foundplay, reminder and question channels and described question signals as "~10%" sampled (the default rate is 1). Code: `scripts/growth-report.ts`, built on `scripts/analytics-readout.ts` and tested in `scripts/growth-report.test.ts`.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `<export>` | One export file: CSV, text or JSON (formats below). Optional when `--daily` is given. |
+| `--days N` | How many days the export covers. Needed for the capacity projection. |
+| `--daily <folder>` | One export per Eastern day, named `YYYY-MM-DD.csv` (or `.txt`/`.json`). Adds the daily table, D1/D7 cohorts and, with 14 consecutive days, trailing 7 vs prior 7. Without `<export>`, the report covers the latest seven files. |
+| `--compare <prior export>` | A prior period of the same length: counts, rates and change side by side. |
+| `--cohort beta\|s1\|qa` | Overrides the cohort. By default the cohort with the most events is read (s1 in production) and the report says so. If the chosen cohort is empty, it names the one that has rows. |
+| `--min 30` | Below this denominator a rate is labelled "small sample" and never graded. |
+| `--sample-rate R` | The `VITE_DIAGNOSTIC_SAMPLE` the export was collected at (default 1). |
+| `--json`, `--out <base>` | JSON to stdout, or write `<base>.md` and `<base>.json`. |
+
+Run it with `npm run -s`. Without `-s`, npm prints a banner on stdout and the JSON no longer parses.
+
+## What it reports
+
+Acquisition (root page views, other page rows such as the SEO pages, new and returning browsers, referral channels found in the paths, the daily table and trailing 7 vs prior 7), activation (new-browser home view to Play), starts and completions per mode, returning (return-start gap mix, D1 and D7), sharing (taps, outcomes, share actions per completion as a ratio), challenge arrivals and finishes per playable arrival, question-link conversion per slug, campaign performance per id (grouped as placement, SEO or legacy, with the placement and SEO ids that have no rows yet), errors (`failure/*`), capacity, and three to five recommendations.
+
+Rules: a rate is suppressed under 10, shown with a 95% Wilson interval otherwise, and marked "small sample" under `--min`. A missing row prints "no row", never 0. Period changes in a rate are suppressed under 10, "directional only" under 200 per period, and only then get a rough two-proportion interval; nothing is called significant. Recommendations come from fixed rules (failures, capacity, too few starts, a funnel step whose whole interval is under its target with n of at least 30, a channel with 10 or more landings and no starts, missing campaign or daily data). They never conclude on a small sample.
+
+`node --experimental-strip-types scripts/analytics-readout.ts <export>` is still the detailed funnel and scorecard. It takes the same `--cohort`, `--daily`, `--compare`, `--days` and `--json` options.
+
+## Getting the export
+
+All three routes are read-only and free on Hobby. Keep exports private: they hold aggregate counts only, but they are not for publishing. Archive one file per Eastern day (`YYYY-MM-DD.csv`), because the Hobby reporting window is one month and D7 and week-over-week need older days.
+
+1. **Dashboard CSV (verified route, column names unverified).** Analytics, Production, pick one complete Eastern day, Pages panel, three-dot menu, Export as CSV. The export holds up to 250 entries. The report reads a plain `path,count` file as is and, for a CSV with a header and three or more columns, takes the path column (`Page`, `Path` or `requestPath`) and the page-views column (`Page Views`, `Pageviews`, then `Views`, then `Count`). Confirm the export's timezone and that it counts page views, not visitors. `#` comment lines are ignored.
+2. **`vercel metrics` CLI (documented, not verified here).** Vercel's docs say Web Analytics metrics are available through `vercel metrics` without Observability Plus. The owner runs, with their own login: `vercel metrics vercel.analytics.page_view.count --group-by requestPath --query 'requestPath:/e/s1/*' --since 2026-12-04T05:00:00Z --until 2026-12-05T04:59:59Z --limit 200 --environment production --json > 2026-12-04.json`, plus a second query for `requestPath:/`. Explicit ISO bounds give an Eastern day (05:00Z in winter, 04:00Z in summer). The report reads a JSON array of rows, or `{ data: [...] }`, keyed `requestPath`/`path` and `pageviews`/`count`/`value`; the CLI's exact JSON shape was not verified, so check the first run by hand. For team-wide usage, `--all --group-by projectId`.
+3. **REST aggregate (documented, not verified on Hobby).** `GET /v1/query/web-analytics/visits/aggregate`, `by=requestPath`, filter `environment eq 'production' and (requestPath eq '/' or startswith(requestPath, '/e/s1/'))`. `limit` is at most 100 and the rest is grouped under `Others`: split the query by prefix (core, `q/`, `campaign|referral`) and merge the files. The report refuses an `Others` row rather than undercount. The connected aggregate query was verified in an earlier sprint; it was not re-verified for V6.
+
+Vercel has no custom events on Hobby, so the app's `/e/…` virtual page views remain the event scheme. Sources: [Using Web Analytics](https://vercel.com/docs/analytics/using-web-analytics) · [Web Analytics API](https://vercel.com/docs/analytics/web-analytics-api) · [vercel metrics](https://vercel.com/docs/cli/metrics) · [Limits and pricing](https://vercel.com/docs/analytics/limits-and-pricing)
+
+## Example (reconstructed December 3–4 counts, not live data)
+
+`npm run -s growth:report -- pages-dec3-4-reconstructed.csv --days 2` reads 84 s1 events: 26 root page views, 14 new-browser home views, 7 Play presses (50.0%, 95% CI 26.8–73.2, small sample), 11 daily starts and 9 completions (81.8%, 95% CI 52.3–94.9, small sample), 4 X landings. Its first recommendation is "Too few daily starts to judge conversion (11 < 30)".
 
 ## Referral event ceiling sensitivity
 

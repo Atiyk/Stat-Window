@@ -3,19 +3,30 @@
 A small command line for posting question links (`/q/<slug>`). It gives you the links, the preview each one unfurls to and the metadata for each question in `src/content/promo.ts`, so nobody has to build a URL by hand.
 
 ```sh
-npm run social -- list
-npm run social -- show biggest-blowout
-npm run social -- links biggest-blowout --channel x --campaign finals-week
-npm run social -- export --json --out social.json --campaign finals-week --cards build/social-cards
-npm run social -- cards --out build/social-cards
+npm run -s social -- list
+npm run -s social -- check "Kobe 81"
+npm run -s social -- show biggest-blowout
+npm run -s social -- links biggest-blowout --placement x-post
+npm run -s social -- links biggest-blowout --channel x --campaign finals-week
+npm run -s social -- export --json --out social.json --cards build/social-cards
+npm run -s social -- cards --out build/social-cards
 ```
+
+Always pass `-s` (`--silent`). Without it npm prints a `> stat-window@1.0.0 social` banner on stdout, and `export --json` or `check --json` output no longer parses. `--out <file>` avoids the question altogether. `scripts/social/cli.test.ts` runs the command through node and parses its stdout.
+
+## For content agents: the posting recipe
+
+1. **Check the subject.** `npm run -s social -- check "Kobe 81"`. Exit 0 means clear. Exit 2 means upcoming dailies touch it: say only the hook's own figure, and follow the printed rule until its date.
+2. **Pick a question link.** Take a slug from the `check` suggestions, or from `npm run -s social -- export --json --out social.json` (filter `questions[]` by `players`, `teams`, `subjects` or `topics`). Never use a slug listed under `held`.
+3. **Get the link for where it goes.** `npm run -s social -- links <slug> --placement <id>` with one of `ig-bio`, `ig-story`, `tt-bio`, `yt-short`, `x-post`, `x-reply`, `threads-post`, `bsky-post`, `reddit-post`, `reddit-comment` or `dm`. The export already carries these as `placements` per question.
+4. **Post.** Use the link as printed. Keep your own log of post → slug and placement outside the repo; analytics reads the post through `/e/q/<slug>/…` and `/e/campaign/<placement>/…`.
 
 ## Commands
 
 - `list` prints every live question with its slug, format, verification status and hook (or the prompt when it has no hook). If a question names a `related` slug, it shows `-> <slug>`.
 - `show <slug>` prints one question in full: canonical URL, prompt, context, hook, topics, players, teams, related link, verification record and sources, preview title, description, image URL and alt text, plus a tagged link for each social channel. Add `--json` for the same data as JSON, or `--campaign <id>` to tag the links.
 - `links <slug>` prints the tagged link for every social channel. With `--channel <c>` it prints just that one, which is easy to copy.
-- `export --json` writes everything as one JSON document (format below) to stdout, or to a file with `--out <file>`. `--cards <dir>` also renders the preview PNGs and records each file's path.
+- `export --json` writes everything as one JSON document (format below) to stdout (run it with `npm run -s`), or to a file with `--out <file>`. `--cards <dir>` also renders the preview PNGs and records each file's path.
 - `cards --out <dir>` renders each question's 1200×630 preview card. This is the same image crawlers get from `/q/<slug>/card.png`. Add `--slug <slug>` to render one.
 
 ## Links and attribution
@@ -23,7 +34,21 @@ npm run social -- cards --out build/social-cards
 - The canonical link is `https://www.statwindow.app/q/<slug>`.
 - A channel link adds `utm_source=<channel>`. The channel has to be a fixed referral channel from `src/lib/referral.ts`. The social set is `x`, `threads`, `bluesky`, `reddit`, `facebook`, `video` (TikTok, Reels, Shorts), `groupchat`, `email` and `creator`. Aliases such as `twitter` are refused, so every link uses one spelling.
 - `--campaign <id>` adds `utm_campaign`. The id must match `CAMPAIGN_ID`: lowercase letters, digits and single hyphens, at most 40 characters. If the id isn't in `CAMPAIGNS` (`src/lib/campaigns.ts`), the tool warns you, because analytics will count it as `other`. Add the id there before the post goes out.
+- `--placement <id>` (on `links` and `show`) picks a fixed placement id from `src/lib/campaigns.ts` and sets both tags from it: `ig-bio`, `ig-story`, `tt-bio`, `yt-short` (`utm_source=video`), `x-post`, `x-reply` (`x`), `threads-post` (`threads`), `bsky-post` (`bluesky`), `reddit-post`, `reddit-comment` (`reddit`) and `dm` (`groupchat`). Unknown ids are refused, and so is a `--channel` or `--campaign` that disagrees. The post itself is identified by the question slug, so one placement id serves every post; no code edit is needed per post.
 - The `/q` hop keeps `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` when it sends people on to `/?q=<slug>` (tested in `server/share.test.ts`).
+
+## Spoiler gate: `check`
+
+Run this before you write a caption, reel or post about a game or player:
+
+```sh
+npm run -s social -- check "Kobe 81"          # exit 2: upcoming dailies touch this subject
+npm run -s social -- check "Kobe 81" --json   # same, as JSON
+```
+
+It matches the words and numbers you give it (names of four or more letters and numbers of two or more digits; generic words such as "points" or "game" are ignored) against the subjects, prompts and context lines of every official day from today (Eastern) on, because today's game is still being played. It prints only how many upcoming days match, the last of them and a fixed rule: "Don't state other figures from this game or player until <date>", where the date is the day after the last match. It never prints a prompt, a context line or an answer. The exit code is 2 on a match and 0 when clear, so an agent can gate on it. It also suggests up to three live question links (`src/content/promo.ts`, never one held in `PROMO_HELD`) on the same player, team or topic. `--today YYYY-MM-DD` sets the clock for a dry run.
+
+The gate is deliberately broad: "Kobe" matches every upcoming question that names him, including ones only compared with him. The hook's own figure (the number the post is about) is fine to say; any other figure about that game or player is not, until the date shown.
 
 ## Spoilers
 
@@ -49,11 +74,15 @@ If a video or post gives away a question's answer, set `related` on that entry i
     "preview": { "title", "description", "image", "imageAlt", "width": 1200, "height": 630 },
     "previewFile": null,                // absolute PNG path when --cards was given
     "links": { "x": "https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=finals-week", ... },
+    "placements": { "ig-bio": "https://www.statwindow.app/q/biggest-blowout?utm_source=video&utm_campaign=ig-bio", ... }, // added in V6
     "verification": { "status": "verified", "on": "2026-12-03", "by": "...", "sources": [{ "name", "url" }] },
     "warnings": []
-  }]
+  }],
+  "held": [{ "slug": "...", "until": "2026-12-29" }]  // left out of questions until that day
 }
 ```
+
+`placements` was added without a version bump: readers of version 1 can ignore it.
 
 ## Preview card
 

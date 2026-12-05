@@ -15,8 +15,20 @@ describe('campaign ids', () => {
       expect(id).not.toMatch(/@/);
     }
   });
+  it('seeds fixed platform-by-placement ids and SEO page ids once, so a post needs no code edit', () => {
+    const ids = CAMPAIGNS.map((c) => c.id);
+    expect(ids).toEqual(expect.arrayContaining([
+      'ig-bio', 'ig-story', 'tt-bio', 'yt-short', 'x-post', 'x-reply', 'threads-post', 'bsky-post', 'reddit-post', 'reddit-comment', 'dm',
+      'seo-nba-trivia', 'seo-finals', 'seo-history', 'seo-stats', 'seo-how-to-play',
+    ]));
+    for (const id of ['ig-bio', 'tt-bio', 'x-post', 'dm', 'seo-finals']) expect(campaignOf(`?utm_campaign=${id}`)).toBe(id);
+    expect(campaignOf('?utm_campaign=ig-reel-kobe-81')).toBe('other');
+  });
   it('keeps the allow-list, and so the analytics path count, bounded', () => {
+    expect(MAX_CAMPAIGNS).toBe(32);
     expect(CAMPAIGNS.length).toBeLessThanOrEqual(MAX_CAMPAIGNS);
+    // At most (32 + other) x 3 = 99 campaign paths per cohort prefix.
+    expect(campaignPaths().length).toBeLessThanOrEqual(99);
     // Every id plus `other`, times landing/start/complete, per cohort prefix.
     expect(campaignPaths()).toHaveLength((CAMPAIGNS.length + 1) * CAMPAIGN_STEPS.length);
     expect(campaignPaths()).toContain('/e/campaign/other/landing');

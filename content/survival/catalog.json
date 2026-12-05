@@ -931,9 +931,8 @@
       "era": "2010s",
       "steps": 85,
       "day": "2026-12-04",
-      "notBefore": "2027-01-08",
+      "notBefore": "2026-12-05",
       "leaks": [
-        "nba-klay16-wcf-threes",
         "nba-butler23-56-bucks-upset"
       ]
     },
@@ -2941,18 +2940,18 @@
         "nba-westbrook17-td"
       ]
     },
-    "nba-klay16-wcf-threes": {
+    "nba-russell60-51-rebounds": {
       "tier": "hard",
-      "family": "threes-game",
-      "franchise": "GSW",
-      "era": "2010s",
-      "steps": 19,
+      "family": "rebounds-game",
+      "franchise": "BOS",
+      "era": "1950s",
+      "steps": 60,
       "day": "2027-01-07",
       "notBefore": "2027-01-08",
       "leaks": [
-        "nba-battier13-g7-threes",
-        "nba-curry18-g2-threes",
-        "nba-dame21-playoffs-12-threes"
+        "nba-rodman92-34",
+        "nba-love10-knicks-thirty-one-boards",
+        "nba-wilt60-55-rebounds-v52b"
       ]
     },
     "nba-spurs14-blowouts": {
@@ -3445,7 +3444,6 @@
       "notBefore": "2027-01-16",
       "leaks": [
         "nba-battier13-g7-threes",
-        "nba-klay16-wcf-threes",
         "nba-butler20-regular-apg",
         "nba-dame21-playoffs-12-threes"
       ]
@@ -5126,6 +5124,20 @@
       "notBefore": "2027-01-25",
       "leaks": [
         "nba-curry22-allstar-sixteen-threes"
+      ]
+    },
+    "nba-klay16-wcf-threes": {
+      "tier": "hard",
+      "family": "threes-game",
+      "franchise": "GSW",
+      "era": "2010s",
+      "steps": 19,
+      "day": null,
+      "notBefore": "2027-01-08",
+      "leaks": [
+        "nba-battier13-g7-threes",
+        "nba-curry18-g2-threes",
+        "nba-dame21-playoffs-12-threes"
       ]
     }
   },
@@ -10308,6 +10320,93 @@
           "Golden State Warriors"
         ],
         "supports": []
+      }
+    },
+    {
+      "id": "nba-klay16-wcf-threes",
+      "sport": "NBA",
+      "prompt": "The chart shows three other playoff three-point nights. Facing elimination in 2016, how many threes did Klay Thompson make in Game 6 at OKC?",
+      "context": "2016 Western Conference finals · Game 6",
+      "answer": 11,
+      "unit": {
+        "singular": "three-pointer",
+        "plural": "three-pointers"
+      },
+      "min": 4,
+      "max": 23,
+      "step": 1,
+      "note": "11, breaking the playoff record of nine. Damian Lillard pushed it to 12 in 2021.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+        "quote": "Klay Thompson made eleven three-pointers, breaking the NBA playoff record of nine."
+      },
+      "verified": {
+        "on": "2026-11-16",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Golden State was facing elimination after the Thunder had built a commanding series lead.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "putting them down 1–3 in the Western Conference finals"
+          }
+        },
+        {
+          "text": "All three of Curry, Thompson and Green were named All-NBA during the tense Oklahoma City series.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "Stephen Curry, Draymond Green and Klay Thompson were named to the 2015–16 All-NBA Team"
+          }
+        },
+        {
+          "text": "The Warriors rallied to take the deciding game, but would later lose a Finals series after leading Cleveland.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "they defeated the Thunder 96–88"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Threes in a playoff game",
+        "unit": "threes",
+        "points": [
+          {
+            "label": "Battier '13",
+            "value": 6
+          },
+          {
+            "label": "Klay '16",
+            "value": null
+          },
+          {
+            "label": "Curry '18",
+            "value": 9
+          },
+          {
+            "label": "Dame '21",
+            "value": 12
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "threes-game",
+        "era": "cross-era",
+        "subjects": [
+          "Klay Thompson",
+          "Golden State Warriors"
+        ],
+        "supports": [
+          "nba-battier13-g7-threes",
+          "nba-curry18-g2-threes",
+          "nba-dame21-playoffs-12-threes"
+        ]
       }
     }
   ]

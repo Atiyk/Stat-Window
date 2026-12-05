@@ -10,15 +10,15 @@ All gates pass: 0 errors.
 
 | Measure | Value |
 |---|---|
-| Verified facts (one question each) | 457 |
+| Verified facts (one question each) | 458 |
 | Scheduled questions | 360 |
-| Reserve questions | 97 |
+| Reserve questions | 98 |
 | Days | 72 (2026-11-17 to 2027-01-27) |
 | Themed days (not "mixed") | 6 |
 | Stat families | 82 |
 | Franchises | 30 |
 | Players | 123 |
-| Seasons | 62 |
+| Seasons | 63 |
 | Rejected examples logged | 27 |
 
 ## SQLite build
@@ -30,17 +30,17 @@ All gates pass: 0 errors.
 | franchises | 30 |
 | team_names | 49 |
 | players | 123 |
-| seasons | 62 |
+| seasons | 63 |
 | stat_families | 85 |
-| stat_facts | 457 |
-| question_candidates | 457 |
-| question_tags | 1357 |
+| stat_facts | 458 |
+| question_candidates | 458 |
+| question_tags | 1360 |
 | daily_themes | 72 |
 | daily_slates | 72 |
 | daily_slate_questions | 360 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `231a6a606af5091fb7d2da6069866d9324a5194798509c15316950f3d38833ee`.
+Canonical dump sha256 (status as of 2026-11-16): `82957643072014bd89951f4f52ad6c38f6bb2ff3f455889dd65c2717715d3ddc`.
 
 ## Difficulty
 
@@ -48,14 +48,14 @@ Canonical dump sha256 (status as of 2026-11-16): `231a6a606af5091fb7d2da6069866d
 |---|---|---|
 | easy | 75 | 72 |
 | medium | 95 | 72 |
-| hard | 184 | 144 |
+| hard | 185 | 144 |
 | expert | 103 | 72 |
 
 Mean editorial ratings by slot (interest / recognizability / estimability / surprise):
 
 - Slot 1 (easy): 4.53 / 4.40 / 3.58 / 4.33
 - Slot 2 (medium): 3.89 / 3.64 / 3.35 / 4.54
-- Slot 3 (hard): 3.86 / 3.40 / 2.86 / 4.76
+- Slot 3 (hard): 3.86 / 3.42 / 2.86 / 4.75
 - Slot 4 (hard): 3.89 / 3.40 / 2.93 / 4.74
 - Slot 5 (expert): 4.79 / 4.63 / 3.71 / 4.96
 
@@ -70,13 +70,13 @@ Where each answer sits on its scale (0 = min, 9 = top tenth). A flat spread mean
 | 3 | 133 |
 | 4 | 68 |
 | 5 | 56 |
-| 6 | 94 |
+| 6 | 95 |
 | 7 | 38 |
 | 8 | 17 |
 | 9 | 1 |
 
-Share of answers in the middle fifth: 28.9% (gate: at most 35%).
-Simulated "always centre the window" player: mean 52.74 points per question, best 90 (gate: no question above 90).
+Share of answers in the middle fifth: 28.8% (gate: at most 35%).
+Simulated "always centre the window" player: mean 52.72 points per question, best 90 (gate: no question above 90).
 Every answer sits strictly inside its scale and at least 8% away from either end; every scale has 5–400 whole steps.
 
 ## Editorial balance, by week
@@ -90,7 +90,7 @@ Every answer sits strictly inside its scale and at least 8% away from either end
 | 2026-12-15 to 2026-12-21 | 21 | 7 | MIA (4) |
 | 2026-12-22 to 2026-12-28 | 18 | 7 | SAS (6) |
 | 2026-12-29 to 2027-01-04 | 19 | 8 | CLE (5) |
-| 2027-01-05 to 2027-01-11 | 22 | 7 | GSW (5) |
+| 2027-01-05 to 2027-01-11 | 22 | 7 | LAL (5) |
 | 2027-01-12 to 2027-01-18 | 21 | 8 | CLE (4) |
 | 2027-01-19 to 2027-01-25 | 20 | 6 | LAL (4) |
 
@@ -103,7 +103,7 @@ Every rolling 7-day window is also checked: at least 6 families, at least 3 eras
 ## Eras
 
 - 1940s: 1
-- 1950s: 4
+- 1950s: 5
 - 1960s: 29
 - 1970s: 37
 - 1980s: 35

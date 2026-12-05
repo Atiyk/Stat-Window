@@ -31436,5 +31436,103 @@
     }
    ]
   }
+ },
+ {
+  "id": "nba-russell60-51-rebounds",
+  "family": "rebounds-game",
+  "scope": "regular-season",
+  "season": "1959-60",
+  "eventDate": "1960-02-05",
+  "franchise": "BOS",
+  "player": "Bill Russell",
+  "answer": 51,
+  "unit": {
+   "singular": "rebound",
+   "plural": "rebounds"
+  },
+  "claim": "Bill Russell grabbed 51 rebounds against Syracuse on February 5, 1960, then the NBA record.",
+  "verifiedOn": "2026-12-05",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+   "quote": "On February 5, 1960, Russell had 23 points, 51 rebounds, and 5 assists in a 124–100 win over the Syracuse Nationals.",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Other huge rebounding nights are charted. How many rebounds did Bill Russell grab against Syracuse in February 1960?",
+   "context": "Bill Russell · Boston Celtics · 1959–60",
+   "reveal": "51, with 23 points, in a 124–100 Boston win.",
+   "min": 10,
+   "max": 70,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Wilt's 55 bounds it from above and modern games sit far below; players must judge how close Russell came to Wilt's mark.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 3,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "Russell's Celtics played for 12 championships in his 13 seasons and won 11 of them.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+      "quote": "He was the centerpiece of the Celtics dynasty that played for 12 NBA championships and won 11 during his 13-year career."
+     }
+    },
+    {
+     "text": "He still ranks second all-time in both total rebounds and rebounds per game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+      "quote": "remains second all-time in both total rebounds and rebounds per game."
+     }
+    },
+    {
+     "text": "He also owns the Finals record for rebounds in a game, set in a Game 2 loss.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+      "quote": "Russell scored 21 points and grabbed an NBA Finals-record 40 rebounds, plus an assist, in a Game 2 loss,"
+     }
+    }
+   ],
+   "story": {
+    "kind": "record",
+    "text": "It was the NBA record for less than a year: that November, Wilt Chamberlain grabbed 55, against Russell's own Celtics.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+     "quote": "until November 24, 1960, when Chamberlain grabbed 55 rebounds against Russell,"
+    }
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Rebounds in a game",
+     "unit": "rebounds",
+     "points": [
+      {
+       "label": "Russell '60",
+       "fact": "nba-russell60-51-rebounds"
+      },
+      {
+       "label": "Wilt '60",
+       "fact": "nba-wilt60-55-rebounds-v52b"
+      },
+      {
+       "label": "Rodman '92",
+       "fact": "nba-rodman92-34"
+      },
+      {
+       "label": "Love '10",
+       "fact": "nba-love10-knicks-thirty-one-boards"
+      }
+     ]
+    }
+   }
+  }
  }
 ]

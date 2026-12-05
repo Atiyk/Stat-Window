@@ -3,19 +3,30 @@
 A small command line for posting question links (`/q/<slug>`). It gives you the links, the preview each one unfurls to and the metadata for each question in `src/content/promo.ts`, so nobody has to build a URL by hand.
 
 ```sh
-npm run social -- list
-npm run social -- show biggest-blowout
-npm run social -- links biggest-blowout --channel x --campaign finals-week
-npm run social -- export --json --out social.json --campaign finals-week --cards build/social-cards
-npm run social -- cards --out build/social-cards
+npm run -s social -- list
+npm run -s social -- check "Kobe 81"
+npm run -s social -- show biggest-blowout
+npm run -s social -- links biggest-blowout --placement x-post
+npm run -s social -- links biggest-blowout --channel x --campaign finals-week
+npm run -s social -- export --json --out social.json --cards build/social-cards
+npm run -s social -- cards --out build/social-cards
 ```
+
+Always pass `-s` (`--silent`). Without it npm prints a `> stat-window@1.0.0 social` banner on stdout, and `export --json` or `check --json` output no longer parses. `--out <file>` avoids the question altogether. `scripts/social/cli.test.ts` runs the command through node and parses its stdout.
+
+## For content agents: the posting recipe
+
+1. **Check the subject.** `npm run -s social -- check "Kobe 81"`. Exit 0 means clear. Exit 2 means upcoming dailies touch it: say only the hook's own figure, and follow the printed rule until its date.
+2. **Pick a question link.** Take a slug from the `check` suggestions, or from `npm run -s social -- export --json --out social.json` (filter `questions[]` by `players`, `teams`, `subjects` or `topics`). Never use a slug listed under `held`.
+3. **Get the link for where it goes.** `npm run -s social -- links <slug> --placement <id>` with one of `ig-bio`, `ig-story`, `tt-bio`, `yt-short`, `x-post`, `x-reply`, `threads-post`, `bsky-post`, `reddit-post`, `reddit-comment` or `dm`. The export already carries these as `placements` per question.
+4. **Post.** Use the link as printed. Keep your own log of post → slug and placement outside the repo; analytics reads the post through `/e/q/<slug>/…` and `/e/campaign/<placement>/…`.
 
 ## Commands
 
 - `list` prints every live question with its slug, format, verification status and hook (or the prompt when it has no hook). If a question names a `related` slug, it shows `-> <slug>`.
 - `show <slug>` prints one question in full: canonical URL, prompt, context, hook, topics, players, teams, related link, verification record and sources, preview title, description, image URL and alt text, plus a tagged link for each social channel. Add `--json` for the same data as JSON, or `--campaign <id>` to tag the links.
 - `links <slug>` prints the tagged link for every social channel. With `--channel <c>` it prints just that one, which is easy to copy.
-- `export --json` writes everything as one JSON document (format below) to stdout, or to a file with `--out <file>`. `--cards <dir>` also renders the preview PNGs and records each file's path.
+- `export --json` writes everything as one JSON document (format below) to stdout (run it with `npm run -s`), or to a file with `--out <file>`. `--cards <dir>` also renders the preview PNGs and records each file's path.
 - `cards --out <dir>` renders each question's 1200×630 preview card. This is the same image crawlers get from `/q/<slug>/card.png`. Add `--slug <slug>` to render one.
 
 ## Links and attribution
@@ -63,11 +74,15 @@ If a video or post gives away a question's answer, set `related` on that entry i
     "preview": { "title", "description", "image", "imageAlt", "width": 1200, "height": 630 },
     "previewFile": null,                // absolute PNG path when --cards was given
     "links": { "x": "https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=finals-week", ... },
+    "placements": { "ig-bio": "https://www.statwindow.app/q/biggest-blowout?utm_source=video&utm_campaign=ig-bio", ... }, // added in V6
     "verification": { "status": "verified", "on": "2026-12-03", "by": "...", "sources": [{ "name", "url" }] },
     "warnings": []
-  }]
+  }],
+  "held": [{ "slug": "...", "until": "2026-12-29" }]  // left out of questions until that day
 }
 ```
+
+`placements` was added without a version bump: readers of version 1 can ignore it.
 
 ## Preview card
 

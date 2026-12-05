@@ -147,4 +147,11 @@ describe('placements', () => {
     expect(() => placementLink('biggest-blowout', 'seo-finals', CAMPAIGNS)).toThrow(/Unknown placement/);
     expect(() => placementLink('biggest-blowout', 'ig-bio', [])).toThrow(/not in CAMPAIGNS/);
   });
+
+  it('adds a link per placement to every entry, without changing the channel links', () => {
+    const e = studioEntry(blowout, { campaigns: [] });
+    expect(Object.keys(e.placements)).toEqual(Object.keys(PLACEMENTS));
+    expect(e.placements['x-reply']).toBe('https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=x-reply');
+    expect(e.links.x).toBe('https://www.statwindow.app/q/biggest-blowout?utm_source=x');
+  });
 });

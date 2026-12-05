@@ -56,7 +56,7 @@ function warn(lines: readonly string[]): void {
 
 function find(slug: string | undefined): PromoQuestion {
   const p = PROMO_QUESTIONS.find((q) => q.slug === slug);
-  if (!p) throw new Error(`Unknown slug "${slug ?? ''}". Run \`npm run social -- list\` for the live ones.`);
+  if (!p) throw new Error(`Unknown slug "${slug ?? ''}". Run \`npm run -s social -- list\` for the live ones.`);
   return p;
 }
 

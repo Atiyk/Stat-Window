@@ -123,3 +123,28 @@ test('after week one, results keep the calendar-week glance in the stats fold', 
   await openFold(page, 'Your stats');
   await expect(page.locator('.results-folds .week-glance')).toBeVisible();
 });
+
+test('H-08: at 320 px with 200% text the share shortcuts never overlap and the strip stays one row of seven', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page, at3pm(day(2)), { [day(1)]: run(day(1), 3), [day(2)]: run(day(2), 3) });
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(strip(page)).toContainText('Day 2 of 7');
+  // Story appears only on touch screens (the mobile project), so measure every shortcut present.
+  const boxes = await page.locator('.share-more > *').evaluateAll((els) => els.map((e) => {
+    const r = e.getBoundingClientRect();
+    return { name: e.textContent, x: r.left, y: r.top, r: r.right, b: r.bottom, h: r.height };
+  }));
+  expect(boxes.length).toBeGreaterThanOrEqual(2);
+  for (const [i, a] of boxes.entries()) {
+    expect(a.h, `${a.name} is a 44px-equivalent target`).toBeGreaterThanOrEqual(44);
+    for (const b of boxes.slice(i + 1)) {
+      const overlap = Math.max(0, Math.min(a.r, b.r) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.y, b.y));
+      expect(overlap, `${a.name} overlaps ${b.name}`).toBe(0);
+    }
+  }
+  const tops = await strip(page).locator('.week-strip__day').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops).toHaveLength(7);
+  expect(new Set(tops).size).toBe(1);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

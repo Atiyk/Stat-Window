@@ -48,11 +48,15 @@
 .share-secondary { grid-template-columns: minmax(0, 1fr); }
 .share-secondary[data-pair] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Third weight: plain text shortcuts on one line, each still a 44px target. */
-.share-more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-4); }
+/* rem-based so the targets grow with root text (H-08: 320 px at 200%). The row gap only shows when the
+   shortcuts wrap; it clears .btn-link's -12px block margins so wrapped rows never overlap. */
+.share-more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-4); row-gap: 1.75rem; }
 .share-more__link.share-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  max-width: 100%;
+  min-height: 2.75rem;
+  line-height: 1.25;
   padding: 0 4px;
   border: 0;
   background: none;

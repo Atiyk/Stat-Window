@@ -40,7 +40,9 @@
 .weekly__stats dd { margin: 0; font-size: 1.375rem; font-weight: 760; line-height: 1.2; }
 
 /* Keep the week on one row when its labels fit. Reflow for narrow screens with large text. */
-.week-record, .week-strip { grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.25rem), 1fr)); }
+.week-record { grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.25rem), 1fr)); }
+/* The strip is always one week: seven fixed columns, never 3/3/1 (H-08). */
+.week-strip { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .week-record { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) clamp(3px, 1.2vw, 10px); }
 .week-day { display: grid; grid-template-rows: auto auto auto auto; justify-items: center; min-width: 0; }
 .week-day__box {

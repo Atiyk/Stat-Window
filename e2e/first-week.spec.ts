@@ -109,6 +109,17 @@ test('the results strip fits 320 px at 200% text without sideways scroll', async
   expect(overflow).toBeLessThanOrEqual(0);
   const box = await strip(page).boundingBox();
   expect(box!.x + box!.width).toBeLessThanOrEqual(320);
-  // The stats fold keeps its own calendar-week glance.
+  // Critic H-04: in week one the stats fold doesn't repeat the week as a calendar-week glance.
   await openFold(page, 'Your stats');
+  await expect(page.locator('.results-folds .week-glance')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Your first week' })).toHaveCount(1);
+});
+
+test('after week one, results keep the calendar-week glance in the stats fold', async ({ page }) => {
+  const runs = Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [day(n), run(day(n), 3)]));
+  await open(page, at3pm(day(8)), runs);
+  await expect(page.locator('.results-score')).toBeVisible();
+  await expect(strip(page)).toHaveCount(0);
+  await openFold(page, 'Your stats');
+  await expect(page.locator('.results-folds .week-glance')).toBeVisible();
 });

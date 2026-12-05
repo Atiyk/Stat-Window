@@ -21,7 +21,7 @@ import { formatDay } from '../src/lib/format.ts';
 import { buildShareModel, previewTitle, PREVIEW_DESCRIPTION, statLine, type ShareModel } from '../src/share/model.ts';
 import { decodeRounds } from '../src/share/outcome.ts';
 import type { ShareFormat } from '../src/share/render.ts';
-import { PROMO_SLUG, promoBySlug, type PromoQuestion } from '../src/content/promo.ts';
+import { PROMO_SLUG, promoBySlug, promoHeld, type PromoQuestion } from '../src/content/promo.ts';
 import { referralChannel } from '../src/lib/referral.ts';
 import { QUESTION_CARD_SIZE, questionCardAlt, questionCardModel, type QuestionCardModel } from '../src/share/question-card.ts';
 
@@ -186,7 +186,8 @@ async function handleQuestionCard(request: Request, url: URL, deps: ShareDeps): 
   const fallback = () => new Response(null, { status: 302, headers: { Location: `${deps.origin}/og.png`, 'Cache-Control': 'no-store' } });
   const raw = url.searchParams.get('slug');
   const promo = promoBySlug(raw);
-  if (!promo) return fallback();
+  // A link held from promotion (it prints an upcoming answer; promo.ts PROMO_HELD) gets no card yet.
+  if (!promo || promoHeld(promo.slug, deps.today())) return fallback();
   const keys = [...url.searchParams.keys()].filter((k) => k !== '_k').sort().join(',');
   if (raw !== promo.slug || url.searchParams.get('v') !== QUESTION_CARD_VERSION || keys !== 'slug,v') {
     return new Response(null, { status: 301, headers: { Location: `${deps.origin}${questionCardPath(promo.slug)}`, 'Cache-Control': 'public, max-age=86400' } });
@@ -214,7 +215,7 @@ async function handleQuestionCard(request: Request, url: URL, deps: ShareDeps): 
  * forwarded, otherwise the inbound referrer's fixed channel (the same allow-list the app uses) is
  * added as `utm_source`, or `question` when there is none. Unknown slugs get the generic page.
  */
-export function handleQuestion(request: Request, url: URL, origin: string): Response {
+export function handleQuestion(request: Request, url: URL, origin: string, today?: string): Response {
   const raw = url.searchParams.get('slug');
   const promo = promoBySlug(raw);
   const crawler = isCrawler(request.headers.get('user-agent'));
@@ -232,7 +233,9 @@ export function handleQuestion(request: Request, url: URL, origin: string): Resp
   }
   const query = target.toString();
   const href = query ? `/?${query}` : '/';
-  const preview = promo ? questionPreview(promo, origin) : null;
+  // A held link still works for people, but crawlers get the generic preview: its prompt or card
+  // would print an upcoming answer (promo.ts PROMO_HELD).
+  const preview = promo && !(today && promoHeld(promo.slug, today)) ? questionPreview(promo, origin) : null;
   const html = sharePage({
     origin,
     url: preview?.url ?? `${origin}/`,
@@ -258,7 +261,7 @@ export function handleQuestion(request: Request, url: URL, origin: string): Resp
 export async function handleShare(request: Request, deps: ShareDeps): Promise<Response> {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const url = new URL(request.url);
-  if (url.searchParams.get('_k') === 'q') return handleQuestion(request, url, deps.origin);
+  if (url.searchParams.get('_k') === 'q') return handleQuestion(request, url, deps.origin, deps.today());
   if (url.searchParams.get('_k') === 'qcard') return handleQuestionCard(request, url, deps);
   const card = url.pathname.endsWith('/card.png') || url.searchParams.get('_k') === 'card';
   url.searchParams.delete('_k');

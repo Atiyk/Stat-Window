@@ -14,6 +14,8 @@ type Props = {
   config: SeasonConfig;
   /** What to show when the player is not in their first week (none yet, or past day seven). */
   fallback?: ReactNode;
+  /** `hidden`: render nothing during the first week (the strip is shown elsewhere), `fallback` after it. */
+  hidden?: boolean;
 };
 
 /**
@@ -22,14 +24,14 @@ type Props = {
  * verified official dailies count (practice is a separate store). From the eighth day the
  * calendar week (WeekGlance, Weekly Scoreboard) takes over and this renders `fallback`.
  */
-export function FirstWeek({ store, today, config, fallback = null }: Props) {
+export function FirstWeek({ store, today, config, fallback = null, hidden = false }: Props) {
   // A cheap first check on saved days, so a settled player never loads anything extra.
   const candidate = firstWeekStart(finishedDays(store.load().runs, currentSeason(today, config), config, today), today);
   if (!candidate) return <>{fallback}</>;
-  return <FirstWeekStrip store={store} today={today} config={config} from={candidate} fallback={fallback} />;
+  return <FirstWeekStrip store={store} today={today} config={config} from={candidate} fallback={fallback} hidden={hidden} />;
 }
 
-function FirstWeekStrip({ store, today, config, from, fallback }: Props & { from: string }) {
+function FirstWeekStrip({ store, today, config, from, fallback, hidden }: Props & { from: string }) {
   const titleId = useId();
   const season = currentSeason(today, config);
   const history = useOfficialHistory(store, today, config, from);
@@ -37,6 +39,7 @@ function FirstWeekStrip({ store, today, config, from, fallback }: Props & { from
   const week = useMemo(() => (history && start ? buildWeek(start, today, season, config, history) : null), [history, start, today, season, config]);
   if (!history) return null;
   if (!week) return <>{fallback}</>;
+  if (hidden) return null;
   const view = firstWeekView(week, today);
   return (
     <section className="first-week" aria-labelledby={titleId}>

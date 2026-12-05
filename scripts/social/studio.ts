@@ -5,7 +5,8 @@
  * or source quote, so an export can be pasted into a caption tool without spoiling anything.
  * docs/SOCIAL-STUDIO.md has the workflow; cli.ts is the command line around it.
  */
-import { PROMO_QUESTIONS, promoBySlug, type PromoQuestion } from '../../src/content/promo.ts';
+import { PROMO_HELD, PROMO_QUESTIONS, promoBySlug, promoHeld, type PromoQuestion } from '../../src/content/promo.ts';
+import { puzzleDay } from '../../src/engine/daily.ts';
 import { CAMPAIGN_ID, type Campaign } from '../../src/lib/campaigns.ts';
 import { REFERRAL_CHANNELS, type ReferralChannel } from '../../src/lib/referral.ts';
 import { CANONICAL_ORIGIN } from '../../src/lib/site.ts';
@@ -54,16 +55,22 @@ export type StudioEntry = {
   preview: { title: string; description: string; image: string; imageAlt: string; width: number; height: number };
   /** Absolute path of the rendered card, when `cards` ran. */
   previewFile: string | null;
+  /** Set while the question is held from promotion (it prints an upcoming answer): don't post it before this day. */
+  heldUntil: string | null;
   links: Record<SocialChannel, string>;
   verification: { status: 'verified' | 'unverified'; on: string | null; by: string | null; sources: { name: string; url: string }[] };
   warnings: string[];
 };
 
-export type StudioOptions = { campaign?: string | undefined; campaigns: readonly Campaign[]; cardsDir?: string | undefined };
+/** `today` is the Eastern puzzle day (YYYY-MM-DD) holds are checked against; default now. */
+export type StudioOptions = { campaign?: string | undefined; campaigns: readonly Campaign[]; cardsDir?: string | undefined; today?: string | undefined };
 
 export function studioEntry(p: PromoQuestion, opts: StudioOptions): StudioEntry {
   const q = p.example.question;
   const warnings: string[] = [];
+  const today = opts.today ?? puzzleDay(new Date());
+  const heldUntil = promoHeld(p.slug, today) ? PROMO_HELD[p.slug]! : null;
+  if (heldUntil) warnings.push(`held from promotion until ${heldUntil}: it prints an upcoming official answer (src/content/promo.ts PROMO_HELD)`);
   let related: StudioEntry['related'] = null;
   if (p.related !== undefined) {
     if (p.related === p.slug) warnings.push(`related slug "${p.related}" points at itself`);
@@ -85,6 +92,7 @@ export function studioEntry(p: PromoQuestion, opts: StudioOptions): StudioEntry 
     subjects: q.meta?.subjects ?? [],
     related,
     preview,
+    heldUntil,
     previewFile: opts.cardsDir ? `${opts.cardsDir.replace(/\/+$/, '')}/${p.slug}.png` : null,
     links,
     verification: {
@@ -104,7 +112,9 @@ export function studioExport(promos: readonly PromoQuestion[] = PROMO_QUESTIONS,
     campaign: opts.campaign ?? null,
     campaignWarnings: checkCampaign(opts.campaign, opts.campaigns),
     channels: [...SOCIAL_CHANNELS],
-    questions: promos.map((p) => studioEntry(p, opts)),
+    // Held questions are left out of the export so nothing schedules them early (see `held`).
+    questions: promos.filter((p) => !promoHeld(p.slug, opts.today ?? puzzleDay(new Date()))).map((p) => studioEntry(p, opts)),
+    held: promos.filter((p) => promoHeld(p.slug, opts.today ?? puzzleDay(new Date()))).map((p) => ({ slug: p.slug, until: PROMO_HELD[p.slug]! })),
   };
 }
 

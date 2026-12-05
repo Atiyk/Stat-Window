@@ -266,6 +266,25 @@ describe('question preview image (/q/<slug>/card.png, rewritten to ?_k=qcard&slu
     expect(meta(html, 'og:title')).toBe('How many games did the 2023–24 Celtics win? · Stat Window');
   });
 
+  it('a question held from promotion (it prints an upcoming answer) gets the generic preview and no card until its date', async () => {
+    // dirk-perfect-free-throws prints Wilt's 28 free throws, the 2026-12-08 answer (promo.ts PROMO_HELD).
+    const held = await (await handleShare(page('dirk-perfect-free-throws'), qdeps({ today: () => '2026-12-05' }))).text();
+    expect(meta(held, 'og:image')).toBe('https://www.statwindow.app/og.png');
+    expect(meta(held, 'og:title')).toBe('Stat Window · Daily NBA trivia and stats game');
+    expect(held).not.toMatch(/\b28\b/);
+    const d = qdeps({ today: () => '2026-12-05' });
+    const res = await handleShare(img('dirk-perfect-free-throws'), d);
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://www.statwindow.app/og.png');
+    expect(d.renderQuestion).not.toHaveBeenCalled();
+    // People still reach the question itself (the link stays live).
+    const person = await handleShare(new Request('https://www.statwindow.app/api/share?_k=q&slug=dirk-perfect-free-throws', { headers: { 'user-agent': SAFARI } }), qdeps({ today: () => '2026-12-05' }));
+    expect(await person.text()).toContain('url=/?q=dirk-perfect-free-throws');
+    // After the hold, the card returns.
+    const after = await (await handleShare(page('dirk-perfect-free-throws'), qdeps({ today: () => '2026-12-09' }))).text();
+    expect(meta(after, 'og:image')).toContain('/q/dirk-perfect-free-throws/card.png');
+  });
+
   it('keeps the generic image for an unknown slug', async () => {
     const html = await (await handleShare(page('retired-question'), qdeps())).text();
     expect(meta(html, 'og:image')).toBe('https://www.statwindow.app/og.png');

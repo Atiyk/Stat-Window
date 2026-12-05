@@ -2797,39 +2797,6 @@ var WEST_1969 = promoExample({
 		}
 	}
 });
-var REED_GAME_7 = promoExample({
-	id: "teach-promo-willis-reed-game-7",
-	basis: { fact: "nba-reed70-g7-minutes" },
-	question: {
-		prompt: "Willis Reed limped out for Game 7 of the 1970 Finals. How many minutes did he play?",
-		context: "1970 NBA Finals · Game 7 · vs Lakers",
-		answer: 27,
-		unit: {
-			singular: "minute",
-			plural: "minutes"
-		},
-		min: 0,
-		max: 48,
-		step: 1,
-		note: "27. He did not leave after his first two baskets, despite the legend.",
-		source: {
-			name: WIKI,
-			url: "https://en.wikipedia.org/wiki/1969%E2%80%9370_New_York_Knicks_season",
-			quote: "Contrary to popular lore, he did not sit out after his first two baskets, but remained on the floor for 27 minutes"
-		},
-		meta: {
-			format: "recall",
-			family: "minutes",
-			era: "1960s",
-			subjects: [
-				"Willis Reed",
-				"New York Knicks",
-				"Los Angeles Lakers"
-			],
-			supports: []
-		}
-	}
-});
 var MAGIC_ASSISTS = promoExample({
 	id: "teach-promo-magic-finals-assists-record",
 	basis: { fact: "nba-magic84-assists" },
@@ -3670,19 +3637,6 @@ var PROMO_QUESTIONS = [
 		related: "celtics-title-streak"
 	},
 	{
-		slug: "willis-reed-game-7",
-		example: REED_GAME_7,
-		hook: "Willis Reed limped out for Game 7 in 1970. How long did he actually play?",
-		topics: [
-			"finals",
-			"oddities",
-			"classic"
-		],
-		players: ["Willis Reed"],
-		teams: ["New York Knicks", "Los Angeles Lakers"],
-		related: "jerry-west-1969-finals"
-	},
-	{
 		slug: "magic-finals-assists-record",
 		example: MAGIC_ASSISTS,
 		hook: "Magic against Bird’s Celtics in the 1984 Finals. How many assists in his record game?",
@@ -3783,7 +3737,7 @@ var PROMO_QUESTIONS = [
 		topics: ["finals", "shooting"],
 		players: ["Dwyane Wade"],
 		teams: ["Miami Heat", "Dallas Mavericks"],
-		related: "dirk-perfect-free-throws"
+		related: "nick-anderson-free-throws"
 	},
 	{
 		slug: "celtics-2008-wins",
@@ -3933,6 +3887,24 @@ var PROMO_QUESTIONS = [
 		related: "giannis-2021-clincher-blocks"
 	}
 ];
+/**
+* Live links held from promotion (Studio export, preview card, search pages) until the date
+* shown, because a figure they print is an upcoming official answer about the same subject.
+* The links keep working (slugs are permanent; both were public before this hold), but nothing
+* new points people at them. promo.test.ts finds every such clash and requires a hold here.
+* Better: replace the clashing future question through the Question Factory, then drop the hold.
+* - dirk-perfect-free-throws: its prompt prints Wilt's 28 free throws; 2026-12-08 Q2 answer is 28.
+* - lebron-kyrie-game-5: its reveal prints 41 each; 2026-12-28 Q1 answer is 41.
+*/
+var PROMO_HELD = {
+	"dirk-perfect-free-throws": "2026-12-09",
+	"lebron-kyrie-game-5": "2026-12-29"
+};
+/** True while a slug is held from promotion on this Eastern puzzle day (YYYY-MM-DD). */
+function promoHeld(slug, today) {
+	const until = Object.prototype.hasOwnProperty.call(PROMO_HELD, slug) ? PROMO_HELD[slug] : void 0;
+	return until !== void 0 && today < until;
+}
 PROMO_QUESTIONS[0].example;
 /** The only slug shape a question link may carry (lowercase words and hyphens, at most 60 characters). */
 var PROMO_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){0,7}$/;
@@ -4374,7 +4346,7 @@ async function handleQuestionCard(request, url, deps) {
 	});
 	const raw = url.searchParams.get("slug");
 	const promo = promoBySlug(raw);
-	if (!promo) return fallback();
+	if (!promo || promoHeld(promo.slug, deps.today())) return fallback();
 	const keys = [...url.searchParams.keys()].filter((k) => k !== "_k").sort().join(",");
 	if (raw !== promo.slug || url.searchParams.get("v") !== "1" || keys !== "slug,v") return new Response(null, {
 		status: 301,
@@ -4403,7 +4375,7 @@ async function handleQuestionCard(request, url, deps) {
 * forwarded, otherwise the inbound referrer's fixed channel (the same allow-list the app uses) is
 * added as `utm_source`, or `question` when there is none. Unknown slugs get the generic page.
 */
-function handleQuestion(request, url, origin) {
+function handleQuestion(request, url, origin, today) {
 	const raw = url.searchParams.get("slug");
 	const promo = promoBySlug(raw);
 	const crawler = isCrawler(request.headers.get("user-agent"));
@@ -4418,7 +4390,7 @@ function handleQuestion(request, url, origin) {
 	}
 	const query = target.toString();
 	const href = query ? `/?${query}` : "/";
-	const preview = promo ? questionPreview(promo, origin) : null;
+	const preview = promo && !(today && promoHeld(promo.slug, today)) ? questionPreview(promo, origin) : null;
 	const html = sharePage({
 		origin,
 		url: preview?.url ?? `${origin}/`,
@@ -4445,7 +4417,7 @@ async function handleShare(request, deps) {
 		headers: { Allow: "GET, HEAD" }
 	});
 	const url = new URL(request.url);
-	if (url.searchParams.get("_k") === "q") return handleQuestion(request, url, deps.origin);
+	if (url.searchParams.get("_k") === "q") return handleQuestion(request, url, deps.origin, deps.today());
 	if (url.searchParams.get("_k") === "qcard") return handleQuestionCard(request, url, deps);
 	const card = url.pathname.endsWith("/card.png") || url.searchParams.get("_k") === "card";
 	url.searchParams.delete("_k");

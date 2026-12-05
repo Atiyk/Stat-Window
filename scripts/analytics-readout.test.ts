@@ -177,7 +177,7 @@ describe('growth scorecard', () => {
 
   it('labels every target provisional and every row measured, estimated or not supplied', () => {
     expect(card.map((r) => r.metric)).toEqual([
-      'New-player activation', 'First interaction among starters', 'Daily completion', 'Share outcomes per completion', 'D1 return', 'D7 return', 'Question link to daily start',
+      'New-player activation', 'First interaction among starters', 'Daily completion', 'Share actions per completion', 'D1 return', 'D7 return', 'Question link to daily start',
     ]);
     for (const r of card) {
       expect(r.target).toMatch(/provisional/);
@@ -193,7 +193,11 @@ describe('growth scorecard', () => {
     // 110/150 = 73%: interval entirely under 80%.
     expect(get('Daily completion')).toMatchObject({ numerator: 110, status: 'below target' });
     // Outcomes exclude cancels and failures: (20 + 10 + 2) / 110.
-    expect(get('Share outcomes per completion')).toMatchObject({ numerator: 32, denominator: 110 });
+    // Share actions are not one per player (a player can copy and post), so this is a plain ratio:
+    // no interval, no proportion grading, and above 1 is allowed (critic H-03).
+    expect(get('Share actions per completion')).toMatchObject({ numerator: 32, denominator: 110, rate: '0.29 per completion (actions, not players)', status: 'above target (point estimate, ratio)' });
+    expect(scorecard(new Map([['/e/start/daily', 40], ['/e/complete/daily/300-399', 40], ['/e/share/daily/clipboard', 40], ['/e/share/daily/x', 20]]), 'beta')
+      .find((r) => r.metric === 'Share actions per completion')).toMatchObject({ rate: '1.50 per completion (actions, not players)', status: 'above target (point estimate, ratio)' });
     expect(get('Question link to daily start')).toMatchObject({ numerator: 4, denominator: 40, basis: 'measured', status: 'below target' });
   });
   it('estimates D1 from one export and says so; D7 with no rows is not supplied', () => {

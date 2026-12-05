@@ -114,8 +114,10 @@ test.describe('daily completed', () => {
     await page.goto('/');
     await expect(page.locator('.results-score')).toBeVisible();
     await expect(page.locator('.home-play')).toHaveCount(0);
-    await expect(page.locator('.week-glance')).toContainText('3 of 7 games');
-    await expect(page.locator('.week-glance .week-strip__day')).toHaveCount(7);
+    // First game 11-23, so 11-25 is day 3 of the player's first week: one strip, not the calendar glance.
+    await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 3 of 7');
+    await expect(page.locator('.first-week .week-strip__day')).toHaveCount(7);
+    await expect(page.locator('.week-glance')).toHaveCount(0);
     await expect(page.locator('.next-window')).toContainText('Next puzzle in');
     await page.getByRole('button', { name: /^Scouting Report/ }).click();
     await expect(page.getByRole('heading', { name: 'How you estimate' })).toBeVisible();

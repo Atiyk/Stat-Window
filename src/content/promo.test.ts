@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_WARMUP, PROMO_PLAYED_BY, PROMO_QUESTIONS, PROMO_SLUG, PROMO_TOPICS, promoBySlug } from './promo';
+import { HOME_WARMUP, PROMO_HELD, PROMO_PLAYED_BY, PROMO_QUESTIONS, PROMO_SLUG, PROMO_TOPICS, promoBySlug, promoHeld } from './promo';
 import { QuestionSchema } from './schema';
 import { TEACHING_PLAYED_BY } from './teaching';
 
@@ -122,5 +122,72 @@ describe('promo inventory', () => {
     expect(prints('The 2016 Finals', 16)).toBe(false);
     expect(prints('16.7 rebounds', 16)).toBe(false);
     expect(prints('Down 3–1', 31)).toBe(false);
+  });
+});
+
+/**
+ * Critic finding H-01/H-02 (Growth V2): a promo's printed figures must not give away an
+ * upcoming official answer about the same subject. Day files after the promo cutoff are
+ * the not-yet-played slates; the Survival reserve is covered by PROMO_EXCLUDED_FACTS.
+ */
+describe('upcoming answers', () => {
+  const days = Object.entries(import.meta.glob<{ date: string; questions: { id: string; answer: number; meta?: { subjects?: string[] } }[] }>('../../content/days/*.json', { eager: true, import: 'default' }))
+    .map(([, d]) => d)
+    .filter((d) => d.date > PROMO_PLAYED_BY);
+  const text = (p: (typeof PROMO_QUESTIONS)[number]) => {
+    const q = p.example.question;
+    return [q.prompt, q.context ?? '', q.note ?? '', p.example.why ?? '', q.source.quote ?? '', p.hook ?? ''].join(' \n ');
+  };
+  const clashes = PROMO_QUESTIONS.flatMap((p) => {
+    const subjects = new Set(p.example.question.meta?.subjects ?? []);
+    // Reference questions print other players' figures in the prompt: count those subjects too.
+    for (const s of p.example.question.meta?.supports ?? []) subjects.add(s);
+    return days.flatMap((d) => d.questions
+      .filter((q) => (q.meta?.subjects ?? []).some((s) => subjects.has(s) || text(p).includes(s)))
+      .filter((q) => prints(text(p), q.answer))
+      .map((q) => ({ slug: p.slug, day: d.date, id: q.id, answer: q.answer })));
+  });
+
+  /**
+   * Same number, different fact: reviewed by hand on 2026-12-05 (Growth V2 critic fixes). A new
+   * clash fails until someone checks it and either holds the promo or adds it here with a reason.
+   */
+  const COINCIDENCES: Readonly<Record<string, string>> = {
+    'warriors-2016-wins@2027-01-02': '73–9 record vs Curry threes in a 2018 game',
+    'warriors-2016-wins@2027-01-10': 'season label 2015–16 vs Curry All-Star threes',
+    'warriors-2016-team-threes@2027-01-10': 'season label 2015–16 vs Curry All-Star threes',
+    'dirk-perfect-free-throws@2027-01-21': 'Dirk 24 of 24 vs Wilt 1966–67 scoring',
+    'celtics-2024-wins@2027-01-09': '64–18 record vs 2007 Celtics losing streak',
+    'celtics-2024-wins@2027-01-04': '2023–24 season label vs 2008 Finals comeback',
+    'celtics-2024-wins@2027-01-06': 'chart range 60 to 65 wins vs Bird’s 60 points',
+    'elgin-baylor-scoring-record@2027-01-20': 'date November 15 vs Lakers playoff wins',
+    'elgin-baylor-scoring-record@2027-01-27': 'season label 1960–61 vs Shaq’s 61 points',
+    'celtics-title-streak@2026-12-21': 'eight titles vs Bird’s steals in a 1985 opener',
+    'ray-allen-2010-finals-threes@2026-12-21': 'Allen’s eight threes vs Bird’s steals',
+    'jazz-record-comeback@2026-12-23': '20 seconds left vs Jokić assists',
+    'lakers-blazers-2000-game-7@2027-01-08': '71–55 score vs Kobe’s second half in 2006',
+    'lakers-blazers-2000-game-7@2027-01-25': '71–55 score vs Lillard’s 71 points',
+    'lillard-thunder-buzzer-beater@2026-12-13': 'Lillard’s 50 in 2019 vs Westbrook’s 50 in 2017',
+    'lillard-thunder-buzzer-beater@2027-01-18': 'Lillard’s 50 vs the 1977–78 Blazers’ start',
+    'wade-2006-free-throws@2026-12-06': 'Wade’s 43 vs Luka’s 43 in 2020',
+    'celtics-2008-clincher@2027-01-14': '26 points apiece vs 26 playoff games',
+    'jokic-murray-finals-game-3@2027-01-20': '10 assists vs Jokić’s playoff triple-double count',
+  };
+
+  it('every promo that prints an upcoming answer is held from promotion until after that day', () => {
+    for (const c of clashes.filter((x) => !COINCIDENCES[`${x.slug}@${x.day}`])) {
+      const until = PROMO_HELD[c.slug];
+      expect(until, `${c.slug} prints ${c.answer}, the ${c.day} answer (${c.id})`).toBeDefined();
+      expect(until! > c.day, `${c.slug} hold must outlast ${c.day}`).toBe(true);
+    }
+  });
+  it('finds the two known clashes (12-08 Wilt free throws, 12-28 LeBron and Kyrie)', () => {
+    expect(clashes.map((c) => `${c.slug}@${c.day}`)).toEqual(expect.arrayContaining(['dirk-perfect-free-throws@2026-12-08', 'lebron-kyrie-game-5@2026-12-28']));
+  });
+  it('a held promo is not promotable until its date, and nothing relates to it meanwhile', () => {
+    expect(promoHeld('dirk-perfect-free-throws', '2026-12-05')).toBe(true);
+    expect(promoHeld('dirk-perfect-free-throws', PROMO_HELD['dirk-perfect-free-throws']!)).toBe(false);
+    expect(promoHeld('biggest-blowout', '2026-12-05')).toBe(false);
+    for (const p of PROMO_QUESTIONS) if (p.related) expect(PROMO_HELD[p.related], `${p.slug} → ${p.related}`).toBeUndefined();
   });
 });

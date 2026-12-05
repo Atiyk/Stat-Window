@@ -93,12 +93,23 @@ describe('entry', () => {
 });
 
 describe('export', () => {
-  it('lists every live question once, in display order, with a schema version', () => {
-    const x = studioExport(PROMO_QUESTIONS, { campaigns: [] });
+  it('lists every promotable question once, in display order, with a schema version', () => {
+    const x = studioExport(PROMO_QUESTIONS, { campaigns: [], today: '2026-12-30' });
     expect(x.version).toBe(1);
     expect(x.origin).toBe('https://www.statwindow.app');
     expect(x.channels).toEqual([...SOCIAL_CHANNELS]);
     expect(x.questions.map((q) => q.slug)).toEqual(PROMO_QUESTIONS.map((p) => p.slug));
+  });
+
+  it('leaves out questions held from promotion and says until when', () => {
+    const x = studioExport(PROMO_QUESTIONS, { campaigns: [], today: '2026-12-05' });
+    expect(x.questions.map((q) => q.slug)).not.toContain('dirk-perfect-free-throws');
+    expect(x.questions.map((q) => q.slug)).not.toContain('lebron-kyrie-game-5');
+    expect(x.held).toEqual([{ slug: 'lebron-kyrie-game-5', until: '2026-12-29' }, { slug: 'dirk-perfect-free-throws', until: '2026-12-09' }]);
+    const e = studioEntry(PROMO_QUESTIONS.find((p) => p.slug === 'dirk-perfect-free-throws')!, { campaigns: [], today: '2026-12-05' });
+    expect(e.heldUntil).toBe('2026-12-09');
+    expect(e.warnings.join(' ')).toMatch(/held from promotion until 2026-12-09/);
+    expect(studioExport(PROMO_QUESTIONS, { campaigns: [], today: '2026-12-09' }).held).toEqual([{ slug: 'lebron-kyrie-game-5', until: '2026-12-29' }]);
   });
 
   it('adds local preview files when cards are rendered', () => {

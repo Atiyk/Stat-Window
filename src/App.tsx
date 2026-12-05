@@ -840,6 +840,7 @@ function Game(props: {
         }}
         survivalCta={offer.open && offer.cta && officialToday ? props.onSurvival : null}
         weekly={<WeekGlance store={store} today={today} config={SEASON} onOpen={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }} link={false} />}
+        weeklyAfterFirstWeek={<FirstWeek store={store} today={today} config={SEASON} hidden fallback={<WeekGlance store={store} today={today} config={SEASON} onOpen={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }} link={false} />} />}
         onWeekly={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }}
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
         firstWeek={<FirstWeek store={store} today={today} config={SEASON} />}

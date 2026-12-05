@@ -191,7 +191,7 @@ test('when the share sheet and every copy path fail, the full text with its link
   await page.getByRole('button', { name: 'Share', exact: true }).click();
   const box = page.getByRole('textbox', { name: 'Your result to copy' });
   await expect(box).toBeFocused();
-  await expect(box).toHaveValue(new RegExp(`^Stat Window #${NUMBER} 🏀\\n[^]*\\nBeat my score:\\nhttps://www\\.statwindow\\.app/c\\?day=${day}&vs=${total}&\\S*&m=share$`, 'u'));
+  await expect(box).toHaveValue(new RegExp(`^Stat Window #${NUMBER} 🏀\\n[^]*\\nBeat my score:\\nhttps://www\\.statwindow\\.app/c\\?day=${day}&vs=${total}&\\S*&m=copy$`, 'u'));
   await expect(page.locator('.toast')).toHaveText('Copying is blocked here. The text is selected below.');
 });
 

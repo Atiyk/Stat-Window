@@ -9,8 +9,8 @@ How Stat Window shows up in search and answer engines, what the evergreen quiz p
 | `/` | The daily game itself ("daily NBA trivia game") | 5 a day, rendered by the app |
 | `/how-to-play.html` | Rules, scoring and the shot clock | none |
 | `/nba-trivia.html` | Hub for "NBA trivia questions": teams and players, links to the three quizzes | 7 |
-| `/nba-finals-trivia.html` | "NBA Finals trivia" and "NBA playoff quiz", since 2000 | 13 |
-| `/nba-history-quiz.html` | "NBA history quiz": 1960 to 1995, by decade | 8 |
+| `/nba-finals-trivia.html` | "NBA Finals trivia" and "NBA playoff quiz", since 2000 | 11 |
+| `/nba-history-quiz.html` | "NBA history quiz": 1960 to 1995, by decade | 7 |
 | `/basketball-stats-quiz.html` | "Basketball stats quiz": a stat-line warm-up, then record numbers | 6 + 3 warm-ups |
 
 Each promo question appears on exactly one page, so the pages don't compete with each other. There is no separate playoff page: only four of the 34 promo questions come from rounds before the Finals, which is too thin for a page of its own, so the Finals page covers both and says so in its title. Add `/nba-playoff-trivia.html` only once there are at least ten verified, already-played playoff questions.
@@ -68,3 +68,8 @@ Checked from code, config and a local build. Production and `statwindow.app` DNS
 - `curl -sI https://stat-window.vercel.app/nba-trivia.html` should 301 to www.
 - Paste one quiz page into Google's Rich Results Test (BreadcrumbList only) and into a chat to check the preview.
 - In Search Console, resubmit the sitemap and request indexing for `/nba-trivia.html`.
+
+
+## Held questions (critic fixes, 2026-12-05)
+
+`lebron-kyrie-game-5` and `dirk-perfect-free-throws` are off the Finals page while they are held (see docs/SOCIAL-STUDIO.md, "Held questions"); static pages can't expire a hold, so add them back by hand after their dates if the clashing future questions were not replaced. `willis-reed-game-7` was dropped from the promo inventory before launch: its 27 minutes (1969–70 Knicks season page) conflicts with the 1970 NBA Finals page ("left for good with 3:05 left in the first half").

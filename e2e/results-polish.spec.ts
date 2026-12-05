@@ -128,7 +128,10 @@ test('expanded results place the weekly strip, stat cards and score distribution
   await page.goto('/');
   await openFold(page, 'Your stats');
 
-  const week = page.locator('.results .week-glance');
+  // Five games in one week is a first week: the strip sits above the folds, and the stats fold
+  // doesn't repeat the week (critic H-04).
+  const week = page.locator('.results .first-week');
+  await expect(page.locator('.results .week-glance')).toHaveCount(0);
   const stats = page.locator('.results .stats');
   const distribution = page.getByRole('region', { name: 'Your days' });
   await expect(week).toBeVisible();

@@ -77,6 +77,8 @@ type Props = {
   onScouting?: (() => void) | undefined;
   /** A new player's first-week strip (FirstWeek.tsx; renders nothing after day seven). Under the return line, today's official daily only. */
   firstWeek?: ReactNode;
+  /** The calendar-week glance for the "Your stats" fold when the first-week strip is on screen: nothing in week one, the glance after it. */
+  weeklyAfterFirstWeek?: ReactNode;
 };
 
 /** "7:00 PM" in the player's own time zone, or null when that zone is UTC anyway. */
@@ -95,7 +97,7 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
   return `Tied at ${total} points. Rematch?`;
 }
 
-export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null }: Props) {
+export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null, weeklyAfterFirstWeek = null }: Props) {
   const total = totalPoints(results);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
@@ -286,12 +288,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           report('cancelled');
           return;
         }
-        if (await copy(sheetText)) {
+        // The fallback is a copy, so it sends the copy-tagged text (m=copy) and is counted as one.
+        if (await copy(text)) {
           setCopied((n) => n + 1);
           setToast('Sharing isn’t available here, so your result was copied.');
           reportCopied();
         } else {
-          setFallback({ text: sheetText });
+          setFallback({ text });
           setToast('Copying is blocked here. The text is selected below.');
           report('failed');
         }
@@ -746,7 +749,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           {court}
           <PerformanceRecap attempts={attempts} checkpoints={checkpoints} total={total} />
         </>)}
-        {!practice && fold('Your stats', <>{weekly}{statsBlock}</>)}
+        {!practice && fold('Your stats', <>{returnLine && weeklyAfterFirstWeek ? weeklyAfterFirstWeek : weekly}{statsBlock}</>)}
         {archive.length > 0 && fold('Practice a past game', archiveBlock)}
         {fold('Next puzzle and reminders', nextBlock, undefined, nextFold)}
       </div>

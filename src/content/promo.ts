@@ -255,23 +255,6 @@ const WEST_1969 = promoExample({
   },
 });
 
-const REED_GAME_7 = promoExample({
-  id: 'teach-promo-willis-reed-game-7',
-  basis: { fact: 'nba-reed70-g7-minutes' },
-  question: {
-    prompt: 'Willis Reed limped out for Game 7 of the 1970 Finals. How many minutes did he play?',
-    context: '1970 NBA Finals · Game 7 · vs Lakers',
-    answer: 27,
-    unit: { singular: 'minute', plural: 'minutes' },
-    min: 0,
-    max: 48,
-    step: 1,
-    note: '27. He did not leave after his first two baskets, despite the legend.',
-    source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/1969%E2%80%9370_New_York_Knicks_season', quote: 'Contrary to popular lore, he did not sit out after his first two baskets, but remained on the floor for 27 minutes' },
-    meta: { format: 'recall', family: 'minutes', era: '1960s', subjects: ['Willis Reed', 'New York Knicks', 'Los Angeles Lakers'], supports: [] },
-  },
-});
-
 const MAGIC_ASSISTS = promoExample({
   id: 'teach-promo-magic-finals-assists-record',
   basis: { fact: 'nba-magic84-assists' },
@@ -639,7 +622,6 @@ export const PROMO_ONLY_EXAMPLES: readonly TeachingExample[] = [
   BAYLOR_RECORD,
   CELTICS_STREAK,
   WEST_1969,
-  REED_GAME_7,
   MAGIC_ASSISTS,
   STOCKTON_ASSISTS,
   STOCKTON_MISSED,
@@ -784,16 +766,7 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
     teams: ['Los Angeles Lakers', 'Boston Celtics'],
     related: 'celtics-title-streak',
   },
-  // 2026-11-25
-  {
-    slug: 'willis-reed-game-7',
-    example: REED_GAME_7,
-    hook: 'Willis Reed limped out for Game 7 in 1970. How long did he actually play?',
-    topics: ['finals', 'oddities', 'classic'],
-    players: ['Willis Reed'],
-    teams: ['New York Knicks', 'Los Angeles Lakers'],
-    related: 'jerry-west-1969-finals',
-  },
+
   // 2026-11-20
   {
     slug: 'magic-finals-assists-record',
@@ -882,7 +855,7 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
     topics: ['finals', 'shooting'],
     players: ['Dwyane Wade'],
     teams: ['Miami Heat', 'Dallas Mavericks'],
-    related: 'dirk-perfect-free-throws',
+    related: 'nick-anderson-free-throws',
   },
   // 2026-11-26
   {
@@ -1005,6 +978,26 @@ export const PROMO_QUESTIONS: readonly Entry[] = [
     related: 'giannis-2021-clincher-blocks',
   },
 ];
+
+/**
+ * Live links held from promotion (Studio export, preview card, search pages) until the date
+ * shown, because a figure they print is an upcoming official answer about the same subject.
+ * The links keep working (slugs are permanent; both were public before this hold), but nothing
+ * new points people at them. promo.test.ts finds every such clash and requires a hold here.
+ * Better: replace the clashing future question through the Question Factory, then drop the hold.
+ * - dirk-perfect-free-throws: its prompt prints Wilt's 28 free throws; 2026-12-08 Q2 answer is 28.
+ * - lebron-kyrie-game-5: its reveal prints 41 each; 2026-12-28 Q1 answer is 41.
+ */
+export const PROMO_HELD: Readonly<Record<string, string>> = {
+  'dirk-perfect-free-throws': '2026-12-09',
+  'lebron-kyrie-game-5': '2026-12-29',
+};
+
+/** True while a slug is held from promotion on this Eastern puzzle day (YYYY-MM-DD). */
+export function promoHeld(slug: string, today: string): boolean {
+  const until = Object.prototype.hasOwnProperty.call(PROMO_HELD, slug) ? PROMO_HELD[slug] : undefined;
+  return until !== undefined && today < until;
+}
 
 /** The home page's warm-up question. */
 export const HOME_WARMUP: TeachingExample = PROMO_QUESTIONS[0]!.example;

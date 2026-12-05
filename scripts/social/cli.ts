@@ -9,7 +9,11 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { PROMO_QUESTIONS, type PromoQuestion } from '../../src/content/promo.ts';
+import { PROMO_HELD, PROMO_QUESTIONS, promoHeld, type PromoQuestion } from '../../src/content/promo.ts';
+import { puzzleDay } from '../../src/engine/daily.ts';
+
+/** Questions that may be posted today (held ones print an upcoming answer; promo.ts PROMO_HELD). */
+const promotable = () => PROMO_QUESTIONS.filter((p) => !promoHeld(p.slug, puzzleDay(new Date())));
 import { CAMPAIGNS } from '../../src/lib/campaigns.ts';
 import { questionCardModel } from '../../src/share/question-card.ts';
 import { campaignLink, parseArgs, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
@@ -112,9 +116,10 @@ async function main(argv: readonly string[]): Promise<void> {
     }
     case 'export': {
       const cardsDir = str(flags.cards);
-      if (cardsDir) await renderCards(cardsDir, PROMO_QUESTIONS);
+      if (cardsDir) await renderCards(cardsDir, promotable());
       const data = studioExport(PROMO_QUESTIONS, { campaign, campaigns: CAMPAIGNS, cardsDir: cardsDir ? resolve(cardsDir) : undefined });
       warn(data.campaignWarnings);
+      warn(data.held.map((h) => `${h.slug}: held from promotion until ${h.until}, left out of the export`));
       for (const q of data.questions) warn(q.warnings.map((x) => `${q.slug}: ${x}`));
       const json = `${JSON.stringify(data, null, 2)}\n`;
       const out = str(flags.out);
@@ -128,7 +133,8 @@ async function main(argv: readonly string[]): Promise<void> {
       const out = str(flags.out);
       if (!out) throw new Error('cards needs --out <dir>');
       const slug = str(flags.slug);
-      const files = await renderCards(out, slug ? [find(slug)] : PROMO_QUESTIONS);
+      if (slug && promoHeld(slug, puzzleDay(new Date()))) throw new Error(`${slug} is held from promotion until ${PROMO_HELD[slug]}: it prints an upcoming official answer.`);
+      const files = await renderCards(out, slug ? [find(slug)] : promotable());
       for (const f of files) console.log(f);
       return;
     }

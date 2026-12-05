@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { PROMO_PLAYED_BY, PROMO_QUESTIONS } from '../src/content/promo';
+import { PROMO_HELD, PROMO_PLAYED_BY, PROMO_QUESTIONS } from '../src/content/promo';
 
 /**
  * Search pages (docs/SEO.md): the sitemap, canonicals and titles agree with the files in public/,
@@ -81,6 +81,8 @@ test.describe('search files', () => {
     for (const file of htmlFiles()) {
       for (const [, slug] of read(file).matchAll(/href="\/q\/([^"?#/]+)/g)) {
         expect(slugs.has(slug!), `${file} links to /q/${slug}`).toBe(true);
+        // Static pages can't expire a hold, so a held question (it prints an upcoming answer) stays off them.
+        expect(PROMO_HELD[slug!], `${file} links to held /q/${slug}`).toBeUndefined();
       }
     }
     for (const path of EVERGREEN) {

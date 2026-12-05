@@ -364,8 +364,20 @@ export function scorecard(raw: Counts, cohort: Cohort = 'beta', opts: { min?: nu
   add('Daily completion', 0.8, null, has(c, '/e/start/daily') ? 'measured' : 'not supplied', completes, sum(c, '/e/start/daily'), 'complete/daily/* ÷ start/daily', has(c, '/e/complete/daily'));
 
   const outcomes = ['native', 'native-image', 'native-story', 'clipboard', 'link-copied', 'x', 'image-saved', 'story-saved'].map((m) => `/e/share/daily/${m}`);
-  add('Share outcomes per completion', 0.25, null, has(c, '/e/complete/daily') ? 'measured' : 'not supplied', sum(c, ...outcomes), completes,
-    'share/daily/{native,native-image,native-story,clipboard,link-copied,x,image-saved,story-saved} ÷ complete/daily/* (local actions, not deliveries)', has(c, ...outcomes));
+  // Share actions are not one per player (one player can copy and also post to X), so this is a
+  // plain ratio: no binomial interval, no proportion grading, and a value above 1 is valid.
+  const shares = sum(c, ...outcomes);
+  {
+    const base = { metric: 'Share actions per completion', target: '0.25+ per completion (provisional)', numerator: shares, denominator: completes,
+      basis: (has(c, '/e/complete/daily') ? 'measured' : 'not supplied') as ScoreRow['basis'],
+      equation: 'share/daily/{native,native-image,native-story,clipboard,link-copied,x,image-saved,story-saved} ÷ complete/daily/* (local actions, not deliveries or players)' };
+    const ratio = completes ? `${(shares / completes).toFixed(2)} per completion (actions, not players)` : '';
+    if (base.basis === 'not supplied' || completes === 0) out.push({ ...base, rate: 'not supplied', status: 'no data' });
+    else if (completes < floor) out.push({ ...base, rate: `suppressed (n = ${completes} < ${floor})`, status: `not assessed (n < ${floor})` });
+    else if (completes < min) out.push({ ...base, rate: `${ratio}, small sample`, status: `not assessed (n < ${min})` });
+    else if (!has(c, ...outcomes)) out.push({ ...base, rate: ratio, status: 'not assessed (no numerator rows: zero, or not in the export)' });
+    else out.push({ ...base, rate: ratio, status: `${shares / completes >= 0.25 ? 'above' : 'below'} target (point estimate, ratio)` });
+  }
 
   const ret = (name: string, lo: number, hi: number, k: 1 | 7, pooled: Pooled | undefined) => {
     if (pooled) { add(name, lo, hi, 'measured', pooled.returns, pooled.cohort, `visit/return/*/day${k} on cohort day + ${k} ÷ visit/new on cohort day (mature cohorts, dated exports)`); return; }

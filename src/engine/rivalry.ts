@@ -247,7 +247,7 @@ export function weekLine(h: HeadToHead): string | null {
 export function rematchText(base: string, line: string | null, url: string): string {
   const lines = base.split('\n');
   if (lines.length < 2) return `${base}\n${url}`;
-  if (line) lines[lines.length - 2] = `${line} Your move:`;
+  if (line) lines[lines.length - 2] = `${line} See the race:`;
   lines[lines.length - 1] = url;
   return lines.join('\n');
 }

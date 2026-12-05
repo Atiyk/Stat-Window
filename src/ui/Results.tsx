@@ -38,6 +38,7 @@ import { SiteLinks } from './SiteLinks';
 import { questionReportHref } from '../lib/feedback';
 import './home.css';
 import { dataUrlOf } from './data-url';
+import { useRematch, type RivalryContext } from './RivalryRecord';
 
 type Props = {
   slate: Slate;
@@ -80,6 +81,8 @@ type Props = {
   firstWeek?: ReactNode;
   /** The calendar-week glance for the "Your stats" fold when the first-week strip is on screen: nothing in week one, the glance after it. */
   weeklyAfterFirstWeek?: ReactNode;
+  /** Rematches (RivalryRecord.tsx): Send it back on a friend's challenge, and the head-to-head slot. */
+  rivalry?: RivalryContext | undefined;
 };
 
 /** "7:00 PM" in the player's own time zone, or null when that zone is UTC anyway. */
@@ -98,7 +101,7 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
   return `Tied at ${total} points. Rematch?`;
 }
 
-export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null, weeklyAfterFirstWeek = null }: Props) {
+export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null, weeklyAfterFirstWeek = null, rivalry }: Props) {
   const total = totalPoints(results);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
@@ -223,8 +226,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const canShareFiles = nativeShare && coarse && typeof navigator.canShare === 'function';
   /** The copied result (format E), ending on the challenge link: the only text Copy result and Share send. */
-  const text = resultTextOf(model, 'copy') ?? shareLink(CANONICAL_ORIGIN, model, 'copy');
-  const sheetText = resultTextOf(model, 'share') ?? shareLink(CANONICAL_ORIGIN, model, 'share');
+  // On a friend's challenge the same primary becomes Send it back: the outcome line and a rematch token.
+  const rematch = useRematch(rivalry, {
+    day: slate.date, playMode, official: mode === 'daily', untimed: untimedPractice, vs, vsTime, vsRounds, total, answerMs,
+    link: (m) => shareLink(CANONICAL_ORIGIN, model, m), base: (m) => resultTextOf(model, m) ?? shareLink(CANONICAL_ORIGIN, model, m),
+  });
+  const text = rematch.reply?.text('copy') ?? resultTextOf(model, 'copy') ?? shareLink(CANONICAL_ORIGIN, model, 'copy');
+  const sheetText = rematch.reply?.text('share') ?? resultTextOf(model, 'share') ?? shareLink(CANONICAL_ORIGIN, model, 'share');
 
   const copy = (value: string) => copyText(value);
 
@@ -244,10 +252,11 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     setToast(null);
     setFallback(null);
     track({ name: 'share_tap', mode: playMode, path: 'copy', cohort: analyticsCohort });
+    rematch.reply?.sent();
     try {
       if (await copy(text)) {
         setCopied((n) => n + 1);
-        setToast('Result copied. Paste it anywhere.');
+        setToast(rematch.reply?.toast ?? 'Result copied. Paste it anywhere.');
         reportCopied();
       } else {
         setFallback({ text });
@@ -268,6 +277,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     setToast(null);
     setFallback(null);
     track({ name: 'share_tap', mode: playMode, path: 'text', cohort: analyticsCohort });
+    rematch.reply?.sent();
     const done = () => {
       working.current = false;
       setPending(null);
@@ -484,7 +494,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       <div className="share-main">
         <button type="button" className="btn btn-primary share-primary" aria-busy={busy('copy')} aria-disabled={pending !== null} onClick={() => void copyResult()}>
           <CopyGlyph done={copied > 0} />
-          {copied > 0 ? 'Copied' : 'Copy result'}
+          {copied > 0 ? 'Copied' : rematch.reply?.label ?? 'Copy result'}
         </button>
       </div>
       {fallback && (
@@ -539,6 +549,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const secondary = (
     <>
       {race && <RaceResult you={results.map((r) => r.points)} friend={vsRounds} total={total} vs={vs} answerMs={answerMs} vsTime={vsTime} />}
+      {rematch.slot}
       <ComparisonLine comparison={comparison} isToday={isToday} onPrivacy={onPrivacy} ref={slotRef} />
       {toughest && (
         <p className="percentile percentile-quiet crowd-toughest">
@@ -727,7 +738,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           {previewUrl
             ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${model.closer}`} />
             : <span className="share-preview__slot" aria-hidden="true" />}
-          <figcaption>Your share card. Copy result sends text with your challenge link.</figcaption>
+          <figcaption>Your share card. {rematch.reply ? 'Send it back' : 'Copy result'} sends text with your challenge link.</figcaption>
         </figure>
       )}
       <section className="results-main share-hero" aria-label="Your game">

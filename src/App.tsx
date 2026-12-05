@@ -31,6 +31,7 @@ import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { FirstWeek } from './ui/FirstWeek';
 import { hasFinishedOfficialRun } from './ui/use-history';
+import { noteRematchArrival } from './ui/RivalryRecord';
 // Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
 // Results chunk could load too late to catch it.
 import './ui/InstallPrompt';
@@ -101,7 +102,7 @@ function safeLocalStorage(): StorageLike | null {
  * `viaLink` marks a run opened from a friend's same-puzzle link; `vs` is the score
  * that link claimed, shown for comparison only.
  */
-type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string; slate: Slate; viaLink: boolean; vs: number | null; vsTime: number | null; vsRounds: readonly number[] | null; vsGrades: string | null; autoStart?: boolean };
+type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string; slate: Slate; viaLink: boolean; vs: number | null; vsTime: number | null; vsRounds: readonly number[] | null; vsGrades: string | null; rv: string | null; autoStart?: boolean };
 
 /**
  * A tab opened before a deploy still holds the old list of day files. If one of
@@ -135,7 +136,7 @@ function withoutParams(loc: Pick<Location, 'pathname' | 'search' | 'hash'>, name
   return `${loc.pathname}${rest ? `?${rest}` : ''}${loc.hash}`;
 }
 
-const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'm', 'practice', 'practice-timing', 'q'] as const;
+const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'rv', 'via', 'm', 'practice', 'practice-timing', 'q'] as const;
 const withoutGameLink = (loc: Pick<Location, 'pathname' | 'search' | 'hash'>) => withoutParams(loc, gameParams);
 
 const daysBetween = (a: string, b: string) => puzzleNumber(b) - puzzleNumber(a);
@@ -209,7 +210,7 @@ export function App() {
   const [badQuestion, setBadQuestion] = useState(false);
 
   const open = useCallback(
-    async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined; grades?: string | null }; timing?: PracticeTiming; practice?: boolean; autoStart?: boolean } = {}) => {
+    async (day: string, options: { link?: { vs: number | null; vsTime: number | null; rounds?: readonly number[] | undefined; grades?: string | null; rv?: string | null }; timing?: PracticeTiming; practice?: boolean; autoStart?: boolean } = {}) => {
       const request = ++openRequest.current;
       let { link, timing = 'timed', practice = false } = options;
       // Never load retired beta content, even through stale UI callbacks.
@@ -257,6 +258,7 @@ export function App() {
         vsTime: link?.vsTime ?? null,
         vsRounds: link?.rounds ?? null,
         vsGrades: link?.grades ?? null,
+        rv: link?.rv ?? null,
         // Only today's own official daily can be started straight from a warm-up's Play.
         autoStart: options.autoStart === true && kind === 'runs' && isToday && !link,
       });
@@ -303,7 +305,9 @@ export function App() {
     if (link.kind === 'day') {
       // A legacy challenge link always retains its timed rules.
       if (practice !== null) window.history.replaceState(null, '', withoutParams(window.location, ['practice', 'practice-timing']));
-      void open(link.day, { link: { vs: link.vs, vsTime: link.vsTime, rounds: link.rounds, grades: params.get('g') } });
+      // A rematch token files the friend's claimed score in this browser's head-to-head (RivalryRecord.tsx).
+      const rv = noteRematchArrival(search, link, dayNow);
+      void open(link.day, { link: { vs: link.vs, vsTime: link.vsTime, rounds: link.rounds, grades: params.get('g'), rv } });
       return;
     }
     if (link.kind === 'none' && practice !== null && practice < dayNow && playable.includes(practice)) {
@@ -844,6 +848,7 @@ function Game(props: {
         onWeekly={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }}
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
         firstWeek={<FirstWeek store={store} today={today} config={SEASON} />}
+        rivalry={{ rv: session.rv, today, fresh: freshCompletion, runs: () => store.load().runs }}
       />
       </Suspense>
     );

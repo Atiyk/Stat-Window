@@ -100,6 +100,8 @@ export async function parseShare(search: string, deps: Pick<ShareDeps, 'today' |
     if (g && model.rounds.every((r) => r.kind !== 'unknown')) query.set('g', g);
     if (model.timeMs !== null) query.set('s', String(Math.ceil(model.timeMs / 1000)));
   }
+  // Only the fields above reach the card: a rematch token (`rv`, contract 4.3) or share-method tag never does,
+  // so every rematch link shares one cached image and the token is never part of a rendered URL.
   // Render version: bump CARD_VERSION when the card's look changes, so year-long cached images refresh.
   query.set('cv', CARD_VERSION);
   return { ok: true, day, vs: link.vs, timeMs: link.vsTime, model, query };
@@ -107,6 +109,7 @@ export async function parseShare(search: string, deps: Pick<ShareDeps, 'today' |
 
 function gameHref(search: string): string {
   // The existing in-app challenge link: same parameters, at the root.
+  // `rv` rides along untouched: the app alone validates it and keeps it in the browser.
   const params = new URLSearchParams(search);
   params.delete('s');
   params.set('via', 'card');

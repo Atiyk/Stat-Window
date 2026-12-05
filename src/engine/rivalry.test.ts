@@ -197,7 +197,7 @@ describe('copy', () => {
     const base = ['Stat Window #8 🏀', '', '310 PTS', '🎯🏀🔥🧱🎯', '', 'Beat my score:', 'https://www.statwindow.app/c?day=2026-12-05&vs=310&m=copy'].join('\n');
     const url = withToken('https://www.statwindow.app/c?day=2026-12-05&vs=310&m=copy', T);
     expect(rematchText(base, 'I beat your 286 by 24.', url)).toBe(
-      ['Stat Window #8 🏀', '', '310 PTS', '🎯🏀🔥🧱🎯', '', 'I beat your 286 by 24. Your move:', url].join('\n'),
+      ['Stat Window #8 🏀', '', '310 PTS', '🎯🏀🔥🧱🎯', '', 'I beat your 286 by 24. See the race:', url].join('\n'),
     );
     expect(rematchText(base, null, url).split('\n').slice(-2)).toEqual(['Beat my score:', url]);
   });

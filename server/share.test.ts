@@ -49,6 +49,26 @@ describe('challenge page', () => {
     expect(person).toContain('url=/?day=2026-12-02&amp;vs=245&amp;time=58213&amp;v=2&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;m=copy&amp;via=card">');
   });
 
+  it('passes a rematch token (rv) through to the game, but never into the preview image or its title', async () => {
+    const withRv = await (await handleShare(get(`/c?${LINK}&rv=ab12cd34&m=copy`), deps())).text();
+    const plain = await (await handleShare(get(`/c?${LINK}&m=copy`), deps())).text();
+    expect(meta(withRv, 'og:image')).toBe(meta(plain, 'og:image'));
+    expect(meta(withRv, 'og:image')).not.toContain('rv');
+    expect(meta(withRv, 'og:title')).toBe(meta(plain, 'og:title'));
+    const person = await (await handleShare(get(`/c?${LINK}&rv=ab12cd34&m=copy`, SAFARI), deps())).text();
+    expect(person).toContain('&amp;rv=ab12cd34&amp;m=copy&amp;via=card">');
+    // A card URL carrying rv is not canonical: it is redirected to the shared image, never rendered per token.
+    const card = await handleShare(get(`/c/card.png?day=2026-12-02&vs=245&r=84.61.0.100.0&g=HHhH3&s=59&cv=${CARD_VERSION}&rv=ab12cd34`), deps());
+    expect(card.status).toBe(301);
+    expect(card.headers.get('location')).not.toContain('rv');
+  });
+
+  it('keeps a link with a malformed rematch token working as a plain challenge', async () => {
+    const res = await parseShare(`${LINK}&rv=NOT-OK!!`, deps());
+    expect(res.ok && res.vs).toBe(245);
+    expect(res.ok && res.query.has('rv')).toBe(false);
+  });
+
   it('opens a past day’s link on that day, with its score', async () => {
     const res = await handleShare(get('/c?day=2026-11-30&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3&m=share', SAFARI), deps());
     const html = await res.text();

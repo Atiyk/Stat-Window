@@ -59,7 +59,7 @@ Checked from code, config and a local build. Production and `statwindow.app` DNS
 | Unknown `/q` slugs | 404 with the generic preview (server/share.ts, tested in server/share.test.ts) | OK |
 | Link previews | `og:*` and `twitter:card` on every public page; `/q/<slug>` has its own 1200×630 card without the answer | OK |
 | Spoilers | No public HTML contains a prompt, note, fun fact or question id from a daily after 2026-12-03 (tested) | OK |
-| Crawlable home | `/` is a client-rendered app; without JavaScript, crawlers see the `<noscript>` block. It links to the guide pages but not yet to the quiz pages | Recommend adding `/nba-trivia.html` to the noscript nav |
+| Crawlable home | `/` is a client-rendered app. A static description (five questions daily, ranges, the 24-second clock, scoring, free, no account) and the guide links sit inside `#root`, hidden by a head style unless scripting is off (`<noscript><style>`), and React replaces them on mount: no flash or layout shift for JS users (CLS 0 at 390 and 1440, tested in e2e/seo-pages.spec.ts). | Done (V6) |
 
 ### After deploy
 

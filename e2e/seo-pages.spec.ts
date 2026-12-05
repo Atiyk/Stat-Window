@@ -246,3 +246,33 @@ test.describe('guide page view counts (public/seo-count.js)', () => {
     expect(await page.evaluate(() => 'vaq' in window)).toBe(false);
   });
 });
+
+test.describe('the home page for readers without JavaScript', () => {
+  test('describes the game in static HTML that only shows when scripting is off', async ({ browser }) => {
+    const off = await browser.newContext({ javaScriptEnabled: false });
+    const page = await off.newPage();
+    await page.goto('/');
+    const about = page.locator('#root .sw-fallback');
+    await expect(about).toBeVisible();
+    const text = (await about.innerText()).replace(/\s+/g, ' ').toLowerCase();
+    for (const fact of ['five nba questions', 'every day', 'range', '24-second shot clock', 'narrower', 'free', 'no account'])
+      expect(text, fact).toContain(fact);
+    expect(text.split(' ').length).toBeGreaterThanOrEqual(50);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await off.close();
+  });
+
+  test('stays hidden while the app script loads, then React replaces it', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((r) => { release = r; });
+    await page.route(/\/(assets|src)\/.*\.(js|tsx?)(\?.*)?$/, async (route) => { await held; await route.continue(); });
+    // A module script holds DOMContentLoaded, so wait only for the parsed markup.
+    await page.goto('/', { waitUntil: 'commit' });
+    const about = page.locator('#root .sw-fallback');
+    await expect(about).toHaveCount(1);
+    await page.waitForTimeout(300);
+    await expect(about).toBeHidden();
+    release();
+    await expect(about).toHaveCount(0);
+  });
+});

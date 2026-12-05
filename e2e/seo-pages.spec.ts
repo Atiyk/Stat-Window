@@ -1,0 +1,170 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, test } from '@playwright/test';
+import { PROMO_PLAYED_BY, PROMO_QUESTIONS } from '../src/content/promo';
+
+/**
+ * Search pages (docs/SEO.md): the sitemap, canonicals and titles agree with the files in public/,
+ * the evergreen quiz pages only use already-played promo questions, and no later daily leaks.
+ * The file checks need no server; the browser checks run with JavaScript off, as a crawler sees it.
+ */
+const ORIGIN = 'https://www.statwindow.app';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC = join(ROOT, 'public');
+const EVERGREEN = ['/nba-trivia.html', '/nba-finals-trivia.html', '/nba-history-quiz.html', '/basketball-stats-quiz.html'];
+
+const read = (path: string) => readFileSync(path, 'utf8');
+const fileFor = (url: string) => {
+  const path = new URL(url).pathname;
+  return path === '/' ? join(ROOT, 'index.html') : join(PUBLIC, path);
+};
+const sitemapUrls = () => [...read(join(PUBLIC, 'sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
+const htmlFiles = () => [
+  join(ROOT, 'index.html'),
+  ...readdirSync(PUBLIC).filter((f) => f.endsWith('.html')).map((f) => join(PUBLIC, f)),
+];
+const attr = (html: string, re: RegExp) => html.match(re)?.[1] ?? null;
+const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const slugs = new Map(PROMO_QUESTIONS.map((p) => [p.slug, p]));
+
+test.describe('search files', () => {
+  test.skip(({ isMobile }) => isMobile, 'file checks run once');
+
+  test('every sitemap URL is a page in the build with a matching canonical and its own title and description', () => {
+    const urls = sitemapUrls();
+    for (const path of ['/', ...EVERGREEN, '/how-to-play.html']) expect(urls).toContain(ORIGIN + path);
+    expect(new Set(urls).size).toBe(urls.length);
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const url of urls) {
+      expect(url.startsWith(`${ORIGIN}/`) && !url.includes('?'), url).toBe(true);
+      const html = read(fileFor(url));
+      expect(attr(html, /<link rel="canonical" href="([^"]+)"/), url).toBe(url);
+      const title = attr(html, /<title>([^<]+)<\/title>/);
+      const description = attr(html, /<meta name="description" content="([^"]+)"/);
+      expect(title, url).toBeTruthy();
+      expect(description, url).toBeTruthy();
+      expect(titles.has(title!), `duplicate title ${title}`).toBe(false);
+      expect(descriptions.has(description!), `duplicate description on ${url}`).toBe(false);
+      titles.add(title!);
+      descriptions.add(description!);
+    }
+    for (const path of EVERGREEN) {
+      const html = read(join(PUBLIC, path));
+      expect(attr(html, /<meta property="og:url" content="([^"]+)"/)).toBe(ORIGIN + path);
+      const title = attr(html, /<title>([^<]+)<\/title>/)!;
+      expect(decode(title).length, title).toBeLessThanOrEqual(65);
+      expect(decode(attr(html, /<meta name="description" content="([^"]+)"/)!).length).toBeLessThanOrEqual(160);
+    }
+  });
+
+  test('every JSON-LD block parses, and breadcrumbs point at canonical pages in the sitemap', () => {
+    const urls = new Set(sitemapUrls());
+    for (const file of htmlFiles()) {
+      for (const [, json] of read(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        const data = JSON.parse(json!) as { '@type': string; itemListElement?: { item: string; position: number }[] };
+        expect(data['@type'], file).toBeTruthy();
+        if (data['@type'] === 'BreadcrumbList') {
+          data.itemListElement!.forEach((item, i) => {
+            expect(item.position).toBe(i + 1);
+            expect(urls.has(item.item), item.item).toBe(true);
+          });
+        }
+      }
+    }
+    for (const path of EVERGREEN) expect(read(join(PUBLIC, path))).toContain('"@type": "BreadcrumbList"');
+  });
+
+  test('question links and quiz answers come only from live, already-played promo questions', () => {
+    const used = new Set<string>();
+    for (const file of htmlFiles()) {
+      for (const [, slug] of read(file).matchAll(/href="\/q\/([^"?#/]+)/g)) {
+        expect(slugs.has(slug!), `${file} links to /q/${slug}`).toBe(true);
+      }
+    }
+    for (const path of EVERGREEN) {
+      const html = read(join(PUBLIC, path));
+      const blocks = [...html.matchAll(/<li id="([^"]+)" class="quiz-q" data-slug="([^"]+)">([\s\S]*?)<\/li>/g)];
+      expect(blocks.length, path).toBeGreaterThanOrEqual(5);
+      for (const [, id, slug, block] of blocks) {
+        const promo = slugs.get(slug!);
+        expect(promo, slug).toBeTruthy();
+        expect(id).toBe(slug);
+        expect(used.has(slug!), `${slug} appears on more than one page`).toBe(false);
+        used.add(slug!);
+        const q = promo!.example.question;
+        expect(decode(block!)).toContain(q.prompt);
+        expect(block).toContain(`href="/q/${slug}?`);
+        expect(block).toContain(`href="${q.source.url}"`);
+        expect(Number(attr(block!, /data-answer="([^"]+)"/))).toBe(q.answer);
+        // The answer sits inside a closed <details>, never in the first paint.
+        expect(block!.indexOf('data-answer')).toBeGreaterThan(block!.indexOf('<details>'));
+        expect(block).not.toMatch(/<details open/);
+      }
+    }
+    expect(used.size).toBeGreaterThanOrEqual(25);
+  });
+
+  test('no public page carries a daily scheduled after the promo cutoff', () => {
+    const later = readdirSync(join(ROOT, 'content/days'))
+      .filter((f) => f.endsWith('.json') && f.slice(0, 10) > PROMO_PLAYED_BY)
+      .flatMap((f) => (JSON.parse(read(join(ROOT, 'content/days', f))) as { questions: { id: string; prompt: string; note?: string; funFacts?: { text: string }[] }[] }).questions);
+    expect(later.length).toBeGreaterThan(0);
+    const needles = later.flatMap((q) => [q.id, q.prompt, q.note, ...(q.funFacts ?? []).map((f) => f.text)])
+      .filter((s): s is string => !!s && s.length >= 12);
+    for (const file of htmlFiles()) {
+      const text = decode(read(file));
+      for (const needle of needles) expect(text.includes(needle), `${file} contains "${needle.slice(0, 60)}"`).toBe(false);
+    }
+  });
+
+  test('the old Vercel host sends each evergreen page to its canonical URL', () => {
+    const { redirects } = JSON.parse(read(join(ROOT, 'vercel.json'))) as {
+      redirects: { source: string; destination: string; permanent: boolean; has?: { type: string; value: string }[] }[];
+    };
+    for (const path of EVERGREEN) {
+      const rule = redirects.find((r) => r.source === path && r.has?.some((h) => h.type === 'host' && h.value === 'stat-window.vercel.app'));
+      expect(rule, path).toMatchObject({ destination: ORIGIN + path, permanent: true });
+    }
+  });
+
+  test('the evergreen pages and the guide link to each other and into the daily game', () => {
+    for (const path of [...EVERGREEN, '/how-to-play.html']) {
+      const html = read(join(PUBLIC, path));
+      for (const other of EVERGREEN) if (other !== path) expect(html, `${path} → ${other}`).toContain(`href="${other}"`);
+      expect(html).toMatch(/class="cta" href="\/\?utm_source=/);
+    }
+  });
+});
+
+test.describe('quiz pages as a crawler and a keyboard user see them', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const path of EVERGREEN) {
+    test(`${path} reads without JavaScript and keeps answers closed until asked`, async ({ page, isMobile }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      const first = page.locator('li.quiz-q').first();
+      const answer = first.locator('.answer');
+      await expect(first.getByRole('heading', { level: 3 })).toBeVisible();
+      await expect(answer).toBeHidden();
+      await expect(first.getByRole('link', { name: /Play it as a range/ })).toHaveAttribute('href', /^\/q\/[a-z0-9-]+\?utm_source=guide/);
+
+      const summary = first.locator('summary');
+      if (isMobile) await summary.tap();
+      else {
+        await summary.focus();
+        await expect(summary).toBeFocused();
+        await page.keyboard.press('Enter');
+      }
+      await expect(answer).toBeVisible();
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      const box = await summary.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    });
+  }
+});

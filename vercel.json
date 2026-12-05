@@ -134,6 +134,50 @@
       ],
       "destination": "https://www.statwindow.app/credits.html",
       "permanent": true
+    },
+    {
+      "source": "/nba-trivia.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "stat-window.vercel.app"
+        }
+      ],
+      "destination": "https://www.statwindow.app/nba-trivia.html",
+      "permanent": true
+    },
+    {
+      "source": "/nba-finals-trivia.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "stat-window.vercel.app"
+        }
+      ],
+      "destination": "https://www.statwindow.app/nba-finals-trivia.html",
+      "permanent": true
+    },
+    {
+      "source": "/nba-history-quiz.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "stat-window.vercel.app"
+        }
+      ],
+      "destination": "https://www.statwindow.app/nba-history-quiz.html",
+      "permanent": true
+    },
+    {
+      "source": "/basketball-stats-quiz.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "stat-window.vercel.app"
+        }
+      ],
+      "destination": "https://www.statwindow.app/basketball-stats-quiz.html",
+      "permanent": true
     }
   ],
   "rewrites": [

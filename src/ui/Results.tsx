@@ -733,8 +733,9 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       <section className="results-main share-hero" aria-label="Your game">
         {head}
         {signatureRow}
+        {/* Inside the head, so the wide layout's grid rows (head, actions) stay as they were. */}
+        {tipFirst && <p className="results-tip results-tip--lead">{tip}</p>}
       </section>
-      {tipFirst && <p className="results-tip">{tip}</p>}
       <div className="results-actions">
         {cta}
         {secondary}

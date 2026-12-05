@@ -97,6 +97,19 @@ test('a low score puts the coaching line above the share block', async ({ page }
   expect(await above(page, '.results-tip', '.results-actions')).toBe(true);
 });
 
+test('on a wide screen a low score’s lesson does not push the share block down beside the preview', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the side preview is desktop-only');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const low = run(day(3), 2, 4);
+  await results(page, day(3), { [day(1)]: run(day(1), 3), [day(3)]: low });
+  await expect(page.locator('.share-preview')).toBeVisible();
+  const tip = await page.locator('.results-tip').boundingBox();
+  const actions = await page.locator('.results-actions').boundingBox();
+  // The share block follows the lesson directly, not after a gap the height of the preview.
+  expect(actions!.y - (tip!.y + tip!.height)).toBeLessThan(80);
+  expect(actions!.y).toBeLessThan(520);
+});
+
 test('a good score keeps the coaching line under the window log', async ({ page }) => {
   const good = run(day(3), 5);
   expect(score(good)).toBeGreaterThanOrEqual(150);

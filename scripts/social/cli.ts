@@ -4,7 +4,7 @@
  *   npm run -s social -- list
  *   npm run -s social -- check "<subject or text>" [--json] [--today YYYY-MM-DD]
  *   npm run -s social -- show <slug> [--campaign <id>] [--json]
- *   npm run -s social -- links <slug> [--channel <channel>] [--campaign <id>]
+ *   npm run -s social -- links <slug> [--channel <channel>] [--campaign <id> | --placement <id>]
  *   npm run -s social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
  *   npm run -s social -- cards --out <dir> [--slug <slug>]
  *
@@ -20,7 +20,7 @@ const promotable = () => PROMO_QUESTIONS.filter((p) => !promoHeld(p.slug, puzzle
 import { CAMPAIGNS } from '../../src/lib/campaigns.ts';
 import { questionCardModel } from '../../src/share/question-card.ts';
 import { checkSubject, type CheckDay } from './spoiler-check.ts';
-import { campaignLink, parseArgs, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
+import { campaignLink, isPlacement, parseArgs, PLACEMENTS, placementLink, type PlacementId, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
 
 const HELP = `Social Content Studio: links, previews and metadata for question links (/q/<slug>).
 
@@ -29,14 +29,17 @@ const HELP = `Social Content Studio: links, previews and metadata for question l
                                          spoiler gate: does the subject touch an upcoming official day?
                                          prints a count, the last day and a rule (never a prompt or answer);
                                          exit 2 on a match, 0 when clear; suggests related live links
-  show <slug> [--campaign id] [--json]   one question in full
+  show <slug> [--campaign id | --placement id] [--json]
+                                         one question in full
   links <slug> [--channel c] [--campaign id]
                                          tagged link for one channel, or for every social channel
+  links <slug> --placement id            one link for a fixed placement (sets channel and campaign)
   export --json [--out file] [--campaign id] [--cards dir]
                                          everything, as JSON (stdout unless --out); --cards also renders previews
   cards --out dir [--slug slug]          render 1200x630 preview PNGs, one per question
 
 Channels: ${SOCIAL_CHANNELS.join(', ')} (any fixed referral channel is accepted by links).
+Placements: ${Object.entries(PLACEMENTS).map(([id, c]) => `${id} (${c})`).join(', ')}.
 Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count as "other".
 Run it as \`npm run -s social -- …\`: without -s, npm prints a banner on stdout and --json no longer parses.`;
 
@@ -97,6 +100,14 @@ async function main(argv: readonly string[]): Promise<void> {
   const { command, positional, flags } = parseArgs(argv);
   const campaign = str(flags.campaign);
   if (flags.campaign === true) throw new Error('--campaign needs an id');
+  const placement = str(flags.placement);
+  if (flags.placement === true) throw new Error(`--placement needs an id: ${Object.keys(PLACEMENTS).join(', ')}`);
+  if (placement !== undefined) {
+    if (!isPlacement(placement)) throw new Error(`Unknown placement "${placement}". Use one of: ${Object.keys(PLACEMENTS).join(', ')}.`);
+    if (campaign !== undefined) throw new Error('--placement sets the campaign itself: drop --campaign.');
+    const channel = str(flags.channel);
+    if (channel !== undefined && channel !== PLACEMENTS[placement]) throw new Error(`--placement ${placement} posts on channel "${PLACEMENTS[placement]}", not "${channel}": drop --channel.`);
+  }
   switch (command) {
     case 'check': {
       const text = positional.join(' ').trim();
@@ -131,11 +142,14 @@ async function main(argv: readonly string[]): Promise<void> {
       const e = studioEntry(find(positional[0]), { campaign, campaigns: CAMPAIGNS });
       warn(e.warnings);
       if (campaign) warn(campaignLink(e.slug, { channel: 'x', campaign }, CAMPAIGNS).warnings);
-      console.log(flags.json ? JSON.stringify(e, null, 2) : describe(e));
+      const chosen = placement ? { id: placement, channel: PLACEMENTS[placement as PlacementId], url: placementLink(e.slug, placement, CAMPAIGNS) } : null;
+      if (flags.json) console.log(JSON.stringify(chosen ? { ...e, placement: chosen } : e, null, 2));
+      else console.log(describe(e) + (chosen ? `\n  placement    ${chosen.id} (${chosen.channel})  ${chosen.url}` : ''));
       return;
     }
     case 'links': {
       const p = find(positional[0]);
+      if (placement) { console.log(placementLink(p.slug, placement, CAMPAIGNS)); return; }
       const channel = str(flags.channel);
       if (flags.channel === true) throw new Error('--channel needs a channel name');
       const channels = channel ? [channel] : [...SOCIAL_CHANNELS];

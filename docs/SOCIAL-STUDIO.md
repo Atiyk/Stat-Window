@@ -23,6 +23,7 @@ npm run social -- cards --out build/social-cards
 - The canonical link is `https://www.statwindow.app/q/<slug>`.
 - A channel link adds `utm_source=<channel>`. The channel has to be a fixed referral channel from `src/lib/referral.ts`. The social set is `x`, `threads`, `bluesky`, `reddit`, `facebook`, `video` (TikTok, Reels, Shorts), `groupchat`, `email` and `creator`. Aliases such as `twitter` are refused, so every link uses one spelling.
 - `--campaign <id>` adds `utm_campaign`. The id must match `CAMPAIGN_ID`: lowercase letters, digits and single hyphens, at most 40 characters. If the id isn't in `CAMPAIGNS` (`src/lib/campaigns.ts`), the tool warns you, because analytics will count it as `other`. Add the id there before the post goes out.
+- `--placement <id>` (on `links` and `show`) picks a fixed placement id from `src/lib/campaigns.ts` and sets both tags from it: `ig-bio`, `ig-story`, `tt-bio`, `yt-short` (`utm_source=video`), `x-post`, `x-reply` (`x`), `threads-post` (`threads`), `bsky-post` (`bluesky`), `reddit-post`, `reddit-comment` (`reddit`) and `dm` (`groupchat`). Unknown ids are refused, and so is a `--channel` or `--campaign` that disagrees. The post itself is identified by the question slug, so one placement id serves every post; no code edit is needed per post.
 - The `/q` hop keeps `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` when it sends people on to `/?q=<slug>` (tested in `server/share.test.ts`).
 
 ## Spoiler gate: `check`

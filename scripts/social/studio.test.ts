@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PROMO_QUESTIONS, type PromoQuestion } from '../../src/content/promo';
 import { REFERRAL_CHANNELS } from '../../src/lib/referral';
-import { campaignLink, canonicalUrl, parseArgs, SOCIAL_CHANNELS, studioEntry, studioExport } from './studio';
+import { CAMPAIGNS } from '../../src/lib/campaigns';
+import { campaignLink, canonicalUrl, parseArgs, PLACEMENTS, placementLink, SOCIAL_CHANNELS, studioEntry, studioExport } from './studio';
 
 const blowout = PROMO_QUESTIONS.find((p) => p.slug === 'biggest-blowout')!;
 
@@ -125,5 +126,25 @@ describe('arguments', () => {
     expect(parseArgs(['export', '--json', '--out', 'a.json'])).toEqual({ command: 'export', positional: [], flags: { json: true, out: 'a.json' } });
     expect(parseArgs(['cards', '--out=dir'])).toEqual({ command: 'cards', positional: [], flags: { out: 'dir' } });
     expect(parseArgs([])).toEqual({ command: 'help', positional: [], flags: {} });
+  });
+});
+
+describe('placements', () => {
+  it('maps every fixed placement id to one social channel and an allow-listed campaign', () => {
+    expect(Object.keys(PLACEMENTS)).toEqual(['ig-bio', 'ig-story', 'tt-bio', 'yt-short', 'x-post', 'x-reply', 'threads-post', 'bsky-post', 'reddit-post', 'reddit-comment', 'dm']);
+    for (const [id, channel] of Object.entries(PLACEMENTS)) {
+      expect(SOCIAL_CHANNELS).toContain(channel);
+      expect(CAMPAIGNS.map((c) => c.id)).toContain(id);
+    }
+    expect(PLACEMENTS['ig-bio']).toBe('video');
+    expect(PLACEMENTS.dm).toBe('groupchat');
+  });
+
+  it('builds a link whose utm_source and utm_campaign agree, and refuses unknown ids', () => {
+    expect(placementLink('biggest-blowout', 'ig-bio', CAMPAIGNS)).toBe('https://www.statwindow.app/q/biggest-blowout?utm_source=video&utm_campaign=ig-bio');
+    expect(placementLink('biggest-blowout', 'reddit-comment', CAMPAIGNS)).toBe('https://www.statwindow.app/q/biggest-blowout?utm_source=reddit&utm_campaign=reddit-comment');
+    expect(() => placementLink('biggest-blowout', 'ig-reel', CAMPAIGNS)).toThrow(/Unknown placement "ig-reel"/);
+    expect(() => placementLink('biggest-blowout', 'seo-finals', CAMPAIGNS)).toThrow(/Unknown placement/);
+    expect(() => placementLink('biggest-blowout', 'ig-bio', [])).toThrow(/not in CAMPAIGNS/);
   });
 });

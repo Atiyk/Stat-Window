@@ -39,6 +39,29 @@ export function campaignLink(slug: string, opts: { channel: string; campaign?: s
   return { url: `${canonicalUrl(promo.slug)}?${params}`, warnings };
 }
 
+/**
+ * Fixed platform-by-placement campaign ids (src/lib/campaigns.ts) and the referral channel each
+ * one implies, so `--placement` always sets utm_source and utm_campaign consistently. Per-post
+ * identity is the question slug. The seo-* ids are for the static SEO pages, not posts.
+ */
+export const PLACEMENTS = {
+  'ig-bio': 'video', 'ig-story': 'video', 'tt-bio': 'video', 'yt-short': 'video',
+  'x-post': 'x', 'x-reply': 'x', 'threads-post': 'threads', 'bsky-post': 'bluesky',
+  'reddit-post': 'reddit', 'reddit-comment': 'reddit', dm: 'groupchat',
+} as const satisfies Record<string, SocialChannel>;
+export type PlacementId = keyof typeof PLACEMENTS;
+
+export function isPlacement(id: string): id is PlacementId {
+  return Object.prototype.hasOwnProperty.call(PLACEMENTS, id);
+}
+
+/** The /q link for one placement: utm_source is the placement's channel, utm_campaign the placement id. */
+export function placementLink(slug: string, placement: string, campaigns: readonly Campaign[]): string {
+  if (!isPlacement(placement)) throw new Error(`Unknown placement "${placement}". Use one of: ${Object.keys(PLACEMENTS).join(', ')}.`);
+  if (!campaigns.some((c) => c.id === placement)) throw new Error(`Placement "${placement}" is not in CAMPAIGNS (src/lib/campaigns.ts).`);
+  return campaignLink(slug, { channel: PLACEMENTS[placement], campaign: placement }, campaigns).url;
+}
+
 export type StudioEntry = {
   slug: string;
   url: string;

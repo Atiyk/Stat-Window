@@ -4,7 +4,7 @@
  * A post, caption or reel about a subject can give away an upcoming official answer: a "Kobe 81"
  * reel sits on top of several later dailies built on, or compared with, that game. This module
  * matches the subject or text against the subjects, prompts and context lines of the official
- * days after today (Eastern) and returns only a count, the last affected day and a fixed rule.
+ * days from today (Eastern) on and returns only a count, the last affected day and a fixed rule.
  * It never returns a prompt, context, id or answer, so its output is safe to show a content agent.
  * It also suggests up to three live question links on the same subject or topic.
  */
@@ -66,7 +66,7 @@ export function checkSubject(text: string, { days, today, promos }: CheckOptions
     return tokens.some((t) => set.has(t));
   };
   const affected = tokens.length === 0 ? [] : days
-    .filter((d) => d.date > today)
+    .filter((d) => d.date >= today)
     .filter((d) => d.questions.some((q) => hit([q.prompt, q.context ?? '', ...(q.meta?.subjects ?? []), ...(q.meta?.supports ?? [])].join(' '))))
     .map((d) => d.date)
     .sort();

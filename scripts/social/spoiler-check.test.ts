@@ -18,12 +18,12 @@ const DAYS: CheckDay[] = [
   day('2027-01-20', [q('How many assists did John Stockton average in 1990?', ['John Stockton', 'Utah Jazz'])]),
 ];
 
-describe('spoiler check (upcoming official days only)', () => {
+describe('spoiler check (today and upcoming official days)', () => {
   it('flags a subject that upcoming days are about, with only a count, the last affected day and a fixed rule', () => {
     const r = checkSubject('Kobe 81', { days: DAYS, today: '2026-12-05', promos: [] });
     expect(r.clear).toBe(false);
-    // 12-16, 01-11 (prompt names Kobe), 01-17 (one question about Kobe); not 12-04/12-05 (not upcoming).
-    expect(r.upcoming).toBe(3);
+    // 12-05 (today, still being played), 12-16, 01-11 (prompt names Kobe), 01-17 (one question about Kobe); not 12-04 (past).
+    expect(r.upcoming).toBe(4);
     expect(r.lastAffected).toBe('2027-01-17');
     expect(r.until).toBe('2027-01-18');
     expect(r.rule).toBe(SPOILER_RULE.replace('<date>', '2027-01-18'));
@@ -57,9 +57,10 @@ describe('spoiler check (upcoming official days only)', () => {
     expect(checkSubject('   ', opts).clear).toBe(true);
   });
 
-  it('uses the injected clock: a day stops counting once it is today or past', () => {
+  it('uses the injected clock: today’s game still counts (people are playing it), and a day stops counting once it is past', () => {
     expect(checkSubject('Kobe', { days: DAYS, today: '2027-01-16', promos: [] })).toMatchObject({ upcoming: 1, lastAffected: '2027-01-17' });
-    expect(checkSubject('Kobe', { days: DAYS, today: '2027-01-17', promos: [] }).clear).toBe(true);
+    expect(checkSubject('Kobe', { days: DAYS, today: '2027-01-17', promos: [] })).toMatchObject({ upcoming: 1, lastAffected: '2027-01-17', until: '2027-01-18' });
+    expect(checkSubject('Kobe', { days: DAYS, today: '2027-01-18', promos: [] }).clear).toBe(true);
   });
 
   it('counts a day once even when several of its questions match', () => {

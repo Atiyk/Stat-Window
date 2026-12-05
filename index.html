@@ -26,16 +26,18 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/court-180.png" sizes="180x180" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <style>.sw-fallback{display:none}</style>
+    <noscript><style>.sw-fallback{display:block;max-width:40rem;padding:1rem}</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main>
+    <div id="root"><!-- Static description for readers and crawlers without JavaScript. Hidden unless scripting is off; React replaces it on mount. -->
+      <main class="sw-fallback">
         <h1>Stat Window</h1>
-        <p>Guess five NBA stats every day. Enable JavaScript to play.</p>
+        <p>Stat Window is a free daily NBA trivia game. You get five NBA questions every day at midnight Eastern, and each answer is a real number from a game or season. Instead of naming one number, set a range you think contains it before the 24-second shot clock runs out. Narrower correct ranges score more, up to 500 points a day. It’s free, and there’s no account to make.</p>
+        <p>Enable JavaScript to play.</p>
         <nav aria-label="About Stat Window"><a href="/how-to-play.html">How to play</a> · <a href="/nba-trivia.html">NBA trivia</a> · <a href="/embed.html">Embed</a> · <a href="/media.html">Media</a> · <a href="/contact.html">Contact</a></nav>
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

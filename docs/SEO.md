@@ -29,7 +29,7 @@ Our pages sit between the two. The questions are readable without JavaScript, ev
 - **Copy the prompt and context verbatim.** The test matches the prompt to the promo entry and the answer (`data-answer`) to its `answer`. The sentence after the answer restates the promo `note` and adds nothing that isn't in it.
 - **Answers stay closed.** Each answer is inside a native `<details>`, never `open`, after the "Play it as a range" link. Crawlers can read it; people see it only when they ask.
 - **Source on every answer.** The article link, "Wikipedia contributors" and the CC BY-SA 4.0 link (docs/NBA_DATA_RIGHTS.md, credits.html).
-- **Links into the app are tagged `utm_source=guide&utm_medium=site`.** A visitor from search lands on a static page with no analytics, and the click into the app arrives with our own origin as referrer, so without a tag the arrival would count as direct. `guide` is the channel how-to-play already uses (src/lib/referral.ts). The /q hop forwards the tag.
+- **Links into the app are tagged `utm_source=guide&utm_medium=site`.** A visitor from search lands on a static page with no analytics, and the click into the app arrives with our own origin as referrer, so without a tag the arrival would count as direct. `guide` is the channel how-to-play already uses (src/lib/referral.ts). The /q hop forwards the tag. Each page also carries its own `utm_campaign` (`seo-nba-trivia`, `seo-finals`, `seo-history`, `seo-stats`, `seo-how-to-play`; how-to-play keeps `utm_source=how-to-play`), on the nav Play link, the intro and footer daily links and every /q link, so clicks and starts split per page. Views are counted by `public/seo-count.js` (docs/MEASUREMENT.md, "SEO page views").
 - **Structured data: BreadcrumbList only.** No FAQPage (Google limits its rich results to government and health sites) and no Quiz markup (Google uses it for education practice problems only). These pages make no rich-result promise.
 - **Answer-first copy.** The lede says in one or two plain sentences what the page holds. Each answer starts with the number and unit, then one sentence of context. Pages carry an "Updated" date; change it when the questions change.
 
@@ -59,7 +59,7 @@ Checked from code, config and a local build. Production and `statwindow.app` DNS
 | Unknown `/q` slugs | 404 with the generic preview (server/share.ts, tested in server/share.test.ts) | OK |
 | Link previews | `og:*` and `twitter:card` on every public page; `/q/<slug>` has its own 1200×630 card without the answer | OK |
 | Spoilers | No public HTML contains a prompt, note, fun fact or question id from a daily after 2026-12-03 (tested) | OK |
-| Crawlable home | `/` is a client-rendered app; without JavaScript, crawlers see the `<noscript>` block. It links to the guide pages but not yet to the quiz pages | Recommend adding `/nba-trivia.html` to the noscript nav |
+| Crawlable home | `/` is a client-rendered app. A static description (five questions daily, ranges, the 24-second clock, scoring, free, no account) and the guide links sit inside `#root`, hidden by a head style unless scripting is off (`<noscript><style>`), and React replaces them on mount: no flash or layout shift for JS users (CLS 0 at 390 and 1440, tested in e2e/seo-pages.spec.ts). | Done (V6) |
 
 ### After deploy
 

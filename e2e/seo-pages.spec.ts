@@ -131,6 +131,23 @@ test.describe('search files', () => {
     }
   });
 
+  test('every link into the app carries its page\'s own campaign id', () => {
+    const ids: Record<string, string> = {
+      '/nba-trivia.html': 'seo-nba-trivia', '/nba-finals-trivia.html': 'seo-finals', '/nba-history-quiz.html': 'seo-history',
+      '/basketball-stats-quiz.html': 'seo-stats', '/how-to-play.html': 'seo-how-to-play',
+    };
+    for (const [path, id] of Object.entries(ids)) {
+      const links = [...read(join(PUBLIC, path)).matchAll(/href="(\/(?:\?|q\/)[^"]*)"/g)].map((m) => decode(m[1]!));
+      expect(links.length, path).toBeGreaterThan(0);
+      for (const link of links) {
+        const q = new URLSearchParams(link.split('?')[1] ?? '');
+        expect(q.get('utm_source'), link).toBe(path === '/how-to-play.html' ? 'how-to-play' : 'guide');
+        expect(q.get('utm_medium'), link).toBe('site');
+        expect(q.get('utm_campaign'), link).toBe(id);
+      }
+    }
+  });
+
   test('the evergreen pages and the guide link to each other and into the daily game', () => {
     for (const path of [...EVERGREEN, '/how-to-play.html']) {
       const html = read(join(PUBLIC, path));
@@ -169,4 +186,93 @@ test.describe('quiz pages as a crawler and a keyboard user see them', () => {
       expect(box!.height).toBeGreaterThanOrEqual(44);
     });
   }
+});
+
+test.describe('the daily is one tap away from the intro', () => {
+  for (const path of EVERGREEN) {
+    test(`${path} links to today's five inside the first screen`, async ({ page }) => {
+      await page.goto(path);
+      const link = page.locator('p.lede a', { hasText: /^play today’s five$/i });
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('href', /^\/\?utm_source=guide&utm_medium=site&utm_campaign=seo-[a-z-]+$/);
+      const box = await link.boundingBox();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+    });
+  }
+});
+
+test.describe('guide page view counts (public/seo-count.js)', () => {
+  const PAGES = [...EVERGREEN, '/how-to-play.html'];
+
+  test('every guide page loads the counter, and no other page does', () => {
+    for (const file of htmlFiles()) {
+      const tags = read(file).match(/<script[^>]*src="\/seo-count\.js"[^>]*><\/script>/g) ?? [];
+      const page = '/' + file.split('/').pop();
+      expect(tags, file).toEqual(PAGES.includes(page) ? ['<script type="module" src="/seo-count.js"></script>'] : []);
+    }
+  });
+
+  test('on localhost it loads but sends nothing', async ({ page }) => {
+    const analytics: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('/_vercel/')) analytics.push(r.url()); });
+    const loaded = page.waitForResponse((r) => r.url().endsWith('/seo-count.js'));
+    await page.goto('/nba-trivia.html');
+    expect((await loaded).status()).toBe(200);
+    await page.waitForLoadState('networkidle');
+    expect(analytics).toEqual([]);
+    expect(await page.evaluate(() => 'va' in window || 'vaq' in window)).toBe(false);
+  });
+
+  test('on the production host it queues exactly one query-free view and honours the opt-out', async ({ page, baseURL }) => {
+    // Serve the local build under the production hostname; the Vercel script itself is never fetched.
+    const insights: string[] = [];
+    await page.route('https://www.statwindow.app/**', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.pathname.startsWith('/_vercel/')) { insights.push(url.pathname); return route.fulfill({ status: 204, body: '' }); }
+      const res = await route.fetch({ url: baseURL + url.pathname });
+      return route.fulfill({ response: res });
+    });
+    await page.goto('https://www.statwindow.app/nba-history-quiz.html?utm_source=x&gclid=abc');
+    await expect.poll(() => page.evaluate(() => (window as unknown as { vaq?: unknown[][] }).vaq?.length ?? 0)).toBe(2);
+    const queued = await page.evaluate(() => (window as unknown as { vaq: [string, unknown][] }).vaq.map(([k, v]) => k === 'pageview' ? v : k));
+    expect(queued).toEqual(['beforeSend', { route: '/e/s1/seo/history/view', path: '/e/s1/seo/history/view' }]);
+    expect(insights).toEqual(['/_vercel/insights/script.js']);
+    const tag = page.locator('script[src="/_vercel/insights/script.js"]');
+    await expect(tag).toHaveAttribute('data-disable-auto-track', '1');
+
+    await page.evaluate(() => localStorage.setItem('stat-window:privacy:v1', JSON.stringify({ analytics: 'off' })));
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    expect(await page.evaluate(() => 'vaq' in window)).toBe(false);
+  });
+});
+
+test.describe('the home page for readers without JavaScript', () => {
+  test('describes the game in static HTML that only shows when scripting is off', async ({ browser }) => {
+    const off = await browser.newContext({ javaScriptEnabled: false });
+    const page = await off.newPage();
+    await page.goto('/');
+    const about = page.locator('#root .sw-fallback');
+    await expect(about).toBeVisible();
+    const text = (await about.innerText()).replace(/\s+/g, ' ').toLowerCase();
+    for (const fact of ['five nba questions', 'every day', 'range', '24-second shot clock', 'narrower', 'free', 'no account'])
+      expect(text, fact).toContain(fact);
+    expect(text.split(' ').length).toBeGreaterThanOrEqual(50);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await off.close();
+  });
+
+  test('stays hidden while the app script loads, then React replaces it', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((r) => { release = r; });
+    await page.route(/\/(assets|src)\/.*\.(js|tsx?)(\?.*)?$/, async (route) => { await held; await route.continue(); });
+    // A module script holds DOMContentLoaded, so wait only for the parsed markup.
+    await page.goto('/', { waitUntil: 'commit' });
+    const about = page.locator('#root .sw-fallback');
+    await expect(about).toHaveCount(1);
+    await page.waitForTimeout(300);
+    await expect(about).toBeHidden();
+    release();
+    await expect(about).toHaveCount(0);
+  });
 });

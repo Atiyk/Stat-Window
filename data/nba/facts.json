@@ -1299,94 +1299,6 @@
   }
  },
  {
-  "id": "nba-cavs16-g5-41",
-  "family": "points-game",
-  "scope": "finals",
-  "season": "2015-16",
-  "eventDate": "2016-06-13",
-  "franchise": "CLE",
-  "player": "LeBron James",
-  "answer": 41,
-  "unit": {
-   "singular": "point",
-   "plural": "points"
-  },
-  "claim": "41 apiece, the first teammates to both reach 40 in a Finals game.",
-  "source": {
-   "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-   "quote": "James and Irving each scored 41 points to become the first teammates in Finals history to score 40 or more",
-   "derivation": null,
-   "asOf": null
-  },
-  "question": {
-   "prompt": "The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many?",
-   "context": "2016 NBA Finals · Game 5 · at Golden State",
-   "reveal": "The first teammates to both score 40 in a Finals game, with Cleveland facing elimination.",
-   "min": 25,
-   "max": 75,
-   "step": 1,
-   "difficulty": "easy",
-   "difficultyReason": "LeBron's big nights from 37 to 45 frame the guess.",
-   "ratings": {
-    "interest": 4,
-    "recognizability": 4,
-    "estimability": 3,
-    "surprise": 4
-   },
-   "funFacts": [
-    {
-     "text": "Draymond Green missed the game through suspension after a flagrant foul against LeBron.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-      "quote": "Green was suspended for Game 5"
-     }
-    },
-    {
-     "text": "Green watched the contest from a luxury box in the Oakland Athletics' stadium.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-      "quote": "Green watched the game from a luxury box in the nearby Oakland Alameda Coliseum"
-     }
-    },
-    {
-     "text": "Cleveland was facing elimination after Golden State had taken three of the first four games.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-      "quote": "The Warriors won three of the first four games and led 3–1"
-     }
-    }
-   ],
-   "format": {
-    "kind": "missing-point",
-    "chart": {
-     "title": "LeBron's defining playoff nights",
-     "unit": "points",
-     "points": [
-      {
-       "label": "LeBron '11",
-       "fact": "nba-lebron11-finals-g4-eight"
-      },
-      {
-       "label": "LeBron '12",
-       "fact": "nba-lebron12-boston-g6-45"
-      },
-      {
-       "label": "LeBron '13",
-       "fact": "nba-lebron13-g7"
-      },
-      {
-       "label": "LeBron '16",
-       "fact": "nba-cavs16-g5-41"
-      }
-     ]
-    }
-   }
-  }
- },
- {
   "id": "nba-lebron16-finals-ppg",
   "family": "scoring-average",
   "scope": "finals",
@@ -31427,6 +31339,99 @@
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
       "quote": "winning six NBA championships with the Chicago Bulls"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-thunder25-regular-wins",
+  "family": "wins-season",
+  "scope": "regular-season",
+  "season": "2024-25",
+  "eventDate": null,
+  "franchise": "OKC",
+  "player": null,
+  "answer": 68,
+  "unit": {
+   "singular": "win",
+   "plural": "wins"
+  },
+  "claim": "The 2024–25 Oklahoma City Thunder went 68–14 in the regular season.",
+  "verifiedOn": "2026-12-05",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+   "quote": "Record: 68–14 (.829)",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The chart shows four other recent champions' regular seasons. How many games did the 2024–25 Thunder win on their way to the title?",
+   "context": "Oklahoma City Thunder · 2024–25 regular season",
+   "reveal": "68–14, the NBA's best record and the most wins of any champion on the chart.",
+   "min": 40,
+   "max": 75,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "The bars put recent champions between 46 and 64 wins; fans who remember Oklahoma City running away with the league will go high.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Recent champions' regular-season wins",
+     "unit": "wins",
+     "points": [
+      {
+       "label": "Raptors '19",
+       "fact": "nba-raptors19-regular-wins"
+      },
+      {
+       "label": "Bucks '21",
+       "fact": "nba-bucks21-regular-wins"
+      },
+      {
+       "label": "Nuggets '23",
+       "fact": "nba-nuggets23-regular-wins"
+      },
+      {
+       "label": "Celtics '24",
+       "fact": "nba-celtics24-wins"
+      },
+      {
+       "label": "Thunder '25",
+       "fact": "nba-thunder25-regular-wins"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "They outscored opponents by 12.9 points a game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+      "quote": "The Thunder outscored their opponents by 12.9 points per game during the regular season"
+     }
+    },
+    {
+     "text": "Shai Gilgeous-Alexander was named MVP that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+      "quote": "Team star Shai Gilgeous-Alexander won the 2025 NBA MVP award"
+     }
+    },
+    {
+     "text": "It was the first time the franchise finished with the league's best record.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+      "quote": "clinching the best record in the NBA for the first time in franchise history"
      }
     }
    ]

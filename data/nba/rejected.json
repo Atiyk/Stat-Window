@@ -128,5 +128,10 @@
     "claim": "nba-curry13-msg-scoring-share-v5: LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013? (51)",
     "reason": "quarantined by editorial batch v6-leaks",
     "detail": "V6 spoiler fix: the 12-10 Q5 answer is Curry's 54 in the same game and this prompt prints Golden State's 105, so 54/105 gives 51%. Replaced by a reference/hard career average: Stockton's record 14.5 (played 11-27) frames Magic's career 11.2. Removed from 2027-01-15 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json."
+  },
+  {
+    "claim": "nba-cavs16-g5-41: The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many? (41)",
+    "reason": "quarantined by editorial batch v6-1228",
+    "detail": "V6 spoiler fix: the 41-each answer is printed by the lebron-kyrie-game-5 promo and is derivable from the 11-23 Q5 answer (82 combined). Replaced by a missing-point/easy opener with a fresh, recognizable team: the 2024–25 champion Thunder's 68 wins, charted against four earlier champions (all played before 12-28). Also eases the LeBron run of 12-28 to 12-31. Removed from 2026-12-28 Q1; not returned to the Survival reserve. Full record in data/nba/quarantine.json."
   }
 ]

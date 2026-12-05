@@ -19,7 +19,7 @@ All gates pass: 0 errors.
 | Franchises | 30 |
 | Players | 123 |
 | Seasons | 62 |
-| Rejected examples logged | 26 |
+| Rejected examples logged | 27 |
 
 ## SQLite build
 
@@ -40,7 +40,7 @@ All gates pass: 0 errors.
 | daily_slate_questions | 360 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `9207aea3d3ac9e2514c2d24d2a9c0318f8d11a49bfc4f28683c10e9b824e4448`.
+Canonical dump sha256 (status as of 2026-11-16): `a96f2f726049c4e6f7cb32789601a5eaebb378276770cc847d81496d6e94b905`.
 
 ## Difficulty
 
@@ -53,7 +53,7 @@ Canonical dump sha256 (status as of 2026-11-16): `9207aea3d3ac9e2514c2d24d2a9c03
 
 Mean editorial ratings by slot (interest / recognizability / estimability / surprise):
 
-- Slot 1 (easy): 4.53 / 4.40 / 3.57 / 4.33
+- Slot 1 (easy): 4.53 / 4.40 / 3.58 / 4.33
 - Slot 2 (medium): 3.89 / 3.64 / 3.35 / 4.54
 - Slot 3 (hard): 3.86 / 3.40 / 2.86 / 4.76
 - Slot 4 (hard): 3.89 / 3.40 / 2.93 / 4.74
@@ -67,16 +67,16 @@ Where each answer sits on its scale (0 = min, 9 = top tenth). A flat spread mean
 |---|---|
 | 1 | 7 |
 | 2 | 43 |
-| 3 | 134 |
+| 3 | 133 |
 | 4 | 68 |
 | 5 | 56 |
 | 6 | 94 |
 | 7 | 38 |
-| 8 | 16 |
+| 8 | 17 |
 | 9 | 1 |
 
 Share of answers in the middle fifth: 28.9% (gate: at most 35%).
-Simulated "always centre the window" player: mean 52.79 points per question, best 90 (gate: no question above 90).
+Simulated "always centre the window" player: mean 52.74 points per question, best 90 (gate: no question above 90).
 Every answer sits strictly inside its scale and at least 8% away from either end; every scale has 5–400 whole steps.
 
 ## Editorial balance, by week
@@ -109,8 +109,8 @@ Every rolling 7-day window is also checked: at least 6 families, at least 3 eras
 - 1980s: 35
 - 1990s: 66
 - 2000s: 94
-- 2010s: 120
-- 2020s: 70
+- 2010s: 119
+- 2020s: 71
 - timeless: 1
 
 ## Rejected candidates (examples)
@@ -141,3 +141,4 @@ Every rolling 7-day window is also checked: at least 6 families, at least 3 eras
 - **nba-wilt62-100-ft-share-v5: What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent. (28)**: quarantined by editorial batch v6-1208. V6 spoiler fix: the 28% answer was printed before its day (the in-app reference guide and the dirk-perfect-free-throws promo print Wilt's 28 free throws in his 100-point game, and 11-17 Q3 revealed 28 of 32). Every reserve fact is already listed in the Survival catalog, so a new Wikipedia-sourced recall/medium fact takes the slot: Dirk's one-franchise career is recognizable and estimable from his 1998 draft and 2019 retirement, and it breaks up a run of Wilt 100-point questions. Removed from 2026-12-08 Q2; not returned to the Survival reserve. Full record in data/nba/quarantine.json.
 - **nba-wilt62-others-points-v5: The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined? (216)**: quarantined by editorial batch v6-leaks. V6 spoiler fix: the 11-17 Q1 reveal prints '100, in a 169–147 win', so 169 + 147 − 100 gives the 216 answer; it was also a fourth Wilt 100-point daily. Replaced by a reference/hard steals record: Bird's 8 steals (played 12-21) frames Kenon's 11, set on December 26, 1976. Removed from 2026-12-26 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json.
 - **nba-curry13-msg-scoring-share-v5: LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013? (51)**: quarantined by editorial batch v6-leaks. V6 spoiler fix: the 12-10 Q5 answer is Curry's 54 in the same game and this prompt prints Golden State's 105, so 54/105 gives 51%. Replaced by a reference/hard career average: Stockton's record 14.5 (played 11-27) frames Magic's career 11.2. Removed from 2027-01-15 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json.
+- **nba-cavs16-g5-41: The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many? (41)**: quarantined by editorial batch v6-1228. V6 spoiler fix: the 41-each answer is printed by the lebron-kyrie-game-5 promo and is derivable from the 11-23 Q5 answer (82 combined). Replaced by a missing-point/easy opener with a fresh, recognizable team: the 2024–25 champion Thunder's 68 wins, charted against four earlier champions (all played before 12-28). Also eases the LeBron run of 12-28 to 12-31. Removed from 2026-12-28 Q1; not returned to the Survival reserve. Full record in data/nba/quarantine.json.

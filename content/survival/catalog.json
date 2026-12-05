@@ -331,9 +331,8 @@
       "era": "2010s",
       "steps": 80,
       "day": "2026-11-23",
-      "notBefore": "2026-12-29",
+      "notBefore": "2026-12-05",
       "leaks": [
-        "nba-cavs16-g5-41",
         "nba-klay16-okc-game6-41"
       ]
     },
@@ -934,7 +933,6 @@
       "day": "2026-12-04",
       "notBefore": "2027-01-08",
       "leaks": [
-        "nba-cavs16-g5-41",
         "nba-klay16-wcf-threes",
         "nba-butler23-56-bucks-upset"
       ]
@@ -2315,19 +2313,19 @@
         "nba-kawhi19-philly-game7-41"
       ]
     },
-    "nba-cavs16-g5-41": {
+    "nba-thunder25-regular-wins": {
       "tier": "easy",
-      "family": "points-game",
-      "franchise": "CLE",
-      "era": "2010s",
-      "steps": 50,
+      "family": "wins-season",
+      "franchise": "OKC",
+      "era": "2020s",
+      "steps": 35,
       "day": "2026-12-28",
       "notBefore": "2026-12-29",
       "leaks": [
-        "nba-lebron13-g7",
-        "nba-klay16-okc-game6-41",
-        "nba-lebron11-finals-g4-eight",
-        "nba-lebron12-boston-g6-45"
+        "nba-celtics24-wins",
+        "nba-nuggets23-regular-wins",
+        "nba-raptors19-regular-wins",
+        "nba-bucks21-regular-wins"
       ]
     },
     "nba-alcindor71-ppg": {

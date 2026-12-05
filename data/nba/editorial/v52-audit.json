@@ -1419,12 +1419,14 @@
   {
    "day": "2026-12-28",
    "slot": 1,
-   "id": "nba-cavs16-g5-41",
-   "verdict": "reframed",
+   "id": "nba-thunder25-regular-wins",
+   "replaced": "nba-cavs16-g5-41",
+   "verdict": "replaced",
    "format": "missing-point",
-   "note": "The chart shows LeBron's defining playoff nights, from the 8-point low in 2011 to the 45 at Boston, so the opener tells the story of his arc and the 2016 Game 5 is the next chapter.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V6 spoiler fix: the 41-each answer is printed by the lebron-kyrie-game-5 promo and is derivable from the 11-23 Q5 answer (82 combined). Replaced by a missing-point/easy opener with a fresh, recognizable team: the 2024–25 champion Thunder's 68 wins, charted against four earlier champions (all played before 12-28). Also eases the LeBron run of 12-28 to 12-31.",
+   "batch": "v6-1228",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-28",

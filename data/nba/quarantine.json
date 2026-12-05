@@ -337,5 +337,93 @@
         }
       ]
     }
+  },
+  {
+    "id": "nba-cavs16-g5-41",
+    "family": "points-game",
+    "scope": "finals",
+    "season": "2015-16",
+    "eventDate": "2016-06-13",
+    "franchise": "CLE",
+    "player": "LeBron James",
+    "answer": 41,
+    "unit": {
+      "singular": "point",
+      "plural": "points"
+    },
+    "claim": "41 apiece, the first teammates to both reach 40 in a Finals game.",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+      "quote": "James and Irving each scored 41 points to become the first teammates in Finals history to score 40 or more",
+      "derivation": null,
+      "asOf": null
+    },
+    "question": {
+      "prompt": "The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many?",
+      "context": "2016 NBA Finals · Game 5 · at Golden State",
+      "reveal": "The first teammates to both score 40 in a Finals game, with Cleveland facing elimination.",
+      "min": 25,
+      "max": 75,
+      "step": 1,
+      "difficulty": "easy",
+      "difficultyReason": "LeBron's big nights from 37 to 45 frame the guess.",
+      "ratings": {
+        "interest": 4,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "funFacts": [
+        {
+          "text": "Draymond Green missed the game through suspension after a flagrant foul against LeBron.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "Green was suspended for Game 5"
+          }
+        },
+        {
+          "text": "Green watched the contest from a luxury box in the Oakland Athletics' stadium.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "Green watched the game from a luxury box in the nearby Oakland Alameda Coliseum"
+          }
+        },
+        {
+          "text": "Cleveland was facing elimination after Golden State had taken three of the first four games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "The Warriors won three of the first four games and led 3–1"
+          }
+        }
+      ],
+      "format": {
+        "kind": "missing-point",
+        "chart": {
+          "title": "LeBron's defining playoff nights",
+          "unit": "points",
+          "points": [
+            {
+              "label": "LeBron '11",
+              "fact": "nba-lebron11-finals-g4-eight"
+            },
+            {
+              "label": "LeBron '12",
+              "fact": "nba-lebron12-boston-g6-45"
+            },
+            {
+              "label": "LeBron '13",
+              "fact": "nba-lebron13-g7"
+            },
+            {
+              "label": "LeBron '16",
+              "fact": "nba-cavs16-g5-41"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

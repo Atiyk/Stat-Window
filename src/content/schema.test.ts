@@ -35,6 +35,19 @@ describe('parseSlate', () => {
     expect(() => parseSlate({ ...s, questions: s.questions.map((q, i) => i ? q : { ...q, funFacts: duplicated }) })).toThrow(/distinct/);
     expect(() => parseSlate({ ...s, questions: s.questions.map((q, i) => i ? q : { ...q, funFacts: funFacts.slice(0, 2) }) })).toThrow();
   });
+  it('accepts a sourced story and holds its comparison to the answer (V7)', () => {
+    const s = slate('2026-11-15', 'a');
+    const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' };
+    const story = { kind: 'comparison', text: 'Only one team had won more regular-season games in a season.', source,
+      compare: [{ label: 'This team', value: 73, answer: true }, { label: 'Next best', value: 72 }] };
+    const withStory = (st: unknown) => ({ ...s, questions: s.questions.map((q, i) => i ? q : { ...q, story: st }) });
+    expect(parseSlate(withStory(story)).questions[0]?.story?.kind).toBe('comparison');
+    expect(parseSlate(withStory({ kind: 'record', text: 'It still stands as the regular-season record.', source })).questions[0]?.story?.compare).toBeUndefined();
+    expect(() => parseSlate(withStory({ ...story, compare: [{ label: 'This team', value: 72, answer: true }, { label: 'Next', value: 70 }] }))).toThrow(/answer/);
+    expect(() => parseSlate(withStory({ ...story, compare: [{ label: 'A', value: 73 }, { label: 'B', value: 72 }] }))).toThrow(/answer/);
+    expect(() => parseSlate(withStory({ ...story, kind: 'hype' }))).toThrow();
+    expect(() => parseSlate(withStory({ ...story, compare: [{ label: 'A', value: -1, answer: true }, { label: 'B', value: 2 }] }))).toThrow();
+  });
   it('rejects a slate without exactly five questions', () => {
     const s = slate('2026-11-15', 'a');
     expect(() => parseSlate({ ...s, questions: s.questions.slice(0, 4) })).toThrow();

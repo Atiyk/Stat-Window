@@ -20,6 +20,8 @@ import { beginReferralSession, clearReferralSession, readReferralSession, type R
 import { beginCampaignSession, CAMPAIGNS, clearCampaignSession, readCampaignSession, type CampaignStep } from './campaigns';
 
 export type PlayMode = 'daily' | 'practice' | 'challenge';
+/** V7: where a share action started. `question` = a standalone question result (/q/<slug>). */
+export type ShareSurface = PlayMode | 'question';
 export type AnalyticsCohort = 'beta' | 's1' | 'qa';
 export type ChallengeOpen = 'today' | 'past' | 'future' | 'invalid';
 /**
@@ -50,7 +52,7 @@ export type TrackEvent = (
    * `open` and `complete` mirror warmup/link/open|complete; `start` = the official daily start that
    * followed in the same page (Play, or Skip then the home's Play). Sent by the sink only.
    */
-  | { name: 'promo'; slug: string; step: 'open' | 'complete' | 'start' }
+  | { name: 'promo'; slug: string; step: PromoStep }
   /** First open on a new Eastern day by a browser seen before. gap = days since its previous visit; age = days since its first. */
   | { name: 'visit_return'; gap: number; age: number }
   | { name: 'run_start'; mode: PlayMode; diagnostics?: { key: string; day: string } }
@@ -61,13 +63,13 @@ export type TrackEvent = (
   | { name: 'run_complete'; mode: PlayMode; total: number }
   /** A daily run finished; days = the daily streak it leaves (counted from the daily record). */
   | { name: 'streak'; days: number }
-  | { name: 'share'; mode: PlayMode; method: ShareMethod }
+  | { name: 'share'; mode: ShareSurface; method: ShareMethod }
   /** The primary Share button was pressed, and the path it initiated. */
   | { name: 'share_tap'; mode: PlayMode; path: ShareTapPath }
   /** method: which share action made the link (`m` on /c links, a fixed set; src/engine/challenge.ts). */
   | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean; viaCard?: boolean; method?: ShareLinkMethod | null }
   /** Fixed error categories. Error text, URLs, stacks and payloads are never sent. */
-  | { name: 'failure'; source: 'game' | 'comparison' }
+  | { name: 'failure'; source: 'game' | 'comparison' | 'share-image' }
   /** A privacy choice made in the app. */
   | { name: 'privacy'; choice: 'scores-on' | 'scores-off' | 'deleted' }
   /** A calendar reminder link was tapped on the results screen (src/engine/remind.ts). */
@@ -109,9 +111,34 @@ export type TrackEvent = (
    * before), or the gap bucket. Once per browser and day. Next-day starts are `gap-1`.
    */
   | { name: 'daily_return'; gap: number | null }
+  /**
+   * V7 (docs/V7-SPRINT.md, "Analytics contract"). A friend challenge (a same-puzzle link with a
+   * claimed score) was finished, and how it came out against that claim. Once per browser and run.
+   */
+  | { name: 'race_end'; result: 'won' | 'lost' | 'tie' }
+  /**
+   * V7 rematch loop. `send`: a rematch or send-back share was attempted (intent, not a post).
+   * `open`: a link carrying a valid rematch token arrived. `complete`: that game was finished.
+   * Once per browser, step and puzzle day. The token itself is never sent.
+   */
+  | { name: 'rematch'; step: 'send' | 'open' | 'complete' }
+  /** V7 final question: which single objective was shown, and whether the final answer reached it. Once per run. */
+  | { name: 'final_q'; target: FinalTarget; outcome: 'made' | 'missed' | 'done' }
+  /** V7 archive: opened, a past game or collection started from it, or such a game finished. */
+  | { name: 'archive'; step: 'open' | 'start' | 'complete'; source: 'home' | 'results' | 'link' }
   /** The one experiment: arm is per browser, step is what happened. */
   | { name: 'experiment'; arm: 'cta' | 'control'; step: 'exposed' | 'first-exposure' | 'click' | 'daily-start' | 'next-day-start' | 'daily-share' }
 ) & { cohort?: AnalyticsCohort };
+
+/**
+ * Steps of a standalone question link (`/e/q/<slug>/<step>`). `open`, `complete`, `start` are Growth V2.
+ * V7: `share` = a share of this question's result was attempted (outcome: `share` event, mode `question`);
+ * `vs-open` = the link carried a valid claimed score (a friend's question challenge); `vs-complete` =
+ * that recipient revealed the answer; `vs-start` = that recipient then started today's official daily.
+ */
+export type PromoStep = 'open' | 'complete' | 'start' | 'share' | 'vs-open' | 'vs-complete' | 'vs-start';
+/** The one final-question objective shown (V7 workstream D); `none` = plain final question. */
+export type FinalTarget = 'friend' | 'best' | 'tier' | 'none';
 
 /** Rounds 1-4, 5-8 … so the end of a run lands in one of five rows. */
 export function survivalBand(round: number): string {
@@ -215,6 +242,14 @@ function basePath(e: TrackEvent): string {
       return `/e/warmup/${e.where}/${e.step}`;
     case 'results_view':
       return `/e/results/${e.mode}`;
+    case 'race_end':
+      return `/e/race/${e.result}`;
+    case 'rematch':
+      return `/e/rematch/${e.step}`;
+    case 'final_q':
+      return e.target === 'none' ? '/e/final/none' : `/e/final/${e.target}/${e.outcome === 'made' ? 'made' : 'missed'}`;
+    case 'archive':
+      return `/e/archive/${e.step}/${e.source}`;
     case 'daily_return':
       return `/e/return-start/daily/${e.gap === null ? 'first' : `gap-${gapBucket(e.gap)}`}`;
   }

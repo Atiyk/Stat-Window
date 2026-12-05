@@ -217,7 +217,8 @@ test('the final target compares real prior scores and resolves from the fifth aw
   await expect(flag).toHaveCount(0);
   await expect(page.locator('.round-record-target')).toHaveText('New personal best.');
   await next(page);
-  await expect(page.locator('.results-verdict')).toHaveText(`New personal best by ${101 - needed} points.`);
+  // One earlier game only: results say what it is, not a personal best (retention audit D#3).
+  await expect(page.locator('.results-verdict')).toHaveText(`${101 - needed} points better than your last game.`);
 });
 
 test('a final window below the target can still lock', async ({ page }) => {

@@ -427,9 +427,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const race = vs !== null && vsRounds && vsRounds.length === results.length;
 
   // A personal best or a streak milestone is news; otherwise the headline already says it.
-  const verdict = officialHighlight && ((officialHighlight.lastBest !== null && total > officialHighlight.lastBest) || officialHighlight.milestone)
-    ? postgameHighlight(results, officialHighlight)
-    : null;
+  const beatBest = officialHighlight && officialHighlight.lastBest !== null && total > officialHighlight.lastBest;
+  // With only one earlier game, beating it is not yet a "personal best": say what it is.
+  const verdict = beatBest && stats.played <= 2
+    ? `${total - officialHighlight.lastBest!} ${total - officialHighlight.lastBest! === 1 ? 'point' : 'points'} better than your last game.`
+    : officialHighlight && (beatBest || officialHighlight.milestone)
+      ? postgameHighlight(results, officialHighlight)
+      : null;
   const statText = statLine(model);
 
   const archetype = model.archetype;
@@ -695,8 +699,9 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const tip = gameTip(slate.questions, results);
   // Today's official game: a visible reason and time to come back, with the reminder one tap away.
   const returnLine = !practice && playMode === 'daily' && isToday;
-  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.`
-    : stats.played <= 1 ? 'Come back for five new questions.' : `Beat ${total} tomorrow.`;
+  // Not only a streak: the best score when today fell short of it, and never "Beat 0".
+  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.${stats.best > total ? ` Your best is ${stats.best}.` : ''}`
+    : stats.played <= 1 || total <= 0 ? 'Come back for five new questions.' : `Beat ${total} tomorrow.`;
   const nextFold = useRef<HTMLDetailsElement>(null);
   const openReminders = () => {
     const d = nextFold.current;

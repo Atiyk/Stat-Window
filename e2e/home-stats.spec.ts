@@ -53,6 +53,34 @@ test.describe('returning player, daily not started', () => {
     await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('2 games · best');
   });
 
+  test('a player who missed yesterday gets one quiet line from verified history: last game and best', async ({ page }) => {
+    const runs: SaveData['runs'] = { '2026-11-22': runFor('2026-11-22', 1), '2026-11-23': runFor('2026-11-23', 4) };
+    const points = (d: string) => runs[d]!.results.reduce((s, r) => s + r.points, 0);
+    await seed(page, at(TODAY), runs);
+    await page.goto('/');
+    const goal = page.locator('.home-goal');
+    await expect(goal).toHaveText(`Last game Nov 23: ${points('2026-11-23')} · Your best: ${Math.max(points('2026-11-22'), points('2026-11-23'))}`);
+    await expect(goal.locator('.home-streak')).toHaveCount(0);
+    await expect(goal.getByText(/Yesterday/)).toHaveCount(0);
+  });
+
+  test('one earlier game: the last-game line has no separate best', async ({ page }) => {
+    const runs = { '2026-11-23': runFor('2026-11-23', 2) };
+    await seed(page, at(TODAY), runs);
+    await page.goto('/');
+    await expect(page.locator('.home-goal')).toHaveText(`Last game Nov 23: ${runs['2026-11-23']!.results.reduce((s, r) => s + r.points, 0)}`);
+  });
+
+  test('a tampered save shows no last-game line', async ({ page }) => {
+    const run = runFor('2026-11-23', 2);
+    const tampered = { ...run, results: run.results.map((r) => ({ ...r, points: 100 })) };
+    await seed(page, at(TODAY), { '2026-11-23': tampered });
+    await page.goto('/');
+    await expect(page.locator('.home-play')).toBeVisible();
+    await page.waitForTimeout(500);
+    await expect(page.getByText(/Last game/)).toHaveCount(0);
+  });
+
   test('Daily Five stays one click away', async ({ page }) => {
     await seed(page, at(TODAY), week(['2026-11-24']));
     await page.goto('/');

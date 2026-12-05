@@ -68,7 +68,7 @@ type QuestionLike = {
   funFacts?: { text: string }[];
   chart?: { title: string; points: { label: string; value: number | null }[] };
   meta?: { subjects?: string[] };
-  story?: { text: string; compare?: { label: string; value: number }[] };
+  story?: { text: string; compare?: { label: string; value: number }[] | undefined } | undefined;
 };
 type DayLike = { date: string; questions: QuestionLike[] };
 

@@ -29,7 +29,7 @@ function prints(text: string, n: number): boolean {
 }
 
 /** V7: a promo's reveal story and its comparison bars are printed text too. */
-const storyText = (q: { story?: { text: string; compare?: { label: string; value: number }[]; source: { quote: string } } }): string[] =>
+const storyText = (q: { story?: { text: string; compare?: { label: string; value: number }[] | undefined; source: { quote: string } } | undefined }): string[] =>
   q.story ? [q.story.text, q.story.source.quote, ...(q.story.compare ?? []).map((c) => `${c.label} ${c.value}`)] : [];
 
 describe('standalone question links', () => {

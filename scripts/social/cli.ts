@@ -1,13 +1,16 @@
 /**
  * Social Content Studio command line (docs/SOCIAL-STUDIO.md).
  *
- *   npm run social -- list
- *   npm run social -- show <slug> [--campaign <id>] [--json]
- *   npm run social -- links <slug> [--channel <channel>] [--campaign <id>]
- *   npm run social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
- *   npm run social -- cards --out <dir> [--slug <slug>]
+ *   npm run -s social -- list
+ *   npm run -s social -- check "<subject or text>" [--json] [--today YYYY-MM-DD]
+ *   npm run -s social -- show <slug> [--campaign <id>] [--json]
+ *   npm run -s social -- links <slug> [--channel <channel>] [--campaign <id>]
+ *   npm run -s social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
+ *   npm run -s social -- cards --out <dir> [--slug <slug>]
+ *
+ * `-s` keeps npm's banner off stdout, so `--json` output parses.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PROMO_HELD, PROMO_QUESTIONS, promoHeld, type PromoQuestion } from '../../src/content/promo.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
@@ -16,11 +19,16 @@ import { puzzleDay } from '../../src/engine/daily.ts';
 const promotable = () => PROMO_QUESTIONS.filter((p) => !promoHeld(p.slug, puzzleDay(new Date())));
 import { CAMPAIGNS } from '../../src/lib/campaigns.ts';
 import { questionCardModel } from '../../src/share/question-card.ts';
+import { checkSubject, type CheckDay } from './spoiler-check.ts';
 import { campaignLink, parseArgs, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
 
 const HELP = `Social Content Studio: links, previews and metadata for question links (/q/<slug>).
 
   list                                   every live question: slug, format, verification, hook
+  check "<subject or text>" [--json] [--today YYYY-MM-DD]
+                                         spoiler gate: does the subject touch an upcoming official day?
+                                         prints a count, the last day and a rule (never a prompt or answer);
+                                         exit 2 on a match, 0 when clear; suggests related live links
   show <slug> [--campaign id] [--json]   one question in full
   links <slug> [--channel c] [--campaign id]
                                          tagged link for one channel, or for every social channel
@@ -29,7 +37,13 @@ const HELP = `Social Content Studio: links, previews and metadata for question l
   cards --out dir [--slug slug]          render 1200x630 preview PNGs, one per question
 
 Channels: ${SOCIAL_CHANNELS.join(', ')} (any fixed referral channel is accepted by links).
-Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count as "other".`;
+Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count as "other".
+Run it as \`npm run -s social -- …\`: without -s, npm prints a banner on stdout and --json no longer parses.`;
+
+const DAYS_DIR = new URL('../../content/days/', import.meta.url);
+/** Official day files (read only for the spoiler gate; nothing from them is printed). */
+const loadDays = (): CheckDay[] => readdirSync(DAYS_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+  .map((f) => JSON.parse(readFileSync(new URL(f, DAYS_DIR), 'utf8')) as CheckDay);
 
 const str = (v: string | true | undefined): string | undefined => (typeof v === 'string' ? v : undefined);
 
@@ -84,6 +98,25 @@ async function main(argv: readonly string[]): Promise<void> {
   const campaign = str(flags.campaign);
   if (flags.campaign === true) throw new Error('--campaign needs an id');
   switch (command) {
+    case 'check': {
+      const text = positional.join(' ').trim();
+      if (!text) throw new Error('check needs a subject or text, e.g. check "Kobe 81"');
+      const today = str(flags.today) ?? puzzleDay(new Date());
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) throw new Error('--today needs YYYY-MM-DD');
+      const r = checkSubject(text, { days: loadDays(), today, promos: PROMO_QUESTIONS });
+      if (flags.json) console.log(JSON.stringify(r, null, 2));
+      else {
+        console.log(r.clear
+          ? 'Clear: no upcoming official day touches this subject.'
+          : `Spoiler risk: ${r.upcoming} upcoming official day${r.upcoming === 1 ? '' : 's'} touch${r.upcoming === 1 ? 'es' : ''} this subject (the last on ${r.lastAffected}).\nRule: ${r.rule}`);
+        if (r.related.length) {
+          console.log('\nRelated live questions:');
+          for (const x of r.related) console.log(`  ${x.slug}  ${x.url}`);
+        }
+      }
+      if (!r.clear) process.exitCode = 2;
+      return;
+    }
     case 'list': {
       const rows = PROMO_QUESTIONS.map((p) => studioEntry(p, { campaigns: CAMPAIGNS }));
       const w = Math.max(...rows.map((r) => r.slug.length));

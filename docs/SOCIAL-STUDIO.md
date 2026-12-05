@@ -25,6 +25,19 @@ npm run social -- cards --out build/social-cards
 - `--campaign <id>` adds `utm_campaign`. The id must match `CAMPAIGN_ID`: lowercase letters, digits and single hyphens, at most 40 characters. If the id isn't in `CAMPAIGNS` (`src/lib/campaigns.ts`), the tool warns you, because analytics will count it as `other`. Add the id there before the post goes out.
 - The `/q` hop keeps `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` when it sends people on to `/?q=<slug>` (tested in `server/share.test.ts`).
 
+## Spoiler gate: `check`
+
+Run this before you write a caption, reel or post about a game or player:
+
+```sh
+npm run -s social -- check "Kobe 81"          # exit 2: upcoming dailies touch this subject
+npm run -s social -- check "Kobe 81" --json   # same, as JSON
+```
+
+It matches the words and numbers you give it (names of four or more letters and numbers of two or more digits; generic words such as "points" or "game" are ignored) against the subjects, prompts and context lines of every official day after today (Eastern). It prints only how many upcoming days match, the last of them and a fixed rule: "Don't state other figures from this game or player until <date>", where the date is the day after the last match. It never prints a prompt, a context line or an answer. The exit code is 2 on a match and 0 when clear, so an agent can gate on it. It also suggests up to three live question links (`src/content/promo.ts`, never one held in `PROMO_HELD`) on the same player, team or topic. `--today YYYY-MM-DD` sets the clock for a dry run.
+
+The gate is deliberately broad: "Kobe" matches every upcoming question that names him, including ones only compared with him. The hook's own figure (the number the post is about) is fine to say; any other figure about that game or player is not, until the date shown.
+
 ## Spoilers
 
 Nothing the studio prints or exports contains the answer, the reveal note, the "why" line or the source quote. That last one is left out because the quote states the figure. Sources are listed by name and URL only. The preview card shows the prompt, the context line and the empty range scale with a "?".

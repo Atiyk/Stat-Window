@@ -52,7 +52,8 @@ describe('printed-leak scanner', () => {
     expect(subjectKeys(['Boston Celtics'])).toEqual(['boston celtics', 'celtics']);
   });
   it('V7: a reveal story and its comparison bars are exposures, dated by the story’s own day', () => {
-    const q = (id: string, answer: number, subjects: string[], story?: unknown) => ({
+    type St = { kind: string; text: string; compare?: { label: string; value: number; answer?: boolean }[]; source: unknown };
+    const q = (id: string, answer: number, subjects: string[], story?: St) => ({
       id, prompt: `Prompt for ${id}?`, answer, step: 1, unit: { singular: 'three', plural: 'threes' }, meta: { subjects }, ...(story ? { story } : {}),
     });
     const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' };
@@ -85,7 +86,7 @@ describe('printed-leak scanner', () => {
   });
   it('V7: a story also spoils a LATER question on its own day, never an earlier one', () => {
     const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' };
-    const q = (id: string, answer: number, story?: unknown) => ({
+    const q = (id: string, answer: number, story?: { kind: string; text: string; source: unknown }) => ({
       id, prompt: `Prompt for ${id}?`, answer, step: 1, unit: { singular: 'point', plural: 'points' }, meta: { subjects: ['Wilt Chamberlain'] }, ...(story ? { story } : {}),
     });
     const story = { kind: 'context', text: 'Wilt also scored 50 a night that season.', source };

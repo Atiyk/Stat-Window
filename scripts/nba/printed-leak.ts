@@ -3,7 +3,8 @@
  * player can read it before that day?
  *
  * Exposures are the player-visible text of every day file (prompt, context, note, fun
- * facts, chart title, labels and values, and the revealed answer), dated by that day,
+ * facts, chart title, labels and values, the revealed answer, and the V7 reveal story with its
+ * comparison bars), dated by that day (a story also counts against later slots that day),
  * plus always-visible text: the in-app guide and link-only promo questions
  * (src/content/teaching.ts, promo.ts) and the public quiz pages (public/*.html).
  *
@@ -17,8 +18,8 @@
  * An exposure that belongs to a question about the same player is matched clause by
  * clause even when that clause does not repeat the name ("built on 11 threes").
  *
- * Reviewed coincidences go in printed-leak-waivers.json as "<question id>@<source>", or
- * "<question id>@*" when one coincidence recurs across many sources.
+ * Reviewed coincidences go in printed-leak-waivers.json as "<question id>@<source>", one entry per
+ * source (V7: no "@*" wildcards, so a new exposure such as a story is never waived unseen).
  * Not covered: arithmetic over three or more numbers (e.g. 169 + 147 − 100).
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -34,6 +35,11 @@ export type Exposure = {
   texts: string[];
   /** Chart bars ("Kobe '06 81"): always matched by name, never through the question's subjects. */
   labels?: string[];
+  /**
+   * V7: the slot (1-5) of a reveal story on its own day. A story is read after its own answer but
+   * before the rest of that day's questions, so it also counts against later slots of `date`.
+   */
+  slot?: number;
 };
 
 export type Target = {
@@ -62,6 +68,7 @@ type QuestionLike = {
   funFacts?: { text: string }[];
   chart?: { title: string; points: { label: string; value: number | null }[] };
   meta?: { subjects?: string[] };
+  story?: { text: string; compare?: { label: string; value: number }[] };
 };
 type DayLike = { date: string; questions: QuestionLike[] };
 
@@ -72,6 +79,13 @@ export function questionTexts(q: QuestionLike): string[] {
   if (q.chart) out.push(q.chart.title);
   return out.filter((t) => t.trim());
 }
+
+/**
+ * V7: the reveal story's visible text, and each comparison bar as a "label value" line. Bars are
+ * text, not labels: a bar on a question about the same player counts without naming him.
+ */
+export const storyTexts = (q: QuestionLike): string[] =>
+  q.story ? [q.story.text, ...(q.story.compare ?? []).map((c) => `${c.label} ${c.value}`)] : [];
 
 /** Chart bars as "label value" lines (the hidden bar has no value). */
 export const chartLabels = (q: QuestionLike): string[] => (q.chart?.points ?? []).filter((p) => p.value !== null).map((p) => `${p.label} ${p.value}`);
@@ -85,6 +99,7 @@ export function dayExposures(days: DayLike[]): { exposures: Exposure[]; targets:
     d.questions.forEach((q, i) => {
       const subjects = q.meta?.subjects ?? [];
       exposures.push({ src: `day:${d.date}#Q${i + 1}`, date: d.date, subjects, texts: questionTexts(q), labels: chartLabels(q) });
+      if (q.story) exposures.push({ src: `story:${d.date}#Q${i + 1}`, date: d.date, slot: i + 1, subjects, texts: storyTexts(q) });
       targets.push({ id: q.id, date: d.date, slot: i + 1, answer: q.answer, step: q.step, percent: isPercent(q), unit: q.unit.plural, prompt: q.prompt, subjects });
     });
   return { exposures, targets };
@@ -118,7 +133,7 @@ export function htmlExposures(dir: string): Exposure[] {
 
 type ExampleLike = { id: string; question: QuestionLike; why?: string };
 export function exampleExposure(src: string, e: ExampleLike, extra: string[] = []): Exposure {
-  return { src, date: '', subjects: e.question.meta?.subjects ?? [], texts: [...questionTexts(e.question), e.why ?? '', ...extra].filter(Boolean), labels: chartLabels(e.question) };
+  return { src, date: '', subjects: e.question.meta?.subjects ?? [], texts: [...questionTexts(e.question), ...storyTexts(e.question), e.why ?? '', ...extra].filter(Boolean), labels: chartLabels(e.question) };
 }
 
 /** Clauses: sentences, and the parts of a "label · label" context line. */
@@ -219,8 +234,9 @@ export function scan(targets: Target[], exposures: Exposure[], waivers: Record<s
     const near = (x: number) => Math.abs(x - t.answer) < Math.max(t.step, 1e-9) / 2;
     const promptNums = t.percent ? numbersIn(t.prompt) : [];
     for (const e of exposures) {
-      if (e.date && e.date >= t.date) continue;
-      if (waivers[`${t.id}@${e.src}`] || waivers[`${t.id}@*`]) continue;
+      // Visible only from its day on; a story also before the later questions of its own day.
+      if (e.date && (e.date > t.date || (e.date === t.date && !(e.slot !== undefined && e.slot < t.slot)))) continue;
+      if (waivers[`${t.id}@${e.src}`]) continue;
       // Text of a question about the same player counts even when a clause omits the name,
       // unless the clause is about another player.
       const samePlayer = [...players(e.subjects)].some((p) => mine.has(p));

@@ -16,6 +16,14 @@ const clone = (): NbaData => structuredClone(real);
 const errorsOf = (d: NbaData) => validateNba(d).errors;
 const fact = (d: NbaData, id: string) => d.facts.find((f) => f.id === id)!;
 const firstOf = (d: NbaData): Fact => fact(d, d.calendar.days[0]!.questions[0]!);
+/** A future day with fun facts, and a valid sourced story on one of its questions (V7). */
+const storyDay = (d: NbaData) => d.calendar.days.find((x) => x.date === '2026-12-10')!;
+const storyOn = (d: NbaData, slot: number): Fact => {
+  const f = fact(d, storyDay(d).questions[slot]!);
+  f.question.story = { kind: 'context', text: 'A sourced line of context that is not the reveal and adds something new.',
+    source: { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' } };
+  return f;
+};
 
 describe('NBA database: the real data', () => {
   const report = validateNba(real);
@@ -39,6 +47,13 @@ describe('NBA database: the real data', () => {
         expect(approvedHosts.has(new URL(q.source.url).host)).toBe(true);
       }
     }
+  });
+  it('carries a fact’s story into its day file, and a valid story passes every gate (V7)', () => {
+    const d = clone();
+    const f = storyOn(d, 0);
+    expect(errorsOf(d)).toEqual([]);
+    const slate = buildSlates(d).find((x) => x.date === '2026-12-10')!;
+    expect(parseSlate(slate).questions[0]!.story).toEqual(f.question.story);
   });
   it('uses only approved sources', () => {
     const approved = new Set(real.sources.filter((s) => s.reviewStatus === 'approved').flatMap((s) => s.hosts));
@@ -85,6 +100,18 @@ describe('NBA database: each gate catches what it should', () => {
     ['an answer shown in the prompt', (d) => { const f = firstOf(d); f.question.prompt = `Was it ${f.answer} points that night, or fewer?`; }, /shows the answer/],
     ['a theme title that gives away an answer', (d) => { const day = d.calendar.days[0]!; day.theme.title = `The ${fact(d, day.questions[0]!).answer} night`; }, /theme title or subtitle shows the answer/],
     ['a prompt that calls a record current with no as-of date', (d) => { const f = firstOf(d); f.source.asOf = null; f.question.prompt = 'Wilt Chamberlain holds the record for points in a game. How many?'; }, /presents a record as standing today/],
+    ['a story citing an unapproved source', (d) => { const f = storyOn(d, 0); f.question.story!.source.url = 'https://www.nba.com/x'; }, /story uses an unapproved source/],
+    ['a story whose bars do not mark the answer', (d) => { const f = storyOn(d, 0); f.question.story!.compare = [{ label: 'This team', value: f.answer + 1, answer: true }, { label: 'Other', value: 1 }]; }, /story comparison/],
+    ['a story with bars in a negative unit', (d) => { const f = storyOn(d, 0); f.question.story!.compare = [{ label: 'This team', value: f.answer, answer: true }, { label: 'Other', value: -1 }]; }, /story is malformed/],
+    ['a story longer than 180 characters', (d) => { storyOn(d, 0).question.story!.text = 'x'.repeat(181); }, /story is malformed/],
+    ['a story that prints a later answer the same day', (d) => { const day = storyDay(d); const later = fact(d, day.questions[2]!); storyOn(d, 0).question.story!.text = `A team once scored ${later.answer} in a quarter of a game.`; }, /story may spoil later question/],
+    ['a story that repeats the reveal', (d) => { const f = storyOn(d, 0); f.question.story!.text = f.question.reveal; }, /story repeats the reveal/],
+    ['a story that repeats a fun fact', (d) => { const f = storyOn(d, 0); f.question.story!.text = f.question.funFacts![0]!.text; }, /story repeats a fun fact/],
+    ['a story that prints a reserve answer about the same player', (d) => {
+      const r = d.facts.find((x) => d.calendar.reserve.includes(x.id) && x.player && d.facts.some((y) => y.id !== x.id && y.player === x.player))!;
+      const f = d.facts.find((y) => y.id !== r.id && y.player === r.player)!;
+      f.question.story = { kind: 'context', text: `He once put up ${r.answer} in a memorable stretch of games.`, source: { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' } };
+    }, /story may disclose reserve/],
     ['three of one family in a day', (d) => { for (const id of d.calendar.days[0]!.questions.slice(0, 3)) fact(d, id).family = 'points-game'; }, /from the points-game family/],
   ];
   for (const [name, mutate, expected] of cases) {

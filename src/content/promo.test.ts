@@ -28,6 +28,10 @@ function prints(text: string, n: number): boolean {
   return word !== undefined && new RegExp(`\\b${word}\\b`, 'i').test(text);
 }
 
+/** V7: a promo's reveal story and its comparison bars are printed text too. */
+const storyText = (q: { story?: { text: string; compare?: { label: string; value: number }[]; source: { quote: string } } }): string[] =>
+  q.story ? [q.story.text, q.story.source.quote, ...(q.story.compare ?? []).map((c) => `${c.label} ${c.value}`)] : [];
+
 describe('standalone question links', () => {
   it('resolves published slugs case-insensitively and rejects anything else', () => {
     expect(promoBySlug('warriors-2016-wins')?.example).toBe(HOME_WARMUP);
@@ -109,11 +113,18 @@ describe('promo inventory', () => {
     expect(p.related).not.toBe(p.slug);
     const rel = promoBySlug(p.related);
     expect(rel, `related ${p.related} is live`).not.toBeNull();
-    for (const text of [q.prompt, q.context, q.note, hook]) {
+    for (const text of [q.prompt, q.context, q.note, hook, ...storyText(q)]) {
       expect(prints(text, rel!.example.question.answer), `${p.slug} prints ${p.related}'s answer in "${text}"`).toBe(false);
     }
   });
 
+  it('a story (text, source quote and bars) is part of what a promo prints (V7)', () => {
+    const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a quote with 64 in it' };
+    const t = storyText({ story: { text: 'Only two teams won more.', compare: [{ label: 'Bulls', value: 72 }], source } });
+    expect(prints(t.join(' '), 72)).toBe(true);
+    expect(prints(t.join(' '), 64)).toBe(true);
+    expect(storyText({})).toEqual([]);
+  });
   it('the answer-in-text check catches standalone figures but not years or decimals', () => {
     expect(prints('He scored 41 in Game 5.', 41)).toBe(true);
     expect(prints('1,077 threes', 1077)).toBe(true);
@@ -136,7 +147,7 @@ describe('upcoming answers', () => {
     .filter((d) => d.date > PROMO_PLAYED_BY);
   const text = (p: (typeof PROMO_QUESTIONS)[number]) => {
     const q = p.example.question;
-    return [q.prompt, q.context ?? '', q.note ?? '', p.example.why ?? '', q.source.quote ?? '', p.hook ?? ''].join(' \n ');
+    return [q.prompt, q.context ?? '', q.note ?? '', p.example.why ?? '', q.source.quote ?? '', p.hook ?? '', ...storyText(q)].join(' \n ');
   };
   const clashes = PROMO_QUESTIONS.flatMap((p) => {
     const subjects = new Set(p.example.question.meta?.subjects ?? []);

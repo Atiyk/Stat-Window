@@ -131,6 +131,23 @@ test.describe('search files', () => {
     }
   });
 
+  test('every link into the app carries its page\'s own campaign id', () => {
+    const ids: Record<string, string> = {
+      '/nba-trivia.html': 'seo-nba-trivia', '/nba-finals-trivia.html': 'seo-finals', '/nba-history-quiz.html': 'seo-history',
+      '/basketball-stats-quiz.html': 'seo-stats', '/how-to-play.html': 'seo-how-to-play',
+    };
+    for (const [path, id] of Object.entries(ids)) {
+      const links = [...read(join(PUBLIC, path)).matchAll(/href="(\/(?:\?|q\/)[^"]*)"/g)].map((m) => decode(m[1]!));
+      expect(links.length, path).toBeGreaterThan(0);
+      for (const link of links) {
+        const q = new URLSearchParams(link.split('?')[1] ?? '');
+        expect(q.get('utm_source'), link).toBe(path === '/how-to-play.html' ? 'how-to-play' : 'guide');
+        expect(q.get('utm_medium'), link).toBe('site');
+        expect(q.get('utm_campaign'), link).toBe(id);
+      }
+    }
+  });
+
   test('the evergreen pages and the guide link to each other and into the daily game', () => {
     for (const path of [...EVERGREEN, '/how-to-play.html']) {
       const html = read(join(PUBLIC, path));

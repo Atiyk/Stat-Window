@@ -406,7 +406,11 @@ function has(counts: Counts, ...prefixes: string[]): boolean {
   for (const path of counts.keys()) if (prefixes.some((p) => path === p || path.startsWith(`${p}/`))) return true;
   return false;
 }
-const pct = (x: number) => (x * 100).toFixed(1);
+/**
+ * A proportion as a percent: whole numbers under n = 100, one decimal from n = 100. A decimal on a
+ * few dozen browsers is false precision (V6 critic F-10); the interval carries the uncertainty.
+ */
+export const pct = (x: number, n: number) => (n < 100 ? String(Math.round(x * 100)) : (x * 100).toFixed(1));
 
 /**
  * The growth scorecard: observed counts and rates against provisional targets. A rate is suppressed
@@ -426,7 +430,7 @@ export function scorecard(raw: Counts, cohort: Cohort = 'beta', opts: { min?: nu
     if (num > den) { out.push({ ...base, rate: 'n/a', status: 'data quality warning (numerator exceeds denominator)' }); return; }
     if (den < floor) { out.push({ ...base, rate: `suppressed (n = ${den} < ${floor})`, status: `not assessed (n < ${floor})` }); return; }
     const ci = wilson(num, den)!;
-    const text = `${pct(num / den)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})`;
+    const text = `${pct(num / den, den)}% (95% CI ${pct(ci.lo, den)}–${pct(ci.hi, den)})`;
     if (den < min) { out.push({ ...base, rate: `${text}, small sample`, status: `not assessed (n < ${min})` }); return; }
     if (!numPresent) { out.push({ ...base, rate: text, status: 'not assessed (no numerator rows: zero, or not in the export)' }); return; }
     let status = ci.hi < lo ? 'below target'
@@ -495,7 +499,7 @@ export function rateText(num: number, den: number, min = 30, floor = 10): string
   if (num > den) return 'n/a (count exceeds its denominator)';
   if (den < floor) return `suppressed (n = ${den} < ${floor})`;
   const ci = wilson(num, den)!;
-  return `${pct(num / den)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})${den < min ? ', small sample' : ''}`;
+  return `${pct(num / den, den)}% (95% CI ${pct(ci.lo, den)}–${pct(ci.hi, den)})${den < min ? ', small sample' : ''}`;
 }
 
 export type CompareRow = {
@@ -543,7 +547,7 @@ export function comparePeriods(curRaw: Counts, priorRaw: Counts, cohort: Cohort,
     if (ad === 0 || bd === 0 || an > ad || bn > bd) row.verdict = 'not comparable (missing or inconsistent rows)';
     else {
       const d = (an / ad - bn / bd) * 100;
-      row.change = `${d >= 0 ? '+' : ''}${d.toFixed(1)} points`;
+      row.change = `${d >= 0 ? '+' : ''}${Math.min(ad, bd) < 100 ? Math.round(d) : d.toFixed(1)} points`;
       if (ad < floor || bd < floor) { row.change = 'n/a'; row.verdict = `suppressed (a period has n < ${floor})`; }
       else {
         const ci = diffInterval(an, ad, bn, bd);
@@ -721,7 +725,7 @@ export function renderReadout(r: ReturnType<typeof buildReadout>): string {
     }
     const line = (name: string, p: Pooled) => {
       const ci = wilson(p.returns, p.cohort);
-      return p.cohort < 10 || !ci ? `${name}: ${p.returns} of ${p.cohort} (suppressed under 10)` : `${name}: ${p.returns} of ${p.cohort}, ${pct(p.returns / p.cohort)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})${p.cohort < r.min ? ', small sample' : ''}`;
+      return p.cohort < 10 || !ci ? `${name}: ${p.returns} of ${p.cohort} (suppressed under 10)` : `${name}: ${p.returns} of ${p.cohort}, ${pct(p.returns / p.cohort, p.cohort)}% (95% CI ${pct(ci.lo, p.cohort)}–${pct(ci.hi, p.cohort)})${p.cohort < r.min ? ', small sample' : ''}`;
     };
     out.push('', line('Pooled D1 (mature cohorts)', r.retention.d1), line('Pooled D7 (mature cohorts)', r.retention.d7), line('Next-day restart per finisher', r.retention.restart));
   }

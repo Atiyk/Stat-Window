@@ -188,6 +188,19 @@ test.describe('quiz pages as a crawler and a keyboard user see them', () => {
   }
 });
 
+test.describe('the daily is one tap away from the intro', () => {
+  for (const path of EVERGREEN) {
+    test(`${path} links to today's five inside the first screen`, async ({ page }) => {
+      await page.goto(path);
+      const link = page.locator('p.lede a', { hasText: /^play today’s five$/i });
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('href', /^\/\?utm_source=guide&utm_medium=site&utm_campaign=seo-[a-z-]+$/);
+      const box = await link.boundingBox();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+    });
+  }
+});
+
 test.describe('guide page view counts (public/seo-count.js)', () => {
   const PAGES = [...EVERGREEN, '/how-to-play.html'];
 

@@ -37,6 +37,7 @@ import './results-polish.css';
 import { SiteLinks } from './SiteLinks';
 import { questionReportHref } from '../lib/feedback';
 import './home.css';
+import { dataUrlOf } from './data-url';
 
 type Props = {
   slate: Slate;
@@ -146,21 +147,19 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const xLink = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'x'), [model]);
   const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
   const assets = useShareAssets(model, filenameBase);
-  // An object URL for the prepared portrait, shown beside the results on wide screens.
+  // The prepared portrait as a data URL (the deployed CSP blocks blob: images), shown beside the results on wide screens.
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   useEffect(() => {
     const blob = assets.portrait?.blob;
-    if (!blob || typeof URL.createObjectURL !== 'function') return;
-    const url = URL.createObjectURL(blob);
-    setPreviewUrl(url);
-    // The next image replaces this one in place; revoke the old URL a moment later, never blanking the preview.
-    return () => {
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
+    if (!blob || typeof FileReader === 'undefined') return;
+    let live = true;
+    // The next image replaces this one in place, never blanking the preview.
+    void dataUrlOf(blob).then((url) => { if (live && url) setPreviewUrl(url); }).catch(() => undefined);
+    return () => { live = false; };
   }, [assets.portrait]);
   // Wide screens reserve the preview column from the first paint (a card-shaped placeholder), so the
   // results don't reflow sideways when the image is ready. Dropped only if the card can't be drawn.
-  const previewSlot = !assets.failed && typeof URL.createObjectURL === 'function';
+  const previewSlot = !assets.failed && typeof FileReader !== 'undefined';
   const now = useNow(1000);
   // The reminder slot is fixed when the screen opens, not every second.
   const remind = useMemo(() => {

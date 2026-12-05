@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addDays, puzzleDay } from './daily';
 import { buildHistory } from './history';
 import { testRun, testSlate } from './test-fixtures';
-import { buildWeek, dayWords, reviewableWeeks, weekdayShort, weekRange, weeklyCard, weeklyShareText, WEEK_MAX, weekStartOf } from './weekly';
+import { buildWeek, dayWords, firstWeekStart, firstWeekView, reviewableWeeks, weekdayShort, weekRange, weeklyCard, weeklyShareText, WEEK_MAX, weekStartOf } from './weekly';
 import { BETA } from './season';
 import type { SavedRun } from './storage';
 
@@ -233,5 +233,54 @@ describe('weekly scorecard image model', () => {
   it('is spoiler-free: only dates, scores and counts', () => {
     const words = JSON.stringify({ ...card, host: '' }); // the host name itself says "window"
     expect(words).not.toMatch(/How many|answer|window|question/i);
+  });
+});
+
+describe('a new player\'s first week (seven puzzle days from their first official game)', () => {
+  const config = { launchDay: '2026-11-28' };
+  const thu = '2026-12-03';
+
+  it('starts on the earliest eligible day, verified or not, whatever order the days come in', () => {
+    expect(firstWeekStart(['2026-12-05', thu, '2026-12-04'], '2026-12-05')).toBe(thu);
+  });
+
+  it('has nothing to show before a first game', () => {
+    expect(firstWeekStart([], thu)).toBeNull();
+  });
+
+  it('lasts exactly seven puzzle days, then hands over to the calendar week', () => {
+    expect(firstWeekStart([thu], thu)).toBe(thu); // day 1
+    expect(firstWeekStart([thu], '2026-12-09')).toBe(thu); // day 7
+    expect(firstWeekStart([thu], '2026-12-10')).toBeNull(); // day 8
+  });
+
+  it('crosses a Monday in one strip, marking a missed day and today', () => {
+    const days = Object.fromEntries([runOn(thu), runOn('2026-12-04'), runOn('2026-12-06'), runOn('2026-12-07')]);
+    const today = '2026-12-08';
+    const w = buildWeek(thu, today, 's1', config, history(days, 's1', config, today));
+    expect(w.days.map((d) => d.kind)).toEqual(['completed', 'completed', 'unplayed', 'completed', 'completed', 'open', 'future']);
+    const view = firstWeekView(w, today);
+    expect(view.dayOf).toBe(6);
+    expect(view.last).toBe(false);
+    expect(view.summary).toMatch(/^4 of 5 days · best \d+ · average \d+$/);
+  });
+
+  it('counts every played day plainly when none was missed', () => {
+    const days = Object.fromEntries([runOn(thu, Array(5).fill([73, 74])), runOn('2026-12-04')]);
+    const w = buildWeek(thu, '2026-12-04', 's1', config, history(days, 's1', config, '2026-12-04'));
+    const second = w.days[1]!.kind === 'completed' ? w.days[1]!.points : NaN;
+    expect(firstWeekView(w, '2026-12-04')).toEqual({ dayOf: 2, last: false, summary: `2 games · best 500 · average ${Math.round((500 + second) / 2)}` });
+  });
+
+  it('after one game shows just that score', () => {
+    const w = buildWeek(thu, thu, 's1', config, history(Object.fromEntries([runOn(thu, Array(5).fill([0, 100]))]), 's1', config, thu));
+    expect(firstWeekView(w, thu)).toEqual({ dayOf: 1, last: false, summary: '1 game · 0 points' });
+  });
+
+  it('marks the seventh day as the last', () => {
+    const days = Object.fromEntries([runOn(thu)]);
+    const w = buildWeek(thu, '2026-12-09', 's1', config, history(days, 's1', config, '2026-12-09'));
+    expect(firstWeekView(w, '2026-12-09')).toMatchObject({ dayOf: 7, last: true });
+    expect(firstWeekView(w, '2026-12-09').summary).toMatch(/^1 of 6 days · \d+ points$/);
   });
 });

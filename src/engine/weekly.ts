@@ -93,6 +93,36 @@ export function buildWeek(weekStart: string, today: string, season: SeasonId, co
   };
 }
 
+/**
+ * A new player's first week: seven puzzle days from their first eligible official game this season
+ * (verified or not, so an unverifiable first game still anchors it), whatever the weekday. Null with
+ * no game yet and from the eighth day on, when the calendar week (Weekly Scoreboard) takes over.
+ * Build the strip with `buildWeek(start, …)`: same states, totals and best day as any week.
+ */
+export function firstWeekStart(eligibleDays: readonly string[], today: string): string | null {
+  if (eligibleDays.length === 0) return null;
+  const first = [...eligibleDays].sort()[0]!;
+  return today < addDays(first, WEEK_DAYS) ? first : null;
+}
+
+export type FirstWeekView = {
+  /** Which day of the seven today is (1–7). */
+  readonly dayOf: number;
+  readonly last: boolean;
+  /** "4 of 5 days · best 412 · average 356", "2 games · best 500 · average 410", "1 game · 346 points". */
+  readonly summary: string;
+};
+
+export function firstWeekView(week: Week, today: string): FirstWeekView {
+  const dayOf = week.days.findIndex((d) => d.day === today) + 1;
+  // Days that have passed (or were finished today): the ones a game could have been played on.
+  const elapsed = week.days.filter((d) => d.kind === 'completed' || d.kind === 'unplayed' || d.kind === 'unavailable').length;
+  const n = week.completed;
+  const played = n === elapsed ? `${n} ${n === 1 ? 'game' : 'games'}` : `${n} of ${elapsed} days`;
+  const scores = n === 1 ? `${week.total} ${week.total === 1 ? 'point' : 'points'}` : n > 1 ? `best ${week.best!.points} · average ${week.average}` : null;
+  return { dayOf, last: dayOf === WEEK_DAYS, summary: scores ? `${played} · ${scores}` : played };
+}
+
 const fmt = (day: string, opts: Intl.DateTimeFormatOptions) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
 export const weekdayShort = (day: string) => fmt(day, { weekday: 'short' });

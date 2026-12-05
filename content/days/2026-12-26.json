@@ -208,67 +208,65 @@
       }
     },
     {
-      "id": "nba-wilt62-others-points-v5",
+      "id": "nba-kenon76-steals-record",
       "sport": "NBA",
-      "prompt": "The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined?",
-      "context": "Philadelphia Warriors vs New York Knicks · March 2, 1962",
-      "answer": 216,
+      "prompt": "Larry Bird once had 8 steals in a game. On December 26, 1976, the Spurs' Larry Kenon set the NBA record. How many steals did he get?",
+      "context": "Spurs vs Kansas City Kings · December 26, 1976",
+      "answer": 11,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "steal",
+        "plural": "steals"
       },
-      "min": 120,
-      "max": 360,
-      "step": 2,
-      "note": "The teams combined for a record 316, with Philadelphia winning 169–147.",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "note": "11. Kendall Gill tied the mark in 1999.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-        "quote": "The teams broke the record for most combined points in a game (316).",
-        "derivation": "Combined 316 points − Wilt Chamberlain's 100 = 216."
+        "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+        "quote": "Kenon set an NBA record for steals in a game with eleven."
       },
       "verified": {
-        "on": "2026-11-26",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "The record shootout was played in Hershey, Pennsylvania, in a drafty old arena built for ice hockey.",
+          "text": "Kendall Gill of the Nets tied the record in a 1999 game against Miami.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-            "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+            "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+            "quote": "The New Jersey Nets' Kendall Gill tied the record in an April 3, 1999 game against the Miami Heat."
           }
         },
         {
-          "text": "No video of the game exists; it was never televised.",
+          "text": "Before the Spurs, he won an ABA title with Julius Erving's Nets.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-            "quote": "The game was not televised, and no video footage of the game has been recovered"
+            "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+            "quote": "the Julius Erving-led Nets team that won the 1974 ABA Championship"
           }
         },
         {
-          "text": "In the fourth quarter, the Knicks fouled other Warriors on purpose to keep the ball away from Wilt.",
+          "text": "He made the All-Star team in each of his three ABA seasons.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-            "quote": "During the fourth quarter, the Knicks began fouling other players to keep the ball away from Chamberlain"
+            "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+            "quote": "Kenon made the All-Star Team in each of his three ABA seasons"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "points-combined",
-        "era": "1960s",
+        "family": "steals-game",
+        "era": "cross-era",
         "subjects": [
-          "Golden State Warriors"
+          "Larry Kenon",
+          "San Antonio Spurs"
         ],
         "supports": [
-          "nba-sixers67-ppg",
-          "nba-wilt-100-combined",
-          "nba-wilt-100"
+          "nba-bird85-opener-steals"
         ]
       }
     },

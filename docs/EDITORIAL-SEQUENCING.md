@@ -360,3 +360,26 @@ Every day from 2026-12-05 on is unpublished, so the lock rules would allow chang
 Suggested order of work for the next content batch: replace 12-28, 01-21 and 01-24 first, then 01-04; give 12-27 a context line; then consider same-day Q1/Q2 swaps for 12-10, 12-15, 12-23 and 01-14, checking each swap with `validateNba`.
 
 Related promo-link note: the `lebron-kyrie-game-5` link (live since before this sprint) keeps the 12-28 answer visible through its source quote. Replacing 12-28 resolves that too. The new links added on 2026-12-04 leave out Wilt's 100 (its 169–147 reveal works out the 12-26 answer) and Kawhi's 2019 playoff points (its reveal hints at 01-04).
+
+## V6 printed-answer fixes — 2026-12-05 (independent editorial review pending)
+
+An upcoming answer was already on screen somewhere before its day: in an earlier reveal, fun fact or chart, in the in-app guide or a promo, or as two printed numbers that give it away. Each slot below was re-decided with `scripts/nba/revise.ts` (`revisit`, `quarantine`; batches in `data/nba/editorial/v6/`). Replacements keep the slot's format and difficulty, so every day's 2/2/1 sequence is unchanged. No day on or before 2026-12-06 was touched. Every reserve fact is already listed in the Survival catalog, and `survival.ts` refuses to schedule a spent reserve, so all replacements are new facts researched on Wikipedia (no Basketball-Reference).
+
+| Day | Old id → new id | Why the old one leaked | Source |
+|---|---|---|---|
+| 12-08 Q2 (rec, medium) | `nba-wilt62-100-ft-share-v5` → `nba-dirk-dallas-21-seasons` | 28% = Wilt's 28 free throws (guide reference example, `dirk-perfect-free-throws` promo, 11-17 Q3) out of the 100 in the prompt | [Dirk Nowitzki](https://en.wikipedia.org/wiki/Dirk_Nowitzki) |
+| 12-19 Q3 (rec, hard) | `nba-floyd87-51` → `nba-rasheed01-technicals` | An 11-20 Q1 fun fact prints Floyd's 51 | [Rasheed Wallace](https://en.wikipedia.org/wiki/Rasheed_Wallace) |
+| 12-26 Q4 (ref, hard) | `nba-wilt62-others-points-v5` → `nba-kenon76-steals-record` (reference: Bird's 8, played 12-21) | 11-17 Q1 reveal "169–147 win" gives 169 + 147 − 100; a fourth Wilt 100-point daily | [Larry Kenon](https://en.wikipedia.org/wiki/Larry_Kenon) |
+| 12-28 Q1 (mis, easy) | `nba-cavs16-g5-41` → `nba-thunder25-regular-wins` (chart: Raptors '19, Bucks '21, Nuggets '23, Celtics '24) | `lebron-kyrie-game-5` promo prints 41 each; 11-23 Q5 answer was 82 combined | [2024–25 Thunder season](https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season) |
+| 01-15 Q4 (ref, hard) | `nba-curry13-msg-scoring-share-v5` → `nba-magic-career-apg` (reference: Stockton's 14.5) | 12-10 Q5 answer 54 over the prompt's 105 = 51% | [Magic Johnson](https://en.wikipedia.org/wiki/Magic_Johnson) |
+| 01-24 Q1 (rec, easy) | `nba-curry16-season-threes-402` → `nba-jordan-career-ppg` | 11-24 Q5 reveal: "Curry supplied 402." | [Michael Jordan](https://en.wikipedia.org/wiki/Michael_Jordan) |
+
+Quarantined (`quarantine.json`, with a `rejected.json` record): the Wilt share, Wilt others, LeBron/Kyrie 41 and Curry share facts. `nba-floyd87-51` and `nba-curry16-season-threes-402` went back to the reserve with the usual embargo instead: a chart (`nba-bird85-hawks-sixty`) and the in-app core intro's source quote still use them, and their answers are already public.
+
+Reframed, answers unchanged: 12-09 Q2 fun fact (Westbrook's 42, the 01-01 Q1 answer) → Oscar's three college scoring titles; 12-11 Q4 fun facts (Klay's 37-point quarter and 60 in 29 minutes, the 01-21 Q1 and 01-11 Q2 answers) → three new Klay facts; 12-17 Q5 reveal (Shaq's 39 free-throw attempts, the 01-06 Q3 answer) reworded; 01-02 Q4 prompt no longer prints the 107–106 score, which with LeBron's 49 on the 12-06 chart gave the 46% answer.
+
+**Gate.** `scripts/nba/printed-leak.test.ts` now fails when an upcoming answer is printed, in a clause naming one of its subjects, before its day (earlier day files, guide, promo, public quiz pages), or follows from a game score (sum or margin) or two printed figures (percent questions, including the question's own prompt). Arithmetic over three or more numbers (the Wilt 216 case) is not detected. Reviewed coincidences are in `printed-leak-waivers.json`.
+
+**Open, with deadline:** 01-07 Q3 `nba-klay16-wcf-threes` (11): the 12-04 Q5 reveal prints "a playoff-record 11 threes" from the same game. It needs a new missing-point/hard fact whose chart bars were all played before 01-07; no clean candidate was ready in this pass. Its waiver is marked OPEN and the gate fails from **2027-01-06**, so it must be replaced before then. Also review: 01-21 Q3 (2022–23 Heat, 44) sits beside a "Heat '20 44" bar on 12-23, a different season with the same total.
+
+The new facts and reframes need independent editorial review before release. 12-08 goes live 2026-12-08 05:00Z.

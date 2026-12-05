@@ -1,0 +1,410 @@
+{
+ "batch": "v6-leaks",
+ "editor": "e-editorial (V6)",
+ "decisions": [
+  {
+   "day": "2026-12-19",
+   "slot": 3,
+   "id": "nba-floyd87-51",
+   "verdict": "replaced",
+   "revisit": true,
+   "note": "V6 spoiler fix: an 11-20 Q1 fun fact prints Sleepy Floyd's 51 in that very game. Replaced by a recall/hard surprise from another team and decade: Rasheed Wallace's single-season technical-foul record. Floyd's fact returns to the reserve (embargoed to 12-20), not quarantine, because the bird85-hawks-sixty chart shows it as a bar.",
+   "newFact": {
+    "id": "nba-rasheed01-technicals",
+    "family": "technical-fouls",
+    "scope": "regular-season",
+    "season": "2000-01",
+    "eventDate": null,
+    "franchise": "POR",
+    "player": "Rasheed Wallace",
+    "answer": 41,
+    "unit": {
+     "singular": "technical foul",
+     "plural": "technical fouls"
+    },
+    "claim": "Rasheed Wallace received 41 technical fouls in 2000–01, the single-season record.",
+    "verifiedOn": "2026-12-05",
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+     "quote": "In the 2000–01 season, Wallace received 41 technical fouls over 80 games.",
+     "derivation": null,
+     "asOf": "2026-12-05"
+    },
+    "question": {
+     "prompt": "Rasheed Wallace holds the NBA record for technical fouls in a season. How many did he pick up for Portland in 2000–01?",
+     "context": "Rasheed Wallace · Portland Trail Blazers · 2000–01",
+     "reveal": "41, in 80 games: roughly one every other night.",
+     "min": 10,
+     "max": 60,
+     "step": 1,
+     "difficulty": "hard",
+     "difficultyReason": "Fans know Sheed's temper; the player has to turn 'constantly' into a number across an 82-game season.",
+     "ratings": {
+      "interest": 5,
+      "recognizability": 4,
+      "estimability": 3,
+      "surprise": 5
+     },
+     "funFacts": [
+      {
+       "text": "He popularized the phrase \"Ball don't lie\".",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+        "quote": "Wallace popularized the phrase \"Ball don't lie\","
+       }
+      },
+      {
+       "text": "He won his only title in 2004, after a midseason move to Detroit.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+        "quote": "With the Pistons, Wallace won the NBA championship in 2004"
+       }
+      },
+      {
+       "text": "That Detroit team beat the heavily favored Lakers in five games.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+        "quote": "Wallace helped the Pistons win an unexpected NBA title, beating the heavily favored Lakers four games to one."
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "day": "2026-12-26",
+   "slot": 4,
+   "id": "nba-wilt62-others-points-v5",
+   "verdict": "replaced",
+   "revisit": true,
+   "quarantine": true,
+   "note": "V6 spoiler fix: the 11-17 Q1 reveal prints '100, in a 169–147 win', so 169 + 147 − 100 gives the 216 answer; it was also a fourth Wilt 100-point daily. Replaced by a reference/hard steals record: Bird's 8 steals (played 12-21) frames Kenon's 11, set on December 26, 1976.",
+   "newFact": {
+    "id": "nba-kenon76-steals-record",
+    "family": "steals-game",
+    "scope": "regular-season",
+    "season": "1976-77",
+    "eventDate": "1976-12-26",
+    "franchise": "SAS",
+    "player": "Larry Kenon",
+    "answer": 11,
+    "unit": {
+     "singular": "steal",
+     "plural": "steals"
+    },
+    "claim": "Larry Kenon set the NBA single-game steals record with 11 on December 26, 1976.",
+    "verifiedOn": "2026-12-05",
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+     "quote": "Kenon set an NBA record for steals in a game with eleven.",
+     "derivation": null,
+     "asOf": null
+    },
+    "question": {
+     "prompt": "Larry Bird once had 8 steals in a game. On December 26, 1976, the Spurs' Larry Kenon set the NBA record. How many steals did he get?",
+     "context": "Spurs vs Kansas City Kings · December 26, 1976",
+     "reveal": "11. Kendall Gill tied the mark in 1999.",
+     "min": 4,
+     "max": 24,
+     "step": 1,
+     "difficulty": "hard",
+     "difficultyReason": "Bird's 8 shows what a huge steals night looks like; the player has to judge how far past it the record sits.",
+     "ratings": {
+      "interest": 4,
+      "recognizability": 2,
+      "estimability": 4,
+      "surprise": 4
+     },
+     "format": {
+      "kind": "reference",
+      "references": [
+       "nba-bird85-opener-steals"
+      ]
+     },
+     "funFacts": [
+      {
+       "text": "Kendall Gill of the Nets tied the record in a 1999 game against Miami.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+        "quote": "The New Jersey Nets' Kendall Gill tied the record in an April 3, 1999 game against the Miami Heat."
+       }
+      },
+      {
+       "text": "Before the Spurs, he won an ABA title with Julius Erving's Nets.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+        "quote": "the Julius Erving-led Nets team that won the 1974 ABA Championship"
+       }
+      },
+      {
+       "text": "He made the All-Star team in each of his three ABA seasons.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+        "quote": "Kenon made the All-Star Team in each of his three ABA seasons"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "day": "2027-01-15",
+   "slot": 4,
+   "id": "nba-curry13-msg-scoring-share-v5",
+   "verdict": "replaced",
+   "revisit": true,
+   "quarantine": true,
+   "note": "V6 spoiler fix: the 12-10 Q5 answer is Curry's 54 in the same game and this prompt prints Golden State's 105, so 54/105 gives 51%. Replaced by a reference/hard career average: Stockton's record 14.5 (played 11-27) frames Magic's career 11.2.",
+   "newFact": {
+    "id": "nba-magic-career-apg",
+    "family": "assists-average",
+    "scope": "career",
+    "season": "1995-96",
+    "eventDate": null,
+    "franchise": "LAL",
+    "player": "Magic Johnson",
+    "answer": 11.2,
+    "unit": {
+     "singular": "assist per game",
+     "plural": "assists per game"
+    },
+    "claim": "Magic Johnson averaged 11.2 assists per game for his career, the highest in NBA history.",
+    "verifiedOn": "2026-12-05",
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+     "quote": "translating to career averages of 19.5 points, 7.2 rebounds, and 11.2 assists per game",
+     "derivation": null,
+     "asOf": "2026-12-05"
+    },
+    "question": {
+     "prompt": "John Stockton averaged a record 14.5 assists in 1989–90. What was Magic Johnson's career average, the best in NBA history?",
+     "context": "Magic Johnson · Lakers · career, regular season",
+     "reveal": "11.2 a game over a career spent entirely with the Lakers.",
+     "min": 6,
+     "max": 22,
+     "step": 0.1,
+     "difficulty": "hard",
+     "difficultyReason": "Stockton's single-season peak is the ceiling; the player has to judge how far a whole career average falls below it.",
+     "ratings": {
+      "interest": 4,
+      "recognizability": 5,
+      "estimability": 4,
+      "surprise": 3
+     },
+     "format": {
+      "kind": "reference",
+      "references": [
+       "nba-stockton90-apg"
+      ]
+     },
+     "funFacts": [
+      {
+       "text": "One of his double-double seasons featured 17.6 points and 13.1 assists a game.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+        "quote": "Johnson averaged another double-double season, with 17.6 points, 13.1 assists, and 7.3 rebounds per game."
+       }
+      },
+      {
+       "text": "He led the league in assists four times.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+        "quote": "He led the league in regular-season assists four times."
+       }
+      },
+      {
+       "text": "His best scoring season came at 23.9 points a game.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+        "quote": "Johnson averaged a career-high of 23.9 points"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "day": "2027-01-24",
+   "slot": 1,
+   "id": "nba-curry16-season-threes-402",
+   "verdict": "replaced",
+   "revisit": true,
+   "note": "V6 spoiler fix: the 11-24 Q5 reveal says 'Curry supplied 402.' Replaced by a recall/easy opener with a famous, estimable number: Jordan's record career scoring average. Its answer is already public, and its source quote (73–9) is the evidence for the in-app core intro, so it returns to the reserve (embargoed to 01-25) rather than quarantine.",
+   "newFact": {
+    "id": "nba-jordan-career-ppg",
+    "family": "scoring-average",
+    "scope": "career",
+    "season": "2002-03",
+    "eventDate": null,
+    "franchise": "CHI",
+    "player": "Michael Jordan",
+    "answer": 30.1,
+    "unit": {
+     "singular": "point per game",
+     "plural": "points per game"
+    },
+    "claim": "Michael Jordan holds the NBA record for career regular-season scoring average, 30.1 points per game.",
+    "verifiedOn": "2026-12-05",
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+     "quote": "He holds the NBA records for career regular season scoring average (30.1 points per game)",
+     "derivation": null,
+     "asOf": "2026-12-05"
+    },
+    "question": {
+     "prompt": "Michael Jordan holds the NBA record for career scoring average. What was it, in points per game?",
+     "context": "Michael Jordan · regular season · career",
+     "reveal": "30.1, and he led the league in scoring a record 10 times.",
+     "min": 22,
+     "max": 36,
+     "step": 0.1,
+     "difficulty": "easy",
+     "difficultyReason": "Most fans know Jordan scored about 30 a night; the question is which side of 30.",
+     "ratings": {
+      "interest": 4,
+      "recognizability": 5,
+      "estimability": 4,
+      "surprise": 3
+     },
+     "funFacts": [
+      {
+       "text": "Chicago drafted him third overall in 1984.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "The Chicago Bulls selected Jordan with the third overall pick of the 1984 NBA draft"
+       }
+      },
+      {
+       "text": "His 63 points at Boston in the 1986 playoffs broke Elgin Baylor's playoff record.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "Jordan scored a playoff career-high 63 points, breaking Elgin Baylor's single-game playoff scoring record."
+       }
+      },
+      {
+       "text": "He won six championships, all with the Chicago Bulls.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "winning six NBA championships with the Chicago Bulls"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "slot": 2,
+   "id": "nba-oscar62-season-rpg-v52a",
+   "verdict": "reframed",
+   "revisit": true,
+   "note": "V6 spoiler fix: a fun fact printed Westbrook's 42 triple-doubles, the 2027-01-01 Q1 answer. Replaced with his three college scoring titles; question and answer unchanged.",
+   "patch": {
+    "question": {
+     "funFacts": [
+      {
+       "text": "He was the first player to average a triple-double over a full season.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+        "quote": "Robertson became the first player in NBA history to average a triple-double for an entire season"
+       }
+      },
+      {
+       "text": "That season he also broke Bob Cousy's single-season assists record.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+        "quote": "He broke the assists record by Bob Cousy, who had recorded 715 assists two seasons earlier, by logging 899"
+       }
+      },
+      {
+       "text": "He won the national scoring title in each of his three college seasons.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+        "quote": "In each of his three years, he won the national scoring title"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 4,
+   "id": "nba-klay18-14-threes-v52a",
+   "verdict": "reframed",
+   "revisit": true,
+   "note": "V6 spoiler fix: fun facts printed Klay's 37-point quarter (2027-01-21 Q1 answer) and 60 points in 29 minutes (2027-01-11 Q2 answer); the third restated the reveal. Three new sourced fun facts; question and answer unchanged.",
+   "patch": {
+    "question": {
+     "funFacts": [
+      {
+       "text": "His father, Mychal Thompson, was the first overall pick of the 1978 draft.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+        "quote": "his father was the first overall pick of the 1978 NBA draft."
+       }
+      },
+      {
+       "text": "He and Stephen Curry were known as the Splash Brothers.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+        "quote": "he was one half of the \"Splash Brothers\", the other half being Stephen Curry."
+       }
+      },
+      {
+       "text": "An Achilles injury later cost him the entire 2020–21 season.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+        "quote": "Thompson would miss the entire 2020–21 season due to an Achilles tendon injury"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "slot": 5,
+   "id": "nba-shaq00-finals-g2-24-boards",
+   "verdict": "reframed",
+   "revisit": true,
+   "note": "V6 spoiler fix: the reveal printed Shaq's 39 free-throw attempts in the same game, the 2027-01-06 Q3 answer. Reveal reworded; question and answer unchanged.",
+   "patch": {
+    "question": {
+     "reveal": "With 40 points, as Indiana kept sending him to the line."
+    }
+   }
+  },
+  {
+   "day": "2027-01-02",
+   "slot": 4,
+   "id": "nba-lebron09-g1-scoring-share-v5",
+   "verdict": "reframed",
+   "revisit": true,
+   "note": "V6 spoiler fix: the 12-06 Q5 chart shows LeBron's 49 in this game, and the prompt printed the 107–106 score, so 49/106 gave the 46% answer. The prompt no longer prints the score; answer unchanged.",
+   "patch": {
+    "question": {
+     "prompt": "Orlando beat Cleveland by one point in Game 1 of the 2009 East finals. What percent of the Cavs' points did LeBron score?"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "batch": "v6-1228",
+ "editor": "e-editorial (V6)",
+ "decisions": [
+  {
+   "day": "2026-12-28",
+   "slot": 1,
+   "id": "nba-cavs16-g5-41",
+   "verdict": "replaced",
+   "revisit": true,
+   "quarantine": true,
+   "note": "V6 spoiler fix: the 41-each answer is printed by the lebron-kyrie-game-5 promo and is derivable from the 11-23 Q5 answer (82 combined). Replaced by a missing-point/easy opener with a fresh, recognizable team: the 2024–25 champion Thunder's 68 wins, charted against four earlier champions (all played before 12-28). Also eases the LeBron run of 12-28 to 12-31.",
+   "newFact": {
+    "id": "nba-thunder25-regular-wins",
+    "family": "wins-season",
+    "scope": "regular-season",
+    "season": "2024-25",
+    "eventDate": null,
+    "franchise": "OKC",
+    "player": null,
+    "answer": 68,
+    "unit": {
+     "singular": "win",
+     "plural": "wins"
+    },
+    "claim": "The 2024–25 Oklahoma City Thunder went 68–14 in the regular season.",
+    "verifiedOn": "2026-12-05",
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+     "quote": "Record: 68–14 (.829)",
+     "derivation": null,
+     "asOf": null
+    },
+    "question": {
+     "prompt": "The chart shows four other recent champions' regular seasons. How many games did the 2024–25 Thunder win on their way to the title?",
+     "context": "Oklahoma City Thunder · 2024–25 regular season",
+     "reveal": "68–14, the NBA's best record and the most wins of any champion on the chart.",
+     "min": 40,
+     "max": 75,
+     "step": 1,
+     "difficulty": "easy",
+     "difficultyReason": "The bars put recent champions between 46 and 64 wins; fans who remember Oklahoma City running away with the league will go high.",
+     "ratings": {
+      "interest": 4,
+      "recognizability": 4,
+      "estimability": 4,
+      "surprise": 4
+     },
+     "format": {
+      "kind": "missing-point",
+      "chart": {
+       "title": "Recent champions' regular-season wins",
+       "unit": "wins",
+       "points": [
+        {
+         "label": "Raptors '19",
+         "fact": "nba-raptors19-regular-wins"
+        },
+        {
+         "label": "Bucks '21",
+         "fact": "nba-bucks21-regular-wins"
+        },
+        {
+         "label": "Nuggets '23",
+         "fact": "nba-nuggets23-regular-wins"
+        },
+        {
+         "label": "Celtics '24",
+         "fact": "nba-celtics24-wins"
+        },
+        {
+         "label": "Thunder '25",
+         "fact": "nba-thunder25-regular-wins"
+        }
+       ]
+      }
+     },
+     "funFacts": [
+      {
+       "text": "They outscored opponents by 12.9 points a game.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+        "quote": "The Thunder outscored their opponents by 12.9 points per game during the regular season"
+       }
+      },
+      {
+       "text": "Shai Gilgeous-Alexander was named MVP that season.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+        "quote": "Team star Shai Gilgeous-Alexander won the 2025 NBA MVP award"
+       }
+      },
+      {
+       "text": "Their title was the first major professional sports championship won in Oklahoma.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+        "quote": "Their Finals victory was the first championship of any major professional sport in the state of Oklahoma."
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

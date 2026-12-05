@@ -7,89 +7,93 @@
   },
   "questions": [
     {
-      "id": "nba-cavs16-g5-41",
+      "id": "nba-thunder25-regular-wins",
       "sport": "NBA",
-      "prompt": "The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many?",
-      "context": "2016 NBA Finals · Game 5 · at Golden State",
-      "answer": 41,
+      "prompt": "The chart shows four other recent champions' regular seasons. How many games did the 2024–25 Thunder win on their way to the title?",
+      "context": "Oklahoma City Thunder · 2024–25 regular season",
+      "answer": 68,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "win",
+        "plural": "wins"
       },
-      "min": 25,
+      "min": 40,
       "max": 75,
       "step": 1,
-      "note": "The first teammates to both score 40 in a Finals game, with Cleveland facing elimination.",
+      "note": "68–14, the NBA's best record and the most wins of any champion on the chart.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-        "quote": "James and Irving each scored 41 points to become the first teammates in Finals history to score 40 or more"
+        "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+        "quote": "Record: 68–14 (.829)"
       },
       "verified": {
-        "on": "2026-11-16",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Draymond Green missed the game through suspension after a flagrant foul against LeBron.",
+          "text": "They outscored opponents by 12.9 points a game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-            "quote": "Green was suspended for Game 5"
+            "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+            "quote": "The Thunder outscored their opponents by 12.9 points per game during the regular season"
           }
         },
         {
-          "text": "Green watched the contest from a luxury box in the Oakland Athletics' stadium.",
+          "text": "Shai Gilgeous-Alexander was named MVP that season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-            "quote": "Green watched the game from a luxury box in the nearby Oakland Alameda Coliseum"
+            "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+            "quote": "Team star Shai Gilgeous-Alexander won the 2025 NBA MVP award"
           }
         },
         {
-          "text": "Cleveland was facing elimination after Golden State had taken three of the first four games.",
+          "text": "Their title was the first major professional sports championship won in Oklahoma.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
-            "quote": "The Warriors won three of the first four games and led 3–1"
+            "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Oklahoma_City_Thunder_season",
+            "quote": "Their Finals victory was the first championship of any major professional sport in the state of Oklahoma."
           }
         }
       ],
       "chart": {
-        "title": "LeBron's defining playoff nights",
-        "unit": "points",
+        "title": "Recent champions' regular-season wins",
+        "unit": "wins",
         "points": [
           {
-            "label": "LeBron '11",
-            "value": 8
+            "label": "Raptors '19",
+            "value": 58
           },
           {
-            "label": "LeBron '12",
-            "value": 45
+            "label": "Bucks '21",
+            "value": 46
           },
           {
-            "label": "LeBron '13",
-            "value": 37
+            "label": "Nuggets '23",
+            "value": 53
           },
           {
-            "label": "LeBron '16",
+            "label": "Celtics '24",
+            "value": 64
+          },
+          {
+            "label": "Thunder '25",
             "value": null
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "points-game",
-        "era": "2010s",
+        "family": "wins-season",
+        "era": "cross-era",
         "subjects": [
-          "LeBron James",
-          "Cleveland Cavaliers"
+          "Oklahoma City Thunder"
         ],
         "supports": [
-          "nba-lebron11-finals-g4-eight",
-          "nba-lebron12-boston-g6-45",
-          "nba-lebron13-g7"
+          "nba-raptors19-regular-wins",
+          "nba-bucks21-regular-wins",
+          "nba-nuggets23-regular-wins",
+          "nba-celtics24-wins"
         ]
       }
     },

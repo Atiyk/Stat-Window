@@ -1,0 +1,86 @@
+/**
+ * Printed-figure leak gate: no upcoming daily answer may already be printed, in a clause about
+ * the same player or team, in an earlier day's visible text, the in-app guide, a link-only promo
+ * question or a public quiz page. See printed-leak.ts for the rules; reviewed coincidences are
+ * waived in printed-leak-waivers.json with a reason.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { puzzleDay } from '../../src/engine/daily.ts';
+import { clauses, formatHit, numbersIn, scan, subjectKeys, type Exposure, type Target } from './printed-leak.ts';
+import { realInputs } from './printed-leak-inputs.ts';
+
+const WAIVERS = JSON.parse(readFileSync(join(import.meta.dirname, 'printed-leak-waivers.json'), 'utf8')) as Record<string, string>;
+
+const target = (t: Partial<Target>): Target => ({ id: 'q', date: '2026-12-08', slot: 2, answer: 28, step: 1, percent: false, unit: 'points', prompt: '', subjects: ['Wilt Chamberlain'], ...t });
+const exposure = (text: string, e: Partial<Exposure> = {}): Exposure => ({ src: 'x', date: '', subjects: [], texts: [text], ...e });
+
+describe('printed-leak scanner', () => {
+  it('flags the original 12-08 Q2 leak: the guide prints Wilt’s 28 free throws, and 28 of 100 is the 28% answer', () => {
+    const t = target({ id: 'nba-wilt62-100-ft-share-v5', percent: true, prompt: "What share of Wilt Chamberlain's 100 points came from free throws?", subjects: ['Wilt Chamberlain', 'Golden State Warriors'] });
+    const hits = scan([t], [exposure('Wilt Chamberlain made 28 free throws in his 100-point game. In the 2011 West finals, how many did Dirk Nowitzki make?', { src: 'teaching:reference' })]);
+    // "28 free throws" is not a bare 28%: the hit is the derivation 28 of the prompt's 100.
+    expect(hits.map((h) => h.why).join(' ')).toMatch(/percent 28 of the prompt's 100/);
+    expect(scan([t], [exposure('Wilt made 28.', { src: 'teaching:reference' })])[0]!.why).toMatch(/direct/);
+  });
+  it('ignores an earlier exposure dated on or after the question’s day, and a clause about someone else', () => {
+    const t = target({});
+    expect(scan([t], [exposure('Wilt made 28.', { date: '2026-12-08' })])).toEqual([]);
+    expect(scan([t], [exposure('Dirk Nowitzki made 28 free throws.')])).toEqual([]);
+    expect(scan([t], [exposure('Wilt made 28.', { date: '2026-12-07' })])).toHaveLength(1);
+  });
+  it('matches a same-player question’s clause that omits the name, and game-score sums and margins', () => {
+    const klay = target({ answer: 11, unit: 'three-pointers', subjects: ['Klay Thompson', 'Golden State Warriors'] });
+    expect(scan([klay], [exposure('A series high, built on a playoff-record 11 threes.', { subjects: ['Klay Thompson'] })])).toHaveLength(1);
+    // ... but not one about another player, nor a figure with a different stat noun.
+    const curry = target({ id: 'curry', subjects: ['Stephen Curry'] });
+    expect(scan([klay, curry], [exposure('Curry hit 11 threes.', { subjects: ['Klay Thompson'] })]).filter((h) => h.id === 'q')).toHaveLength(0);
+    expect(scan([klay], [exposure('Klay played 11 minutes.')])).toHaveLength(0);
+    const margin = target({ answer: 22, subjects: ['Boston Celtics'] });
+    expect(scan([margin], [exposure('The Celtics won 131–109.')])[0]!.why).toMatch(/score margin/);
+  });
+  it('uses the prompt’s own figure as a percentage denominator (01-15 Curry: 54 of 105)', () => {
+    const t = target({ answer: 51, percent: true, prompt: "What share of Golden State's 105 did Curry score?", subjects: ['Stephen Curry'] });
+    expect(scan([t], [exposure('Curry scored 54 at the Garden.')])[0]!.why).toMatch(/percent 54 of the prompt's 105/);
+  });
+  it('reads numbers without season labels, game numbers, dates or years', () => {
+    expect(numbersIn("In Game 5 of the 1993 Finals on June 2, the 2015–16 team scored 1,412 in '93 and 41.0.")).toEqual([1412, 41]);
+    expect(numbersIn('the 1950s–60s Celtics on October 29, 2018, his 3rd title')).toEqual([]);
+    expect(clauses('A · B. C')).toEqual(['A', 'B.', 'C']);
+    expect(subjectKeys(['Wilt Chamberlain', 'Golden State Warriors'])).toEqual(['wilt chamberlain', 'wilt', 'chamberlain']);
+    expect(subjectKeys(['Boston Celtics'])).toEqual(['boston celtics', 'celtics']);
+  });
+  it('honours a reviewed waiver', () => {
+    expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@s': 'reviewed' })).toEqual([]);
+    expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@*': 'reviewed' })).toEqual([]);
+  });
+});
+
+describe('printed-leak gate on the real calendar', () => {
+  const today = puzzleDay(new Date());
+  const { targets, exposures } = realInputs();
+  const future = targets.filter((t) => t.date > today);
+  it('no upcoming answer is printed before its day (waivers reviewed in printed-leak-waivers.json)', () => {
+    const hits = scan(future, exposures, WAIVERS);
+    expect(hits.map(formatHit)).toEqual([]);
+  });
+  it('an OPEN waiver (a real leak not yet fixed) expires the day before its question is played', () => {
+    for (const [key, reason] of Object.entries(WAIVERS)) {
+      const open = /^OPEN until (\d{4}-\d{2}-\d{2}):/.exec(reason);
+      if (!open) continue;
+      const t = targets.find((x) => x.id === key.split('@')[0]);
+      if (t) expect(open[1]! < t.date, `${key}: deadline must be before ${t.date}`).toBe(true);
+      expect(today < open[1]!, `${key} is past its deadline ${open[1]}: replace the question`).toBe(true);
+    }
+  });
+  it('every waiver names a real question, says why, and is still needed', () => {
+    const unwaived = scan(future, exposures);
+    for (const [key, reason] of Object.entries(WAIVERS)) {
+      expect(reason.trim().length, key).toBeGreaterThan(10);
+      const [id] = key.split('@');
+      // A waiver for a question already played is harmless; one for a future question must match a hit.
+      if (future.some((t) => t.id === id)) expect(unwaived.some((h) => `${h.id}@${h.src}` === key || `${h.id}@*` === key), `stale waiver ${key}`).toBe(true);
+    }
+  });
+});

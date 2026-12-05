@@ -369,7 +369,7 @@
    },
    "questions": [
     "nba-detroit04-regular-wins",
-    "nba-wilt62-100-ft-share-v5",
+    "nba-dirk-dallas-21-seasons",
     "nba-horry05-g5",
     "nba-jordan93-finals-ppg",
     "nba-harden19-msg-61"
@@ -557,7 +557,7 @@
    "questions": [
     "nba-nuggets23-regular-wins",
     "nba-jordan91-straight-makes",
-    "nba-floyd87-51",
+    "nba-rasheed01-technicals",
     "nba-sixers01-opening-streak",
     "nba-vince01-sixers-first-half-eight-threes"
    ]
@@ -677,7 +677,7 @@
     "nba-sonics94-regular-wins",
     "nba-sixers67-start-losses",
     "nba-bucks71-streak",
-    "nba-wilt62-others-points-v5",
+    "nba-kenon76-steals-record",
     "nba-ja22-warriors-game2-47"
    ]
   },
@@ -708,7 +708,7 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-cavs16-g5-41",
+    "nba-thunder25-regular-wins",
     "nba-alcindor71-ppg",
     "nba-spurs14-g3-fg",
     "nba-sixers83-turnaround-v5",
@@ -1017,7 +1017,7 @@
     "nba-iverson01-season-ppg",
     "nba-jordan90-cavs-69-v52d",
     "nba-miller94-4q",
-    "nba-curry13-msg-scoring-share-v5",
+    "nba-magic-career-apg",
     "nba-murray20-utah-g6-nine-threes"
    ]
   },
@@ -1167,7 +1167,7 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-curry16-season-threes-402",
+    "nba-jordan-career-ppg",
     "nba-celtics02-4q-margin-v51d",
     "nba-kobe05-62-three-quarters",
     "nba-celtics08-g6-margin",
@@ -1321,7 +1321,9 @@
   "nba-spurs14-international",
   "nba-parker14-season-ppg",
   "nba-davis84-regular-apg",
-  "nba-murray-mitchell20-game1-combined"
+  "nba-murray-mitchell20-game1-combined",
+  "nba-floyd87-51",
+  "nba-curry16-season-threes-402"
  ],
  "reserveNotBefore": {
   "nba-robinson94-71": "2027-01-09",
@@ -1392,6 +1394,8 @@
   "nba-spurs14-international": "2026-12-30",
   "nba-parker14-season-ppg": "2027-01-15",
   "nba-davis84-regular-apg": "2027-01-16",
-  "nba-murray-mitchell20-game1-combined": "2026-11-30"
+  "nba-murray-mitchell20-game1-combined": "2026-11-30",
+  "nba-floyd87-51": "2026-12-20",
+  "nba-curry16-season-threes-402": "2027-01-25"
  }
 }

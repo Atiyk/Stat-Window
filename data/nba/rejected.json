@@ -113,5 +113,25 @@
     "claim": "56, in a 119–114 win.",
     "reason": "duplicate",
     "detail": "V5 audit: the same 56-point Butler game as nba-butler23-56-bucks-upset (2026-11-26). Dropped from the 2026-12-02 slate and not kept as a Survival reserve, so the game is asked once."
+  },
+  {
+    "claim": "nba-wilt62-100-ft-share-v5: What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent. (28)",
+    "reason": "quarantined by editorial batch v6-1208",
+    "detail": "V6 spoiler fix: the 28% answer was printed before its day (the in-app reference guide and the dirk-perfect-free-throws promo print Wilt's 28 free throws in his 100-point game, and 11-17 Q3 revealed 28 of 32). Every reserve fact is already listed in the Survival catalog, so a new Wikipedia-sourced recall/medium fact takes the slot: Dirk's one-franchise career is recognizable and estimable from his 1998 draft and 2019 retirement, and it breaks up a run of Wilt 100-point questions. Removed from 2026-12-08 Q2; not returned to the Survival reserve. Full record in data/nba/quarantine.json."
+  },
+  {
+    "claim": "nba-wilt62-others-points-v5: The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined? (216)",
+    "reason": "quarantined by editorial batch v6-leaks",
+    "detail": "V6 spoiler fix: the 11-17 Q1 reveal prints '100, in a 169–147 win', so 169 + 147 − 100 gives the 216 answer; it was also a fourth Wilt 100-point daily. Replaced by a reference/hard steals record: Bird's 8 steals (played 12-21) frames Kenon's 11, set on December 26, 1976. Removed from 2026-12-26 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json."
+  },
+  {
+    "claim": "nba-curry13-msg-scoring-share-v5: LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013? (51)",
+    "reason": "quarantined by editorial batch v6-leaks",
+    "detail": "V6 spoiler fix: the 12-10 Q5 answer is Curry's 54 in the same game and this prompt prints Golden State's 105, so 54/105 gives 51%. Replaced by a reference/hard career average: Stockton's record 14.5 (played 11-27) frames Magic's career 11.2. Removed from 2027-01-15 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json."
+  },
+  {
+    "claim": "nba-cavs16-g5-41: The chart shows three other defining LeBron playoff nights. In 2016 Finals Game 5, LeBron and Kyrie Irving each scored how many? (41)",
+    "reason": "quarantined by editorial batch v6-1228",
+    "detail": "V6 spoiler fix: the 41-each answer is printed by the lebron-kyrie-game-5 promo and is derivable from the 11-23 Q5 answer (82 combined). Replaced by a missing-point/easy opener with a fresh, recognizable team: the 2024–25 champion Thunder's 68 wins, charted against four earlier champions (all played before 12-28). Also eases the LeBron run of 12-28 to 12-31. Removed from 2026-12-28 Q1; not returned to the Survival reserve. Full record in data/nba/quarantine.json."
   }
 ]

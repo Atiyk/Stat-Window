@@ -366,6 +366,12 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "technical-fouls",
+  "label": "Technical fouls",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "temperature",
   "label": "Temperature",
   "firstSeason": null,

@@ -221,66 +221,65 @@
       }
     },
     {
-      "id": "nba-curry13-msg-scoring-share-v5",
+      "id": "nba-magic-career-apg",
       "sport": "NBA",
-      "prompt": "LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013?",
-      "context": "Golden State Warriors · at New York · February 27, 2013",
-      "answer": 51,
+      "prompt": "John Stockton averaged a record 14.5 assists in 1989–90. What was Magic Johnson's career average, the best in NBA history?",
+      "context": "Magic Johnson · Lakers · career, regular season",
+      "answer": 11.2,
       "unit": {
-        "singular": "percent",
-        "plural": "percent"
+        "singular": "assist per game",
+        "plural": "assists per game"
       },
-      "min": 10,
-      "max": 80,
-      "step": 1,
-      "note": "51%: 54 of the Warriors' 105 points, more than all his teammates combined.",
+      "min": 6,
+      "max": 22,
+      "step": 0.1,
+      "note": "11.2 a game over a career spent entirely with the Lakers.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-        "quote": "On February 27, 2013, Stephen Curry scored 54 points but his Warriors lost to the Knicks, 109–105.",
-        "derivation": "Curry 54 of Golden State's 105 points: 54 / 105 × 100 = 51.4%, rounded to 51%."
+        "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+        "quote": "translating to career averages of 19.5 points, 7.2 rebounds, and 11.2 assists per game"
       },
       "verified": {
-        "on": "2026-11-26",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Steph hit 11 three-pointers against New York.",
+          "text": "One of his double-double seasons featured 17.6 points and 13.1 assists a game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-            "quote": "making a Warriors franchise-record 11 three-pointers on 11 of 13 shooting from 3-point range"
+            "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+            "quote": "Johnson averaged another double-double season, with 17.6 points, 13.1 assists, and 7.3 rebounds per game."
           }
         },
         {
-          "text": "Curry shot 18-for-28 overall.",
+          "text": "He led the league in assists four times.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-            "quote": "He shot 18 for 28 from the field"
+            "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+            "quote": "He led the league in regular-season assists four times."
           }
         },
         {
-          "text": "New York won despite Curry's scoring display.",
+          "text": "His best scoring season came at 23.9 points a game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-            "quote": "his Warriors lost to the Knicks, 109–105"
+            "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+            "quote": "Johnson averaged a career-high of 23.9 points"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "scoring-share",
+        "family": "assists-average",
         "era": "cross-era",
         "subjects": [
-          "Stephen Curry",
-          "Golden State Warriors"
+          "Magic Johnson",
+          "Los Angeles Lakers"
         ],
         "supports": [
-          "nba-lebron09-g1-scoring-share-v5"
+          "nba-stockton90-apg"
         ]
       }
     },

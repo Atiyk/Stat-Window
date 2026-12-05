@@ -7,16 +7,6 @@ import type { SavedRun } from './storage';
 import { raceOutcome } from './friend-race';
 import { ARCHETYPES, archetypeOf } from '../share/performance';
 
-export type FinalShot = { kind: 'target'; points: number } | { kind: 'surpassed' };
-
-/** Only strict improvements count. A new record may already be in hand. */
-export function finalShot(previousBest: number | null, runningTotal: number): FinalShot | null {
-  if (previousBest === null) return null;
-  const needed = previousBest + 1 - runningTotal;
-  if (needed <= 0) return { kind: 'surpassed' };
-  return needed <= MAX_POINTS_PER_ROUND ? { kind: 'target', points: needed } : null;
-}
-
 /** Match saved windows against the slate, using exactly the game's scoring rules. */
 export function verifiedDailyRounds(slate: Slate, results: readonly RoundRecord[]): boolean {
   return results.length <= ROUNDS && results.every((saved, i) => {
@@ -212,4 +202,17 @@ export function finalPayoff(objective: FinalObjective | null, ctx: FinalContext,
       return { outcome: 'missed', line: `${lead}${short}`, recap: short };
     }
   }
+}
+
+/**
+ * The results screen's one line about the final question, from the finished game alone, so it
+ * matches what the final reveal said. Null when the results screen already says it (a friend
+ * outcome, a new best) or when there was nothing to aim at.
+ */
+export function finalRecap(game: Omit<FinalContext, 'running'> & { results: readonly { points: number }[]; ms?: number | null }): string | null {
+  if (game.results.length !== ROUNDS) return null;
+  const { results, ms = null, ...rest } = game;
+  const sum = (rs: readonly { points: number }[]) => rs.reduce((a, r) => a + r.points, 0);
+  const ctx: FinalContext = { ...rest, running: sum(results.slice(0, ROUNDS - 1)) };
+  return finalPayoff(finalObjective(ctx), ctx, sum(results), ms).recap;
 }

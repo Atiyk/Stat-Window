@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Slate } from '../content/schema';
-import { finalObjective, finalPayoff, finalShot, priorOfficialGames, verifiedDailyRounds, verifiedPreviousBest, type FinalContext } from './final-shot';
+import { finalObjective, finalPayoff, finalRecap, priorOfficialGames, verifiedDailyRounds, verifiedPreviousBest, type FinalContext } from './final-shot';
 import { ARCHETYPES, archetypeOf } from '../share/performance';
 import { MAX_POINTS_PER_ROUND } from './scoring';
 import { normalizeWindow, totalPoints } from './game';
@@ -36,21 +36,6 @@ function run(day: Slate, width: number) {
     }),
   };
 }
-
-describe('finalShot', () => {
-  it('targets strictly beating a verified previous best and respects the scored round maximum', () => {
-    expect(finalShot(260, 194)).toEqual({ kind: 'target', points: 67 });
-    expect(finalShot(299, 200)).toEqual({ kind: 'target', points: 100 });
-    expect(finalShot(200, 200)).toEqual({ kind: 'target', points: 1 });
-    expect(finalShot(0, 0)).toEqual({ kind: 'target', points: 1 });
-    expect(finalShot(300, 200)).toBeNull();
-    expect(finalShot(null, 194)).toBeNull();
-  });
-
-  it('recognizes an already-secured record', () => {
-    expect(finalShot(260, 261)).toEqual({ kind: 'surpassed' });
-  });
-});
 
 describe('verified personal best', () => {
   it('picks the highest valid prior score from completed official runs in the same season', async () => {
@@ -269,5 +254,17 @@ describe('priorOfficialGames', () => {
     };
     expect(priorOfficialGames(runs, '2026-11-24', { launchDay: '2026-11-20' })).toBe(2);
     expect(priorOfficialGames({}, '2026-11-24', BETA)).toBe(0);
+  });
+});
+
+describe('finalRecap (results line)', () => {
+  const game = (points: number[]) => points.map((p) => ({ points: p }));
+  it('repeats only what results does not already say', () => {
+    expect(finalRecap({ results: game([50, 50, 50, 49, 1]) })).toBe('The final question took you to Starter.');
+    expect(finalRecap({ results: game([50, 50, 50, 49, 0]) })).toBe('1 point short of Starter.');
+    expect(finalRecap({ results: game([60, 60, 60, 60, 60]), best: 280, priorGames: 3 })).toBeNull(); // new best: the verdict says it
+    expect(finalRecap({ results: game([60, 60, 60, 60, 30]), best: 280, priorGames: 3 })).toBe('11 points short of a new personal best.');
+    expect(finalRecap({ results: game([60, 60, 60, 60, 30]), friend: { total: 300, ms: null } })).toBeNull();
+    expect(finalRecap({ results: game([60, 60, 60]) })).toBeNull();
   });
 });

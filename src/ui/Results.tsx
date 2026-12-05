@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { Slate } from '../content/schema';
 import { raceHighlight, raceOutcome } from '../engine/friend-race';
+import { finalRecap } from '../engine/final-shot';
 import { courtRunCheckpoints } from '../engine/court-run';
 import { buildShotChart } from '../engine/shot-chart';
 import { msUntilNextPuzzle } from '../engine/daily';
@@ -435,6 +436,9 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       ? postgameHighlight(results, officialHighlight)
       : null;
   const statText = statLine(model);
+  // V7: what the final question did to its objective (engine/final-shot.ts), only when no other verdict is shown.
+  const finalLine = verdict || untimedPractice || (mode === 'daily' && vs === null && !officialHighlight) ? null
+    : finalRecap({ results, friend: vs !== null ? { total: vs, ms: vsTime } : null, best: officialHighlight?.lastBest ?? null, priorGames: stats.played - 1, practice: mode !== 'daily', ms: answerMs });
 
   const archetype = model.archetype;
   const head = (
@@ -463,6 +467,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         {statText && <span className="results-stats tabular">{statText}</span>}
       </p>
       {verdict && <p className="results-verdict">{verdict}</p>}
+      {finalLine && <p className="results-verdict results-final-line">{finalLine}</p>}
       {/* Against a total-only link the outcome is the headline: it sits with the score, above Share. */}
       {vs !== null && !vsRounds && <p className="versus">{friendLine(total, vs, answerMs, vsTime)}</p>}
     </header>

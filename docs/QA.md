@@ -1,5 +1,34 @@
 # QA evidence
 
+## Growth V2 reliability (2026-12-04)
+
+Base: integration head `321192c`. Manual hardware checks: `docs/DEVICE-CHECKLIST.md`.
+
+**Flake fixed: `e2e/practice.spec.ts` "timed archive practice cannot resume or change an unfinished official daily"** (failed 3/10 on main). The test advanced the fixed clock a full day while the official daily's question 2 was still live, then reloaded. If the 100 ms shot-clock tick ran in between, it saw the deadline had passed and saved a timeout into the official run, and the later `toEqual(original)` failed. That is correct product behaviour (the deadline is `Date.now` based, so a tab whose clock passes it must time out), so the test was wrong, not the game. Adding a 300 ms pause at that point failed 3/3 every time. The test now leaves the page (`about:blank`) before moving the clock, and passes 3/3 even with the pause, and 30/30 without it (`--repeat-each=15`, desktop and mobile). Nothing else in `e2e/` jumps the clock on a page with a live timed question (the Survival spec does it on a finished results screen).
+
+Full Chromium suite on the branch (`E2E_PORT=4286 npx playwright test -c playwright.local.config.ts --workers=2`, desktop + mobile), run twice in a row, the second across real midnight UTC: 584 passed, 216 skipped by design, 0 failed both times. No other flake showed up.
+
+**Bundle.** `npm run build`: main chunk `index-*.js` 476.13 kB, gzip 147.68 kB (was 444.9 kB before this sprint). Most of the growth is `src/content/promo.ts` (34 question links), which App and Home import eagerly. A lazy split was built and measured, then reverted:
+
+| Cold load, 390×844, 4× CPU, no cache | Baseline (eager) | Lazy split |
+| --- | --- | --- |
+| Eager JS (raw / gzip) | 476.1 / 147.7 kB | 445.6 / 139.8 kB (+ 31.6 / 8.3 kB chunk on `?q=` only) |
+| Slow 3G, home: Play visible | 10.2 s | 10.1 s |
+| Slow 3G, `/?q=biggest-blowout`: question visible | **8.0 s** | **10.1 s** |
+| Fast 3G, home: Play visible | 3.6 s | 3.2 s |
+| Fast 3G, `/?q=…`: question visible | **2.6 s** | **3.2 s** |
+| CLS (all runs) | ≤ 0.0005 | ≤ 0.0005 |
+
+The inventory chunk is only found after the main chunk runs, which adds a round trip to every question link, the path new visitors from social posts take. The CSP (`script-src 'self'`) rules out an inline conditional preload, and the home gains under 0.5 s. It also needed a change in `src/ui/Home.tsx`. So the split is not worth it now. A cheaper future win for both paths: today's day chunk is requested only after the main chunk runs (about 2.5 s of the Slow 3G home load).
+
+**Loading sequence.** `index.html` requests the main JS and CSS in parallel. DM Sans (`font-display: swap`, 37 kB Latin woff2) arrives last and causes a 0.0005 layout shift, so there is nothing to fix there. A font preload would compete with the main chunk for bandwidth on slow links. The `vite:preloadError` reload (`src/main.tsx`) is unchanged. A stale-deploy simulation (the first request for the lazy Results chunk returns 404) still reached the results with no page error.
+
+**In-app browsers and restricted storage (emulated Chrome, Pixel 7).** Four in-app user agents (Instagram iOS, TikTok Android, Facebook iOS, X Android) were each run three ways: storage working, `localStorage`/`sessionStorage` getters that throw `SecurityError`, and `setItem` throwing `QuotaExceededError`. Every run also had Web Share and the clipboard API removed. All 12 completed the same flow with no page errors: `/?q=` warm-up, lock, Play, five rounds, results, **Copy result** (the `execCommand` fallback copied), `/c?day=…` (normalised to `?day=…&via=card`), and a reload. `server/share.ts` classifies Instagram, TikTok, Facebook, Messenger, X, Snapchat, LinkedIn and Reddit in-app user agents, plus iOS Safari and Android Chrome, as people, so they all get the refresh into the game.
+
+**Risk, not verifiable here:** where an in-app browser has no Web Share with files (typical of Instagram, TikTok and Facebook WebViews), **Save image** / **Save Story** use an `<a download>` on a blob URL, and the toast reports the image as saved without knowing whether it was. Many WebViews ignore such downloads. Device checklist C5 checks this.
+
+Not run: real devices, real in-app browsers, WebKit (not available in the build container).
+
 ## Sprint 2026-12-02: One-tap sharing overhaul
 
 Base: `main`. Design and behaviour: `docs/SHARING.md`. Evidence images: the project's `stat-window/share/{before,after,cards}` folder (not committed).

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { challengeUrl, parseChallenge, parseScore } from './challenge';
+import { challengeUrl, linkMethodOf, parseChallenge, parseScore, SHARE_LINK_METHODS } from './challenge';
 import { playableDays } from './season';
 
 const published = ['2026-11-15', '2026-11-16', '2026-11-17'];
@@ -101,5 +101,19 @@ describe('friend race links (v2: five round scores)', () => {
   it('carries no answers, windows or question text, only six small numbers', () => {
     const url = new URL(challengeUrl('https://x.app', '2026-11-16', 247, 61000, [48, 61, 0, 100, 38]));
     expect([...url.searchParams.keys()].sort()).toEqual(['day', 'r', 'time', 'v', 'vs']);
+  });
+});
+
+describe('share method tag (m)', () => {
+  it('never changes what a link opens, and never costs the friend score', () => {
+    const race = '?day=2026-11-16&vs=247&time=61000&v=2&r=48.61.0.100.38&g=HHhH3';
+    for (const m of ['copy', 'share', 'x', 'link', 'junk', 'x'.repeat(200)]) {
+      expect(parseChallenge(`${race}&m=${m}`, today, published)).toEqual(parseChallenge(race, today, published));
+    }
+  });
+  it('reads back only the fixed set', () => {
+    expect(SHARE_LINK_METHODS).toEqual(['copy', 'share', 'x', 'link']);
+    expect(linkMethodOf('?day=2026-11-16&m=link')).toBe('link');
+    expect(linkMethodOf('?day=2026-11-16&m=card')).toBeNull();
   });
 });

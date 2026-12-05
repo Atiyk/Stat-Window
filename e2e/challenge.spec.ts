@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { blockAllCopying, collectErrors, DAY2, lockAndSettle, next, openAt, resultTextPattern, typeWindow, startDailyIfNeeded } from './helpers';
+import { blockAllCopying, collectErrors, DAY2, lockAndSettle, next, openAt, typeWindow, startDailyIfNeeded } from './helpers';
 import { openFold } from './results-helpers';
 
 // Day 2 (content/days/2026-11-16.json) opens with Barry Bonds; day 3 with the 1995–96 Bulls.
@@ -117,7 +117,7 @@ test('sharing falls back to selectable text when there is no share sheet or clip
   await share.click();
   const box = page.getByRole('textbox', { name: 'Your result to copy' });
   await expect(box).toBeVisible();
-  await expect(box).toHaveValue(resultTextPattern(2, '\\d+'));
+  await expect(box).toHaveValue(new RegExp('^Stat Window #2 🏀\n\n\\d+ PTS\n(?:🧱|🏀|👌|🎯|🔥){5}\n\nBeat my score:\nhttps://www\\.statwindow\\.app/c\\?day=2026-11-16&vs=\\d+&[^\\s]*&m=copy$', 'u'));
   await expect(box).toBeFocused();
   // Never claims a copy that did not happen.
   await expect(share).toHaveText('Copy result');
@@ -127,7 +127,7 @@ test('sharing falls back to selectable text when there is no share sheet or clip
   await expect(box).toBeInViewport();
   // The challenge link is still one tap away, and falls back the same way.
   await page.getByRole('button', { name: 'Copy link' }).click();
-  await expect(box).toHaveValue(/\/c\?day=2026-11-16&vs=\d+&time=\d+&v=2&r=\d+(\.\d+){4}&g=[HT0-9a-j]{5}$/);
+  await expect(box).toHaveValue(/\/c\?day=2026-11-16&vs=\d+&time=\d+&v=2&r=\d+(\.\d+){4}&g=[HT0-9a-j]{5}&m=link$/);
 });
 
 test('practice runs of earlier days are saved, so a refresh does not re-roll them', async ({ page }) => {
@@ -202,4 +202,51 @@ for (const seenOnItsDay of [false, true]) test(`a challenge gate opened after it
   await expect(page.locator('.results-head')).toContainText('not counted in your stats');
   // The friend's score is kept: the race table still totals 177.
   await expect(page.locator('.race-result')).toContainText('177');
+});
+
+test('a practice replay of an earlier day copies as Practice, with a link to that day that opens its gate', async ({ page, browser }) => {
+  await blockAllCopying(page);
+  await openAt(page, DAY2, '/?practice=2026-11-15&practice-timing=timed');
+  await startDailyIfNeeded(page);
+  await expect(page.locator('.round-meta')).toContainText('Practice');
+  await playOut(page);
+  await page.getByRole('button', { name: 'Copy result' }).click();
+  const box = page.getByRole('textbox', { name: 'Your result to copy' });
+  const text = await box.inputValue();
+  const lines = text.split('\n');
+  expect(lines[0]).toBe('Stat Window #1 🏀');
+  expect(lines[2]).toMatch(/^\d+ PTS · Practice$/);
+  expect(lines[5]).toBe('Beat my score:');
+  const link = new URL(lines[6]!);
+  expect(link.origin + link.pathname).toBe('https://www.statwindow.app/c');
+  expect(link.searchParams.get('day')).toBe('2026-11-15');
+  const total = lines[2]!.split(' ')[0]!;
+  expect(link.searchParams.get('vs')).toBe(total);
+  // The recipient, in a clean browser: the link opens the same earlier day, with the score to beat, as practice.
+  const recipient = await browser.newContext();
+  const b = await recipient.newPage();
+  await b.clock.setFixedTime(DAY2);
+  await b.goto(`/c${link.search}`);
+  await expect(b).toHaveURL(/\/\?day=2026-11-15&.*m=copy.*via=card/);
+  const gate = b.locator('.ready-card');
+  await expect(gate.getByRole('heading', { level: 1 })).toHaveText(total === '0' ? 'A friend challenged you' : `Beat ${total}/500`);
+  await expect(gate).toContainText('An earlier game (Nov 15): it won’t change your streak or stats.');
+  await recipient.close();
+});
+
+test('untimed practice copies with no score to beat, and its link opens the same day without one', async ({ page, browser }) => {
+  await blockAllCopying(page);
+  await openAt(page, DAY2, '/?practice=2026-11-15');
+  await startDailyIfNeeded(page);
+  await playOut(page);
+  await page.getByRole('button', { name: 'Copy result' }).click();
+  const lines = (await page.getByRole('textbox', { name: 'Your result to copy' }).inputValue()).split('\n');
+  expect(lines[2]).toMatch(/^\d+ PTS · Untimed practice$/);
+  expect(lines.slice(5)).toEqual(['Your turn:', 'https://www.statwindow.app/c?day=2026-11-15&m=copy']);
+  // A clean browser: the link opens the same day's gate, with no score to beat.
+  const b = await browser.newPage();
+  await b.clock.setFixedTime(DAY2);
+  await b.goto('/c?day=2026-11-15&m=copy');
+  await expect(b.getByRole('heading', { name: 'A friend challenged you' })).toBeVisible();
+  await b.close();
 });

@@ -15,7 +15,9 @@
 import { inject, pageview } from '@vercel/analytics';
 import { analyticsAllowed, loadPrivacy, type Privacy } from './privacy';
 import { PRODUCTION_HOSTS } from './site';
+import type { ShareLinkMethod } from '../engine/challenge';
 import { beginReferralSession, clearReferralSession, readReferralSession, type ReferralChannel } from './referral';
+import { beginCampaignSession, CAMPAIGNS, clearCampaignSession, readCampaignSession, type CampaignStep } from './campaigns';
 
 export type PlayMode = 'daily' | 'practice' | 'challenge';
 export type AnalyticsCohort = 'beta' | 's1' | 'qa';
@@ -41,6 +43,14 @@ export type TrackEvent = (
   /** First time this browser opens the game. */
   | { name: 'visit_new' }
   | { name: 'referral'; channel: ReferralChannel; step: 'landing' | 'start' | 'complete' }
+  /** Growth V2: the tab's allow-listed `utm_campaign` (src/lib/campaigns.ts), or `other`. Sent by the sink, like referral. */
+  | { name: 'campaign'; id: string; step: CampaignStep }
+  /**
+   * Growth V2: one promo question link (`/q/<slug>`, slug from the allow-list in src/content/promo.ts).
+   * `open` and `complete` mirror warmup/link/open|complete; `start` = the official daily start that
+   * followed in the same page (Play, or Skip then the home's Play). Sent by the sink only.
+   */
+  | { name: 'promo'; slug: string; step: 'open' | 'complete' | 'start' }
   /** First open on a new Eastern day by a browser seen before. gap = days since its previous visit; age = days since its first. */
   | { name: 'visit_return'; gap: number; age: number }
   | { name: 'run_start'; mode: PlayMode; diagnostics?: { key: string; day: string } }
@@ -54,7 +64,8 @@ export type TrackEvent = (
   | { name: 'share'; mode: PlayMode; method: ShareMethod }
   /** The primary Share button was pressed, and the path it initiated. */
   | { name: 'share_tap'; mode: PlayMode; path: ShareTapPath }
-  | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean; viaCard?: boolean }
+  /** method: which share action made the link (`m` on /c links, a fixed set; src/engine/challenge.ts). */
+  | { name: 'challenge_open'; kind: ChallengeOpen; withScore: boolean; withRounds?: boolean; viaCard?: boolean; method?: ShareLinkMethod | null }
   /** Fixed error categories. Error text, URLs, stacks and payloads are never sent. */
   | { name: 'failure'; source: 'game' | 'comparison' }
   /** A privacy choice made in the app. */
@@ -139,6 +150,10 @@ function basePath(e: TrackEvent): string {
   switch (e.name) {
     case 'referral':
       return `/e/referral/${e.channel}/${e.step}`;
+    case 'campaign':
+      return `/e/campaign/${CAMPAIGN_IDS.has(e.id) ? e.id : 'other'}/${e.step}`;
+    case 'promo':
+      return `/e/q/${PROMO_SLUG_SHAPE.test(e.slug) ? e.slug : 'invalid'}/${e.step}`;
     case 'visit_new':
       return '/e/visit/new';
     case 'visit_return': {
@@ -163,7 +178,7 @@ function basePath(e: TrackEvent): string {
     case 'share_tap':
       return `/e/tap-share/${e.mode}/${e.path}`;
     case 'challenge_open':
-      return `/e/challenge-open/${e.kind}${e.withScore ? '/with-score' : ''}${e.withScore && e.withRounds ? '/with-rounds' : ''}${e.viaCard ? '/card' : ''}`;
+      return `/e/challenge-open/${e.kind}${e.withScore ? '/with-score' : ''}${e.withScore && e.withRounds ? '/with-rounds' : ''}${e.viaCard ? '/card' : ''}${e.method ? `/m-${e.method}` : ''}`;
     case 'failure':
       return `/e/failure/${e.source}`;
     case 'privacy':
@@ -203,6 +218,26 @@ function basePath(e: TrackEvent): string {
     case 'daily_return':
       return `/e/return-start/daily/${e.gap === null ? 'first' : `gap-${gapBucket(e.gap)}`}`;
   }
+}
+
+const CAMPAIGN_IDS = new Set(CAMPAIGNS.map((c) => c.id));
+/** Same shape as PROMO_SLUG in src/content/promo.ts (kept local so this module stays content-free). */
+const PROMO_SLUG_SHAPE = /^[a-z0-9]+(?:-[a-z0-9]+){0,7}$/;
+
+/**
+ * The promo question link this page was opened from (App.tsx sets it from promoBySlug, so only
+ * allow-listed slugs arrive; anything else is ignored). Kept in memory for this page load only:
+ * the sink adds `/e/q/<slug>/…` next to the link's warm-up events and the first fresh official
+ * daily start after it, then forgets the link.
+ */
+let promoLink: string | null = null;
+export function setPromoLink(slug: string | null): void {
+  promoLink = slug !== null && slug.length <= 60 && PROMO_SLUG_SHAPE.test(slug) ? slug : null;
+}
+
+function clearAttribution(): void {
+  clearReferralSession();
+  clearCampaignSession();
 }
 
 type Sink = (e: TrackEvent) => void;
@@ -368,10 +403,10 @@ export function startAnalytics(
   pending = null;
   active = false;
   setTrackSink(devSink);
-  if (!enabled || typeof window === 'undefined') { clearReferralSession(); return false; }
+  if (!enabled || typeof window === 'undefined') { clearAttribution(); return false; }
   pending = { nav: opts.nav ?? navigator, vercel: opts.vercel ?? { inject, pageview } };
   // GPC/DNT and the in-app switch both stop analytics; an explicit "on" in the app overrides GPC/DNT.
-  if (!analyticsAllowed(opts.privacy ?? loadPrivacy(), privacySignal(pending.nav))) { clearReferralSession(); return false; }
+  if (!analyticsAllowed(opts.privacy ?? loadPrivacy(), privacySignal(pending.nav))) { clearAttribution(); return false; }
   return activate(pending);
 }
 
@@ -436,9 +471,14 @@ function activate({ nav, vercel: v }: { nav: Navigator; vercel: Vercel }): boole
     try { send({ name: 'referral', channel, step: 'landing' }); }
     catch { /* optional measurement must not block the game */ }
   }
+  const tagged = beginCampaignSession(cohort);
+  if (tagged.campaign && tagged.landing) {
+    try { send({ name: 'campaign', id: tagged.campaign, step: 'landing' }); }
+    catch { /* optional measurement must not block the game */ }
+  }
   // Other tabs can also withdraw consent. No listener is needed in non-browser unit fixtures.
   if (typeof window.addEventListener === 'function') {
-    const onPrivacy = () => { if (!analyticsAllowed(loadPrivacy(), privacySignal(nav))) clearReferralSession(); };
+    const onPrivacy = () => { if (!analyticsAllowed(loadPrivacy(), privacySignal(nav))) clearAttribution(); };
     window.addEventListener('storage', onPrivacy);
     window.addEventListener('stat-window:privacy-choice', onPrivacy);
     removePrivacyListener = () => {
@@ -447,13 +487,22 @@ function activate({ nav, vercel: v }: { nav: Navigator; vercel: Vercel }): boole
     };
   }
   setTrackSink((e) => {
-    if (!analyticsAllowed(loadPrivacy(), privacySignal(nav))) { clearReferralSession(); return; }
+    if (!analyticsAllowed(loadPrivacy(), privacySignal(nav))) { clearAttribution(); return; }
     const scope = cohort === 'qa' ? 'qa' : e.cohort ?? cohort;
     if ((e.name === 'first_touch' || e.name === 'round_lock') && !sampledRun(e.sampleKey)) return;
     send(e);
     if ((e.name === 'run_start' || e.name === 'run_complete') && e.mode !== 'practice') {
       const referral = readReferralSession(scope);
       if (referral) send({ name: 'referral', channel: referral, step: e.name === 'run_start' ? 'start' : 'complete', cohort: scope });
+      const campaign = readCampaignSession(scope);
+      if (campaign) send({ name: 'campaign', id: campaign, step: e.name === 'run_start' ? 'start' : 'complete', cohort: scope });
+    }
+    if (promoLink && e.name === 'warmup' && e.where === 'link' && (e.step === 'open' || e.step === 'complete')) {
+      send({ name: 'promo', slug: promoLink, step: e.step, cohort: scope });
+    }
+    if (promoLink && e.name === 'run_start' && e.mode === 'daily') {
+      send({ name: 'promo', slug: promoLink, step: 'start', cohort: scope });
+      promoLink = null;
     }
     if (e.name === 'run_start' && e.mode === 'daily' && e.diagnostics && sampleRun(e.diagnostics.key, e.diagnostics.day)) {
       send({ name: 'sample_start', cohort: e.cohort ?? cohort });

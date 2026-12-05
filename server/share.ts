@@ -8,7 +8,8 @@
  * - People get the same document with an immediate refresh into the game at `/?day=…`, the
  *   existing challenge link, so the app, its validation and its integrity rules are unchanged.
  * - Every parameter is validated with the app's own parser. A malformed, future or unpublished
- *   day gets the generic preview and the plain game. Nothing about an answer is read: the
+ *   day gets the generic preview; people still go to the game with that day, which explains the
+ *   link can't be opened and shows today's. Nothing about an answer is read: the
  *   function only checks that the day file exists; it never opens it.
  * - Images are deterministic for their (canonical) query, so the CDN caches them for a year.
  *   A non-canonical image query is redirected to its canonical form before any rendering,
@@ -20,8 +21,9 @@ import { formatDay } from '../src/lib/format.ts';
 import { buildShareModel, previewTitle, PREVIEW_DESCRIPTION, statLine, type ShareModel } from '../src/share/model.ts';
 import { decodeRounds } from '../src/share/outcome.ts';
 import type { ShareFormat } from '../src/share/render.ts';
-import { PROMO_SLUG, promoBySlug } from '../src/content/promo.ts';
+import { PROMO_SLUG, promoBySlug, type PromoQuestion } from '../src/content/promo.ts';
 import { referralChannel } from '../src/lib/referral.ts';
+import { QUESTION_CARD_SIZE, questionCardAlt, questionCardModel, type QuestionCardModel } from '../src/share/question-card.ts';
 
 export type ShareDeps = {
   origin: string;
@@ -32,6 +34,8 @@ export type ShareDeps = {
   render: (model: ShareModel, format: ShareFormat) => Promise<Uint8Array<ArrayBuffer>>;
   /** Per-instance render budget; returns false when the caller should get the fallback image. */
   allowRender?: (key: string) => boolean;
+  /** Renders a question link's preview card (`/q/<slug>/card.png`). Without it, crawlers get the static image. */
+  renderQuestion?: (model: QuestionCardModel) => Promise<Uint8Array<ArrayBuffer>>;
 };
 
 const CRAWLER = /bot|crawl|spider|slurp|facebookexternalhit|facebot|whatsapp|telegram|discord|slack|linkedinbot|embedly|pinterestbot|vkshare|skypeuripreview|iframely|preview|metainspector|mastodon|bluesky|cardyb|snapchat-crawler|outbrain|quora|tumblr|google-inspectiontool|applebot/i;
@@ -150,12 +154,62 @@ const GENERIC = {
 
 const QUESTION = {
   description: 'One NBA question. Guess the range and see how close you get, then play today’s five. Free, no account.',
-  imageAlt: 'Stat Window: guess the range on real NBA numbers.',
 };
+
+/** Bump when the question card's look changes; cached images are keyed by it and the slug. */
+export const QUESTION_CARD_VERSION = '1';
+
+export const questionCardPath = (slug: string): string => `/q/${slug}/card.png?v=${QUESTION_CARD_VERSION}`;
+
+/** A question link's preview metadata, as crawlers see it (also exported by the Social Content Studio). */
+export function questionPreview(promo: PromoQuestion, origin: string) {
+  const card = questionCardModel(promo.example.question);
+  return {
+    url: `${origin}/q/${promo.slug}`,
+    title: `${card.prompt} · Stat Window`,
+    description: QUESTION.description,
+    image: `${origin}${questionCardPath(promo.slug)}`,
+    imageAlt: questionCardAlt(card),
+    width: QUESTION_CARD_SIZE.width,
+    height: QUESTION_CARD_SIZE.height,
+  };
+}
+
+/**
+ * A question link's preview image, `/q/<slug>/card.png?v=<version>` (rewritten here as
+ * `?_k=qcard&slug=<slug>`). Only an allow-listed slug is ever rendered, from the spoiler-safe card
+ * model (prompt, context, scale ends; never the answer). The canonical URL is the only one rendered,
+ * so the CDN keeps one image per version and slug for a year; anything else is redirected to it
+ * first. Unknown or malformed slugs, an exhausted render budget or a render failure get /og.png.
+ */
+async function handleQuestionCard(request: Request, url: URL, deps: ShareDeps): Promise<Response> {
+  const fallback = () => new Response(null, { status: 302, headers: { Location: `${deps.origin}/og.png`, 'Cache-Control': 'no-store' } });
+  const raw = url.searchParams.get('slug');
+  const promo = promoBySlug(raw);
+  if (!promo) return fallback();
+  const keys = [...url.searchParams.keys()].filter((k) => k !== '_k').sort().join(',');
+  if (raw !== promo.slug || url.searchParams.get('v') !== QUESTION_CARD_VERSION || keys !== 'slug,v') {
+    return new Response(null, { status: 301, headers: { Location: `${deps.origin}${questionCardPath(promo.slug)}`, 'Cache-Control': 'public, max-age=86400' } });
+  }
+  if (!deps.renderQuestion || (deps.allowRender && !deps.allowRender(`q:${promo.slug}`))) return fallback();
+  try {
+    const png = await deps.renderQuestion(questionCardModel(promo.example.question));
+    return new Response(request.method === 'HEAD' ? null : png, {
+      headers: {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=86400, s-maxage=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  } catch {
+    return fallback();
+  }
+}
 
 /**
  * A standalone question link, `/q/<slug>` (rewritten here as `?_k=q&slug=<slug>`). Crawlers get
- * the question as the preview title (never the answer, which only the app reveals); people are
+ * the question as the preview title and its own card image, `/q/<slug>/card.png` (never the
+ * answer, which only the app reveals); people are
  * refreshed into the app at `/?q=<slug>`. Attribution survives the hop: explicit `utm_*` tags are
  * forwarded, otherwise the inbound referrer's fixed channel (the same allow-list the app uses) is
  * added as `utm_source`, or `question` when there is none. Unknown slugs get the generic page.
@@ -178,14 +232,14 @@ export function handleQuestion(request: Request, url: URL, origin: string): Resp
   }
   const query = target.toString();
   const href = query ? `/?${query}` : '/';
-  const self = promo ? `${origin}/q/${promo.slug}` : `${origin}/`;
+  const preview = promo ? questionPreview(promo, origin) : null;
   const html = sharePage({
     origin,
-    url: self,
-    title: promo ? `${promo.example.question.prompt} · Stat Window` : GENERIC.title,
-    description: promo ? QUESTION.description : GENERIC.description,
-    image: `${origin}/og.png`,
-    imageAlt: promo ? QUESTION.imageAlt : GENERIC.imageAlt,
+    url: preview?.url ?? `${origin}/`,
+    title: preview?.title ?? GENERIC.title,
+    description: preview?.description ?? GENERIC.description,
+    image: preview?.image ?? `${origin}/og.png`,
+    imageAlt: preview?.imageAlt ?? GENERIC.imageAlt,
     target: href,
     refresh: !crawler,
     large: true,
@@ -205,6 +259,7 @@ export async function handleShare(request: Request, deps: ShareDeps): Promise<Re
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const url = new URL(request.url);
   if (url.searchParams.get('_k') === 'q') return handleQuestion(request, url, deps.origin);
+  if (url.searchParams.get('_k') === 'qcard') return handleQuestionCard(request, url, deps);
   const card = url.pathname.endsWith('/card.png') || url.searchParams.get('_k') === 'card';
   url.searchParams.delete('_k');
   const search = url.searchParams.toString();
@@ -243,7 +298,11 @@ export async function handleShare(request: Request, deps: ShareDeps): Promise<Re
     });
 
   if (!parsed.ok) {
-    return page({ url: `${deps.origin}/`, title: GENERIC.title, description: GENERIC.description, image: fallbackImage, imageAlt: GENERIC.imageAlt, target: '/', large: true }, 300);
+    // A link with a day the game can't open (future, retired beta, unpublished, malformed) still
+    // goes to the game, which says why and counts the arrival. Anything else goes home.
+    const params = new URLSearchParams(search);
+    const target = search.length <= 300 && params.getAll('day').length === 1 ? gameHref(search) : '/';
+    return page({ url: `${deps.origin}/`, title: GENERIC.title, description: GENERIC.description, image: fallbackImage, imageAlt: GENERIC.imageAlt, target, large: true }, 300);
   }
   const target = gameHref(search);
   const self = `${deps.origin}/c?${new URLSearchParams(search).toString()}`;

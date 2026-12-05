@@ -45,3 +45,9 @@
   background: none; border: 0; box-shadow: none; color: var(--ink-soft);
   font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
 }
+
+/* Short phones: a sticky action bar would sit over the grips and the scale before the first drag.
+   Keep it in the flow; Lock still lands on the first screen and Skip is one short scroll away. */
+@media (max-height: 600px) {
+  .round.warm-up--link:not(.onboarding-play):is([data-phase='ready'], [data-phase='adjusting']) .action-bar { position: static; }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CARD_VERSION, handleShare, isCrawler, parseShare, renderBudget, type ShareDeps } from './share';
+import { CARD_VERSION, handleShare, isCrawler, parseShare, QUESTION_CARD_VERSION, renderBudget, type ShareDeps } from './share';
 
 const PNG = new Uint8Array([137, 80, 78, 71]);
 const deps = (over: Partial<ShareDeps> = {}): ShareDeps => ({
@@ -38,6 +38,42 @@ describe('challenge page', () => {
     const html = await res.text();
     expect(html).toContain(`<meta http-equiv="refresh" content="0; url=/?day=2026-12-02&amp;vs=245&amp;time=58213&amp;v=2&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;via=card">`);
     expect(res.headers.get('vary')).toBe('User-Agent');
+  });
+
+  it('keeps the share-method tag on the way into the game but out of the preview image', async () => {
+    const tagged = await (await handleShare(get(`/c?${LINK}&m=copy`), deps())).text();
+    const plain = await (await handleShare(get(`/c?${LINK}`), deps())).text();
+    expect(meta(tagged, 'og:image')).toBe(meta(plain, 'og:image'));
+    expect(meta(tagged, 'og:title')).toBe('Beat my Stat Window score of 245/500');
+    const person = await (await handleShare(get(`/c?${LINK}&m=copy`, SAFARI), deps())).text();
+    expect(person).toContain('url=/?day=2026-12-02&amp;vs=245&amp;time=58213&amp;v=2&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;m=copy&amp;via=card">');
+  });
+
+  it('opens a past day’s link on that day, with its score', async () => {
+    const res = await handleShare(get('/c?day=2026-11-30&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3&m=share', SAFARI), deps());
+    const html = await res.text();
+    expect(meta(html, 'og:title')).toBe('Beat my Stat Window score of 245/500');
+    expect(html).toContain('url=/?day=2026-11-30&amp;');
+  });
+
+  it('opens an untimed practice link (no score) on its day with the plain title', async () => {
+    const html = await (await handleShare(get('/c?day=2026-11-30&m=copy', SAFARI), deps())).text();
+    expect(meta(html, 'og:title')).toBe('Play Stat Window No. 3');
+    expect(html).toContain('url=/?day=2026-11-30&amp;m=copy&amp;via=card">');
+  });
+
+  it('sends people with a link the game cannot open to the game anyway, so it can say why', async () => {
+    for (const q of ['day=2026-12-03&vs=245&v=2&r=84.61.0.100.0&m=copy', 'day=2026-11-20&vs=245', 'day=2026-02-30&vs=1']) {
+      const html = await (await handleShare(get(`/c?${q}`, SAFARI), deps())).text();
+      expect(meta(html, 'og:image'), q).toBe('https://www.statwindow.app/og.png');
+      const target = new URLSearchParams(html.match(/url=\/\?([^"]*)"/)![1]!.replaceAll('&amp;', '&'));
+      expect(target.get('day'), q).toBe(new URLSearchParams(q).get('day'));
+      expect(target.get('via'), q).toBe('card');
+    }
+    // No day at all, or a query too long to be one of ours: the home page.
+    for (const q of ['vs=300', `day=2026-12-02&utm=${'x'.repeat(400)}`]) {
+      expect(await (await handleShare(get(`/c?${q}`, SAFARI), deps())).text(), q).toContain('<meta http-equiv="refresh" content="0; url=/">');
+    }
   });
 
   it('recognises link-preview fetchers, including iMessage, and not ordinary browsers', () => {
@@ -203,5 +239,92 @@ describe('standalone question links (/q/<slug>, rewritten to ?_k=q&slug=)', () =
       expect(html).toContain('<meta http-equiv="refresh" content="0; url=/">');
       expect(html).not.toContain('<script');
     }
+  });
+});
+
+describe('question preview image (/q/<slug>/card.png, rewritten to ?_k=qcard&slug=)', () => {
+  const page = (slug: string) => new Request(`https://www.statwindow.app/api/share?_k=q&slug=${slug}`, { headers: { 'user-agent': TWITTERBOT } });
+  const img = (slug: string, extra = `&v=${QUESTION_CARD_VERSION}`, method = 'GET') =>
+    new Request(`https://www.statwindow.app/api/share?_k=qcard&slug=${slug}${extra}`, { method, headers: { 'user-agent': TWITTERBOT } });
+  const qdeps = (over: Partial<ShareDeps> = {}) => deps({ renderQuestion: vi.fn(async () => PNG), ...over });
+
+  it('points the question page at its own large card, with size, type and an alt that never names the answer', async () => {
+    const html = await (await handleShare(page('biggest-blowout'), qdeps())).text();
+    const image = `https://www.statwindow.app/q/biggest-blowout/card.png?v=${QUESTION_CARD_VERSION}`;
+    expect(meta(html, 'og:image')).toBe(image);
+    expect(meta(html, 'twitter:image')).toBe(image);
+    expect(meta(html, 'twitter:card')).toBe('summary_large_image');
+    expect(meta(html, 'og:image:width')).toBe('1200');
+    expect(meta(html, 'og:image:height')).toBe('630');
+    expect(meta(html, 'og:image:type')).toBe('image/png');
+    expect(meta(html, 'og:image:alt')).toBe('Stat Window question card: “Memphis beat Oklahoma City on December 2, 2021 by the largest margin in NBA history. How many points?” Guess a range between 25 and 100 points.');
+    expect(html).not.toMatch(/\b73\b/);
+  });
+
+  it('titles a chart question by the question itself, since the preview has no chart', async () => {
+    const html = await (await handleShare(page('celtics-2024-wins'), qdeps())).text();
+    expect(meta(html, 'og:title')).toBe('How many games did the 2023–24 Celtics win? · Stat Window');
+  });
+
+  it('keeps the generic image for an unknown slug', async () => {
+    const html = await (await handleShare(page('retired-question'), qdeps())).text();
+    expect(meta(html, 'og:image')).toBe('https://www.statwindow.app/og.png');
+  });
+
+  it('renders the allow-listed question once and lets the CDN keep it for good', async () => {
+    const d = qdeps();
+    const res = await handleShare(img('biggest-blowout'), d);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('image/png');
+    expect(res.headers.get('cache-control')).toBe('public, max-age=86400, s-maxage=31536000, immutable');
+    expect(d.renderQuestion).toHaveBeenCalledWith({ prompt: expect.stringContaining('largest margin'), context: 'Grizzlies vs Thunder · 2021–22', low: '25', high: '100', unit: 'points' });
+    const head = await handleShare(img('biggest-blowout', `&v=${QUESTION_CARD_VERSION}`, 'HEAD'), qdeps());
+    expect(head.status).toBe(200);
+    expect(await head.text()).toBe('');
+  });
+
+  it('redirects an old version, a missing version, a mixed-case slug or extra parameters to the canonical image before rendering', async () => {
+    const canonical = `https://www.statwindow.app/q/biggest-blowout/card.png?v=${QUESTION_CARD_VERSION}`;
+    for (const [slug, extra] of [['biggest-blowout', '&v=0'], ['biggest-blowout', ''], ['Biggest-Blowout', `&v=${QUESTION_CARD_VERSION}`], ['biggest-blowout', `&v=${QUESTION_CARD_VERSION}&x=1`]] as const) {
+      const d = qdeps();
+      const res = await handleShare(img(slug, extra), d);
+      expect(res.status).toBe(301);
+      expect(res.headers.get('location')).toBe(canonical);
+      expect(d.renderQuestion).not.toHaveBeenCalled();
+    }
+  });
+
+  it('serves the static image for unknown or malformed slugs, over budget, without a renderer, or when rendering fails', async () => {
+    const fallback = 'https://www.statwindow.app/og.png';
+    for (const slug of ['retired-question', '..%2Fetc', 'a'.repeat(80), '']) {
+      const d = qdeps();
+      const res = await handleShare(img(slug), d);
+      expect(res.status).toBe(302);
+      expect(res.headers.get('location')).toBe(fallback);
+      expect(d.renderQuestion).not.toHaveBeenCalled();
+    }
+    const budget = vi.fn(() => false);
+    const over = await handleShare(img('biggest-blowout'), qdeps({ allowRender: budget }));
+    expect(over.headers.get('location')).toBe(fallback);
+    expect(over.headers.get('cache-control')).toBe('no-store');
+    expect(budget).toHaveBeenCalledWith('q:biggest-blowout');
+    const none = await handleShare(img('biggest-blowout'), deps());
+    expect(none.headers.get('location')).toBe(fallback);
+    const broken = await handleShare(img('biggest-blowout'), qdeps({ renderQuestion: async () => { throw new Error('no font'); } }));
+    expect(broken.headers.get('location')).toBe(fallback);
+  });
+});
+
+describe('campaign tags through a question link', () => {
+  it('keeps utm_campaign, with the explicit source, on the hop into the app', async () => {
+    const req = new Request('https://www.statwindow.app/api/share?_k=q&slug=biggest-blowout&utm_source=x&utm_medium=social&utm_campaign=finals-week&utm_content=clip-1', { headers: { 'user-agent': SAFARI } });
+    const html = await (await handleShare(req, deps())).text();
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/?q=biggest-blowout&amp;utm_source=x&amp;utm_medium=social&amp;utm_campaign=finals-week&amp;utm_content=clip-1">');
+  });
+
+  it('keeps utm_campaign when the source comes from the referrer instead', async () => {
+    const req = new Request('https://www.statwindow.app/api/share?_k=q&slug=biggest-blowout&utm_campaign=finals-week', { headers: { 'user-agent': SAFARI, referer: 'https://t.co/' } });
+    const html = await (await handleShare(req, deps())).text();
+    expect(html).toContain('url=/?q=biggest-blowout&amp;utm_campaign=finals-week&amp;utm_source=x"');
   });
 });

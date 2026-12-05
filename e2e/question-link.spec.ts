@@ -66,3 +66,21 @@ for (const size of [{ width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await expect(w.getByRole('button', { name: 'Skip to today’s game' })).toBeInViewport();
   });
 }
+
+test('question link at 320×568: nothing covers the brackets’ grips or the scale before the first drag', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.clock.setFixedTime(NBA_FIRST);
+  await page.goto('/q/biggest-blowout');
+  const w = page.locator('.warm-up--link');
+  await expect(w.getByRole('heading', { level: 1 })).toBeInViewport();
+  const overlap = await page.evaluate(() => {
+    const bar = document.querySelector('.warm-up--link .action-bar')!.getBoundingClientRect();
+    const covered = Array.from(document.querySelectorAll('.warm-up--link :is(.bracket-grip, .ruler-ticks)'))
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.bottom > bar.top && r.top < bar.bottom);
+    return covered.length;
+  });
+  expect(overlap).toBe(0);
+  // Lock still sits on the first screen.
+  await expect(w.getByRole('button', { name: 'Drag a bracket first' })).toBeInViewport();
+});

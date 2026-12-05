@@ -81,7 +81,7 @@ test('untimed practice restores its round, scores normally and stays outside off
   expect(shared).toMatch(resultTextPattern(1, '\\d+', 'Untimed practice'));
   // Untimed practice still shares the puzzle only, with no score to beat, through Copy link.
   await page.getByRole('button', { name: 'Copy link' }).click();
-  expect(await page.locator('body').getAttribute('data-practice-share')).toMatch(/\/c\?day=2026-11-15$/);
+  expect(await page.locator('body').getAttribute('data-practice-share')).toMatch(/\/c\?day=2026-11-15&m=link$/);
 
   await page.reload();
   await expect(page.locator('.results-context')).toContainText('Untimed practice');
@@ -134,8 +134,12 @@ test('timed archive practice cannot resume or change an unfinished official dail
   const original = (await saved(page)).runs[day];
   expect(original?.results).toHaveLength(1);
 
+  // Leave the page before the clock jumps a day. A live tab whose clock passes the
+  // open question's deadline correctly times that question out (the deadline is
+  // Date.now based), which would change the official run before practice opens.
+  await page.goto('about:blank');
   await page.clock.setFixedTime(new Date(`${addDays(day, 1)}T15:00:00Z`));
-  await page.reload();
+  await page.goto('/');
   await page.getByRole('button', { name: /^Practice/ }).click();
   await page.getByRole('button', { name: new RegExp(`^${formatDay(day)}(?:\\s|$)`) }).click();
   await page.getByRole('button', { name: 'Start practice' }).click();

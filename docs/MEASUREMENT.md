@@ -7,7 +7,7 @@ Use [the V5.3 launch measurement guide](V5.3-MEASUREMENT.md) for the 30-day read
 `src/lib/track.ts` sends a fixed set of events to **Vercel Web Analytics**, which the project's Hobby plan includes at no cost.
 
 - **Why page views:** on Hobby, Vercel's custom events are not available ("Custom Events are available on Enterprise and Pro plans", [Vercel docs](https://vercel.com/docs/analytics/custom-events)). So each event is sent as a *virtual page view* on a path under `/e/…`, using the package's `pageview()` call. The counts appear in the dashboard's **Pages** list, one row per path.
-- **Cost:** Hobby includes 50,000 events a month across all projects on the team. Both kinds of page view count. Vercel pauses analytics collection at the limit, with no Hobby overage charge. A standard completed daily queues five core views and up to 0.7 sampled views on average. A share outcome adds one. [Vercel limits and pricing](https://vercel.com/docs/analytics/limits-and-pricing).
+- **Cost:** Hobby includes 50,000 events a month across all projects on the team. Both kinds of page view count. Vercel pauses analytics collection at the limit, with no Hobby overage charge. A finished daily sends 9 views unsampled and 16 at the default sample rate of 1, before attribution and shares; a share sends two (the tap and its outcome). Exact table under "Diagnostics sampling". [Vercel limits and pricing](https://vercel.com/docs/analytics/limits-and-pricing).
 - **Production hosts only.** Events are sent from the configured public hostnames on the Vercel Production target. A local build can set `VITE_ANALYTICS=vercel` for the isolated analytics test with a stubbed script. Vercel Preview and Development targets send nothing. `VITE_ANALYTICS=off` switches collection off after a deployment.
 - **Production hostnames (`VITE_ANALYTICS_HOSTS`).** Unset or empty uses `www.statwindow.app,statwindow.app,stat-window.vercel.app`. An optional build-time comma-separated list replaces these defaults. Matching is exact and case-insensitive. Entries with a scheme, port, path or wildcard are ignored. Keep the legacy host in the list while it serves the game. See `analyticsHosts()` in `src/lib/track.ts`.
 - **Auto-tracking is off; the real page view is sent by hand.** The Vercel script remembers the last `path` passed to `pageview()` and reuses it for later automatic page views (read from `va.vercel-scripts.com/v1/script.debug.js`, v0.1.3, on 2026-11-16), so with auto-tracking on, a real visit could be filed under a stale `/e/…` path. `startAnalytics()` injects with `disableAutoTrack: true` and sends `pageview({ route: '/', path: '/' })` once per page load.
@@ -78,7 +78,7 @@ Report small numbers as counts with an interval, not as rates: 7 of 10 is "somew
 | `/e/visit/new` | first time this browser opens the game (needs working localStorage) | new browsers |
 | `/e/visit/return/gap-{1,2-6,7plus}[/day1,/day7]` | first open on a new Eastern puzzle day by a browser seen before. `gap` = days since its last visit. `/day1` or `/day7` is added when the browser's first visit was exactly 1 or 7 days earlier | next-day and day-7 returns |
 | `/e/start/{mode}` | a fresh run opens (no rounds saved yet) | game starts |
-| `/e/sample/start/daily` | start of a daily included in the 10% diagnostic sample | denominator for sampled first touch and Q1 lock |
+| `/e/sample/start/daily` | start of a daily included in the diagnostic sample (`VITE_DIAGNOSTIC_SAMPLE`, default 1; 10% before December 2026) | denominator for sampled first touch and Q1 lock |
 | `/e/sample/first-touch/daily` | first bracket move of the sampled daily's first round | first-screen understanding |
 | `/e/sample/lock/daily/r{1-5}/{hit,miss}` | a round locks in the same sampled daily | drop-off and hit rate by question position |
 | `/e/complete/{mode}/{0-99,…,400-500}` | round 5 locked | completion, score bands |
@@ -86,7 +86,7 @@ Report small numbers as counts with an interval, not as rates: 7 of 10 is "somew
 | `/e/share/{mode}/{native,clipboard,failed,cancelled}` | share button result | share attempts |
 | `/e/tap-share/{mode}/{file,text,copy}` | "Share my score" was tapped (one per tap, before any outcome). `file` = native sheet with the scorecard image, `text` = native sheet with text only, `copy` = desktop clipboard path | top of the share funnel. Completion = `share/{native,native-image,clipboard}` ÷ `tap-share/*`; cancel rate = `share/cancelled` ÷ `tap-share/{file,text}`. Leave the secondary methods (`x`, `native-story`, `story-saved`, `story-cancelled`, `link-copied`) out of the numerator: their buttons send no tap event |
 | `/e/share/{mode}/{x,native-story,story-saved,story-cancelled,link-copied}` | "Post on X" opened the X composer in a new tab / the 1080×1920 Story image went to the native sheet / the Story (or desktop portrait) image was saved / the Story share sheet was dismissed / "Copy link" copied only the challenge link | which secondary shortcut is used. `x` is a composer opened, never a verified post |
-| `/e/challenge-open/{today,past,future,invalid}[/with-score[/with-rounds]][/card]` | page opened with a `?day=` link; `/with-rounds` when it carried five valid round scores (friend race, link v2); `/card` when it arrived through a personalized `/c` link (the server adds `via=card`) | challenge links that worked, and how many came from the graphical card |
+| `/e/challenge-open/{today,past,future,invalid}[/with-score[/with-rounds]][/card][/m-{copy,share,x,link}]` | page opened with a `?day=` link; `/with-rounds` when it carried five valid round scores (friend race, link v2); `/card` when it arrived through a personalized `/c` link (the server adds `via=card`); `/m-*` names the share action that made the link (Copy result, share sheet, X, Copy link; from December 2026, `m` on `/c` links, fixed set, anything else omitted) | challenge links that worked, and how many came from the graphical card |
 | `/e/share/{mode}/{native-image,image-saved}` | native PNG sharing resolved after a target was picked / "Save score card" started a download | did the share or download action begin? |
 | `/e/failure/{game,comparison}` | a game load or render fails, or a score comparison returns unavailable | coarse availability signals |
 | `/e/privacy/{scores-on,scores-off,deleted}` | a comparison choice or a deletion in the app | consent and deletion rates |
@@ -104,6 +104,8 @@ Report small numbers as counts with an interval, not as rates: 7 of 10 is "somew
 | `/e/warmup/link/{open,invalid,skip}` | a question link opened a published question / an unknown, malformed or retired slug (sent to today's game) / "Skip to today's game" pressed before answering (it opens today's home, so the home funnel follows) | question-link arrivals and broken links |
 | `/e/results/{mode}` | a results screen was rendered for a finished run, once per run | results reached. Not the same moment as `complete/*`: a completion can be followed by a closed tab, and a finished day can be reopened |
 | `/e/return-start/daily/{first,gap-1,gap-2-6,gap-7plus}` | an official daily for today started (once per browser and day), by days since this browser last finished an official daily | first official start vs next-day start vs return after missing days |
+| `/e/campaign/{id,other}/{landing,start,complete}` | `landing`: a page load whose `utm_campaign` is on the allow-list in `src/lib/campaigns.ts` (anything else, including malformed tags, is `other`; a missing or blank tag sends nothing). `start`/`complete`: daily and challenge starts and finishes in the same tab and Eastern puzzle day, never practice (Growth V2) | which campaign brought arrivals that played. See "Campaigns and question links" |
+| `/e/q/{slug}/{open,complete,start}` | a `/q/<slug>` question link (slug from the allow-list in `src/content/promo.ts`): opened / answer revealed (both deduplicated like `warmup/link/*`) / the first fresh official daily start in that page load, via Play or Skip then the home's Play (Growth V2) | per-question link engagement and question → daily start |
 (V5.1 entries carry no scores, days, answers or counts: only the fixed words in braces.)
 
 Survival and its experiment add the paths in `docs/SURVIVAL.md` ("Measurement"); they are only sent from a build with `VITE_SURVIVAL=on`, which production does not have.
@@ -112,7 +114,30 @@ Survival and its experiment add the paths in `docs/SURVIVAL.md` ("Measurement");
 
 `VITE_DIAGNOSTIC_SAMPLE` (Production build variable, 0 to 1, default 1) is the share of new daily starts that send the sampled diagnostics. At launch traffic (under 10 starts a day) anything below 1 produced too little to read.
 
-Capacity model (Vercel Hobby: 50,000 events a month per team, shared by every project on the team; collection pauses at the limit and Hobby is never billed). A finished new-player game at rate 1 sends about 16 views: the real `/` page view, home view and Play, start, return-start, sampled start, first touch, five locks, completion, streak, results view, and, for a tagged arrival, up to three referral views. A share adds one. So rate 1 fits about 3,000 finished games a month (about 100 a day) with nothing else on the team. Run the readout with `--days N` after each week: it projects monthly events from the whole export and prints a warning at 60% of the allowance. When it warns, set `VITE_DIAGNOSTIC_SAMPLE=0.25` (each finished game then sends about 11 views) and redeploy through `main`; divide sampled counts by the rate when comparing periods.
+Capacity model (Vercel Hobby: 50,000 events a month per team, shared by every project on the team; collection pauses at the limit and Hobby is never billed). Counted from the code and pinned by `e2e/analytics.spec.ts` and `eventsPerGame()` in `scripts/analytics-readout.ts`:
+
+| One finished official daily | Unsampled | Sampled (rate 1) |
+|---|---|---|
+| New or returning browser, Play on the home: `/`, `visit/new` (or `visit/return` on the day's first open), `home/view`, `home/play`, `start`, `return-start`, `complete`, `streak`, `results` | 9 | 16 (+ `sample/start`, `first-touch`, five `lock`) |
+| New browser through the home warm-up (`warmup/home/{start,complete,play}` replaces `home/play`) | 11 | 18 |
+| New browser through a `/q/<slug>` link (`warmup/link/{open,start,complete,play}` + `q/<slug>/{open,complete,start}`, no home view). The `/q` hop always sets `utm_source`, so add the referral +3 below (17 / 24) | 14 | 21 |
+| Add for a tagged referral (`referral/<channel>/{landing,start,complete}`) | +3 | +3 |
+| Add for a tagged campaign (`campaign/<id>/{landing,start,complete}`) | +3 | +3 |
+| Add per share (`tap-share` + outcome) | +2 | +2 |
+| Worst case: tagged question link with referral and campaign, one share | 22 | 29 |
+
+Other loads: a new browser that leaves the home without playing sends 3 (`/`, `visit/new`, `home/view`); a later page load the same day sends 1 (`/`).
+
+Monthly headroom at 50,000, with nothing else on the team: about 5,500 finished games unsampled (185 a day), 3,100 at rate 1 through the home (105 a day), 4,650 at rate 0.25 (155 a day), and 1,700 in the worst case above (57 a day). A launch post that brings 1,000 visitors in a day, a third of whom finish one tagged game, uses roughly 333 × 27 + 667 × 6 ≈ 13,000 events: a quarter of the month in one day.
+
+**Spike response.** Run the readout with `--days N` (and `--sample-rate R` if the export was collected at a rate other than 1) after each week, and on any day a post takes off. It projects the month from the whole export, splits out the sampled diagnostics, and names the change:
+
+- Under 60%: nothing to do.
+- 60% or more (warning): the owner sets `VITE_DIAGNOSTIC_SAMPLE=0.25` for Production in the Vercel project settings and redeploys through `main` (an environment variable change needs a new build). Each sampled game then sends about 5 fewer views.
+- 85% or more (urgent): set `VITE_DIAGNOSTIC_SAMPLE=0` and redeploy. Core funnel, retention, referral, campaign and question-link counts keep full volume; only round diagnostics stop.
+- Still over: collection pauses at the limit for every project on the team until the month resets. `VITE_ANALYTICS=off` is the last resort, if another project on the team needs the allowance more.
+
+Divide sampled counts by the rate when comparing periods, and note the date of any change. The default (1) is not changed by this plan.
 
 ### Metrics, and how to read them
 
@@ -127,13 +152,44 @@ Capacity model (Vercel Hobby: 50,000 events a month per team, shared by every pr
 | Round drop-off | `sample/lock/daily/r{n}` compared with the preceding sampled lock | no single round loses > 10% |
 | Recorded share attempts | `share/daily/*` ÷ `complete/daily/*` | ≥ 10% |
 | Challenge pull | `start/challenge` and `complete/challenge/*` ÷ shares | any is a signal |
-| Next-day return | `visit/return/…/day1` ÷ `visit/new` from the previous day (the readout uses the same range for both, which overstates it slightly when new visitors are growing) | > 25% |
+| Next-day return | `visit/return/…/day1` on day N+1 ÷ `visit/new` on day N, from one export per Eastern day (`--daily`); see "Retention cohorts" | 25–35% |
 | Streak mix | `streak/daily/2-6` + `streak/daily/7plus` ÷ `streak/daily/*` | rises week over week |
-| Day-7 return | `visit/return/…/day7` ÷ `visit/new` seven days earlier | > 15% |
+| Day-7 return | `visit/return/…/day7` on day N+7 ÷ `visit/new` on day N (`--daily`) | 10–20% |
 | Reminder uptake | `remind/{ics,google}` ÷ `complete/*/*` | > 3% |
 | Reminder pull | `remind/open` per day, next to `visit/return/gap-1` for the same day. A lower bound: blocked script, and players who see the alarm but open a bookmark, are missed | any is a signal |
 
 The reminder events don't change the per-game budget above: taps are rare and the open replaces nothing a game sends. Next-day return before and after the reminder shipped is directional only, because the players who add one are already keen; a causal number needs an A/B arm (`/e/x/remind/{offer,control}/…`), which is not built.
+
+## Growth scorecard (Growth V2)
+
+`scripts/analytics-readout.ts` ends with a "Growth scorecard" table. Targets are provisional, set before there was traffic to calibrate them, and should be revisited after the first 300 new-browser home views.
+
+| Metric | Measured as | Fallback (labelled estimated) | Provisional target |
+|---|---|---|---|
+| New-player activation | (`home/play/new` + `warmup/home/play`) ÷ `home/view/new` | none | 40–50% |
+| First interaction among starters | `sample/first-touch/daily` ÷ `sample/start/daily` | ÷ `start/daily` when the sample-start row is missing (assumes rate 1) | 90%+ |
+| Daily completion | `complete/daily/*` ÷ `start/daily` | none | 80%+ |
+| Share outcomes per completion | `share/daily/{native,native-image,native-story,clipboard,link-copied,x,image-saved,story-saved}` ÷ `complete/daily/*` | none | 25%+ |
+| D1 return | mature cohorts from `--daily` exports | `visit/return/*/day1` ÷ `visit/new` in one range | 25–35% |
+| D7 return | mature cohorts from `--daily` exports | `visit/return/*/day7` ÷ `visit/new` in one range | 10–20% |
+| Question link to daily start | `q/*/start` ÷ `q/*/open` | `warmup/link/play` ÷ `warmup/link/open` (a Play press, not a start) | 30%+ |
+
+Rules: a denominator under 10 is suppressed (counts only); under `--min` (30) the rate shows a 95% Wilson interval but is not graded; at 30 or more the *interval* is compared with the target ("meets" only when the whole interval clears it, "below" only when the whole interval is under it, otherwise "inconclusive"). A downstream count above its denominator is a data quality warning. A missing row is not a zero: a denominator with no rows reads "not supplied", and a numerator with no rows is not graded. Share outcomes are local actions (a sheet closed with a target, a copy, a composer opened), never deliveries or referrals.
+
+The rest of the readout covers the full funnel in order: new-browser home views, Play presses, daily starts, sampled first touch, sampled round 1 lock and each later round, completion, results views, share taps against share outcomes, challenge arrivals (every distinct `challenge-open` path is listed, so a future bounded marker on `/c` links appears without a readout change), challenge starts and finishes, question links per slug, and campaigns per id.
+
+## Retention cohorts
+
+Existing signals: `visit/return/gap-{1,2-6,7plus}` (first open on a new day, by days since the last visit), `/day1` and `/day7` suffixes (first visit exactly 1 or 7 Eastern days earlier), and `return-start/daily/{first,gap-*}` (official starts by days since the browser last finished one).
+
+Defensible cohort readout: export the Pages list once per Eastern puzzle day, name each file `YYYY-MM-DD….csv`, put them in one folder and run `--daily <folder>`. For cohort day N:
+
+- **D1** = `visit/return/*/day1` in the N+1 export ÷ `visit/new` in the N export. **D7** likewise with N+7.
+- A cohort is **mature** only when the N+1 (or N+7) export is present; immature cohorts are listed but left out of the pooled rate.
+- **Next-day restart** = `return-start/daily/gap-1` on N+1 ÷ `streak/daily/*` on N (browsers that finished an official daily on N and started the next one). This is play retention among finishers, not a new-player rate.
+- Pooled rates get the same suppression and intervals as the scorecard.
+
+Caveats, all of which bias D1/D7 down unless noted: clearing site data or private windows turn a returning browser into a new one; one person on two devices is two browsers (and can look like a non-return on the first); a second tab the same day sends no second `visit/return`; play counts switched off (or GPC/DNT) hide both the arrival and the return, and switching them on later can count a return without its arrival (bias up); days are Eastern puzzle days, so the dashboard export must be set to the same boundaries (see `docs/GROWTH-REPORTING.md`); events lost to ad blockers, closed tabs or a paused allowance are missing on either side. A one-range export cannot do this pairing: the scorecard's single-export D1/D7 is labelled estimated because new browsers on the last day of the range cannot yet have returned (bias down) while returns on the first day belong to arrivals before the range (bias up).
 
 ## What these numbers are not
 
@@ -174,4 +230,12 @@ Recognized arrivals send `/e/referral/{channel}/landing`. Daily and challenge st
 
 December 2026 additions: `facebook`, `bluesky`, `foundplay`, `reminder` (the calendar event's own `?from=calendar` link, or `utm_source=calendar`) and `question` (a `/q/<slug>` link with no other source). Exact link-shim hosts are recognised (`l.instagram.com`, `m.facebook.com`, `l.facebook.com`, `lm.facebook.com`, `m.youtube.com`, `m.tiktok.com`, `bsky.app`, `foundplay.io`). Instagram, TikTok and Facebook in-app browsers often send no referrer; when there is neither a tag nor a referrer, a few unambiguous user-agent tokens map to the same fixed channel (`video` or `facebook`). The user agent itself is never stored or sent. Question links carry attribution across the server's refresh: explicit `utm_*` tags are forwarded, otherwise the inbound referrer's fixed channel becomes `utm_source`.
 
-Use `https://www.statwindow.app/?utm_source=reddit&utm_medium=social&utm_campaign=organic`, replacing reddit with x, threads, playlin, alldle, directory, email, creator, groupchat, embed, google, bing, tiktok, youtube, instagram, producthunt or hackernews as appropriate. Compare landing, start and complete counts by channel and season; do not infer causal attribution or a unique-player conversion rate. Test with `?qa=1&utm_source=reddit` in an isolated browser and check `/e/qa/referral/reddit/landing`, start and complete receipt. Test opt-out and GPC/DNT, unknown tags, and direct visits. Production Web Analytics has recorded a beta email referral landing and separate QA gameplay events. Provider receipt of the V5.7 candidate referral journey still requires a post-deploy check.
+Use `https://www.statwindow.app/?utm_source=reddit&utm_medium=social&utm_campaign=organic` (or a specific campaign id, below), replacing reddit with x, threads, playlin, alldle, directory, email, creator, groupchat, embed, google, bing, tiktok, youtube, instagram, producthunt or hackernews as appropriate. Compare landing, start and complete counts by channel and season; do not infer causal attribution or a unique-player conversion rate. Test with `?qa=1&utm_source=reddit` in an isolated browser and check `/e/qa/referral/reddit/landing`, start and complete receipt. Test opt-out and GPC/DNT, unknown tags, and direct visits. Production Web Analytics has recorded a beta email referral landing and separate QA gameplay events. Provider receipt of the V5.7 candidate referral journey still requires a post-deploy check.
+
+## Campaigns and question links (Growth V2)
+
+**Campaigns.** `utm_campaign` is read against the allow-list `CAMPAIGNS` in `src/lib/campaigns.ts` (seeded with generic ids: `organic`, `x-launch`, `x-1`, `reddit-nba`, `reddit-1`, `threads-1`, `bluesky-1`, `tiktok-1`, `instagram-1`, `youtube-1`, `creator-1`, `creator-2`, `discord-1`, `groupchat-1`, `directory-1`, `newsletter-1`). An id on the list is sent as is; any other value, malformed or not, is sent as `other`, so a typed or hostile tag can never create a path. A missing or blank tag sends nothing. The list is capped at 24 ids (unit-tested), so campaign paths are at most 25 × 3 = 75 per cohort prefix. Never put a person's handle or other personal data in an id; to use a new id, add it to the list and redeploy before posting the link, or its arrivals count as `other`.
+
+The tab keeps the campaign for the rest of the Eastern puzzle day in session storage (`stat-window:campaign:<cohort>`), with the referral rules: reloads, history restores, untagged internal navigation and the `/q` hop (which forwards `utm_*`) keep it; a new tagged arrival replaces it; a new `utm_source` without a campaign, an external arrival, a new day, another cohort, or play counts switched off clear it. Example link: `https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=x-launch`. Read it as `campaign/<id>/start` ÷ `campaign/<id>/landing` per id; it counts events, not people.
+
+**Question links.** `/e/q/<slug>/{open,complete,start}` adds a per-question breakdown next to the aggregate `warmup/link/*` series (which is unchanged). The slug comes only from `promoBySlug`, so only allow-listed slugs (about 25–40 after the Growth V2 inventory) can appear: at most 40 × 3 = 120 paths per cohort. `start` is the conversion: the first fresh official daily start in the same page load after the link opened, whether through the warm-up's Play or Skip then the home's Play; it is sent once and then forgotten. A completed or already-started daily sends no `start`. `play` is deliberately not split per slug: it is almost always followed by `start`, so it would add volume without information. Per-slug volume: up to 3 extra events per question-link journey.

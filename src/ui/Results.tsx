@@ -29,6 +29,7 @@ import { PERCENTILE_MIN_SAMPLE } from '../engine/percentile';
 import { WindowLog } from './WindowLog';
 import { PerformanceLegend, SignatureRow } from './Performance';
 import { copyText } from './clipboard';
+import { inAppChannel } from '../lib/referral';
 import './results-v2.css';
 import { downloadBlob, renderSharePng, useShareAssets } from './use-share-assets';
 import './share.css';
@@ -74,6 +75,8 @@ type Props = {
   onWeekly?: (() => void) | undefined;
   /** A quiet link to the Scouting Report. Official runs only. */
   onScouting?: (() => void) | undefined;
+  /** A new player's first-week strip (FirstWeek.tsx; renders nothing after day seven). Under the return line, today's official daily only. */
+  firstWeek?: ReactNode;
 };
 
 /** "7:00 PM" in the player's own time zone, or null when that zone is UTC anyway. */
@@ -92,7 +95,7 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
   return `Tied at ${total} points. Rematch?`;
 }
 
-export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting }: Props) {
+export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null }: Props) {
   const total = totalPoints(results);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
@@ -131,10 +134,14 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     rounds: shareRounds(results, slate.questions),
     timeMs: answerMs,
     untimed: untimedPractice,
+    // A practice replay, or a challenge run that isn't the player's own daily: the copied text says Practice.
+    practice,
     context: cardContext,
     top,
-  }), [slate, label, results, answerMs, untimedPractice, cardContext, top]);
-  const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model), [model]);
+  }), [slate, label, results, answerMs, untimedPractice, practice, cardContext, top]);
+  // Each way out carries the same challenge link, tagged with how it was shared (challenge.ts).
+  const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'link'), [model]);
+  const xLink = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'x'), [model]);
   const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
   const assets = useShareAssets(model, filenameBase);
   // An object URL for the prepared portrait, shown beside the results on wide screens.
@@ -214,8 +221,9 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const coarse = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
   const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const canShareFiles = nativeShare && coarse && typeof navigator.canShare === 'function';
-  /** The copied result (format E): the only text Copy result and Share send. */
-  const text = resultTextOf(model) ?? link;
+  /** The copied result (format E), ending on the challenge link: the only text Copy result and Share send. */
+  const text = resultTextOf(model, 'copy') ?? shareLink(CANONICAL_ORIGIN, model, 'copy');
+  const sheetText = resultTextOf(model, 'share') ?? shareLink(CANONICAL_ORIGIN, model, 'share');
 
   const copy = (value: string) => copyText(value);
 
@@ -265,7 +273,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     };
     let sharing: Promise<void>;
     try {
-      sharing = navigator.share({ text });
+      // Text only: the link is already its last line, so passing `url` too would paste it twice.
+      sharing = navigator.share({ text: sheetText });
     } catch (e) {
       sharing = Promise.reject(e);
     }
@@ -277,12 +286,12 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           report('cancelled');
           return;
         }
-        if (await copy(text)) {
+        if (await copy(sheetText)) {
           setCopied((n) => n + 1);
           setToast('Sharing isn’t available here, so your result was copied.');
           reportCopied();
         } else {
-          setFallback({ text });
+          setFallback({ text: sheetText });
           setToast('Copying is blocked here. The text is selected below.');
           report('failed');
         }
@@ -296,6 +305,12 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     if (!blob) throw new Error('Card unavailable');
     downloadBlob(blob, `${filenameBase}${format === 'story' ? '-story' : ''}.png`);
   };
+
+  // Social apps' in-app browsers (Instagram, TikTok, Facebook) often ignore downloads, so a
+  // started download is not claimed as a saved image there (docs/DEVICE-CHECKLIST.md C5).
+  const inApp = typeof navigator !== 'undefined' && inAppChannel(navigator.userAgent) !== null;
+  const IN_APP_SAVE = 'If nothing saved, open Stat Window in your browser and try again.';
+  const savedToast = (text: string) => setToast(inApp ? IN_APP_SAVE : text);
 
   /** Share card: the portrait image, through the share sheet where files can be shared, else saved. */
   const card = () => {
@@ -311,7 +326,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     };
     const save = () => saveImage('portrait').then(
       () => {
-        setToast('Image saved');
+        savedToast('Image saved');
         report('image-saved');
       },
       () => {
@@ -356,7 +371,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           }
           try {
             await saveImage('story');
-            setToast('Story image saved. Add it from your camera roll.');
+            savedToast('Story image saved. Add it from your camera roll.');
             report('story-saved');
           } catch {
             setToast('Couldn’t make the image. Try again.');
@@ -368,7 +383,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     }
     void saveImage(canShareFiles || coarse ? 'story' : 'portrait').then(
       () => {
-        setToast(coarse ? 'Story image saved. Add it from your camera roll.' : 'Image saved');
+        savedToast(coarse ? 'Story image saved. Add it from your camera roll.' : 'Image saved');
         report(coarse ? 'story-saved' : 'image-saved');
       },
       () => {
@@ -497,7 +512,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         )}
         <a
           className="btn-link share-chip share-more__link"
-          href={xIntentUrl(model, link)}
+          href={xIntentUrl(model, xLink)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Post on X (opens a new tab)"
@@ -510,7 +525,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         </button>
       </div>
       <p className="share-note" id="challenge-share-note">
-        Shares never give away an answer. Copy link sends the same five questions.{total > 0 && answerMs !== null && ' Time breaks ties.'}
+        Shares never give away an answer. Every link opens the same five questions.{total > 0 && answerMs !== null && ' Time breaks ties.'}
       </p>
     </div>
   );
@@ -703,7 +718,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           {previewUrl
             ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${model.closer}`} />
             : <span className="share-preview__slot" aria-hidden="true" />}
-          <figcaption>Your share card. Copy result sends text only.</figcaption>
+          <figcaption>Your share card. Copy result sends text with your challenge link.</figcaption>
         </figure>
       )}
       <section className="results-main share-hero" aria-label="Your game">
@@ -722,6 +737,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           <button type="button" className="btn-link" onClick={openReminders}>Get a reminder</button>
         </p>
       )}
+      {returnLine && firstWeek}
       <PerformanceLegend />
       <div className="results-folds">
         {fold('Your answers', <>

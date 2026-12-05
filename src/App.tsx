@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { isMixedSportDay } from './content/cutover';
 import { inventoryDays, loadSlate } from './content/inventory';
 import type { Slate } from './content/schema';
-import { parseChallenge } from './engine/challenge';
+import { linkMethodOf, parseChallenge } from './engine/challenge';
 import { correctCount, decodeRounds } from './share/outcome';
 import { RangeLedger } from './ui/RangeLedger';
 import './ui/share.css';
@@ -14,7 +14,7 @@ import { isQa } from './lib/scores';
 import { currentQuestion, gameReducer, initGame, ROUNDS, totalPoints, type GameAction, type GameState, type Mode, type PracticeTiming, type RoundRecord } from './engine/game';
 import { createSaveStore, SAVE_KEY, sharedShotKey, shotSessionKey, UNTIMED_PRACTICE_KEY, type RunKind, type SavedRun, type SaveStore, type StorageLike } from './engine/storage';
 import { MAX_TOTAL, daysSinceLastFinish, formatAnswerTime, playerStats, streakMilestone } from './engine/summary';
-import { analyticsEnabled, isPrimaryShare, setCohort, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
+import { analyticsEnabled, isPrimaryShare, setCohort, setPromoLink, track, trackOnce, type PlayMode, type ShareMethod } from './lib/track';
 import { CTA_TEST, previewAsOf, SURVIVAL_FLAG, wantsSurvival } from './survival/flag';
 import { armFor, exposedYesterday, markExposed, type Arm } from './survival/experiment';
 import { formatDay } from './lib/format';
@@ -29,6 +29,7 @@ import { Home } from './ui/Home';
 import { promoBySlug, type PromoQuestion } from './content/promo';
 import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
+import { FirstWeek } from './ui/FirstWeek';
 import { hasFinishedOfficialRun } from './ui/use-history';
 // Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
 // Results chunk could load too late to catch it.
@@ -134,7 +135,7 @@ function withoutParams(loc: Pick<Location, 'pathname' | 'search' | 'hash'>, name
   return `${loc.pathname}${rest ? `?${rest}` : ''}${loc.hash}`;
 }
 
-const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'practice', 'practice-timing', 'q'] as const;
+const gameParams = ['day', 'vs', 'time', 'v', 'r', 'g', 'via', 'm', 'practice', 'practice-timing', 'q'] as const;
 const withoutGameLink = (loc: Pick<Location, 'pathname' | 'search' | 'hash'>) => withoutParams(loc, gameParams);
 
 const daysBetween = (a: string, b: string) => puzzleNumber(b) - puzzleNumber(a);
@@ -274,6 +275,7 @@ export function App() {
     setBadQuestion(false);
     if (params.has('q') && link.kind === 'none' && practice === null) {
       const found = promoBySlug(params.get('q'));
+      setPromoLink(found?.slug ?? null); // per-question link counts (Growth V2, src/lib/track.ts)
       trackOnce(`warmup:link:${found ? 'open' : 'invalid'}:${found?.slug ?? ''}:${dayNow}`, dayNow, { name: 'warmup', where: 'link', step: found ? 'open' : 'invalid' });
       setPromo(found);
       if (!found) {
@@ -285,6 +287,7 @@ export function App() {
       return;
     }
     setPromo(null);
+    setPromoLink(null);
     if (link.kind !== 'none') {
       track({
         name: 'challenge_open',
@@ -293,6 +296,8 @@ export function App() {
         withRounds: link.kind === 'day' && link.rounds !== undefined,
         // Arrived through a personalized /c link (its preview showed this score).
         viaCard: params.get('via') === 'card',
+        // Which share action made the link (copy, share sheet, X, Copy link); fixed set, else omitted.
+        method: linkMethodOf(search),
       });
     }
     if (link.kind === 'day') {
@@ -837,6 +842,7 @@ function Game(props: {
         weekly={<WeekGlance store={store} today={today} config={SEASON} onOpen={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }} link={false} />}
         onWeekly={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }}
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
+        firstWeek={<FirstWeek store={store} today={today} config={SEASON} />}
       />
       </Suspense>
     );

@@ -9,6 +9,7 @@ import { track, trackOnce } from '../lib/track';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
 import { WarmUp } from './WarmUp';
 import { WeekGlance } from './Weekly';
+import { FirstWeek } from './FirstWeek';
 import { hasFinishedOfficialRun } from './use-history';
 import { SiteLinks } from './SiteLinks';
 import './home.css';
@@ -93,8 +94,10 @@ export function Home({ gameNumber, store, today, config, onStart, previous, stre
             playLabel="Play today’s game" onPlay={() => play('warmup')} />
         </section>
       )}
-      {/* The scoreboard is linked once, from the row in More ways to play (shown whenever this week has a game). */}
-      <WeekGlance store={store} today={today} config={config} onOpen={onWeekly} link={false} />
+      {/* A new player's first seven days get one strip from their first game; then the calendar week.
+          The scoreboard is linked once, from the row in More ways to play (shown whenever this week has a game). */}
+      <FirstWeek store={store} today={today} config={config}
+        fallback={<WeekGlance store={store} today={today} config={config} onOpen={onWeekly} link={false} />} />
 
       <nav className="home-more" aria-label="More ways to play">
         {archive.length > 0 ? (

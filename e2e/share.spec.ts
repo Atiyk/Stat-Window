@@ -111,7 +111,16 @@ test('Copy result copies the exact competitive-minimalist text; Copy link copies
   await expect(page.getByRole('button', { name: 'Copied' })).toBeFocused();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   const signature = (await page.locator('.signature__mark').allTextContents()).join('');
-  expect(text).toBe(`Stat Window #${NUMBER} 🏀\n\n${total} PTS\n${signature}\n\nBeat my score:\nstatwindow.app`);
+  const link = text.split('\n').at(-1)!;
+  expect(text).toBe(`Stat Window #${NUMBER} 🏀\n\n${total} PTS\n${signature}\n\nBeat my score:\n${link}`);
+  // The last line is this game's personalized challenge link, tagged as a copied result.
+  const url = new URL(link);
+  expect(url.origin + url.pathname).toBe('https://www.statwindow.app/c');
+  expect(url.searchParams.get('day')).toBe(day);
+  expect(url.searchParams.get('vs')).toBe(String(total));
+  expect(url.searchParams.get('r')).toBe(results.map((r) => r.points).join('.'));
+  expect(url.searchParams.get('g')).toMatch(/^[HT0-9a-j]{5}$/);
+  expect(url.searchParams.get('m')).toBe('copy');
   expect(signature.endsWith('🧱')).toBe(true);
   // Spoiler-free: no answers, units or question text anywhere in it.
   for (const q of questions) {
@@ -125,7 +134,65 @@ test('Copy result copies the exact competitive-minimalist text; Copy link copies
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(text);
   await page.getByRole('button', { name: 'Copy link' }).click();
   await expect(page.locator('.toast')).toHaveText('Challenge link copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^https:\/\/www\.statwindow\.app\/c\?day=/);
+  const copiedLink = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copiedLink).toMatch(/^https:\/\/www\.statwindow\.app\/c\?day=/);
+  // The same link as the copied result's, tagged as Copy link.
+  expect(copiedLink).toBe(link.replace(/m=copy$/, 'm=link'));
+});
+
+/** A stub share sheet that records what it was given and settles as told. */
+async function stubShare(page: Page, outcome: 'ok' | 'abort' | 'fail') {
+  await page.addInitScript((how) => {
+    const w = window as unknown as { shared: unknown[] };
+    w.shared = [];
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: (data: unknown) => {
+        w.shared.push(data);
+        if (how === 'ok') return Promise.resolve();
+        return Promise.reject(new DOMException('no', how === 'abort' ? 'AbortError' : 'NotAllowedError'));
+      },
+    });
+  }, outcome);
+}
+
+test('Share sends the copied result as text only, ending on the link once, tagged as the share sheet', async ({ page }) => {
+  await stubShare(page, 'ok');
+  await openResults(page);
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  const shared = await page.evaluate(() => (window as unknown as { shared: Record<string, string>[] }).shared);
+  expect(shared).toHaveLength(1);
+  expect(Object.keys(shared[0]!)).toEqual(['text']);
+  const text = shared[0]!.text!;
+  const lines = text.split('\n');
+  expect(lines.slice(0, 6)).toEqual([`Stat Window #${NUMBER} 🏀`, '', `${total} PTS`, expect.any(String), '', 'Beat my score:']);
+  expect(new URL(lines[6]!).searchParams.get('m')).toBe('share');
+  expect(text.match(/https:/g)).toHaveLength(1);
+});
+
+test('closing the share sheet says nothing and copies nothing', async ({ page }) => {
+  await stubShare(page, 'abort');
+  await openResults(page);
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { shared: unknown[] }).shared.length)).toBe(1);
+  await expect(page.locator('.toast')).toHaveText('');
+  await expect(page.locator('.toast')).toHaveAttribute('data-visible', 'false');
+  await expect(page.getByRole('textbox', { name: 'Your result to copy' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Copy result' })).toBeVisible();
+});
+
+test('when the share sheet and every copy path fail, the full text with its link is selected to copy by hand', async ({ page }) => {
+  await stubShare(page, 'fail');
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+    Document.prototype.execCommand = () => false;
+  });
+  await openResults(page);
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  const box = page.getByRole('textbox', { name: 'Your result to copy' });
+  await expect(box).toBeFocused();
+  await expect(box).toHaveValue(new RegExp(`^Stat Window #${NUMBER} 🏀\\n[^]*\\nBeat my score:\\nhttps://www\\.statwindow\\.app/c\\?day=${day}&vs=${total}&\\S*&m=share$`, 'u'));
+  await expect(page.locator('.toast')).toHaveText('Copying is blocked here. The text is selected below.');
 });
 
 test('without the Web Share API there is no Share button, and Copy result fills the row', async ({ page }) => {
@@ -149,4 +216,16 @@ test('a personalized /c link opens the recipient gate with the friend’s ledger
   await expect(gate.getByRole('listitem').nth(2).locator('.sr-only')).toHaveText('Question 3: just outside your window, 0 points.');
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
   await expect(page.locator('.question')).toBeVisible();
+});
+
+test('in a social app’s in-app browser, Save image does not claim the image was saved', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    // Instagram's in-app browser token (src/lib/referral.ts inAppChannel); downloads there are often ignored.
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 350.0.0.0' });
+  });
+  await openResults(page);
+  await page.getByRole('button', { name: 'Save image' }).click();
+  await expect(page.getByText('If nothing saved, open Stat Window in your browser and try again.')).toBeVisible();
+  await expect(page.getByText('Image saved')).toHaveCount(0);
 });

@@ -107,7 +107,9 @@ export async function playWarmUp(page: Page, steps: { lo: number; hi: number } =
 export function resultTextPattern(no: number | string, total: number | string, top: number | string | null = null): RegExp {
   const marks = '(?:🧱|🏀|👌|🎯|🔥){5}';
   const tag = top === null ? '' : typeof top === 'number' ? ` · Top ${top}%` : ` · ${top}`;
-  return new RegExp(`^Stat Window #${no} 🏀\n\n${total} PTS${tag}\n${marks}\n\nBeat my score:\nstatwindow\.app$`, 'u');
+  // e2: the last line is the personalized challenge link; untimed practice (no score in it) asks for a turn.
+  const ask = top === 'Untimed practice' ? 'Your turn:' : 'Beat my score:';
+  return new RegExp(`^Stat Window #${no} 🏀\n\n${total} PTS${tag}\n${marks}\n\n${ask}\nhttps://www\\.statwindow\\.app/c\\?day=\\d{4}-\\d{2}-\\d{2}(?:&\\S*)?&m=(?:copy|share)$`, 'u');
 }
 
 /** No share sheet and no way to copy (neither the Clipboard API nor the legacy execCommand path): the selectable-text fallback. */

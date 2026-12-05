@@ -52,7 +52,7 @@ test('Day 1: honest practice state, no empty stats, then genuine weekly progress
   await expect(page.getByText('Survival')).toHaveCount(0);
 
   await play(page);
-  await expect(page.locator('.week-glance')).toContainText('1 of 5 games');
+  await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 1 of 7');
   await page.getByRole('button', { name: 'Weekly Scoreboard' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nov 30 – Dec 6, 2026');
   const days = page.getByRole('list', { name: 'Day by day' }).getByRole('listitem');
@@ -75,7 +75,7 @@ test('Day 2: practice now lists Day 1, and the previous day is yesterday’s eli
   await page.goto(`/?${preview}`);
   await expect(page.locator('.day-label')).toHaveText('Game 2');
   await expect(page.locator('.home-more__empty')).toHaveCount(0);
-  await expect(page.locator('.week-glance')).toContainText('1 of 5 games');
+  await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 2 of 7');
   await page.getByRole('button', { name: /^Practice/ }).click();
   await expect(page.locator('.home-practice .archive-list button')).toHaveCount(1);
   await expect(page.locator('.home-practice .archive-list button')).toContainText('Dec 2');
@@ -93,7 +93,7 @@ test('midnight Eastern: an idle results screen becomes the new day’s home and 
   await expect(page.locator('.home h1')).toBeVisible();
   await expect(page.locator('.home-play')).toBeVisible();
   await expect(page.locator('.home-eyebrow')).toContainText('Game 2');
-  await expect(page.locator('.week-glance')).toContainText('1 of 5 games');
+  await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 2 of 7');
   await expect(page.locator('.week-strip__day[data-state="open"]')).toHaveCount(1);
 });
 

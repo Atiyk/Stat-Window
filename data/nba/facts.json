@@ -25343,7 +25343,7 @@
   "question": {
    "prompt": "The chart shows rebounds in other championship-round games. How many boards did Shaq grab, with Kobe hobbled, in Game 2 of the 2000 Finals?",
    "context": "Shaquille O'Neal · Lakers vs Pacers · 2000 Finals",
-   "reveal": "With 40 points; Indiana fouled him so often he took 39 free throws.",
+   "reveal": "With 40 points, as Indiana kept sending him to the line.",
    "min": 5,
    "max": 65,
    "step": 1,
@@ -29333,83 +29333,6 @@
   }
  },
  {
-  "id": "nba-wilt62-others-points-v5",
-  "family": "points-combined",
-  "scope": "regular-season",
-  "season": "1961-62",
-  "eventDate": "1962-03-02",
-  "franchise": "GSW",
-  "player": null,
-  "answer": 216,
-  "unit": {
-   "singular": "point",
-   "plural": "points"
-  },
-  "claim": "In Wilt Chamberlain's 100-point game, the teams scored 316 combined, so everyone else scored 216.",
-  "verifiedOn": "2026-11-26",
-  "source": {
-   "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-   "quote": "The teams broke the record for most combined points in a game (316).",
-   "derivation": "Combined 316 points − Wilt Chamberlain's 100 = 216.",
-   "asOf": null
-  },
-  "question": {
-   "prompt": "The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined?",
-   "context": "Philadelphia Warriors vs New York Knicks · March 2, 1962",
-   "reveal": "The teams combined for a record 316, with Philadelphia winning 169–147.",
-   "min": 120,
-   "max": 360,
-   "step": 2,
-   "difficulty": "hard",
-   "difficultyReason": "An era team-scoring average sets the pace; players subtract Wilt's 100 from their estimate of a shootout.",
-   "ratings": {
-    "interest": 5,
-    "recognizability": 4,
-    "estimability": 3,
-    "surprise": 4
-   },
-   "format": {
-    "kind": "reference",
-    "references": [
-     "nba-sixers67-ppg"
-    ],
-    "derive": {
-     "op": "difference",
-     "of": [
-      "nba-wilt-100-combined",
-      "nba-wilt-100"
-     ]
-    }
-   },
-   "funFacts": [
-    {
-     "text": "The record shootout was played in Hershey, Pennsylvania, in a drafty old arena built for ice hockey.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-      "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
-     }
-    },
-    {
-     "text": "No video of the game exists; it was never televised.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-      "quote": "The game was not televised, and no video footage of the game has been recovered"
-     }
-    },
-    {
-     "text": "In the fourth quarter, the Knicks fouled other Warriors on purpose to keep the ball away from Wilt.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
-      "quote": "During the fourth quarter, the Knicks began fouling other players to keep the ball away from Chamberlain"
-     }
-    }
-   ]
-  }
- },
- {
   "id": "nba-sixers83-turnaround-v5",
   "family": "wins-change",
   "scope": "regular-season",
@@ -29578,7 +29501,7 @@
    "asOf": null
   },
   "question": {
-   "prompt": "Orlando beat Cleveland 107–106 in Game 1 of the 2009 East finals. What percent of the Cavs' points did LeBron score?",
+   "prompt": "Orlando beat Cleveland by one point in Game 1 of the 2009 East finals. What percent of the Cavs' points did LeBron score?",
    "context": "Cleveland Cavaliers · 2009 East finals · Game 1",
    "reveal": "46%: he scored 49 of Cleveland's 106, yet Orlando won by a point.",
    "min": 0,
@@ -29625,83 +29548,6 @@
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Cleveland_Cavaliers_season",
       "quote": "The Magic would go on to lose to the Los Angeles Lakers in the NBA Finals in five games."
-     }
-    }
-   ]
-  }
- },
- {
-  "id": "nba-curry13-msg-scoring-share-v5",
-  "family": "scoring-share",
-  "scope": "regular-season",
-  "season": "2012-13",
-  "eventDate": "2013-02-27",
-  "franchise": "GSW",
-  "player": "Stephen Curry",
-  "answer": 51,
-  "unit": {
-   "singular": "percent",
-   "plural": "percent"
-  },
-  "claim": "Stephen Curry scored 54 of Golden State's 105 points (51%) in a 109–105 loss to the Knicks on February 27, 2013.",
-  "verifiedOn": "2026-11-26",
-  "source": {
-   "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-   "quote": "On February 27, 2013, Stephen Curry scored 54 points but his Warriors lost to the Knicks, 109–105.",
-   "derivation": "Curry 54 of Golden State's 105 points: 54 / 105 × 100 = 51.4%, rounded to 51%.",
-   "asOf": null
-  },
-  "question": {
-   "prompt": "LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013?",
-   "context": "Golden State Warriors · at New York · February 27, 2013",
-   "reveal": "51%: 54 of the Warriors' 105 points, more than all his teammates combined.",
-   "min": 10,
-   "max": 80,
-   "step": 1,
-   "difficulty": "hard",
-   "difficultyReason": "LeBron's 46% is the comparable one-man show; players judge whether Curry's famous night carried an even bigger share.",
-   "ratings": {
-    "interest": 4,
-    "recognizability": 4,
-    "estimability": 3,
-    "surprise": 4
-   },
-   "format": {
-    "kind": "reference",
-    "references": [
-     "nba-lebron09-g1-scoring-share-v5"
-    ],
-    "derive": {
-     "op": "percent",
-     "values": [
-      54,
-      105
-     ]
-    }
-   },
-   "funFacts": [
-    {
-     "text": "Steph hit 11 three-pointers against New York.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-      "quote": "making a Warriors franchise-record 11 three-pointers on 11 of 13 shooting from 3-point range"
-     }
-    },
-    {
-     "text": "Curry shot 18-for-28 overall.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-      "quote": "He shot 18 for 28 from the field"
-     }
-    },
-    {
-     "text": "New York won despite Curry's scoring display.",
-     "source": {
-      "name": "Wikipedia contributors (CC BY-SA 4.0)",
-      "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
-      "quote": "his Warriors lost to the Knicks, 109–105"
      }
     }
    ]
@@ -30648,11 +30494,11 @@
      }
     },
     {
-     "text": "Russell Westbrook became the only other player to do it, with 42 triple-doubles in 2016–17.",
+     "text": "He won the national scoring title in each of his three college seasons.",
      "source": {
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
-      "quote": "Russell Westbrook recorded 42 and joined Robertson as the only other player to average a triple-double for an entire season."
+      "quote": "In each of his three years, he won the national scoring title"
      }
     }
    ]
@@ -30717,27 +30563,27 @@
    },
    "funFacts": [
     {
-     "text": "He needed only 27 minutes on the floor to do it.",
+     "text": "His father, Mychal Thompson, was the first overall pick of the 1978 draft.",
      "source": {
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
-      "quote": "Thompson scored 52 points in 27 minutes while making 14-for-24 of his threes and shooting 18-for-29 overall from the field."
+      "quote": "his father was the first overall pick of the 1978 NBA draft."
      }
     },
     {
-     "text": "In 2015 he scored an NBA-record 37 points in a single quarter.",
+     "text": "He and Stephen Curry were known as the Splash Brothers.",
      "source": {
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
-      "quote": "In the third quarter of that game, he scored an NBA-record 37 points for a single quarter,"
+      "quote": "he was one half of the \"Splash Brothers\", the other half being Stephen Curry."
      }
     },
     {
-     "text": "In 2016 he scored 60 points in only 29 minutes.",
+     "text": "An Achilles injury later cost him the entire 2020–21 season.",
      "source": {
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
-      "quote": "Thompson scored a career-high 60 points (shooting 21-of-33 and 8-of-14 on three-pointers) in 29 minutes"
+      "quote": "Thompson would miss the entire 2020–21 season due to an Achilles tendon injury"
      }
     }
    ]
@@ -31313,6 +31159,274 @@
       "name": "Wikipedia contributors (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
       "quote": "Following his retirement, Nowitzki stood sixth on the NBA all-time scoring list."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-rasheed01-technicals",
+  "family": "technical-fouls",
+  "scope": "regular-season",
+  "season": "2000-01",
+  "eventDate": null,
+  "franchise": "POR",
+  "player": "Rasheed Wallace",
+  "answer": 41,
+  "unit": {
+   "singular": "technical foul",
+   "plural": "technical fouls"
+  },
+  "claim": "Rasheed Wallace received 41 technical fouls in 2000–01, the single-season record.",
+  "verifiedOn": "2026-12-05",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+   "quote": "In the 2000–01 season, Wallace received 41 technical fouls over 80 games.",
+   "derivation": null,
+   "asOf": "2026-12-05"
+  },
+  "question": {
+   "prompt": "Rasheed Wallace holds the NBA record for technical fouls in a season. How many did he pick up for Portland in 2000–01?",
+   "context": "Rasheed Wallace · Portland Trail Blazers · 2000–01",
+   "reveal": "41, in 80 games: roughly one every other night.",
+   "min": 10,
+   "max": 60,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Fans know Sheed's temper; the player has to turn 'constantly' into a number across an 82-game season.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 4,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He popularized the phrase \"Ball don't lie\".",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+      "quote": "Wallace popularized the phrase \"Ball don't lie\","
+     }
+    },
+    {
+     "text": "He won his only title in 2004, after a midseason move to Detroit.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+      "quote": "With the Pistons, Wallace won the NBA championship in 2004"
+     }
+    },
+    {
+     "text": "That Detroit team beat the heavily favored Lakers in five games.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+      "quote": "Wallace helped the Pistons win an unexpected NBA title, beating the heavily favored Lakers four games to one."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-kenon76-steals-record",
+  "family": "steals-game",
+  "scope": "regular-season",
+  "season": "1976-77",
+  "eventDate": "1976-12-26",
+  "franchise": "SAS",
+  "player": "Larry Kenon",
+  "answer": 11,
+  "unit": {
+   "singular": "steal",
+   "plural": "steals"
+  },
+  "claim": "Larry Kenon set the NBA single-game steals record with 11 on December 26, 1976.",
+  "verifiedOn": "2026-12-05",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+   "quote": "Kenon set an NBA record for steals in a game with eleven.",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Larry Bird once had 8 steals in a game. On December 26, 1976, the Spurs' Larry Kenon set the NBA record. How many steals did he get?",
+   "context": "Spurs vs Kansas City Kings · December 26, 1976",
+   "reveal": "11. Kendall Gill tied the mark in 1999.",
+   "min": 4,
+   "max": 24,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Bird's 8 shows what a huge steals night looks like; the player has to judge how far past it the record sits.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 2,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-bird85-opener-steals"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "Kendall Gill of the Nets tied the record in a 1999 game against Miami.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+      "quote": "The New Jersey Nets' Kendall Gill tied the record in an April 3, 1999 game against the Miami Heat."
+     }
+    },
+    {
+     "text": "Before the Spurs, he won an ABA title with Julius Erving's Nets.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+      "quote": "the Julius Erving-led Nets team that won the 1974 ABA Championship"
+     }
+    },
+    {
+     "text": "He made the All-Star team in each of his three ABA seasons.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Larry_Kenon",
+      "quote": "Kenon made the All-Star Team in each of his three ABA seasons"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-magic-career-apg",
+  "family": "assists-average",
+  "scope": "career",
+  "season": "1995-96",
+  "eventDate": null,
+  "franchise": "LAL",
+  "player": "Magic Johnson",
+  "answer": 11.2,
+  "unit": {
+   "singular": "assist per game",
+   "plural": "assists per game"
+  },
+  "claim": "Magic Johnson averaged 11.2 assists per game for his career, the highest in NBA history.",
+  "verifiedOn": "2026-12-05",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+   "quote": "translating to career averages of 19.5 points, 7.2 rebounds, and 11.2 assists per game",
+   "derivation": null,
+   "asOf": "2026-12-05"
+  },
+  "question": {
+   "prompt": "John Stockton averaged a record 14.5 assists in 1989–90. What was Magic Johnson's career average, the best in NBA history?",
+   "context": "Magic Johnson · Lakers · career, regular season",
+   "reveal": "11.2 a game over a career spent entirely with the Lakers.",
+   "min": 6,
+   "max": 22,
+   "step": 0.1,
+   "difficulty": "hard",
+   "difficultyReason": "Stockton's single-season peak is the ceiling; the player has to judge how far a whole career average falls below it.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-stockton90-apg"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "One of his double-double seasons featured 17.6 points and 13.1 assists a game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+      "quote": "Johnson averaged another double-double season, with 17.6 points, 13.1 assists, and 7.3 rebounds per game."
+     }
+    },
+    {
+     "text": "He led the league in assists four times.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+      "quote": "He led the league in regular-season assists four times."
+     }
+    },
+    {
+     "text": "His best scoring season came at 23.9 points a game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+      "quote": "Johnson averaged a career-high of 23.9 points"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-jordan-career-ppg",
+  "family": "scoring-average",
+  "scope": "career",
+  "season": "2002-03",
+  "eventDate": null,
+  "franchise": "CHI",
+  "player": "Michael Jordan",
+  "answer": 30.1,
+  "unit": {
+   "singular": "point per game",
+   "plural": "points per game"
+  },
+  "claim": "Michael Jordan holds the NBA record for career regular-season scoring average, 30.1 points per game.",
+  "verifiedOn": "2026-12-05",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+   "quote": "He holds the NBA records for career regular season scoring average (30.1 points per game)",
+   "derivation": null,
+   "asOf": "2026-12-05"
+  },
+  "question": {
+   "prompt": "Michael Jordan holds the NBA record for career scoring average. What was it, in points per game?",
+   "context": "Michael Jordan · regular season · career",
+   "reveal": "30.1, and he led the league in scoring a record 10 times.",
+   "min": 22,
+   "max": 36,
+   "step": 0.1,
+   "difficulty": "easy",
+   "difficultyReason": "Most fans know Jordan scored about 30 a night; the question is which side of 30.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "funFacts": [
+    {
+     "text": "Chicago drafted him third overall in 1984.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "The Chicago Bulls selected Jordan with the third overall pick of the 1984 NBA draft"
+     }
+    },
+    {
+     "text": "His 63 points at Boston in the 1986 playoffs broke Elgin Baylor's playoff record.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "Jordan scored a playoff career-high 63 points, breaking Elgin Baylor's single-game playoff scoring record."
+     }
+    },
+    {
+     "text": "He won six championships, all with the Chicago Bulls.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "winning six NBA championships with the Chicago Bulls"
      }
     }
    ]

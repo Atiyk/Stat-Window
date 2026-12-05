@@ -470,12 +470,12 @@
    "day": "2026-12-09",
    "slot": 2,
    "id": "nba-oscar62-season-rpg-v52a",
-   "replaced": "nba-sonics79-january-wins",
-   "verdict": "replaced",
+   "verdict": "reframed",
    "format": "recall",
-   "note": "A title team's January win count is an obscure number with little estimation value. Oscar Robertson's triple-double season is basketball history, and a 6-foot-5 guard averaging double-digit rebounds is a genuine estimation decision.; first-14 polish: reveal no longer repeats the Westbrook fun fact",
-   "batch": "v52-A",
-   "editor": "editor-A"
+   "note": "V6 spoiler fix: a fun fact printed Westbrook's 42 triple-doubles, the 2027-01-01 Q1 answer. Replaced with his three college scoring titles; question and answer unchanged.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-A"
   },
   {
    "day": "2026-12-09",
@@ -591,12 +591,12 @@
    "day": "2026-12-11",
    "slot": 4,
    "id": "nba-klay18-14-threes-v52a",
-   "replaced": "nba-curry15-g2-misses",
-   "verdict": "replaced",
+   "verdict": "reframed",
    "format": "missing-point",
-   "note": "A count of missed threes is a negative stat with little to reason from. Klay's 14 completes the single-game three-point record chase (Kobe 12, Curry 13), with Dame's playoff 12 for contrast: a real story in four bars. critic: 'the record chase' title plus Curry's 13 bar disclosed the answer (record +1); removed the Curry bar and retitled.; prompt polish; first-14 polish: 'Compare other…' opener varied, chart lead-in names the 12-three nights",
-   "batch": "v52-A",
-   "editor": "editor-A"
+   "note": "V6 spoiler fix: fun facts printed Klay's 37-point quarter (2027-01-21 Q1 answer) and 60 points in 29 minutes (2027-01-11 Q2 answer); the third restated the reveal. Three new sourced fun facts; question and answer unchanged.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-A"
   },
   {
    "day": "2026-12-11",
@@ -906,9 +906,10 @@
    "id": "nba-shaq00-finals-g2-24-boards",
    "verdict": "reframed",
    "format": "missing-point",
-   "note": "The old chart mixed a regular-season Luka game with title games. Four championship-round rebounding nights (Unseld, Jokić, Giannis in the Cup final) now give a coherent scale for Shaq's peak dominance.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V6 spoiler fix: the reveal printed Shaq's 39 free-throw attempts in the same game, the 2027-01-06 Q3 answer. Reveal reworded; question and answer unchanged.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-18",
@@ -983,12 +984,14 @@
   {
    "day": "2026-12-19",
    "slot": 3,
-   "id": "nba-floyd87-51",
-   "verdict": "reframed",
+   "id": "nba-rasheed01-technicals",
+   "replaced": "nba-floyd87-51",
+   "verdict": "replaced",
    "format": "recall",
-   "note": "Surprising one-off night; bare '51.' reveal now explains its significance. critic: moved here from 2027-01-23 so Giannis's 2021 clincher (12-18 Q1) is not followed next day by its free throws.",
-   "batch": "v52-D",
-   "editor": "editor-D"
+   "note": "V6 spoiler fix: an 11-20 Q1 fun fact prints Sleepy Floyd's 51 in that very game. Replaced by a recall/hard surprise from another team and decade: Rasheed Wallace's single-season technical-foul record. Floyd's fact returns to the reserve (embargoed to 12-20), not quarantine, because the bird85-hawks-sixty chart shows it as a bar.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-D"
   },
   {
    "day": "2026-12-19",
@@ -1344,12 +1347,14 @@
   {
    "day": "2026-12-26",
    "slot": 4,
-   "id": "nba-wilt62-others-points-v5",
-   "verdict": "reframed",
+   "id": "nba-kenon76-steals-record",
+   "replaced": "nba-wilt62-others-points-v5",
+   "verdict": "replaced",
    "format": "reference",
-   "note": "Printing the 1966–67 Sixers' 125 points a game gives the era's pace, so the player builds the estimate from two teams' scoring minus Wilt's 100 instead of guessing blind. That is a real basketball reference, not a relabel.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V6 spoiler fix: the 11-17 Q1 reveal prints '100, in a 169–147 win', so 169 + 147 − 100 gives the 216 answer; it was also a fourth Wilt 100-point daily. Replaced by a reference/hard steals record: Bird's 8 steals (played 12-21) frames Kenon's 11, set on December 26, 1976.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-26",
@@ -1698,9 +1703,10 @@
    "id": "nba-lebron09-g1-scoring-share-v5",
    "verdict": "reframed",
    "format": "recall",
-   "note": "Retired ratio format becomes recall with its percent derivation: the score is printed, so the player must recall LeBron's huge night and turn it into a share.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V6 spoiler fix: the 12-06 Q5 chart shows LeBron's 49 in this game, and the prompt printed the 107–106 score, so 49/106 gave the 46% answer. The prompt no longer prints the score; answer unchanged.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-02",
@@ -2347,12 +2353,14 @@
   {
    "day": "2027-01-15",
    "slot": 4,
-   "id": "nba-curry13-msg-scoring-share-v5",
-   "verdict": "reframed",
+   "id": "nba-magic-career-apg",
+   "replaced": "nba-curry13-msg-scoring-share-v5",
+   "verdict": "replaced",
    "format": "reference",
-   "note": "Retired ratio becomes a reference: LeBron's 46% of Cleveland's points in a one-point playoff loss is a true comparable (a superstar carrying a losing team), so the player reasons about whether Curry's 54 was a bigger share.",
-   "batch": "v52-D",
-   "editor": "editor-D"
+   "note": "V6 spoiler fix: the 12-10 Q5 answer is Curry's 54 in the same game and this prompt prints Golden State's 105, so 54/105 gives 51%. Replaced by a reference/hard career average: Stockton's record 14.5 (played 11-27) frames Magic's career 11.2.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-D"
   },
   {
    "day": "2027-01-15",
@@ -2767,12 +2775,14 @@
   {
    "day": "2027-01-24",
    "slot": 1,
-   "id": "nba-curry16-season-threes-402",
-   "verdict": "retained",
+   "id": "nba-jordan-career-ppg",
+   "replaced": "nba-curry16-season-threes-402",
+   "verdict": "replaced",
    "format": "recall",
-   "note": "Ideal opener with a clear 400 anchor and a concise first-ever reveal.",
-   "batch": "v52-D",
-   "editor": "editor-D"
+   "note": "V6 spoiler fix: the 11-24 Q5 reveal says 'Curry supplied 402.' Replaced by a recall/easy opener with a famous, estimable number: Jordan's record career scoring average. Its answer is already public, and its source quote (73–9) is the evidence for the in-app core intro, so it returns to the reserve (embargoed to 01-25) rather than quarantine.",
+   "batch": "v6-leaks",
+   "editor": "e-editorial (V6)",
+   "supersedes": "v52-D"
   },
   {
    "day": "2027-01-24",

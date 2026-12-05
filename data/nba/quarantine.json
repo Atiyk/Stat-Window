@@ -183,5 +183,159 @@
         }
       ]
     }
+  },
+  {
+    "id": "nba-wilt62-others-points-v5",
+    "family": "points-combined",
+    "scope": "regular-season",
+    "season": "1961-62",
+    "eventDate": "1962-03-02",
+    "franchise": "GSW",
+    "player": null,
+    "answer": 216,
+    "unit": {
+      "singular": "point",
+      "plural": "points"
+    },
+    "claim": "In Wilt Chamberlain's 100-point game, the teams scored 316 combined, so everyone else scored 216.",
+    "verifiedOn": "2026-11-26",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+      "quote": "The teams broke the record for most combined points in a game (316).",
+      "derivation": "Combined 316 points − Wilt Chamberlain's 100 = 216.",
+      "asOf": null
+    },
+    "question": {
+      "prompt": "The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined?",
+      "context": "Philadelphia Warriors vs New York Knicks · March 2, 1962",
+      "reveal": "The teams combined for a record 316, with Philadelphia winning 169–147.",
+      "min": 120,
+      "max": 360,
+      "step": 2,
+      "difficulty": "hard",
+      "difficultyReason": "An era team-scoring average sets the pace; players subtract Wilt's 100 from their estimate of a shootout.",
+      "ratings": {
+        "interest": 5,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "format": {
+        "kind": "reference",
+        "references": [
+          "nba-sixers67-ppg"
+        ],
+        "derive": {
+          "op": "difference",
+          "of": [
+            "nba-wilt-100-combined",
+            "nba-wilt-100"
+          ]
+        }
+      },
+      "funFacts": [
+        {
+          "text": "The record shootout was played in Hershey, Pennsylvania, in a drafty old arena built for ice hockey.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+          }
+        },
+        {
+          "text": "No video of the game exists; it was never televised.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "The game was not televised, and no video footage of the game has been recovered"
+          }
+        },
+        {
+          "text": "In the fourth quarter, the Knicks fouled other Warriors on purpose to keep the ball away from Wilt.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+            "quote": "During the fourth quarter, the Knicks began fouling other players to keep the ball away from Chamberlain"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "nba-curry13-msg-scoring-share-v5",
+    "family": "scoring-share",
+    "scope": "regular-season",
+    "season": "2012-13",
+    "eventDate": "2013-02-27",
+    "franchise": "GSW",
+    "player": "Stephen Curry",
+    "answer": 51,
+    "unit": {
+      "singular": "percent",
+      "plural": "percent"
+    },
+    "claim": "Stephen Curry scored 54 of Golden State's 105 points (51%) in a 109–105 loss to the Knicks on February 27, 2013.",
+    "verifiedOn": "2026-11-26",
+    "source": {
+      "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+      "quote": "On February 27, 2013, Stephen Curry scored 54 points but his Warriors lost to the Knicks, 109–105.",
+      "derivation": "Curry 54 of Golden State's 105 points: 54 / 105 × 100 = 51.4%, rounded to 51%.",
+      "asOf": null
+    },
+    "question": {
+      "prompt": "LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013?",
+      "context": "Golden State Warriors · at New York · February 27, 2013",
+      "reveal": "51%: 54 of the Warriors' 105 points, more than all his teammates combined.",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "difficulty": "hard",
+      "difficultyReason": "LeBron's 46% is the comparable one-man show; players judge whether Curry's famous night carried an even bigger share.",
+      "ratings": {
+        "interest": 4,
+        "recognizability": 4,
+        "estimability": 3,
+        "surprise": 4
+      },
+      "format": {
+        "kind": "reference",
+        "references": [
+          "nba-lebron09-g1-scoring-share-v5"
+        ],
+        "derive": {
+          "op": "percent",
+          "values": [
+            54,
+            105
+          ]
+        }
+      },
+      "funFacts": [
+        {
+          "text": "Steph hit 11 three-pointers against New York.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+            "quote": "making a Warriors franchise-record 11 three-pointers on 11 of 13 shooting from 3-point range"
+          }
+        },
+        {
+          "text": "Curry shot 18-for-28 overall.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+            "quote": "He shot 18 for 28 from the field"
+          }
+        },
+        {
+          "text": "New York won despite Curry's scoring display.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+            "quote": "his Warriors lost to the Knicks, 109–105"
+          }
+        }
+      ]
+    }
   }
 ]

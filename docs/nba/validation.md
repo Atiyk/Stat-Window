@@ -10,16 +10,16 @@ All gates pass: 0 errors.
 
 | Measure | Value |
 |---|---|
-| Verified facts (one question each) | 455 |
+| Verified facts (one question each) | 457 |
 | Scheduled questions | 360 |
-| Reserve questions | 95 |
+| Reserve questions | 97 |
 | Days | 72 (2026-11-17 to 2027-01-27) |
 | Themed days (not "mixed") | 6 |
-| Stat families | 81 |
+| Stat families | 82 |
 | Franchises | 30 |
-| Players | 121 |
+| Players | 123 |
 | Seasons | 62 |
-| Rejected examples logged | 24 |
+| Rejected examples logged | 26 |
 
 ## SQLite build
 
@@ -29,34 +29,34 @@ All gates pass: 0 errors.
 | sources | 5 |
 | franchises | 30 |
 | team_names | 49 |
-| players | 121 |
+| players | 123 |
 | seasons | 62 |
-| stat_families | 84 |
-| stat_facts | 455 |
-| question_candidates | 455 |
-| question_tags | 1351 |
+| stat_families | 85 |
+| stat_facts | 457 |
+| question_candidates | 457 |
+| question_tags | 1357 |
 | daily_themes | 72 |
 | daily_slates | 72 |
 | daily_slate_questions | 360 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `0907dc9599b81b7d7011ae8da9414eb6c68eaf5b59647ef963f9678a27af95c3`.
+Canonical dump sha256 (status as of 2026-11-16): `9207aea3d3ac9e2514c2d24d2a9c0318f8d11a49bfc4f28683c10e9b824e4448`.
 
 ## Difficulty
 
 | Difficulty | All facts | Scheduled |
 |---|---|---|
-| easy | 74 | 72 |
+| easy | 75 | 72 |
 | medium | 95 | 72 |
-| hard | 183 | 144 |
+| hard | 184 | 144 |
 | expert | 103 | 72 |
 
 Mean editorial ratings by slot (interest / recognizability / estimability / surprise):
 
-- Slot 1 (easy): 4.54 / 4.40 / 3.57 / 4.35
+- Slot 1 (easy): 4.53 / 4.40 / 3.57 / 4.33
 - Slot 2 (medium): 3.89 / 3.64 / 3.35 / 4.54
-- Slot 3 (hard): 3.83 / 3.39 / 2.85 / 4.76
-- Slot 4 (hard): 3.90 / 3.42 / 2.90 / 4.75
+- Slot 3 (hard): 3.86 / 3.40 / 2.86 / 4.76
+- Slot 4 (hard): 3.89 / 3.40 / 2.93 / 4.74
 - Slot 5 (expert): 4.79 / 4.63 / 3.71 / 4.96
 
 ## Range fairness
@@ -67,16 +67,16 @@ Where each answer sits on its scale (0 = min, 9 = top tenth). A flat spread mean
 |---|---|
 | 1 | 7 |
 | 2 | 43 |
-| 3 | 132 |
-| 4 | 69 |
+| 3 | 134 |
+| 4 | 68 |
 | 5 | 56 |
-| 6 | 93 |
+| 6 | 94 |
 | 7 | 38 |
 | 8 | 16 |
 | 9 | 1 |
 
-Share of answers in the middle fifth: 29.2% (gate: at most 35%).
-Simulated "always centre the window" player: mean 52.83 points per question, best 90 (gate: no question above 90).
+Share of answers in the middle fifth: 28.9% (gate: at most 35%).
+Simulated "always centre the window" player: mean 52.79 points per question, best 90 (gate: no question above 90).
 Every answer sits strictly inside its scale and at least 8% away from either end; every scale has 5–400 whole steps.
 
 ## Editorial balance, by week
@@ -87,29 +87,29 @@ Every answer sits strictly inside its scale and at least 8% away from either end
 | 2026-11-24 to 2026-11-30 | 21 | 8 | DEN (4) |
 | 2026-12-01 to 2026-12-07 | 21 | 7 | LAL (4) |
 | 2026-12-08 to 2026-12-14 | 17 | 8 | GSW (9) |
-| 2026-12-15 to 2026-12-21 | 20 | 7 | MIA (4) |
-| 2026-12-22 to 2026-12-28 | 18 | 7 | PHI (5) |
+| 2026-12-15 to 2026-12-21 | 21 | 7 | MIA (4) |
+| 2026-12-22 to 2026-12-28 | 18 | 7 | SAS (6) |
 | 2026-12-29 to 2027-01-04 | 19 | 8 | CLE (5) |
 | 2027-01-05 to 2027-01-11 | 22 | 7 | GSW (5) |
-| 2027-01-12 to 2027-01-18 | 22 | 8 | CLE (4) |
-| 2027-01-19 to 2027-01-25 | 21 | 6 | GSW (4) |
+| 2027-01-12 to 2027-01-18 | 21 | 8 | CLE (4) |
+| 2027-01-19 to 2027-01-25 | 20 | 6 | LAL (4) |
 
 Every rolling 7-day window is also checked: at least 6 families, at least 3 eras, at most 10 questions about one franchise, and no two days in a row led by the same franchise. Each day has at most 2 questions from one family and at most 1 simple scoring average.
 
 ## Novelty
 
-105 players and 30 franchises appear. 16 of 72 days introduce no new player or franchise.
+106 players and 30 franchises appear. 16 of 72 days introduce no new player or franchise.
 
 ## Eras
 
 - 1940s: 1
 - 1950s: 4
-- 1960s: 30
-- 1970s: 36
+- 1960s: 29
+- 1970s: 37
 - 1980s: 35
-- 1990s: 65
-- 2000s: 92
-- 2010s: 121
+- 1990s: 66
+- 2000s: 94
+- 2010s: 120
 - 2020s: 70
 - timeless: 1
 
@@ -139,3 +139,5 @@ Every rolling 7-day window is also checked: at least 6 families, at least 3 eras
 - **nba-lively24-fg: Dereck Lively II set the rookie record for field-goal percentage in 2023–24. What was it? (74.7)**: quarantined after the 2026-11-16 audit. Rookie-record claim likely ignores league minimums; not supported by his own article. Quarantined 2026-11-16. Full record in data/nba/quarantine.json.
 - **56, in a 119–114 win.**: duplicate. V5 audit: the same 56-point Butler game as nba-butler23-56-bucks-upset (2026-11-26). Dropped from the 2026-12-02 slate and not kept as a Survival reserve, so the game is asked once.
 - **nba-wilt62-100-ft-share-v5: What share of Wilt Chamberlain's 100 points came from free throws? Nearest whole percent. (28)**: quarantined by editorial batch v6-1208. V6 spoiler fix: the 28% answer was printed before its day (the in-app reference guide and the dirk-perfect-free-throws promo print Wilt's 28 free throws in his 100-point game, and 11-17 Q3 revealed 28 of 32). Every reserve fact is already listed in the Survival catalog, so a new Wikipedia-sourced recall/medium fact takes the slot: Dirk's one-franchise career is recognizable and estimable from his 1998 draft and 2019 retirement, and it breaks up a run of Wilt 100-point questions. Removed from 2026-12-08 Q2; not returned to the Survival reserve. Full record in data/nba/quarantine.json.
+- **nba-wilt62-others-points-v5: The 1966–67 76ers averaged 125 points a game. In Wilt Chamberlain's 100-point game, how many did everyone else on the floor score combined? (216)**: quarantined by editorial batch v6-leaks. V6 spoiler fix: the 11-17 Q1 reveal prints '100, in a 169–147 win', so 169 + 147 − 100 gives the 216 answer; it was also a fourth Wilt 100-point daily. Replaced by a reference/hard steals record: Bird's 8 steals (played 12-21) frames Kenon's 11, set on December 26, 1976. Removed from 2026-12-26 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json.
+- **nba-curry13-msg-scoring-share-v5: LeBron once scored 46% of Cleveland's points in a playoff loss. What share of Golden State's 105 did Curry score at New York in 2013? (51)**: quarantined by editorial batch v6-leaks. V6 spoiler fix: the 12-10 Q5 answer is Curry's 54 in the same game and this prompt prints Golden State's 105, so 54/105 gives 51%. Replaced by a reference/hard career average: Stockton's record 14.5 (played 11-27) frames Magic's career 11.2. Removed from 2027-01-15 Q4; not returned to the Survival reserve. Full record in data/nba/quarantine.json.

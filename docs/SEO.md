@@ -13,7 +13,7 @@ How Stat Window shows up in search and answer engines, what the evergreen quiz p
 | `/nba-history-quiz.html` | "NBA history quiz": 1960 to 1995, by decade | 7 |
 | `/basketball-stats-quiz.html` | "Basketball stats quiz": a stat-line warm-up, then record numbers | 6 + 3 warm-ups |
 
-Each promo question appears on exactly one page, so the pages don't compete with each other. There is no separate playoff page: only four of the 34 promo questions come from rounds before the Finals, which is too thin for a page of its own, so the Finals page covers both and says so in its title. Add `/nba-playoff-trivia.html` only once there are at least ten verified, already-played playoff questions.
+Each promo question appears on exactly one page, so the pages don't compete with each other. There is no separate playoff page: only three of the 33 promo questions come from rounds before the Finals, which is too thin for a page of its own, so the Finals page covers both and says so in its title. Add `/nba-playoff-trivia.html` only once there are at least ten verified, already-played playoff questions.
 
 `/q/<slug>` pages are `noindex` on purpose. They are a share preview plus a redirect into the app, and the evergreen pages are the indexable layer that links to them.
 

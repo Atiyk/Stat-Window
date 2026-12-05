@@ -100,7 +100,7 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
             )}
           </>
         )}
-        afterStory={link && last && tier ? (
+        storyLead={link && last && tier ? (
           <div className="warm-up__outcome">
             <p className="warm-up__result"><span aria-hidden="true">{tier.emoji}</span> {tier.name} · <span className="tabular">{last.points}/100</span></p>
             {vs && (
@@ -110,7 +110,8 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
               </div>
             )}
           </div>
-        ) : <p className="warm-up__next">{nextLine(last)}</p>}
+        ) : null}
+        afterStory={link ? null : <p className="warm-up__next">{nextLine(last)}</p>}
         actions={({ phase, moved, lock, replay }) => (
           phase === 'ready' ? (
             <>

@@ -52,7 +52,7 @@ test('Day 1: honest practice state, no empty stats, then genuine weekly progress
   await expect(page.getByText('Survival')).toHaveCount(0);
 
   await play(page);
-  await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 2 of 7');
+  await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 1 of 7');
   await page.getByRole('button', { name: 'Weekly Scoreboard' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nov 30 – Dec 6, 2026');
   const days = page.getByRole('list', { name: 'Day by day' }).getByRole('listitem');

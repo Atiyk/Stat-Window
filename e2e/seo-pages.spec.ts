@@ -170,3 +170,49 @@ test.describe('quiz pages as a crawler and a keyboard user see them', () => {
     });
   }
 });
+
+test.describe('guide page view counts (public/seo-count.js)', () => {
+  const PAGES = [...EVERGREEN, '/how-to-play.html'];
+
+  test('every guide page loads the counter, and no other page does', () => {
+    for (const file of htmlFiles()) {
+      const tags = read(file).match(/<script[^>]*src="\/seo-count\.js"[^>]*><\/script>/g) ?? [];
+      const page = '/' + file.split('/').pop();
+      expect(tags, file).toEqual(PAGES.includes(page) ? ['<script type="module" src="/seo-count.js"></script>'] : []);
+    }
+  });
+
+  test('on localhost it loads but sends nothing', async ({ page }) => {
+    const analytics: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('/_vercel/')) analytics.push(r.url()); });
+    const loaded = page.waitForResponse((r) => r.url().endsWith('/seo-count.js'));
+    await page.goto('/nba-trivia.html');
+    expect((await loaded).status()).toBe(200);
+    await page.waitForLoadState('networkidle');
+    expect(analytics).toEqual([]);
+    expect(await page.evaluate(() => 'va' in window || 'vaq' in window)).toBe(false);
+  });
+
+  test('on the production host it queues exactly one query-free view and honours the opt-out', async ({ page, baseURL }) => {
+    // Serve the local build under the production hostname; the Vercel script itself is never fetched.
+    const insights: string[] = [];
+    await page.route('https://www.statwindow.app/**', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.pathname.startsWith('/_vercel/')) { insights.push(url.pathname); return route.fulfill({ status: 204, body: '' }); }
+      const res = await route.fetch({ url: baseURL + url.pathname });
+      return route.fulfill({ response: res });
+    });
+    await page.goto('https://www.statwindow.app/nba-history-quiz.html?utm_source=x&gclid=abc');
+    await expect.poll(() => page.evaluate(() => (window as unknown as { vaq?: unknown[][] }).vaq?.length ?? 0)).toBe(2);
+    const queued = await page.evaluate(() => (window as unknown as { vaq: [string, unknown][] }).vaq.map(([k, v]) => k === 'pageview' ? v : k));
+    expect(queued).toEqual(['beforeSend', { route: '/e/s1/seo/history/view', path: '/e/s1/seo/history/view' }]);
+    expect(insights).toEqual(['/_vercel/insights/script.js']);
+    const tag = page.locator('script[src="/_vercel/insights/script.js"]');
+    await expect(tag).toHaveAttribute('data-disable-auto-track', '1');
+
+    await page.evaluate(() => localStorage.setItem('stat-window:privacy:v1', JSON.stringify({ analytics: 'off' })));
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    expect(await page.evaluate(() => 'vaq' in window)).toBe(false);
+  });
+});

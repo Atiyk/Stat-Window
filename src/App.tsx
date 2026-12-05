@@ -31,6 +31,8 @@ import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { FirstWeek } from './ui/FirstWeek';
 import { hasFinishedOfficialRun } from './ui/use-history';
+import { Archive } from './ui/Archive';
+import { ArchiveNext, type ArchiveSource } from './ui/ArchiveNext';
 // Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
 // Results chunk could load too late to catch it.
 import './ui/InstallPrompt';
@@ -74,12 +76,12 @@ function useSurvivalOffer(today: string, storage: StorageLike | null): SurvivalO
   return offer;
 }
 
-type View = 'daily' | 'survival' | 'scouting' | 'weekly';
-/** `?survival` (existing), `?scouting` and `?weekly` open those screens; anything else is the daily game. */
+type View = 'daily' | 'survival' | 'scouting' | 'weekly' | 'archive';
+/** `?survival` (existing), `?scouting`, `?weekly` and `?archive` open those screens; anything else is the daily game. */
 function viewFromSearch(search: string): View {
   if (wantsSurvival(search)) return 'survival';
   const params = new URLSearchParams(search);
-  return params.has('scouting') ? 'scouting' : params.has('weekly') ? 'weekly' : 'daily';
+  return params.has('scouting') ? 'scouting' : params.has('weekly') ? 'weekly' : params.has('archive') ? 'archive' : 'daily';
 }
 
 function safeLocalStorage(): StorageLike | null {
@@ -185,6 +187,7 @@ export function App() {
   const untimedStore = useMemo(() => createSaveStore(storage, UNTIMED_PRACTICE_KEY), [storage]);
   const [view, setView] = useState<View>(() => viewFromSearch(window.location.search));
   const [survivalSource, setSurvivalSource] = useState<'cta' | 'link'>('link');
+  const [archiveSource, setArchiveSource] = useState<ArchiveSource>('link');
 
   const [settings, setSettings] = useState(() => store.load().settings);
   const [today, setToday] = useState(() => puzzleDay(new Date()));
@@ -418,10 +421,11 @@ export function App() {
     const loc = window.location;
     const dayNow = puzzleDay(new Date());
     if (day >= dayNow || !playableDays(inventoryDays, dayNow, SEASON).includes(day)) return;
-    const url = new URL(withoutGameLink(loc), loc.origin);
+    const url = new URL(withoutParams(loc, [...gameParams, 'archive']), loc.origin);
     url.searchParams.set('practice', day);
     if (timing === 'timed') url.searchParams.set('practice-timing', timing);
     window.history.pushState(null, '', url);
+    setView('daily');
     void open(day, { timing, practice: true });
   };
 
@@ -433,7 +437,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const openView = (next: 'scouting' | 'weekly') => {
+  const openView = (next: 'scouting' | 'weekly' | 'archive') => {
     window.history.pushState(null, '', `/?${next}`);
     setView(next);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -441,6 +445,7 @@ export function App() {
   const nav = {
     scouting: () => openView('scouting'),
     weekly: () => openView('weekly'),
+    archive: (from: ArchiveSource) => { setArchiveSource(from); openView('archive'); },
     howToPlay: () => openGuide('list'),
   };
 
@@ -461,7 +466,7 @@ export function App() {
         </a>
         <div className="topbar-right">
           <span className="day-label">
-            {view === 'survival' ? 'Survival' : view === 'scouting' ? 'Scouting' : view === 'weekly' ? 'Weekly' : number}
+            {view === 'survival' ? 'Survival' : view === 'scouting' ? 'Scouting' : view === 'weekly' ? 'Weekly' : view === 'archive' ? 'Past games' : number}
           </span>
           <button type="button" className="icon-btn" aria-label="How to play" onClick={() => openGuide()}>
             <span aria-hidden="true" className="icon-q">?</span>
@@ -513,6 +518,8 @@ export function App() {
           </Suspense>
         ) : view === 'weekly' ? (
           <Weekly store={store} today={today} config={SEASON} onBack={backToToday} />
+        ) : view === 'archive' ? (
+          <Archive today={today} config={SEASON} source={archiveSource} onBack={backToToday} onPlay={openPractice} />
         ) : session ? (
           <Game
             key={`${session.kind}:${session.timing}:${session.day}`}
@@ -555,7 +562,7 @@ export function App() {
 }
 
 /** Entry points to the secondary screens, and the home's "How to play" slot. */
-type Nav = { scouting: () => void; weekly: () => void; howToPlay: () => void };
+type Nav = { scouting: () => void; weekly: () => void; archive: (from: ArchiveSource) => void; howToPlay: () => void };
 
 function PreviousDailyScore({ today, store }: { today: string; store: SaveStore }) {
   const yesterday = addDays(today, -1);
@@ -844,6 +851,8 @@ function Game(props: {
         onWeekly={() => { track({ name: 'weekly_open', source: 'results' }); props.nav.weekly(); }}
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
         firstWeek={<FirstWeek store={store} today={today} config={SEASON} />}
+        continuation={<ArchiveNext today={today} config={SEASON} day={session.day} kind={session.kind} timing={session.timing} viaLink={session.viaLink}
+          onPlay={props.onPractice} onArchive={() => props.nav.archive('results')} />}
       />
       </Suspense>
     );
@@ -872,7 +881,7 @@ function Game(props: {
           previous={<PreviousDailyScore today={today} store={store} />}
           streak={playerStats(inSeason(store.load().runs, season, SEASON), today).streak}
           archive={props.archive}
-          onPractice={props.onPractice}
+          onArchive={() => props.nav.archive('home')}
           onScouting={() => props.nav.scouting()}
           onWeekly={() => props.nav.weekly()}
           onSurvival={offer.open && offer.cta ? props.onSurvival : null}

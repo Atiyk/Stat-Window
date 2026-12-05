@@ -18,8 +18,9 @@ const S1 = { launchDay: '2026-11-28' };
 const TODAY = '2026-12-05';
 // Inventory as the build sees it: beta days, season days, today and future days.
 const DAYS = ['2026-11-20', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'];
-const done = (day: string): SavedRun => testRun(testSlate(day));
-const partial = (day: string): SavedRun => ({ results: done(day).results.slice(0, 2), advanced: 2 });
+type Run = SaveData['runs'][string];
+const done = (day: string): Run => { const r: SavedRun = testRun(testSlate(day)); return { ...r, results: [...r.results] }; };
+const partial = (day: string): Run => ({ results: done(day).results.slice(0, 2), advanced: 2 });
 const save = (patch: Partial<SaveData>): SaveData => ({ ...emptySave(), ...patch });
 const saves = (daily: Partial<SaveData> = {}, untimed: Partial<SaveData> = {}): ArchiveSaves => ({ daily: save(daily), untimed: save(untimed) });
 
@@ -88,9 +89,9 @@ describe('filters and actions', () => {
       { practice: { '2026-12-02': done('2026-12-02') } },
     );
     const e = Object.fromEntries(archiveEntries(DAYS, TODAY, S1, s2).map((x) => [x.day, x]));
-    expect(archiveStatus(e['2026-12-04']!.record)).toBe('Daily 325 · Practice in progress');
+    expect(archiveStatus(e['2026-12-04']!.record)).toBe('Your daily: 325 · Practice in progress');
     expect(archiveStatus(e['2026-12-03']!.record)).toBe('Daily not finished');
-    expect(archiveStatus(e['2026-12-02']!.record)).toBe('Untimed 325');
+    expect(archiveStatus(e['2026-12-02']!.record)).toBe('Untimed practice: 325');
     expect(archiveStatus(e['2026-12-01']!.record)).toBe('Not played');
   });
 
@@ -128,7 +129,7 @@ describe('question collections', () => {
   const list = [
     promo('a', ['finals']), promo('b', ['finals']), promo('c', ['finals', 'shooting']), promo('d', ['finals']),
     promo('e', ['shooting']), promo('f', ['shooting']), promo('held', ['shooting']),
-    promo('g', ['rivalries']), { ...promo('nohook', ['finals']), hook: undefined },
+    promo('g', ['rivalries']), { slug: 'nohook', topics: ['finals'], example: {} as PromoQuestion['example'] },
   ];
   const held = (slug: string) => slug === 'held';
 

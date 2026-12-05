@@ -1,12 +1,12 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
-import { isMixedSportDay } from '../content/cutover';
-import type { PracticeTiming } from '../engine/game';
+import { useEffect, useId, useMemo, type ReactNode } from 'react';
+import { inventoryDays } from '../content/inventory';
+import { archiveEntries, readArchiveSaves } from '../engine/archive';
 import type { SeasonConfig } from '../engine/season';
 import type { SaveStore } from '../engine/storage';
 import { HOME_WARMUP } from '../content/promo';
 import { formatDay } from '../lib/format';
+import { localStore } from './ArchiveNext';
 import { track, trackOnce } from '../lib/track';
-import { PracticeTimingChoice } from './PracticeTimingChoice';
 import { WarmUp } from './WarmUp';
 import { WeekGlance } from './Weekly';
 import { FirstWeek } from './FirstWeek';
@@ -29,7 +29,8 @@ type Props = {
   streak?: number;
   /** Past puzzles available to practise, newest first. Empty on launch Day 1. */
   archive: readonly string[];
-  onPractice: (day: string, timing?: PracticeTiming) => void;
+  /** Opens Past games (/?archive). */
+  onArchive: () => void;
   onScouting: () => void;
   onWeekly: () => void;
   /** Present only when Survival is genuinely open to this player; never forced on. */
@@ -47,11 +48,7 @@ type Props = {
  * something real to show. (An unfinished daily resumes directly, and a finished one shows its
  * result, so neither passes through here.)
  */
-export function Home({ gameNumber, store, today, config, onStart, previous, streak = 0, archive, onPractice, onScouting, onWeekly, onSurvival, onHowToPlay }: Props) {
-  const [practiceOpen, setPracticeOpen] = useState(false);
-  const [showAll, setShowAll] = useState(false);
-  const [timing, setTiming] = useState<PracticeTiming>('timed');
-  const listId = useId();
+export function Home({ gameNumber, store, today, config, onStart, previous, streak = 0, archive, onArchive, onScouting, onWeekly, onSurvival, onHowToPlay }: Props) {
   const hasHistory = hasFinishedOfficialRun(store, today, config);
   const who = hasHistory ? 'return' : 'new';
   const warmUpTitle = useId();
@@ -64,11 +61,16 @@ export function Home({ gameNumber, store, today, config, onStart, previous, stre
     onStart();
   };
 
-  const togglePractice = () => {
-    if (!practiceOpen) track({ name: 'practice_discover', step: 'expand' });
-    setPracticeOpen(!practiceOpen);
+  // The V6 discovery series continues: "expand" is now choosing Past games on the home.
+  const openArchive = () => {
+    track({ name: 'practice_discover', step: 'expand' });
+    onArchive();
   };
-  const days = showAll ? archive : archive.slice(0, 5);
+  const unplayed = useMemo(() => (hasHistory
+    ? archiveEntries(inventoryDays, today, config, readArchiveSaves(localStore())).filter((e) => !e.played).length
+    : null), [hasHistory, today, config]);
+  const pastLine = unplayed === null || unplayed === 0 ? 'Replay earlier games at your own pace.'
+    : `${unplayed} you haven’t played yet.`;
 
   return (
     <article className="ready-card home" data-new={!hasHistory || undefined}>
@@ -101,29 +103,11 @@ export function Home({ gameNumber, store, today, config, onStart, previous, stre
 
       <nav className="home-more" aria-label="More ways to play">
         {archive.length > 0 ? (
-          <div className="home-more__item">
-            <button type="button" className="home-more__row" aria-expanded={practiceOpen} aria-controls={listId} onClick={togglePractice}>
-              <span>Practice</span><small>Replay past games at your own pace.</small>
-            </button>
-            <div id={listId} className="home-practice" hidden={!practiceOpen}>
-              <PracticeTimingChoice timing={timing} onChange={setTiming} />
-              <ul className="archive-list">
-                {days.map((day) => (
-                  <li key={day}>
-                    <button type="button" className="btn btn-quiet btn-small" onClick={() => { track({ name: 'practice_discover', step: 'start' }); onPractice(day, timing); }}>
-                      {formatDay(day)}
-                      {isMixedSportDay(day) && <span className="archive-tag"> · mixed sports</span>}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {archive.length > 5 && (
-                <button type="button" className="btn-link" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show recent games' : 'View all past games'}</button>
-              )}
-            </div>
-          </div>
+          <button type="button" className="home-more__row" onClick={openArchive}>
+            <span>Past games</span><small>{pastLine}</small>
+          </button>
         ) : (
-          <p className="home-more__empty"><span>Practice</span><small>Opens tomorrow.</small></p>
+          <p className="home-more__empty"><span>Past games</span><small>Opens tomorrow.</small></p>
         )}
         {hasHistory && (
           <button type="button" className="home-more__row" onClick={() => { track({ name: 'scouting_open', source: 'home' }); onScouting(); }}>

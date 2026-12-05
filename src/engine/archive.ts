@@ -66,14 +66,14 @@ export function rowAction(entry: ArchiveEntry, timing: PracticeTiming): RowActio
   return r?.state === 'done' ? 'result' : r?.state === 'partial' ? 'resume' : 'play';
 }
 
-/** "Daily 312 · Untimed in progress", or "Not played". */
+/** "Your daily: 312 · Untimed practice in progress", or "Not played". */
 export function archiveStatus(record: DayRecord): string {
   const part = (name: string, r: RecordState, unfinished: string) =>
-    r === null ? null : r.state === 'done' ? `${name} ${r.total}` : unfinished;
+    r === null ? null : r.state === 'done' ? `${name}: ${r.total}` : unfinished;
   const parts = [
-    part('Daily', record.official, 'Daily not finished'),
+    part('Your daily', record.official, 'Daily not finished'),
     part('Practice', record.timed, 'Practice in progress'),
-    part('Untimed', record.untimed, 'Untimed in progress'),
+    part('Untimed practice', record.untimed, 'Untimed practice in progress'),
   ].filter((p): p is string => p !== null);
   return parts.length ? parts.join(' · ') : 'Not played';
 }

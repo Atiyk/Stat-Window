@@ -29,6 +29,7 @@ import { PERCENTILE_MIN_SAMPLE } from '../engine/percentile';
 import { WindowLog } from './WindowLog';
 import { PerformanceLegend, SignatureRow } from './Performance';
 import { copyText } from './clipboard';
+import { inAppChannel } from '../lib/referral';
 import './results-v2.css';
 import { downloadBlob, renderSharePng, useShareAssets } from './use-share-assets';
 import './share.css';
@@ -305,6 +306,12 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     downloadBlob(blob, `${filenameBase}${format === 'story' ? '-story' : ''}.png`);
   };
 
+  // Social apps' in-app browsers (Instagram, TikTok, Facebook) often ignore downloads, so a
+  // started download is not claimed as a saved image there (docs/DEVICE-CHECKLIST.md C5).
+  const inApp = typeof navigator !== 'undefined' && inAppChannel(navigator.userAgent) !== null;
+  const IN_APP_SAVE = 'If nothing saved, open Stat Window in your browser and try again.';
+  const savedToast = (text: string) => setToast(inApp ? IN_APP_SAVE : text);
+
   /** Share card: the portrait image, through the share sheet where files can be shared, else saved. */
   const card = () => {
     if (working.current) return;
@@ -319,7 +326,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     };
     const save = () => saveImage('portrait').then(
       () => {
-        setToast('Image saved');
+        savedToast('Image saved');
         report('image-saved');
       },
       () => {
@@ -364,7 +371,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           }
           try {
             await saveImage('story');
-            setToast('Story image saved. Add it from your camera roll.');
+            savedToast('Story image saved. Add it from your camera roll.');
             report('story-saved');
           } catch {
             setToast('Couldn’t make the image. Try again.');
@@ -376,7 +383,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     }
     void saveImage(canShareFiles || coarse ? 'story' : 'portrait').then(
       () => {
-        setToast(coarse ? 'Story image saved. Add it from your camera roll.' : 'Image saved');
+        savedToast(coarse ? 'Story image saved. Add it from your camera roll.' : 'Image saved');
         report(coarse ? 'story-saved' : 'image-saved');
       },
       () => {

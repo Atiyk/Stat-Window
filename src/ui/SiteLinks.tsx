@@ -6,6 +6,7 @@ export function SiteLinks() {
   return (
     <nav className="site-links" aria-label="About Stat Window">
       <a href="/how-to-play.html">Game guide</a>
+      <a href="/nba-trivia.html">NBA trivia</a>
       <a href="/media.html">Media</a>
       <a href="/embed.html">Embed</a>
       <a href="/contact.html">Contact</a>

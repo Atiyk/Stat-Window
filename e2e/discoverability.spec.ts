@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const publicOrigin = 'https://www.statwindow.app';
-const publicPages = ['/how-to-play.html', '/embed.html', '/media.html', '/contact.html'];
+const publicPages = ['/how-to-play.html', '/nba-trivia.html', '/embed.html', '/media.html', '/contact.html'];
 
 test.use({ javaScriptEnabled: false });
 

@@ -217,3 +217,15 @@ test('a personalized /c link opens the recipient gate with the friend’s ledger
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
   await expect(page.locator('.question')).toBeVisible();
 });
+
+test('in a social app’s in-app browser, Save image does not claim the image was saved', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    // Instagram's in-app browser token (src/lib/referral.ts inAppChannel); downloads there are often ignored.
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 350.0.0.0' });
+  });
+  await openResults(page);
+  await page.getByRole('button', { name: 'Save image' }).click();
+  await expect(page.getByText('If nothing saved, open Stat Window in your browser and try again.')).toBeVisible();
+  await expect(page.getByText('Image saved')).toHaveCount(0);
+});

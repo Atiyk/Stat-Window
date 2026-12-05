@@ -49,8 +49,8 @@ test.describe('returning player, daily not started', () => {
     await expect(more.getByRole('button', { name: /How to play/ })).toBeVisible();
     // Survival is not offered in this build, and nothing else is invented.
     await expect(page.getByText('Survival')).toHaveCount(0);
-    await expect(page.locator('.week-glance')).toContainText('2 of 7 games');
-    await expect(page.locator('.week-glance')).toContainText('This week');
+    await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 3 of 7');
+    await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('2 games · best');
   });
 
   test('Daily Five stays one click away', async ({ page }) => {

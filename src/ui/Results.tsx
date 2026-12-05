@@ -697,6 +697,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
 
   // One practical note from this game's own windows (null when nothing specific applies).
   const tip = gameTip(slate.questions, results);
+  // A low score leads with the lesson: the same line, moved above the share block.
+  const tipFirst = tip !== null && total < 150;
   // Today's official game: a visible reason and time to come back, with the reminder one tap away.
   const returnLine = !practice && playMode === 'daily' && isToday;
   // Not only a streak: the best score when today fell short of it, and never "Beat 0".
@@ -732,12 +734,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         {head}
         {signatureRow}
       </section>
+      {tipFirst && <p className="results-tip">{tip}</p>}
       <div className="results-actions">
         {cta}
         {secondary}
       </div>
       <WindowLog questions={slate.questions} results={results} arrive={animateScorecard} />
-      {tip && <p className="results-tip">{tip}</p>}
+      {tip && !tipFirst && <p className="results-tip">{tip}</p>}
       {returnLine && (
         <p className="results-next">
           Tomorrow’s game opens at {local ? `${local} your time` : '12:00 AM Eastern'}, in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}

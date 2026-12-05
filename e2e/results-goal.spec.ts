@@ -85,3 +85,22 @@ test('in UTC the visible next-game line names the Eastern opening time', async (
   await results(page, day(2), { [day(1)]: run(day(1), 3), [day(2)]: run(day(2), 3) });
   await expect(page.locator('.results-next')).toContainText(/^Tomorrow’s game opens at 12:00 AM Eastern, in \d+h \d\dm \d\ds\./);
 });
+
+const above = (page: Page, a: string, b: string) => page.evaluate(([x, y]) =>
+  !!(document.querySelector(x!)!.compareDocumentPosition(document.querySelector(y!)!) & Node.DOCUMENT_POSITION_FOLLOWING), [a, b]);
+
+test('a low score puts the coaching line above the share block', async ({ page }) => {
+  const low = run(day(3), 2, 4);
+  expect(score(low)).toBeLessThan(150);
+  await results(page, day(3), { [day(1)]: run(day(1), 3), [day(3)]: low });
+  await expect(page.locator('.results-tip')).toHaveCount(1);
+  expect(await above(page, '.results-tip', '.results-actions')).toBe(true);
+});
+
+test('a good score keeps the coaching line under the window log', async ({ page }) => {
+  const good = run(day(3), 5);
+  expect(score(good)).toBeGreaterThanOrEqual(150);
+  await results(page, day(3), { [day(1)]: run(day(1), 3), [day(3)]: good });
+  await expect(page.locator('.results-tip')).toHaveCount(1);
+  expect(await above(page, '.window-log', '.results-tip')).toBe(true);
+});

@@ -145,6 +145,13 @@ test('H-08: at 320 px with 200% text the share shortcuts never overlap and the s
   const tops = await strip(page).locator('.week-strip__day').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(tops).toHaveLength(7);
   expect(new Set(tops).size).toBe(1);
+  // Each day's score stays inside its own column.
+  const values = await strip(page).locator('.week-strip__day').evaluateAll((els) => els.map((e) => {
+    const v = e.querySelector('.week-strip__value')!.getBoundingClientRect();
+    const d = e.getBoundingClientRect();
+    return v.width <= d.width + 0.5;
+  }));
+  expect(values).toEqual(Array(7).fill(true));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });

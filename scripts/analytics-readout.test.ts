@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allEvents, capacity, capacityReport, diffInterval, eventsPerGame, parseCounts, readout, retentionCohorts, sampledEvents, scorecard, sum, wilson } from './analytics-readout.ts';
+import { readFileSync } from 'node:fs';
+import { allEvents, buildReadout, renderReadout, capacity, capacityReport, comparePeriods, detectCohort, diffInterval, eventsPerGame, parseCounts, rateText, readout, retentionCohorts, sampledEvents, scorecard, sum, toPathCounts, trailingWindows, wilson } from './analytics-readout.ts';
 
 describe('analytics readout', () => {
   const sample = [
@@ -293,5 +294,114 @@ describe('scorecard with a missing numerator', () => {
   it('does not grade a zero that may only be a missing export row', () => {
     const c = scorecard(parseCounts('/e/start/daily,40'), 'beta');
     expect(c.find((r) => r.metric === 'Daily completion')!.status).toBe('not assessed (no numerator rows: zero, or not in the export)');
+  });
+});
+
+describe('cohort detection (V6)', () => {
+  it('picks the cohort with the most events and says why', () => {
+    const d = detectCohort(parseCounts(['/,26', '/e/s1/start/daily,11', '/e/s1/complete/daily,9', '/e/qa/start/daily,3', '/e/start/daily,1'].join('\n')));
+    expect(d.cohort).toBe('s1');
+    expect(d.totals).toEqual({ s1: 20, beta: 1, qa: 3 });
+    expect(d.note).toMatch(/^Cohort s1, auto-detected from the export \(s1 20 events, beta 1, qa 3\)\. Pass --cohort/);
+  });
+  it('prefers s1 (production) on a tie or an empty export', () => {
+    expect(detectCohort(parseCounts('/e/s1/a,2\n/e/b,2')).cohort).toBe('s1');
+    expect(detectCohort(parseCounts('/,5')).cohort).toBe('s1');
+    expect(detectCohort(parseCounts('/e/start/daily,7')).cohort).toBe('beta');
+  });
+  it('reads the reconstructed December 3-4 export as s1, not "analytics is off"', () => {
+    const text = readFileSync('/mnt/project-files/growth-v2/pages-dec3-4-reconstructed.csv', 'utf8');
+    expect(detectCohort(parseCounts(toPathCounts(text))).cohort).toBe('s1');
+  });
+});
+
+describe('export formats (V6)', () => {
+  it('keeps path,count text and comments as they are', () => {
+    expect(toPathCounts('# note\n/e/s1/a,3')).toBe('# note\n/e/s1/a,3');
+  });
+  it('picks the page-views column from a multi-column CSV with a header', () => {
+    const csv = ['Page,Visitors,Page Views,Bounce Rate', '/,20,26,40%', '"/e/s1/start/daily",9,11,0%', '/nba-trivia.html,3,4,10%'].join('\n');
+    const c = parseCounts(toPathCounts(csv));
+    expect(c.get('/e/s1/start/daily')).toBe(11);
+    expect(allEvents(toPathCounts(csv))).toBe(41);
+  });
+  it('reads a JSON aggregate of requestPath and pageviews, and refuses an "Others" bucket', () => {
+    const json = JSON.stringify({ result: { data: [{ requestPath: '/', pageviews: 26 }, { requestPath: '/e/s1/start/daily', pageviews: 11 }] } });
+    expect(parseCounts(toPathCounts(json)).get('/e/s1/start/daily')).toBe(11);
+    expect(() => toPathCounts(JSON.stringify({ data: [{ requestPath: 'Others', pageviews: 4 }] }))).toThrow(/Others/);
+  });
+});
+
+describe('rates with small-sample rules (V6)', () => {
+  it('suppresses under 10, qualifies under min, and shows a Wilson interval otherwise', () => {
+    expect(rateText(3, 9)).toBe('suppressed (n = 9 < 10)');
+    expect(rateText(7, 14)).toMatch(/^50\.0% \(95% CI \d+\.\d–\d+\.\d\), small sample$/);
+    expect(rateText(30, 60)).toMatch(/^50\.0% \(95% CI \d+\.\d–\d+\.\d\)$/);
+    expect(rateText(5, 0)).toBe('no denominator');
+    expect(rateText(12, 10)).toBe('n/a (count exceeds its denominator)');
+  });
+});
+
+describe('period comparison (V6)', () => {
+  const cur = parseCounts(['/e/s1/home/view/new,40', '/e/s1/home/play/new,20', '/e/s1/start/daily,30', '/e/s1/complete/daily,24', '/e/s1/visit/new,40'].join('\n'));
+  const prior = parseCounts(['/e/s1/home/view/new,20', '/e/s1/home/play/new,8', '/e/s1/start/daily,12', '/e/s1/complete/daily,9', '/e/s1/visit/new,20'].join('\n'));
+  it('shows counts, rates and change, and calls small samples directional', () => {
+    const rows = comparePeriods(cur, prior, 's1');
+    const starts = rows.find((r) => r.metric === 'Daily starts')!;
+    expect(starts).toMatchObject({ kind: 'count', current: 30, prior: 12, change: '+18 (+150%)' });
+    expect(starts.verdict).toMatch(/directional/);
+    const act = rows.find((r) => r.metric === 'New-player activation')!;
+    expect(act.kind).toBe('rate');
+    expect(act.currentRate).toMatch(/^50\.0%/);
+    expect(act.priorRate).toMatch(/^40\.0%/);
+    expect(act.change).toBe('+10.0 points');
+    expect(act.verdict).toMatch(/^directional only/);
+    for (const r of rows) expect(r.verdict).not.toMatch(/significant/i);
+  });
+  it('suppresses a rate change when either period is under 10', () => {
+    const tiny = parseCounts(['/e/s1/start/daily,6', '/e/s1/complete/daily,5'].join('\n'));
+    expect(comparePeriods(cur, tiny, 's1').find((r) => r.metric === 'Daily completion')!.verdict).toMatch(/^suppressed/);
+  });
+  it('gives a rough interval only with 200+ per period', () => {
+    const big = parseCounts(['/e/s1/start/daily,400', '/e/s1/complete/daily,360'].join('\n'));
+    const old = parseCounts(['/e/s1/start/daily,400', '/e/s1/complete/daily,240'].join('\n'));
+    expect(comparePeriods(big, old, 's1').find((r) => r.metric === 'Daily completion')!.verdict).toMatch(/^rough 95% interval .* excludes 0/);
+  });
+  it('splits 14 consecutive daily exports into trailing 7 and prior 7, and refuses gaps', () => {
+    const days = Array.from({ length: 14 }, (_, i) => ({ date: `2026-12-${String(i + 1).padStart(2, '0')}`, counts: parseCounts(`/e/s1/start/daily,${i + 1}`) }));
+    const w = trailingWindows(days)!;
+    expect(w.current.from).toBe('2026-12-08');
+    expect(w.current.to).toBe('2026-12-14');
+    expect(w.prior.from).toBe('2026-12-01');
+    expect(sum(w.current.counts, '/e/s1/start/daily')).toBe(8 + 9 + 10 + 11 + 12 + 13 + 14);
+    expect(sum(w.prior.counts, '/e/s1/start/daily')).toBe(28);
+    expect(trailingWindows(days.slice(1))).toBeNull();
+    expect(trailingWindows(days.filter((d) => d.date !== '2026-12-05'))).toBeNull();
+  });
+});
+
+describe('readout as data (--json) and its markdown', () => {
+  const text = readFileSync('/mnt/project-files/growth-v2/pages-dec3-4-reconstructed.csv', 'utf8');
+  it('auto-detects s1 and says so; an explicit empty cohort names the one that has rows', () => {
+    const r = buildReadout(text, { days: 2 });
+    expect(r.cohort).toBe('s1');
+    expect(renderReadout(r)).toMatch(/^Cohort s1, auto-detected/);
+    expect(renderReadout(r)).not.toMatch(/analytics is off/);
+    const beta = buildReadout(text, { cohort: 'beta' });
+    expect(renderReadout(beta)).toMatch(/No \/e\/… \(beta, no season prefix\) paths in this export\. It does have s1 \(84 events\): pass --cohort s1\./);
+  });
+  it('is JSON-serialisable and keeps the Wilson/suppression rules', () => {
+    const r = buildReadout(text, { days: 2 });
+    const j = JSON.parse(JSON.stringify(r)) as { scorecard: { metric: string; status: string }[]; capacity: { level: string } };
+    expect(j.scorecard.find((x) => x.metric === 'New-player activation')!.status).toBe('not assessed (n < 30)');
+    expect(j.capacity.level).toBe('ok');
+  });
+  it('compares trailing 7 with prior 7 when the daily exports cover 14 days', () => {
+    const daily = Array.from({ length: 14 }, (_, i) => ({ date: `2026-12-${String(i + 1).padStart(2, '0')}`, counts: parseCounts(`/e/s1/start/daily,${i < 7 ? 2 : 4}\n/e/s1/complete/daily,${i < 7 ? 1 : 3}`) }));
+    const r = buildReadout('/e/s1/start/daily,4', { daily });
+    if ('empty' in r) throw new Error('unexpected');
+    expect(r.comparison!.current).toBe('2026-12-08 to 2026-12-14');
+    expect(r.comparison!.rows.find((x) => x.metric === 'Daily starts')).toMatchObject({ current: 28, prior: 14 });
+    expect(renderReadout(r)).toMatch(/## Period comparison/);
   });
 });

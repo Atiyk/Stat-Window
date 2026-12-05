@@ -19,7 +19,7 @@ export type Cohort = 'beta' | 's1' | 'qa';
 export function parseCounts(text: string): Counts {
   const counts: Counts = new Map();
   let total = 0;
-  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
+  const lines = toPathCounts(text).replace(/^\uFEFF/, '').split(/\r?\n/);
   for (const [index, raw] of lines.entries()) {
     const line = raw.trim();
     if (!/^"?\/e\//.test(line)) continue;
@@ -33,6 +33,91 @@ export function parseCounts(text: string): Counts {
     counts.set(path, count);
   }
   return counts;
+}
+
+/** Splits one CSV line, honouring double quotes. */
+function csvCells(line: string): string[] {
+  const cells: string[] = [];
+  let cur = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]!;
+    if (ch === '"') { if (quoted && line[i + 1] === '"') { cur += '"'; i++; } else quoted = !quoted; }
+    else if ((ch === ',' || ch === '\t') && !quoted) { cells.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+const PATH_KEYS = ['requestpath', 'path', 'page', 'pages', 'route', 'key'];
+const COUNT_KEYS = ['pageviews', 'page views', 'views', 'count', 'total', 'value'];
+
+/**
+ * Turns a provider export into `path,count` lines that parseCounts, allEvents and sampledEvents read.
+ * Accepts (1) `path,count` text as is (comments and other lines pass through untouched), (2) a CSV
+ * with a header and three or more columns, from which it takes the path column and the page-views
+ * column (page views, then views, then count), and (3) a JSON aggregate: an array of objects, or
+ * `{ data: [...] }` / `{ result: { data: [...] } }`, keyed requestPath/path and pageviews/count/value.
+ * The multi-column CSV and JSON shapes follow Vercel's documentation; the real column names were
+ * not verified against a live export (docs/GROWTH-REPORTING.md).
+ */
+export function toPathCounts(text: string): string {
+  const body = text.replace(/^\uFEFF/, '');
+  const trimmed = body.trim();
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    const parsed = JSON.parse(trimmed) as unknown;
+    const pick = (x: unknown): unknown[] | null => Array.isArray(x) ? x
+      : x && typeof x === 'object' ? pick((x as Record<string, unknown>).result) ?? pick((x as Record<string, unknown>).data) : null;
+    const rows = pick(parsed);
+    if (!rows) throw new Error('JSON export: no array of rows found (expected data: [{ requestPath, pageviews }])');
+    return rows.map((r, i) => {
+      const o = Object.fromEntries(Object.entries((r ?? {}) as Record<string, unknown>).map(([k, v]) => [k.toLowerCase(), v]));
+      const path = PATH_KEYS.map((k) => o[k]).find((v) => typeof v === 'string') as string | undefined;
+      const count = COUNT_KEYS.map((k) => o[k]).find((v) => typeof v === 'number') as number | undefined;
+      if (path === 'Others') throw new Error('JSON export groups some paths under "Others": split the query by prefix or use the CSV export');
+      if (path === undefined || count === undefined) throw new Error(`JSON export: row ${i + 1} has no path or count`);
+      return `${path},${count}`;
+    }).join('\n');
+  }
+  const lines = body.split(/\r?\n/);
+  const h = lines.findIndex((l) => l.trim() !== '' && !l.trim().startsWith('#'));
+  if (h < 0) return body;
+  const header = csvCells(lines[h]!).map((x) => x.toLowerCase());
+  if (header.length < 3) return body;
+  const pathCol = header.findIndex((x) => PATH_KEYS.includes(x));
+  const countCol = COUNT_KEYS.map((k) => header.indexOf(k)).find((i) => i >= 0) ?? -1;
+  if (pathCol < 0 || countCol < 0) return body;
+  return lines.map((l, i) => {
+    if (i <= h || l.trim() === '' || l.trim().startsWith('#')) return i === h ? '' : l;
+    const cells = csvCells(l);
+    return `${cells[pathCol] ?? ''},${(cells[countCol] ?? '').replace(/,/g, '')}`;
+  }).join('\n');
+}
+
+/** Event totals per cohort prefix: `/e/s1/…`, `/e/qa/…`, and every other `/e/…` (beta). */
+export function cohortTotals(raw: Counts): Record<Cohort, number> {
+  const t: Record<Cohort, number> = { s1: 0, beta: 0, qa: 0 };
+  for (const [path, n] of raw) t[path.startsWith('/e/s1/') ? 's1' : path.startsWith('/e/qa/') ? 'qa' : 'beta'] += n;
+  return t;
+}
+
+/**
+ * The cohort to read when none is given: the one with the most events, preferring s1 (the
+ * production season since 2026-11-28) on a tie or an export with no event rows.
+ */
+export function detectCohort(raw: Counts): { cohort: Cohort; totals: Record<Cohort, number>; note: string } {
+  const totals = cohortTotals(raw);
+  const cohort = (['s1', 'beta', 'qa'] as const).reduce((best, c) => (totals[c] > totals[best] ? c : best), 's1' as Cohort);
+  const others = (['s1', 'beta', 'qa'] as const).filter((c) => c !== cohort).map((c) => `${c} ${totals[c]}`).join(', ');
+  return { cohort, totals, note: `Cohort ${cohort}, auto-detected from the export (${cohort} ${totals[cohort]} events, ${others}). Pass --cohort beta|s1|qa to read another.` };
+}
+
+/** What to say when the chosen cohort has no rows, naming the cohort and what else the export holds. */
+export function emptyCohortMessage(cohort: Cohort, totals: Record<Cohort, number>): string {
+  const prefix = cohort === 'beta' ? '/e/… (beta, no season prefix)' : `/e/${cohort}/…`;
+  const elsewhere = (['s1', 'beta', 'qa'] as const).filter((c) => c !== cohort && totals[c] > 0);
+  return `No ${prefix} paths in this export.${elsewhere.length ? ` It does have ${elsewhere.map((c) => `${c} (${totals[c]} events)`).join(' and ')}: pass --cohort ${elsewhere[0]}.` : ' Analytics may be off, or no events have arrived yet. Not enough data.'}`;
 }
 
 /** Sum of every path that starts with one of the prefixes. */
@@ -215,7 +300,7 @@ export function capacity(totalEvents: number, days: number, budget = HOBBY_MONTH
 /** Sum of every count in an export, including non-/e/ rows such as the real `/` page view. */
 export function allEvents(text: string): number {
   let total = 0;
-  for (const raw of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+  for (const raw of toPathCounts(text).replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const m = /^"?(\/[^",\t ]*)"?\s*[,\t ]\s*"?(\d+(?:,\d{3})*)"?$/.exec(raw.trim());
     if (m) total += Number(m[2]!.replace(/,/g, ''));
   }
@@ -240,7 +325,7 @@ export function diffInterval(aNum: number, aDen: number, bNum: number, bDen: num
 /** Every row whose path is a sampled diagnostic (`/e/[cohort/]sample/…`): the part VITE_DIAGNOSTIC_SAMPLE scales. */
 export function sampledEvents(text: string): number {
   let total = 0;
-  for (const raw of text.replace(/^﻿/, '').split(/\r?\n/)) {
+  for (const raw of toPathCounts(text).replace(/^﻿/, '').split(/\r?\n/)) {
     const m = /^"?(\/e\/(?:(?:s1|qa)\/)?sample\/[^",\t ]*)"?\s*[,\t ]\s*"?(\d+(?:,\d{3})*)"?$/.exec(raw.trim());
     if (m) total += Number(m[2]!.replace(/,/g, ''));
   }
@@ -401,6 +486,111 @@ export function scorecard(raw: Counts, cohort: Cohort = 'beta', opts: { min?: nu
   return out;
 }
 
+/**
+ * A rate under the scorecard's small-sample rules: suppressed under `floor` (10), a Wilson 95%
+ * interval always, and "small sample" under `min` (30). Never graded or called significant here.
+ */
+export function rateText(num: number, den: number, min = 30, floor = 10): string {
+  if (den === 0) return 'no denominator';
+  if (num > den) return 'n/a (count exceeds its denominator)';
+  if (den < floor) return `suppressed (n = ${den} < ${floor})`;
+  const ci = wilson(num, den)!;
+  return `${pct(num / den)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})${den < min ? ', small sample' : ''}`;
+}
+
+export type CompareRow = {
+  metric: string;
+  kind: 'count' | 'rate';
+  current: number; prior: number;
+  /** Rates only: denominators and formatted rates. */
+  currentOf?: number; priorOf?: number; currentRate?: string; priorRate?: string;
+  change: string;
+  verdict: string;
+  equation: string;
+};
+
+/** Merge several exports (e.g. seven daily files) into one, summing each path. */
+export function sumCounts(list: readonly Counts[]): Counts {
+  const out: Counts = new Map();
+  for (const c of list) for (const [path, n] of c) out.set(path, (out.get(path) ?? 0) + n);
+  return out;
+}
+
+/**
+ * Current vs prior period. Counts show their change; rates show both rates and the change in
+ * points. A rate change is "suppressed" when either period is under `floor`, "directional only"
+ * under 200 per period (the experiment threshold, diffInterval), and only then gets a rough
+ * two-proportion interval. Nothing here is called significant.
+ */
+export function comparePeriods(curRaw: Counts, priorRaw: Counts, cohort: Cohort, opts: { min?: number; floor?: number } = {}): CompareRow[] {
+  const min = opts.min ?? 30;
+  const floor = opts.floor ?? 10;
+  const a = forCohort(curRaw, cohort);
+  const b = forCohort(priorRaw, cohort);
+  const rows: CompareRow[] = [];
+  const count = (metric: string, equation: string, f: (c: Counts) => number) => {
+    const cur = f(a);
+    const pri = f(b);
+    const d = cur - pri;
+    const rel = pri >= floor ? ` (${d >= 0 ? '+' : ''}${Math.round((d / pri) * 100)}%)` : '';
+    rows.push({ metric, kind: 'count', current: cur, prior: pri, change: `${d >= 0 ? '+' : ''}${d}${rel}`,
+      verdict: cur < floor && pri < floor ? `too few to compare (both under ${floor})` : 'directional (event counts, not tested)', equation });
+  };
+  const rate = (metric: string, equation: string, num: (c: Counts) => number, den: (c: Counts) => number) => {
+    const [an, ad, bn, bd] = [num(a), den(a), num(b), den(b)];
+    const row: CompareRow = { metric, kind: 'rate', current: an, prior: bn, currentOf: ad, priorOf: bd,
+      currentRate: rateText(an, ad, min, floor), priorRate: rateText(bn, bd, min, floor), change: 'n/a', verdict: '', equation };
+    if (ad === 0 || bd === 0 || an > ad || bn > bd) row.verdict = 'not comparable (missing or inconsistent rows)';
+    else {
+      const d = (an / ad - bn / bd) * 100;
+      row.change = `${d >= 0 ? '+' : ''}${d.toFixed(1)} points`;
+      if (ad < floor || bd < floor) { row.change = 'n/a'; row.verdict = `suppressed (a period has n < ${floor})`; }
+      else {
+        const ci = diffInterval(an, ad, bn, bd);
+        row.verdict = !ci
+          ? `directional only (needs 200+ per period for an interval${ad < min || bd < min ? `; n < ${min}` : ''})`
+          : `rough 95% interval ${(ci.lo * 100).toFixed(1)} to ${(ci.hi * 100).toFixed(1)} points, ${ci.lo > 0 || ci.hi < 0 ? 'excludes 0' : 'includes 0: no evidence of change'}`;
+      }
+    }
+    rows.push(row);
+  };
+  count('New browsers', 'visit/new', (c) => sum(c, '/e/visit/new'));
+  count('Returning browser-days', 'visit/return/*', (c) => sum(c, '/e/visit/return'));
+  count('Home views (new browsers)', 'home/view/new', (c) => sum(c, '/e/home/view/new'));
+  count('Daily starts', 'start/daily', (c) => sum(c, '/e/start/daily'));
+  count('Daily completions', 'complete/daily/*', (c) => sum(c, '/e/complete/daily'));
+  count('Referral landings', 'referral/*/landing', (c) => [...c].filter(([p]) => /^\/e\/referral\/[a-z-]+\/landing$/.test(p)).reduce((n, [, v]) => n + v, 0));
+  count('Campaign landings', 'campaign/*/landing', (c) => [...c].filter(([p]) => /^\/e\/campaign\/[a-z0-9-]+\/landing$/.test(p)).reduce((n, [, v]) => n + v, 0));
+  count('Question link opens', 'q/*/open', (c) => [...c].filter(([p]) => /^\/e\/q\/[a-z0-9-]+\/open$/.test(p)).reduce((n, [, v]) => n + v, 0));
+  count('Challenge arrivals', 'challenge-open/*', (c) => sum(c, '/e/challenge-open'));
+  count('Failures', 'failure/*', (c) => sum(c, '/e/failure'));
+  rate('New-player activation', '(home/play/new + warmup/home/play) ÷ home/view/new', (c) => sum(c, '/e/home/play/new') + sum(c, '/e/warmup/home/play'), (c) => sum(c, '/e/home/view/new'));
+  rate('Daily completion', 'complete/daily/* ÷ start/daily', (c) => sum(c, '/e/complete/daily'), (c) => sum(c, '/e/start/daily'));
+  rate('Question link to daily start', 'q/*/start ÷ q/*/open',
+    (c) => [...c].filter(([p]) => /^\/e\/q\/[a-z0-9-]+\/start$/.test(p)).reduce((n, [, v]) => n + v, 0),
+    (c) => [...c].filter(([p]) => /^\/e\/q\/[a-z0-9-]+\/open$/.test(p)).reduce((n, [, v]) => n + v, 0));
+  rate('Challenge finishes per playable arrival', 'complete/challenge/* ÷ challenge-open/{today,past}/*', (c) => sum(c, '/e/complete/challenge'), (c) => sum(c, '/e/challenge-open/today', '/e/challenge-open/past'));
+  return rows;
+}
+
+/**
+ * Trailing 7 days vs the 7 before, from dated daily exports. Null unless the 14 days ending on
+ * the latest export are all present (a gap would make the periods unequal).
+ */
+export function trailingWindows(days: readonly { date: string; counts: Counts }[]) {
+  if (!days.length) return null;
+  const byDate = new Map(days.map((d) => [d.date, d.counts]));
+  const last = [...byDate.keys()].sort().at(-1)!;
+  const range = (endOffset: number) => Array.from({ length: 7 }, (_, i) => addDays(last, -(endOffset + 6 - i)));
+  const cur = range(0);
+  const pri = range(7);
+  if (![...cur, ...pri].every((d) => byDate.has(d))) return null;
+  return {
+    current: { from: cur[0]!, to: cur[6]!, counts: sumCounts(cur.map((d) => byDate.get(d)!)) },
+    prior: { from: pri[0]!, to: pri[6]!, counts: sumCounts(pri.map((d) => byDate.get(d)!)) },
+  };
+}
+
 export type CohortDay = {
   date: string;
   newBrowsers: number;
@@ -457,105 +647,149 @@ export function retentionCohorts(days: { date: string; counts: Counts }[], cohor
   };
 }
 
-if (process.argv[1]?.endsWith('analytics-readout.ts')) {
-  const file = process.argv[2];
-  if (!file) {
-    console.error('usage: analytics-readout.ts <pages.csv> [--cohort beta|s1|qa] [--min 30] [--days N] [--sample-rate R] [--daily <dir of YYYY-MM-DD*.csv>]');
-    process.exit(2);
-  }
-  const i = process.argv.indexOf('--min');
-  const min = i > -1 ? Number(process.argv[i + 1]) : 30;
-  if (!Number.isSafeInteger(min) || min < 1) {
-    console.error('--min must be a positive whole number');
-    process.exit(2);
-  }
-  const j = process.argv.indexOf('--cohort');
-  const cohort = j > -1 ? process.argv[j + 1] : 'beta';
-  if (cohort !== 'beta' && cohort !== 's1' && cohort !== 'qa') {
-    console.error('--cohort must be beta, s1 or qa');
-    process.exit(2);
-  }
-  const k = process.argv.indexOf('--days');
-  const days = k > -1 ? Number(process.argv[k + 1]) : null;
-  if (days !== null && (!Number.isSafeInteger(days) || days < 1)) {
-    console.error('--days must be a positive whole number');
-    process.exit(2);
-  }
-  let parsed: Counts;
-  let text = '';
-  try {
-    text = readFileSync(file, 'utf8');
-    parsed = parseCounts(text);
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exit(2);
-  }
-  const counts = forCohort(parsed, cohort);
-  if (counts.size === 0) {
-    console.log('No /e/… paths found: analytics is off, or no events have arrived yet. Not enough data.');
-    process.exit(0);
-  }
-  console.log('| Metric | Count | Of | Rate | Equation |\n|---|---|---|---|---|');
-  for (const r of readout(parsed, min, cohort)) console.log(`| ${r.metric} | ${r.numerator} | ${r.denominator} | ${r.rate} | ${r.equation} |`);
-  const x = (arm: string, step: string) => sum(counts, `/e/x/survival-cta/${arm}/${step}`);
-  const enoughBrowsers = x('cta', 'first-exposure') >= 200 && x('control', 'first-exposure') >= 200;
-  const ctaStarts = x('cta', 'next-day-start');
-  const controlStarts = x('control', 'next-day-start');
-  const ctaExposed = x('cta', 'exposed');
-  const controlExposed = x('control', 'exposed');
-  const impossible = ctaStarts > ctaExposed || controlStarts > controlExposed;
-  const ci = enoughBrowsers ? diffInterval(ctaStarts, ctaExposed, controlStarts, controlExposed) : null;
-  console.log(
-    ci
-      ? `\nExperiment, next-day start per exposed browser-day, cta − control: ${(ci.diff * 100).toFixed(1)} points (rough 95% interval ${(ci.lo * 100).toFixed(1)} to ${(ci.hi * 100).toFixed(1)}). It treats each browser-day as independent, so the real interval is wider; an interval near or across 0 is no evidence either way.`
-      : impossible
-        ? '\nExperiment data quality warning: next-day starts exceed exposures. Check reporting dates and deduplication.'
-        : '\nExperiment: insufficient data for an interval. Each arm needs 200 first exposures, 200 total exposure events and next-day start counts between zero and total exposures.',
-  );
-  const r = process.argv.indexOf('--sample-rate');
-  const sampleRate = r > -1 ? Number(process.argv[r + 1]) : 1;
-  if (!Number.isFinite(sampleRate) || sampleRate < 0 || sampleRate > 1) {
-    console.error('--sample-rate must be between 0 and 1 (the VITE_DIAGNOSTIC_SAMPLE the export was collected at)');
-    process.exit(2);
-  }
-  const dd = process.argv.indexOf('--daily');
-  let retention: ReturnType<typeof retentionCohorts> | null = null;
-  if (dd > -1) {
-    const dir = process.argv[dd + 1];
-    try {
-      const files = readdirSync(dir!).filter((f) => /^\d{4}-\d{2}-\d{2}.*\.csv$/.test(f));
-      retention = retentionCohorts(files.map((f) => ({ date: f.slice(0, 10), counts: parseCounts(readFileSync(join(dir!, f), 'utf8')) })), cohort);
-    } catch (error) {
-      console.error(`--daily: ${error instanceof Error ? error.message : String(error)}`);
-      process.exit(2);
-    }
-  }
+export type ReadoutOptions = {
+  cohort?: Cohort | undefined;
+  min?: number;
+  days?: number | null;
+  sampleRate?: number;
+  /** Dated daily exports (YYYY-MM-DD), for D1/D7 cohorts and, with 14 consecutive days, trailing 7 vs prior 7. */
+  daily?: { date: string; counts: Counts }[] | null;
+  /** A prior export of the same length, for --compare. */
+  prior?: { label: string; text: string } | null;
+};
 
-  console.log('\n## Growth scorecard\n');
-  console.log('Targets are provisional. Rates under 10 are suppressed; under ' + min + ' they show a 95% Wilson interval but are not assessed. "Estimated" rows use a proxy denominator named in the equation.\n');
-  console.log('| Metric | Target | Count | Of | Rate | Basis | Status | Equation |\n|---|---|---|---|---|---|---|---|');
+/** Everything the readout prints, as data (the `--json` output). */
+export function buildReadout(text: string, opts: ReadoutOptions = {}) {
+  const min = opts.min ?? 30;
+  const raw = parseCounts(text);
+  const detected = detectCohort(raw);
+  const cohort = opts.cohort ?? detected.cohort;
+  const cohortNote = opts.cohort ? `Cohort ${cohort} (from --cohort).` : detected.note;
+  const counts = forCohort(raw, cohort);
+  if (counts.size === 0) return { cohort, cohortNote, empty: emptyCohortMessage(cohort, detected.totals) } as const;
+  const x = (arm: string, step: string) => sum(counts, `/e/x/survival-cta/${arm}/${step}`);
+  const enough = x('cta', 'first-exposure') >= 200 && x('control', 'first-exposure') >= 200;
+  const impossible = x('cta', 'next-day-start') > x('cta', 'exposed') || x('control', 'next-day-start') > x('control', 'exposed');
+  const ci = enough ? diffInterval(x('cta', 'next-day-start'), x('cta', 'exposed'), x('control', 'next-day-start'), x('control', 'exposed')) : null;
+  const experiment = ci
+    ? `Experiment, next-day start per exposed browser-day, cta − control: ${(ci.diff * 100).toFixed(1)} points (rough 95% interval ${(ci.lo * 100).toFixed(1)} to ${(ci.hi * 100).toFixed(1)}). It treats each browser-day as independent, so the real interval is wider; an interval near or across 0 is no evidence either way.`
+    : impossible
+      ? 'Experiment data quality warning: next-day starts exceed exposures. Check reporting dates and deduplication.'
+      : 'Experiment: insufficient data for an interval. Each arm needs 200 first exposures, 200 total exposure events and next-day start counts between zero and total exposures.';
+  const retention = opts.daily?.length ? retentionCohorts(opts.daily, cohort) : null;
   const mature = retention ? { d1: retention.d1.cohort > 0 ? retention.d1 : undefined, d7: retention.d7.cohort > 0 ? retention.d7 : undefined } : undefined;
-  for (const row of scorecard(parsed, cohort, { min, retention: mature })) {
-    console.log(`| ${row.metric} | ${row.target} | ${row.numerator} | ${row.denominator} | ${row.rate} | ${row.basis} | ${row.status} | ${row.equation} |`);
+  const capacity = opts.days ? (({ ifRate: _f, ...rest }) => rest)(capacityReport(allEvents(text), sampledEvents(text), opts.days, opts.sampleRate ?? 1)) : null;
+  let comparison: { current: string; prior: string; rows: CompareRow[] } | null = null;
+  if (opts.prior) comparison = { current: 'this export', prior: opts.prior.label, rows: comparePeriods(raw, parseCounts(opts.prior.text), cohort, { min }) };
+  else if (opts.daily) {
+    const w = trailingWindows(opts.daily);
+    if (w) comparison = { current: `${w.current.from} to ${w.current.to}`, prior: `${w.prior.from} to ${w.prior.to}`, rows: comparePeriods(w.current.counts, w.prior.counts, cohort, { min }) };
   }
-  if (retention) {
-    console.log('\n## Retention cohorts (dated daily exports)\n');
-    console.log('| Cohort day | New browsers | D1 returns | D7 returns | Next-day restarts / finishers |\n|---|---|---|---|---|');
-    for (const c of retention.cohorts) {
-      console.log(`| ${c.date} | ${c.newBrowsers} | ${c.d1Mature ? c.d1 : 'immature'} | ${c.d7Mature ? c.d7 : 'immature'} | ${c.restarts === null ? 'immature' : `${c.restarts} / ${c.finishers}`} |`);
+  return {
+    cohort, cohortNote, min,
+    funnel: readout(raw, min, cohort),
+    experiment,
+    scorecard: scorecard(raw, cohort, { min, retention: mature }),
+    retention,
+    capacity,
+    comparison,
+  };
+}
+
+export function renderComparison(c: { current: string; prior: string; rows: CompareRow[] }): string {
+  const out = [`| Metric | ${c.current} | ${c.prior} | Change | Reading |`, '|---|---|---|---|---|'];
+  for (const r of c.rows) {
+    out.push(r.kind === 'count'
+      ? `| ${r.metric} | ${r.current} | ${r.prior} | ${r.change} | ${r.verdict} |`
+      : `| ${r.metric} | ${r.current} of ${r.currentOf}: ${r.currentRate} | ${r.prior} of ${r.priorOf}: ${r.priorRate} | ${r.change} | ${r.verdict} |`);
+  }
+  return out.join('\n');
+}
+
+export function renderReadout(r: ReturnType<typeof buildReadout>): string {
+  if ('empty' in r) return `${r.cohortNote}\n\n${r.empty}`;
+  const out: string[] = [r.cohortNote, '', '| Metric | Count | Of | Rate | Equation |', '|---|---|---|---|---|'];
+  for (const x of r.funnel) out.push(`| ${x.metric} | ${x.numerator} | ${x.denominator} | ${x.rate} | ${x.equation} |`);
+  out.push('', r.experiment, '', '## Growth scorecard', '');
+  out.push(`Targets are provisional. Rates under 10 are suppressed; under ${r.min} they show a 95% Wilson interval but are not assessed. "Estimated" rows use a proxy denominator named in the equation.`, '');
+  out.push('| Metric | Target | Count | Of | Rate | Basis | Status | Equation |', '|---|---|---|---|---|---|---|---|');
+  for (const x of r.scorecard) out.push(`| ${x.metric} | ${x.target} | ${x.numerator} | ${x.denominator} | ${x.rate} | ${x.basis} | ${x.status} | ${x.equation} |`);
+  if (r.retention) {
+    out.push('', '## Retention cohorts (dated daily exports)', '', '| Cohort day | New browsers | D1 returns | D7 returns | Next-day restarts / finishers |', '|---|---|---|---|---|');
+    for (const c of r.retention.cohorts) {
+      out.push(`| ${c.date} | ${c.newBrowsers} | ${c.d1Mature ? c.d1 : 'immature'} | ${c.d7Mature ? c.d7 : 'immature'} | ${c.restarts === null ? 'immature' : `${c.restarts} / ${c.finishers}`} |`);
     }
     const line = (name: string, p: Pooled) => {
       const ci = wilson(p.returns, p.cohort);
-      return p.cohort < 10 || !ci ? `${name}: ${p.returns} of ${p.cohort} (suppressed under 10)` : `${name}: ${p.returns} of ${p.cohort}, ${pct(p.returns / p.cohort)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})${p.cohort < min ? ', small sample' : ''}`;
+      return p.cohort < 10 || !ci ? `${name}: ${p.returns} of ${p.cohort} (suppressed under 10)` : `${name}: ${p.returns} of ${p.cohort}, ${pct(p.returns / p.cohort)}% (95% CI ${pct(ci.lo)}–${pct(ci.hi)})${p.cohort < r.min ? ', small sample' : ''}`;
     };
-    console.log(`\n${line('Pooled D1 (mature cohorts)', retention.d1)}\n${line('Pooled D7 (mature cohorts)', retention.d7)}\n${line('Next-day restart per finisher', retention.restart)}`);
+    out.push('', line('Pooled D1 (mature cohorts)', r.retention.d1), line('Pooled D7 (mature cohorts)', r.retention.d7), line('Next-day restart per finisher', r.retention.restart));
   }
+  if (r.comparison) out.push('', '## Period comparison', '', 'Counts first, then rates. Under 10 a rate change is suppressed; under 200 per period it is directional only. No change here is called significant.', '', renderComparison(r.comparison));
+  if (r.capacity) {
+    const c = r.capacity;
+    out.push('', '## Capacity', '', `About ${c.monthly.toLocaleString('en-US')} events a month at this rate (${(c.share * 100).toFixed(0)}% of the 50,000 Hobby team allowance, before other projects on the team). Sampled diagnostics: ${c.sampledMonthly.toLocaleString('en-US')} of them. ${c.level === 'ok' ? 'Under 60%: no change needed.' : `${c.level === 'warn' ? 'Warning, over 60%.' : 'Urgent, over 85%.'} ${c.advice}`} See docs/MEASUREMENT.md, "Diagnostics sampling".`);
+  } else out.push('', 'Capacity: pass --days N (the export\'s date range) to project monthly events against the Hobby allowance.');
+  out.push('', 'Browsers, not people; share attempts, not deliveries. See docs/MEASUREMENT.md.');
+  return out.join('\n');
+}
 
-  if (days !== null) {
-    const c = capacityReport(allEvents(text), sampledEvents(text), days, sampleRate);
-    console.log(`\n## Capacity\n\nAbout ${c.monthly.toLocaleString('en-US')} events a month at this rate (${(c.share * 100).toFixed(0)}% of the 50,000 Hobby team allowance, before other projects on the team). Sampled diagnostics: ${c.sampledMonthly.toLocaleString('en-US')} of them, at VITE_DIAGNOSTIC_SAMPLE=${sampleRate}. ${c.level === 'ok' ? 'Under 60%: no change needed.' : `${c.level === 'warn' ? 'Warning, over 60%.' : 'Urgent, over 85%.'} ${c.advice}`} See docs/MEASUREMENT.md, "Diagnostics sampling".`);
-  } else {
-    console.log('\nCapacity: pass --days N (the export\'s date range) to project monthly events against the Hobby allowance.');
+/** Reads one export file (CSV, text or JSON) as normalized path,count text. */
+export function readExport(file: string): string {
+  return toPathCounts(readFileSync(file, 'utf8'));
+}
+
+/** Dated daily exports in a folder: files named YYYY-MM-DD*.csv|.txt|.json. */
+export function readDailyDir(dir: string): { date: string; counts: Counts }[] {
+  return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}.*\.(csv|txt|json)$/.test(f)).sort()
+    .map((f) => ({ date: f.slice(0, 10), counts: parseCounts(readExport(join(dir, f))) }));
+}
+
+/** Tiny flag reader shared with growth-report.ts: `--name value` pairs and bare `--json`. */
+export function readFlags(argv: readonly string[], booleans: readonly string[] = ['json']) {
+  const positional: string[] = [];
+  const flags = new Map<string, string | true>();
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]!;
+    if (!a.startsWith('--')) { positional.push(a); continue; }
+    const name = a.slice(2);
+    if (booleans.includes(name)) { flags.set(name, true); continue; }
+    const v = argv[i + 1];
+    if (v === undefined || v.startsWith('--')) throw new Error(`--${name} needs a value`);
+    flags.set(name, v);
+    i++;
   }
-  console.log('\nBrowsers, not people; share attempts, not deliveries. See docs/MEASUREMENT.md.');
+  return { positional, flags };
+}
+
+/** Validates the options both commands share. Throws with a usage-style message. */
+export function sharedOptions(flags: Map<string, string | true>) {
+  const val = (k: string) => { const v = flags.get(k); return typeof v === 'string' ? v : undefined; };
+  const min = val('min') !== undefined ? Number(val('min')) : 30;
+  if (!Number.isSafeInteger(min) || min < 1) throw new Error('--min must be a positive whole number');
+  const cohort = val('cohort');
+  if (cohort !== undefined && cohort !== 'beta' && cohort !== 's1' && cohort !== 'qa') throw new Error('--cohort must be beta, s1 or qa');
+  const days = val('days') !== undefined ? Number(val('days')) : null;
+  if (days !== null && (!Number.isSafeInteger(days) || days < 1)) throw new Error('--days must be a positive whole number');
+  const sampleRate = val('sample-rate') !== undefined ? Number(val('sample-rate')) : 1;
+  if (!Number.isFinite(sampleRate) || sampleRate < 0 || sampleRate > 1) throw new Error('--sample-rate must be between 0 and 1 (the VITE_DIAGNOSTIC_SAMPLE the export was collected at)');
+  const dailyDir = val('daily');
+  const daily = dailyDir ? (() => { try { return readDailyDir(dailyDir); } catch (e) { throw new Error(`--daily: ${e instanceof Error ? e.message : String(e)}`); } })() : null;
+  const compare = val('compare');
+  const prior = compare ? { label: compare, text: readExport(compare) } : null;
+  return { min, cohort: cohort as Cohort | undefined, days, sampleRate, daily, prior, json: flags.get('json') === true };
+}
+
+if (process.argv[1]?.endsWith('analytics-readout.ts')) {
+  try {
+    const { positional, flags } = readFlags(process.argv.slice(2));
+    const file = positional[0];
+    if (!file) throw new Error('usage: analytics-readout.ts <export.csv|.json> [--cohort beta|s1|qa (default: auto-detect)] [--min 30] [--days N] [--sample-rate R] [--daily <dir of YYYY-MM-DD*.csv>] [--compare <prior export>] [--json]');
+    const o = sharedOptions(flags);
+    const r = buildReadout(readExport(file), o);
+    console.log(o.json ? JSON.stringify(r, null, 2) : renderReadout(r));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 2;
+  }
 }

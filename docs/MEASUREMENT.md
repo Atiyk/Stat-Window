@@ -47,12 +47,13 @@ Note on the Content-Security-Policy in `vercel.json` (`script-src 'self'`, `conn
 Copy the Pages list for a date range (path and count per line, CSV or tab separated) into a file and run:
 
 ```bash
-node --experimental-strip-types scripts/analytics-readout.ts pages.csv --cohort s1
+node --experimental-strip-types scripts/analytics-readout.ts pages.csv            # cohort auto-detected
+npm run growth:report -- pages.csv --days 7                                      # the daily growth report
 ```
 
-It prints the funnel below with the equation used for each line, and says "not enough data" for any rate whose denominator is under 30. With today's traffic, expect that for every line. It also prints the Survival rows and, once each arm has 200 exposures, the experiment's difference with a 95% interval.
+The readout picks the cohort with the most events (s1 in production) and says which one it read; `--cohort beta|s1|qa` overrides it, and an empty cohort names the one that has rows. `--json` prints the same data as JSON, `--compare <prior export>` (or `--daily <folder>` with 14 consecutive days) adds a period comparison. `docs/GROWTH-REPORTING.md` has the inputs and the full report. It prints the funnel below with the equation used for each line, and says "not enough data" for any rate whose denominator is under 30. With today's traffic, expect that for every line. It also prints the Survival rows and, once each arm has 200 exposures, the experiment's difference with a 95% interval.
 
-Example beta export with synthetic counts. Read it with `--cohort beta`. The command also accepts `--cohort qa`.
+Example beta export with synthetic counts (auto-detected as beta, since it has no season prefix).
 
 ```text
 $ cat pages.csv

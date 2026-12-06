@@ -26,7 +26,8 @@ import { Round } from './ui/Round';
 import { Onboarding } from './ui/Onboarding';
 import { PracticeTimingChoice } from './ui/PracticeTimingChoice';
 import { Home } from './ui/Home';
-import { promoBySlug, type PromoQuestion } from './content/promo';
+import { promoBySlug, promoHeld, type PromoQuestion } from './content/promo';
+import { CLAIM_PARAM, parseQuestionClaim, type QuestionClaim } from './engine/question-challenge';
 import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { FirstWeek } from './ui/FirstWeek';
@@ -206,6 +207,8 @@ export function App() {
   const [retiredLink, setRetiredLink] = useState(false);
   // A standalone question link (/q/<slug>, read as ?q=<slug>): one untimed warm-up before today's game.
   const [promo, setPromo] = useState<PromoQuestion | null>(null);
+  // A question challenge's claimed score (/q/<slug>?s=…): unverified, shown for comparison only, never saved.
+  const [promoClaim, setPromoClaim] = useState<QuestionClaim | null>(null);
   const [badQuestion, setBadQuestion] = useState(false);
 
   const open = useCallback(
@@ -278,15 +281,17 @@ export function App() {
       setPromoLink(found?.slug ?? null); // per-question link counts (Growth V2, src/lib/track.ts)
       trackOnce(`warmup:link:${found ? 'open' : 'invalid'}:${found?.slug ?? ''}:${dayNow}`, dayNow, { name: 'warmup', where: 'link', step: found ? 'open' : 'invalid' });
       setPromo(found);
+      setPromoClaim(found ? parseQuestionClaim(search) : null);
       if (!found) {
         setBadQuestion(true);
-        window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+        window.history.replaceState(null, '', withoutParams(window.location, ['q', CLAIM_PARAM, 'm']));
       }
       // Today's slate still loads underneath, so Play is instant and the number is right.
       void open(dayNow);
       return;
     }
     setPromo(null);
+    setPromoClaim(null);
     setPromoLink(null);
     if (link.kind !== 'none') {
       track({
@@ -401,7 +406,7 @@ export function App() {
 
   // A warm-up's Play: today's official daily, started at once (an explicit press is the start).
   const playFromWarmUp = () => {
-    window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+    window.history.replaceState(null, '', withoutParams(window.location, ['q', CLAIM_PARAM, 'm']));
     window.scrollTo({ top: 0, behavior: 'instant' });
     // Leave the warm-up page up until the auto-start session is ready, so the home never mounts.
     void open(puzzleDay(new Date()), { autoStart: true }).finally(() => setPromo(null));
@@ -409,7 +414,7 @@ export function App() {
 
   // A question link's Skip: today's home, whose own Play is the deliberate start of the clock.
   const skipFromWarmUp = () => {
-    window.history.replaceState(null, '', withoutParams(window.location, ['q']));
+    window.history.replaceState(null, '', withoutParams(window.location, ['q', CLAIM_PARAM, 'm']));
     window.scrollTo({ top: 0, behavior: 'instant' });
     void open(puzzleDay(new Date())).finally(() => setPromo(null));
   };
@@ -494,7 +499,8 @@ export function App() {
           <div className="ready-card warm-up-page">
             <WarmUp example={promo.example} where="link" today={today}
               playLabel={todayDone(store, today) ? 'See today’s result' : 'Play today’s game'}
-              onPlay={playFromWarmUp} onSkip={skipFromWarmUp} />
+              onPlay={playFromWarmUp} onSkip={skipFromWarmUp}
+              slug={promo.slug} claim={promoClaim} shareable={!promoHeld(promo.slug, today)} />
           </div>
         ) : view === 'survival' && Survival ? (
           <Suspense fallback={<p className="loading" aria-live="polite">Loading Survival…</p>}>

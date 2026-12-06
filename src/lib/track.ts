@@ -521,6 +521,9 @@ function activate({ nav, vercel: v }: { nav: Navigator; vercel: Vercel }): boole
       window.removeEventListener('stat-window:privacy-choice', onPrivacy);
     };
   }
+  // V7 question challenge: the slug whose claimed-score arrival (`vs-open`) was counted in this page.
+  // The first official daily start after it is that recipient's `vs-start`, sent once.
+  let vsLink: string | null = null;
   setTrackSink((e) => {
     if (!analyticsAllowed(loadPrivacy(), privacySignal(nav))) { clearAttribution(); return; }
     const scope = cohort === 'qa' ? 'qa' : e.cohort ?? cohort;
@@ -538,6 +541,11 @@ function activate({ nav, vercel: v }: { nav: Navigator; vercel: Vercel }): boole
     if (promoLink && e.name === 'run_start' && e.mode === 'daily') {
       send({ name: 'promo', slug: promoLink, step: 'start', cohort: scope });
       promoLink = null;
+    }
+    if (e.name === 'promo' && e.step === 'vs-open') vsLink = e.slug;
+    if (vsLink && e.name === 'run_start' && e.mode === 'daily') {
+      send({ name: 'promo', slug: vsLink, step: 'vs-start', cohort: scope });
+      vsLink = null;
     }
     if (e.name === 'run_start' && e.mode === 'daily' && e.diagnostics && sampleRun(e.diagnostics.key, e.diagnostics.day)) {
       send({ name: 'sample_start', cohort: e.cohort ?? cohort });

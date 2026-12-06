@@ -49,7 +49,7 @@ describe('entry', () => {
     expect(e.preview).toEqual({
       title: `${blowout.example.question.prompt} · Stat Window`,
       description: expect.stringContaining('One NBA question'),
-      image: 'https://www.statwindow.app/q/biggest-blowout/card.png?v=1',
+      image: 'https://www.statwindow.app/q/biggest-blowout/card.png?v=2',
       imageAlt: expect.stringContaining('Guess a range between 25 and 100 points'),
       width: 1200,
       height: 630,

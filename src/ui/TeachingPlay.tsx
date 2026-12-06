@@ -36,6 +36,7 @@ export function TeachingPlay({
   coach = false,
   courtRun = false,
   status,
+  storyLead,
   afterStory,
   actions,
   className = '',
@@ -53,6 +54,11 @@ export function TeachingPlay({
   courtRun?: boolean;
   /** The top row above the prompt; a function receives the phase. */
   status?: ReactNode | ((phase: TeachingPhase) => ReactNode);
+  /**
+   * Optional lead of the resolved explanation, before the note: the result a caller wants read
+   * first (a question link's tier and a friend's comparison). The explanation follows it unchanged.
+   */
+  storyLead?: ReactNode;
   /** Optional help shown with the resolved explanation. */
   afterStory?: ReactNode;
   actions: (c: TeachingControls) => ReactNode;
@@ -206,6 +212,7 @@ export function TeachingPlay({
 
         {feedback && score && (
           <section className="story teaching-story" aria-label="Practice answer" ref={answerRef} tabIndex={-1} data-feedback={feedback.kind}>
+            {storyLead}
             <p className="story-note">{q.note}</p>
             <p className="teaching-why"><strong>{feedback.headline}</strong> {feedback.detail}</p>
             {example.why !== q.note && <p className="teaching-why">{example.why}</p>}

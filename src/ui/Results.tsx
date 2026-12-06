@@ -80,6 +80,8 @@ type Props = {
   onScouting?: (() => void) | undefined;
   /** A new player's first-week strip (FirstWeek.tsx; renders nothing after day seven). Under the return line, today's official daily only. */
   firstWeek?: ReactNode;
+  /** V7 archive: one line naming the most useful past game to play next (src/ui/ArchiveNext.tsx). */
+  continuation?: ReactNode;
   /** The calendar-week glance for the "Your stats" fold when the first-week strip is on screen: nothing in week one, the glance after it. */
   weeklyAfterFirstWeek?: ReactNode;
   /** Rematches (RivalryRecord.tsx): Send it back on a friend's challenge, and the head-to-head slot. */
@@ -102,7 +104,7 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
   return `Tied at ${total} points. Rematch?`;
 }
 
-export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null, weeklyAfterFirstWeek = null, rivalry }: Props) {
+export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null, weeklyAfterFirstWeek = null, continuation = null, rivalry }: Props) {
   const total = totalPoints(results);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
@@ -765,6 +767,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         </p>
       )}
       {returnLine && firstWeek}
+      {continuation}
       <PerformanceLegend />
       <div className="results-folds">
         {fold('Your answers', <>

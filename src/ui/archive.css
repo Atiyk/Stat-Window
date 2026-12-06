@@ -1,0 +1,68 @@
+/* Past games (/?archive) and the results continuation line. Sub-page chrome comes from weekly.css. */
+.archive-view {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--gutter) 56px;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+.archive-view__head { display: grid; gap: var(--space-1); }
+.archive-view__title { margin: 0; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 760; }
+.archive-view__title:focus { outline: none; }
+.archive-view__sub, .archive-view__empty { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.45; max-width: 60ch; }
+.archive-view__h { margin: 0; font-size: 1.25rem; font-weight: 760; letter-spacing: -0.01em; }
+
+.archive-view__controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.archive-view__controls .practice-timing { margin: 0; }
+.archive-filter { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+.archive-filter__btn {
+  min-height: 44px; padding: 0 var(--space-3); margin-bottom: -1px;
+  background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  color: var(--ink-soft); font: inherit; font-size: 0.9375rem; font-weight: 650; cursor: pointer;
+}
+.archive-filter__btn:first-child { padding-left: 0; }
+.archive-filter__btn .tabular { font-weight: 500; }
+.archive-filter__btn[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--accent); }
+.archive-filter__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+.archive-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.archive-rows li { border-bottom: 1px solid var(--line); }
+.archive-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); row-gap: 2px;
+  width: 100%; min-height: 64px; padding: var(--space-3) 0; text-align: left;
+  background: none; border: 0; border-radius: 0; color: var(--ink); font: inherit; cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+.archive-row:active { transform: scale(0.99); }
+.archive-row:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.archive-row__name { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.archive-row__name strong { font-weight: 760; }
+.archive-row__label { grid-column: 1; font-size: 0.9375rem; line-height: 1.35; color: var(--ink); min-height: 1.35em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.archive-row__status { grid-column: 1; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.archive-row__action {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center;
+  font-weight: 700; font-size: 0.9375rem; color: var(--brand);
+}
+.archive-row__action::after { content: ' ›'; font-weight: 400; }
+.archive-row:not([data-played]) .archive-row__status { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .archive-row:hover .archive-row__action { text-decoration: underline; text-underline-offset: 3px; }
+}
+.archive-view__more { justify-self: start; }
+
+.archive-collections { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+.archive-collection { border-bottom: 1px solid var(--line); }
+.archive-collection:first-of-type { border-top: 1px solid var(--line); }
+.archive-collection summary {
+  display: flex; align-items: baseline; gap: var(--space-2); min-height: 52px; padding: var(--space-3) 0;
+  font-weight: 700; cursor: pointer; list-style: none; position: relative; padding-right: 28px;
+}
+.archive-collection summary::-webkit-details-marker { display: none; }
+.archive-collection summary::after { content: '+'; position: absolute; right: 6px; font-weight: 400; font-size: 1.25rem; color: var(--ink-soft); }
+.archive-collection[open] summary::after { content: '–'; }
+.archive-collection summary small { font-weight: 400; color: var(--ink-soft); font-size: 0.875rem; }
+.archive-collection summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.archive-collection ol { margin: 0 0 var(--space-4); padding-left: 1.4em; display: grid; gap: var(--space-2); }
+.archive-collection li { line-height: 1.4; }
+.archive-collection a { color: var(--ink); text-underline-offset: 3px; }

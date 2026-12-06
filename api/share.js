@@ -899,7 +899,14 @@ function drawFooter(ctx, m, x, y, w, h, size, family) {
 	ctx.fillStyle = C.navy;
 	ctx.fillRect(x, y, w, Math.max(3, size * .07));
 	ctx.textBaseline = "middle";
-	font(ctx, 800, size, family);
+	font(ctx, 650, Math.round(size * .74), family);
+	const room = w - ctx.measureText(SHARE_HOST).width - size * .8;
+	let closerSize = size;
+	font(ctx, 800, closerSize, family);
+	while (closerSize > size * .6 && ctx.measureText(m.closer).width > room) {
+		closerSize = Math.floor(closerSize * .94);
+		font(ctx, 800, closerSize, family);
+	}
 	ctx.fillStyle = C.navy;
 	ctx.textAlign = "left";
 	ctx.fillText(m.closer, x, y + h / 2 + size * .1);
@@ -4123,15 +4130,6 @@ function parseQuestionClaim(search) {
 	};
 }
 // src/share/question-result.ts
-/**
-* The words of a standalone question challenge (`/q/<slug>?s=…`, docs/V7-SPRINT.md 4.2): the text a
-* player shares after a question's reveal, the X composer, and what the recipient reads before and
-* after their own try. Pure and deterministic, shared by the app, the share function's preview
-* metadata (server/share.ts) and the question card (question-card.ts).
-*
-* Spoiler-safe: the text carries the question as asked (the same prompt the link opens on), the
-* score out of 100 and its tier. Never the answer, the window, its bounds or the miss direction.
-*/
 /** The tier for one question's own result: a miss is a Brick, a catch is graded by its points. */
 function questionResultTier(r) {
 	return r.hit ? catchTier(r.points) ?? tierById("bucket") : tierById("brick");
@@ -4149,16 +4147,11 @@ function claimInvite(score) {
 	if (score === 100) return "Can you match 100/100?";
 	return `Can you beat ${score}/100?`;
 }
-// src/share/question-card.ts
-var QUESTION_CARD_SIZE = {
-	width: 1200,
-	height: 630
-};
 /**
 * A missing-point prompt opens by describing its chart ("Each bar is…"). The card draws no chart,
 * so a leading sentence about bars or the chart is left out; the question itself stays verbatim.
 */
-function promptWithoutChart(q) {
+function questionPrompt(q) {
 	if (!q.chart) return q.prompt;
 	const sentences = q.prompt.match(/[^.?!]+[.?!]+(?:\s+|$)/g);
 	if (!sentences || sentences.length < 2) return q.prompt;
@@ -4166,10 +4159,15 @@ function promptWithoutChart(q) {
 	while (i < sentences.length - 1 && /\b(bars?|chart)\b/i.test(sentences[i])) i++;
 	return sentences.slice(i).join("").trim();
 }
+// src/share/question-card.ts
+var QUESTION_CARD_SIZE = {
+	width: 1200,
+	height: 630
+};
 /** What the question shows before a guess, and nothing else. */
 function questionCardModel(q) {
 	return {
-		prompt: promptWithoutChart(q),
+		prompt: questionPrompt(q),
 		context: q.context,
 		low: formatValue(q.min, q.step),
 		high: formatValue(q.max, q.step),

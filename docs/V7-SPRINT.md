@@ -64,24 +64,34 @@ Optional `rv=<8 chars [a-z0-9]>` on same-puzzle links, minted locally at random 
 
 ## 6. Status log
 - [x] Phase 0 baseline (section 1)
-- [x] Contracts committed
-- [ ] Wave 1 implementation
-- [ ] Integration + full gates
-- [ ] Independent review + remediation
-- [ ] Release PR (owner approval required to merge)
+- [x] Contracts committed (ddcb200)
+- [x] Wave 1: six workstreams in worktrees (two interruptions by the account usage limit; resumed from commits)
+- [x] Integration 5a8253c: gates, 1290 unit tests; local Playwright found 23 failures (test drift + rematch layout)
+- [x] Critics round 1 at 5a8253c: editorial FAIL (six story spoilers, leak-gate gap), product CONDITIONAL 8.8, engineering CONDITIONAL 8.3 (first-load JS +25%, failing in-app specs)
+- [x] Remediation (fix-editorial, fix-social, fix-platform) merged at 34a9676
+- [x] Critics round 2 at 34a9676: product PASS 9.3, engineering PASS 9.3, editorial CONDITIONAL (Survival-only R-01; Survival is off in production)
+- [x] CI fixes at 8f0bf51 (analytics e2e expectations, WebKit reload while leaving, archive analytics spec)
+- [ ] Owner approval to merge and deploy; real-device checklist
 
 ## 7. Decisions
 - D1: One integration branch, one release PR (AGENTS.md, RELEASE-ORCHESTRATION.md).
 - D2: Production checks run from the owner's desktop browser in the QA cohort only; no fake player activity.
-- D3: Rivalry uses per-pair random tokens minted only on an intentional reply (no per-browser id), see 4.3.
+- D3: Rivalry uses per-pair random tokens minted only on an intentional reply (no per-browser id), see 4.3 and docs/RIVALRY.md.
+- D4: The Social Studio does not mint personalised `?s=` links: a brand post has no real score, so a claim would be invented social proof.
+- D5: A reveal story replaces the bonus fun fact (the note stays): one insight per reveal.
+- D6: The archive only starts practice, so it can never overwrite an official game; collections are single /q questions grouped by topic (>= 4), never themed games. No new SEO page (nothing both useful and spoiler-safe).
+- D7: Survival reserve facts whose answers any public reveal prints are held out (20). Survival's first beta-eligible day moves Dec 4 -> Dec 5 with unchanged gates; Survival stays off in production.
+- D8: The 12-15 Q4 splash-share derivation (678 / 1,077) is waived by named source: 678 was a played answer three weeks earlier; recalling it is the skill tested. Accepted by the editorial critic.
 
-## 8. Open issues carried in
-- 2027-01-07 Q3 (Klay 11 threes) printed in the 12-04 Q5 reveal: must be replaced before 2027-01-06 (V6 F-05). Owner: `editorial`.
-- V6 F-03 social check noise, F-04 wildcard waivers, F-09 seo-count kill switch, F-13 personal-best wording.
-- Device checklist (docs/DEVICE-CHECKLIST.md) never run on real hardware.
+## 8. Open issues
+- P2 (Survival only): "ten international players" (12-16 story, 12-20 note) spells out a reserve answer; the gate reads digits only. Must be resolved before Survival is switched on.
+- P3: gate misses spelled-out numbers and cross-season wording; Rodman story's source sentence is "citation needed"; desktop reveal CLS 0.167 (pre-existing); 1440 /q left column narrow; "That link's puzzle" wording; "Send today's score" vs "Copy result" labels; rv token reaches edge logs as part of the URL (never stored or used server-side); rival records don't follow a player across devices.
+- Owner: real-device and in-app browser checklist (docs/DEVICE-CHECKLIST.md, sections A-E) never run on hardware.
 
-## 9. Test commands
-See section 1 for baseline. Candidate results go in section 10.
+## 9. Test commands (candidate)
+`npm run content:check`, `content:publish:check`, `content:lock`, `content:lock:base -- --base 1880f22`, `nba:report:check`, `survival:catalog:check`, `factory:check`, `content:trivia:check`, `brand:check`, `typecheck`, `api:check`, `npx vitest run`, `npm run build`, Playwright desktop + mobile (local system Chrome), `ANALYTICS_E2E=1` analytics spec, WebKit in CI. Perf: `scripts/perf/measure.ts` (docs/QA.md and growth-v7/impl/reliability.md).
 
-## 10. Results, reviews, manual checks, next action
-Next action: launch wave 1.
+## 10. Results
+- 34a9676: all content gates pass; vitest 1301 passed / 31 skipped (baseline 1081); Playwright desktop + mobile 808 passed / 0 failed / 340 skipped (skips are flag-gated suites); critics as in section 6.
+- First-load JS 155.0 kB gz vs 148.2 baseline; Slow-4G home usable 3214 vs 3178 ms, /q playable 2654 vs 2611 ms, Slow-3G home usable 10344 vs 10064 ms (same machine, 3 runs, engineering critic).
+- Next action: owner review of PR #52, then the device checklist and production approval.

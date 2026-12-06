@@ -72,12 +72,12 @@ test('a returning player reaches an unplayed game from the home in three taps', 
   await expect(game5.locator('.archive-row__label')).toContainText('Toronto Raptors');
   await game5.click();
   await expect(page).toHaveURL(/\?practice=2026-12-02&practice-timing=timed$/);
-  await expect(page.locator('.ready-card .context')).toHaveText('Practice · Dec 2 puzzle');
+  await expect(page.locator('.ready-card .context')).toHaveText('Practice · Game 5 · Dec 2');
 
   // Back returns to the archive; back again to today's home.
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1, name: 'Past games' })).toBeVisible();
-  await page.getByRole('button', { name: '← Today’s puzzle' }).click();
+  await page.getByRole('button', { name: '← Today’s game' }).click();
   await expect(page.getByRole('button', { name: 'Play today’s game' })).toBeVisible();
 });
 
@@ -143,7 +143,7 @@ test('the results continuation names one unplayed game after today’s official 
   expect(order[1]).toBeLessThan(order[2]!);
   await line.getByRole('button', { name: 'Play Game 5' }).click();
   await expect(page).toHaveURL(/\?practice=2026-12-02&practice-timing=timed$/);
-  await expect(page.locator('.ready-card .context')).toHaveText('Practice · Dec 2 puzzle');
+  await expect(page.locator('.ready-card .context')).toHaveText('Practice · Game 5 · Dec 2');
   expect((await saved(page)).runs[TODAY]?.results).toHaveLength(5);
 });
 
@@ -152,7 +152,7 @@ test('original practice, challenge and retired-day routes still work beside ?arc
   await page.goto('/?practice=2026-12-02');
   await expect(page.locator('.ready-card .context')).toHaveText('Untimed practice');
   await page.goto('/?practice=2026-12-02&practice-timing=timed');
-  await expect(page.locator('.ready-card .context')).toHaveText('Practice · Dec 2 puzzle');
+  await expect(page.locator('.ready-card .context')).toHaveText('Practice · Game 5 · Dec 2');
   await page.goto('/?day=2026-12-02&vs=200');
   await expect(page.locator('.ready-card .context')).toContainText('Challenge · Game 5');
   await page.goto('/?practice=2026-11-20');
@@ -248,4 +248,20 @@ test('archive events follow contract 4.1 once a day', async ({ page }) => {
   await page.getByRole('button', { name: 'All past games' }).click();
   await expect(page.locator('.archive-view')).toBeVisible();
   expect((await views()).filter((p) => p.startsWith('/e/archive/open/'))).toHaveLength(1);
+});
+
+test('the archive reflows at 320px with 200% text: no sideways scroll (WCAG 1.4.10)', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await returning(page);
+  await page.goto('/?archive');
+  await expect(rows(page)).toHaveCount(7);
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const overflow = () => page.evaluate(() => {
+    const filter = document.querySelector('.archive-filter')!.getBoundingClientRect();
+    return { page: document.documentElement.scrollWidth - document.documentElement.clientWidth, filterRight: filter.right - document.documentElement.clientWidth };
+  });
+  await expect.poll(async () => (await overflow()).page).toBeLessThanOrEqual(0);
+  expect((await overflow()).filterRight).toBeLessThanOrEqual(0);
+  // Every filter stays reachable and labelled.
+  for (const name of [/^All/, /^Unplayed/, /^Played/]) await expect(page.locator('.archive-filter').getByRole('button', { name })).toBeVisible();
 });

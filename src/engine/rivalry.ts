@@ -19,17 +19,17 @@
  *   scores for the same day, it reached more than one player: the record stops keeping a tally.
  * - Blocked or failing storage: no record and no token; the links still work as plain challenges.
  */
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { raceOutcome } from './friend-race';
 import { ROUNDS, totalPoints } from './game';
 import { isIsoDay } from './season';
 import { answerTimeMs, MAX_TOTAL } from './summary';
 import type { SavedRun, StorageLike } from './storage';
 import { weekStartOf } from './weekly';
+import { REMATCH_PARAM, REMATCH_TOKEN as TOKEN, RIVALS_KEY } from './rematch-link';
 
-export const RIVALS_KEY = 'stat-window:rivals:v1';
-export const REMATCH_PARAM = 'rv';
-const TOKEN = /^[a-z0-9]{8}$/;
+export { parseRematchToken, REMATCH_PARAM, RIVALS_KEY } from './rematch-link';
+
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
 /** Small, bounded local state: the most recently active rivals and their recent days. */
 const MAX_RIVALS = 12;
@@ -58,26 +58,19 @@ export type RivalBook = { rivals: Record<string, Rival>; replies: Record<string,
 
 export const EMPTY_BOOK: RivalBook = { rivals: {}, replies: {} };
 
-const ClaimSchema = z.object({ total: z.number().int().min(0).max(MAX_TOTAL), ms: z.number().int().min(0).max(120_000).nullable() });
-const DaySchema = z.string().refine(isIsoDay);
+const ClaimSchema = z.object({ total: z.int().check(z.minimum(0), z.maximum(MAX_TOTAL)), ms: z.nullable(z.int().check(z.minimum(0), z.maximum(120_000))) });
+const DaySchema = z.string().check(z.refine(isIsoDay));
 const RivalSchema = z.object({
-  token: z.string().regex(TOKEN),
+  token: z.string().check(z.regex(TOKEN)),
   minted: z.boolean(),
   since: DaySchema,
   touched: DaySchema,
-  label: z.string().max(MAX_LABEL).optional(),
+  label: z.optional(z.string().check(z.maxLength(MAX_LABEL))),
   claims: z.record(DaySchema, ClaimSchema),
   out: z.array(DaySchema),
-  shared: z.literal(true).optional(),
+  shared: z.optional(z.literal(true)),
 });
-const BookSchema = z.object({ rivals: z.record(z.string().regex(TOKEN), RivalSchema), replies: z.record(z.string().max(80), z.string().regex(TOKEN)) });
-
-/** The link's rematch token: exactly one `rv` of 8 characters from [a-z0-9], else null. */
-export function parseRematchToken(search: string): string | null {
-  let values: string[];
-  try { values = new URLSearchParams(search).getAll(REMATCH_PARAM); } catch { return null; }
-  return values.length === 1 && TOKEN.test(values[0]!) ? values[0]! : null;
-}
+const BookSchema = z.object({ rivals: z.record(z.string().check(z.regex(TOKEN)), RivalSchema), replies: z.record(z.string().check(z.maxLength(80)), z.string().check(z.regex(TOKEN))) });
 
 const cryptoBytes = (n: number): Uint8Array => crypto.getRandomValues(new Uint8Array(n));
 

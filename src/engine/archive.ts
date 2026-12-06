@@ -35,6 +35,11 @@ function stateOf(run: SavedRun | undefined): RecordState {
   return null;
 }
 
+/** localStorage, or null where the browser blocks it. */
+export function localStore(): StorageLike | null {
+  try { return window.localStorage; } catch { return null; }
+}
+
 /** Both saves, read through the normal validating store (a bad value reads as empty, never throws). */
 export function readArchiveSaves(storage: StorageLike | null): ArchiveSaves {
   return { daily: createSaveStore(storage, SAVE_KEY).load(), untimed: createSaveStore(storage, UNTIMED_PRACTICE_KEY).load() };

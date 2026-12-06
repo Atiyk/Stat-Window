@@ -32,8 +32,9 @@ import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { FirstWeek } from './ui/FirstWeek';
 import { hasFinishedOfficialRun } from './ui/use-history';
-import { noteRematchArrival } from './ui/RivalryRecord';
-import { ArchiveNext, type ArchiveSource } from './ui/ArchiveNext';
+import { parseRematchToken } from './engine/rematch-link';
+import { fileRematchArrival } from './ui/rivalry-lazy';
+import type { ArchiveSource } from './ui/ArchiveNext';
 // Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
 // Results chunk could load too late to catch it.
 import './ui/InstallPrompt';
@@ -41,9 +42,11 @@ import './ui/InstallPrompt';
 // The postgame and the Scouting Report are their own chunks, so a first visit loads only the home
 // and the round. The results chunk is fetched as soon as a game starts (see Game), never on demand
 // at the final lock, so finishing a game never waits on the network.
-const loadResults = () => import('./ui/Results');
+// The postgame continuation (ArchiveNext) loads with Results, so the results page never waits on it.
+const loadResults = () => Promise.all([import('./ui/Results'), import('./ui/ArchiveNext')]).then(([m]) => m);
 const Results = lazy(() => loadResults().then((m) => ({ default: m.Results })));
 const Archive = lazy(() => import('./ui/Archive').then((m) => ({ default: m.Archive })));
+const ArchiveNext = lazy(() => import('./ui/ArchiveNext').then((m) => ({ default: m.ArchiveNext })));
 const Scouting = lazy(() => import('./ui/Scouting').then((m) => ({ default: m.Scouting })));
 
 // Survival is its own chunk, and is absent from the build while the flag is off.
@@ -187,6 +190,8 @@ export function App() {
   const storage = useMemo(() => safeLocalStorage(), []);
   const store = useMemo(() => createSaveStore(storage), [storage]);
   const untimedStore = useMemo(() => createSaveStore(storage, UNTIMED_PRACTICE_KEY), [storage]);
+  // A player who already finished today lands on results: fetch that chunk beside the slate, not after it.
+  useEffect(() => { if ((store.load().runs[puzzleDay(new Date())]?.results.length ?? 0) >= ROUNDS) void loadResults().catch(() => undefined); }, [store]);
   const [view, setView] = useState<View>(() => viewFromSearch(window.location.search));
   const [survivalSource, setSurvivalSource] = useState<'cta' | 'link'>('link');
   const [archiveSource, setArchiveSource] = useState<ArchiveSource>('link');
@@ -314,7 +319,8 @@ export function App() {
       // A legacy challenge link always retains its timed rules.
       if (practice !== null) window.history.replaceState(null, '', withoutParams(window.location, ['practice', 'practice-timing']));
       // A rematch token files the friend's claimed score in this browser's head-to-head (RivalryRecord.tsx).
-      const rv = noteRematchArrival(search, link, dayNow);
+      const rv = link.vs === null ? null : parseRematchToken(search);
+      if (rv) fileRematchArrival(search, link, dayNow);
       void open(link.day, { link: { vs: link.vs, vsTime: link.vsTime, rounds: link.rounds, grades: params.get('g'), rv } });
       return;
     }
@@ -864,8 +870,8 @@ function Game(props: {
         onScouting={() => { track({ name: 'scouting_open', source: 'results' }); props.nav.scouting(); }}
         firstWeek={<FirstWeek store={store} today={today} config={SEASON} />}
         rivalry={{ rv: session.rv, today, fresh: freshCompletion, runs: () => store.load().runs }}
-        continuation={<ArchiveNext today={today} config={SEASON} day={session.day} kind={session.kind} timing={session.timing} viaLink={session.viaLink}
-          onPlay={props.onPractice} onArchive={() => props.nav.archive('results')} />}
+        continuation={<Suspense fallback={null}><ArchiveNext today={today} config={SEASON} day={session.day} kind={session.kind} timing={session.timing} viaLink={session.viaLink}
+          onPlay={props.onPractice} onArchive={() => props.nav.archive('results')} /></Suspense>}
       />
       </Suspense>
     );
@@ -914,7 +920,8 @@ function Game(props: {
         <RangeLedger rounds={friendRounds} compact owner="friend" />
       </div>
     ) : null;
-    const puzzle = isToday ? 'today’s puzzle' : `${formatDay(session.day)} puzzle`;
+    // Name a game the way the home, header and archive rows do: by its number (and date when past).
+    const gameName = isToday ? pub.display : `${pub.display} · ${formatDay(session.day)}`;
     const gate = untimedPractice
       ? { context: 'Untimed practice', title: 'Ready for five?', body: 'Only daily games count toward your stats.', cta: 'Start practice' }
       : session.viaLink
@@ -926,7 +933,7 @@ function Game(props: {
         }
         : daily
           ? { context: 'Daily puzzle', title: 'How well do you know ball?', body: 'Five NBA questions, 24 seconds each. Frame each answer between two brackets.', cta: `Play Game ${pub.number}` }
-          : { context: `Practice · ${puzzle}`, title: 'Ready for five?', body: '24 seconds per question. Not counted in your stats.', cta: 'Start practice' };
+          : { context: `Practice · ${gameName}`, title: 'Ready for five?', body: '24 seconds per question. Not counted in your stats.', cta: 'Start practice' };
     return (
       <article className="ready-card">
         <p className="context">{gate.context}</p>

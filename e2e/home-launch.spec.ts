@@ -79,7 +79,7 @@ test('Day 2: practice now lists Day 1, and the previous day is yesterday’s eli
   await page.getByRole('button', { name: /^Past games/ }).click();
   await expect(page.locator('.archive-row')).toHaveCount(1);
   await expect(page.locator('.archive-row')).toContainText('Dec 2');
-  await page.getByRole('button', { name: '← Today’s puzzle' }).click();
+  await page.getByRole('button', { name: '← Today’s game' }).click();
   await expect(page.getByRole('button', { name: /Scouting Report/ })).toBeVisible();
 });
 

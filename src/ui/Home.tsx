@@ -1,18 +1,17 @@
 import { useEffect, useId, useMemo, type ReactNode } from 'react';
 import { inventoryDays } from '../content/inventory';
-import { archiveEntries, readArchiveSaves } from '../engine/archive';
+import { archiveEntries, localStore, readArchiveSaves } from '../engine/archive';
 import type { SeasonConfig } from '../engine/season';
 import type { SaveStore } from '../engine/storage';
 import { HOME_WARMUP } from '../content/promo';
 import { formatDay } from '../lib/format';
-import { localStore } from './ArchiveNext';
 import { track, trackOnce } from '../lib/track';
 import { WarmUp } from './WarmUp';
 import { WeekGlance } from './Weekly';
 import { FirstWeek } from './FirstWeek';
 import { hasFinishedOfficialRun, useOfficialHistory } from './use-history';
 import { SiteLinks } from './SiteLinks';
-import { RivalryHome } from './RivalryRecord';
+import { RivalryHome } from './rivalry-lazy';
 import './home.css';
 
 

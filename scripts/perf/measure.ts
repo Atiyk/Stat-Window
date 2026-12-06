@@ -6,7 +6,7 @@
  *   node --experimental-strip-types --no-warnings --import ./scripts/social/resolve-ts.mjs \
  *     scripts/perf/measure.ts --base http://localhost:4360 --runs 5 --out /tmp/perf.json
  *
- * Flags: --base URL (required), --runs N (default 5), --out file.json, --profiles a,b,c,
+ * Flags: --base URL (required), --runs N (default 5), --out file.json, --profiles a,b,c, --scenarios home,results,
  *        --day YYYY-MM-DD (the pinned puzzle day, default 2026-12-05), --q slug (default biggest-blowout).
  * Every run uses a fresh browser context (cold HTTP cache, empty storage), so numbers are first-visit numbers.
  * Medians are printed as a Markdown table. Times are ms from navigation start unless named "after".
@@ -42,6 +42,8 @@ const RUNS = Number(arg('runs', '5'));
 const DAY = arg('day', '2026-12-05')!;
 const Q = arg('q', 'biggest-blowout')!;
 const ONLY = arg('profiles')?.split(',');
+// --scenarios home,results: run only the scenarios whose names contain one of these words.
+const SCENARIO_FILTER = arg('scenarios', '')?.split(',').filter(Boolean) ?? [];
 const NOW = new Date(`${DAY}T15:00:00Z`).getTime();
 
 function finishedRun(day: string) {
@@ -227,7 +229,7 @@ const browser = await chromium.launch({ channel: process.env.PERF_CHANNEL ?? 'ch
 const all: Record<string, Record<string, Row[]>> = {};
 try {
   for (const p of PROFILES.filter((x) => !ONLY || ONLY.includes(x.name))) {
-    for (const [name, fn] of Object.entries(SCENARIOS)) {
+    for (const [name, fn] of Object.entries(SCENARIOS).filter(([n]) => !SCENARIO_FILTER.length || SCENARIO_FILTER.some((f) => n.includes(f)))) {
       const rows: Row[] = [];
       for (let i = 0; i < RUNS; i++) {
         try { rows.push(await fn(browser, p)); } catch (e) { console.error(`${p.name} ${name} run ${i + 1}: ${(e as Error).message.split('\n')[0]}`); }

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { inventoryDays, loadSlate } from '../content/inventory';
-import { archiveEntries, nextUnplayed, readArchiveSaves, slateLabel, type ArchiveEntry } from '../engine/archive';
+import { archiveEntries, localStore, nextUnplayed, readArchiveSaves, slateLabel, type ArchiveEntry } from '../engine/archive';
 import type { PracticeTiming } from '../engine/game';
 import type { SeasonConfig } from '../engine/season';
-import type { RunKind, StorageLike } from '../engine/storage';
+import type { RunKind } from '../engine/storage';
 import { formatDay } from '../lib/format';
 import { track, trackOnce } from '../lib/track';
 import './archive-next.css';
@@ -17,9 +17,7 @@ function session(): Storage | null {
   try { return window.sessionStorage; } catch { return null; }
 }
 
-export function localStore(): StorageLike | null {
-  try { return window.localStorage; } catch { return null; }
-}
+export { localStore };
 
 /** A past game started from the archive or the results continuation (never a "See result"). */
 export function archiveStarted(day: string, timing: PracticeTiming, source: ArchiveSource, today: string): void {

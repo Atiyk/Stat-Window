@@ -61,12 +61,12 @@
     }
    ],
    "story": {
-    "kind": "record",
-    "text": "They lost only twice at home all season, going 39–2 at the United Center.",
+    "kind": "context",
+    "text": "Before Chicago traded for Dennis Rodman, Michael Jordan and Scottie Pippen had to approve the deal, Rodman later wrote.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/1995%E2%80%9396_Chicago_Bulls_season",
-     "quote": "the team also posted a league-best 39–2 home record at the United Center"
+     "quote": "Rodman wrote that Michael Jordan and Scottie Pippen had to approve the trade."
     }
    }
   }
@@ -4865,11 +4865,11 @@
    },
    "story": {
     "kind": "record",
-    "text": "In the Finals they outscored Miami by 14.0 points a game, the widest margin in Finals history.",
+    "text": "They opened the season with an NBA-record ten international players on the roster.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
-     "quote": "The Spurs outscored the Heat in the series by the largest per game average point differential (14.0) in Finals history."
+     "quote": "They also entered the season with an NBA-record ten international players."
     }
    }
   }
@@ -8385,12 +8385,12 @@
     }
    },
    "story": {
-    "kind": "record",
-    "text": "The season included a 20-game winning streak, the NBA's longest at the time.",
+    "kind": "significance",
+    "text": "The Bucks reached their first Finals in only their third year of existence.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
-     "quote": "This season included a 20-game winning streak, the NBA's longest at the time, and still ranked fifth all-time"
+     "quote": "The Bucks made their way into the Finals for the first time in NBA history in just their third year of existence."
     }
    }
   }
@@ -9559,16 +9559,7 @@
       "quote": "He was a member of the nWo and fought alongside Hulk Hogan"
      }
     }
-   ],
-   "story": {
-    "kind": "context",
-    "text": "Detroit had drafted him 27th overall, the third pick of the second round.",
-    "source": {
-     "name": "Wikipedia contributors (CC BY-SA 4.0)",
-     "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
-     "quote": "as the third pick in the second round (27th overall)"
-    }
-   }
+   ]
   }
  },
  {
@@ -18506,12 +18497,12 @@
     }
    ],
    "story": {
-    "kind": "record",
-    "text": "They went 17–0 in January, unbeaten for a full calendar month.",
+    "kind": "context",
+    "text": "Their best season ended in the conference finals, swept in four games by Cleveland.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-     "quote": "January: 17–0 (home: 9–0; road: 8–0)"
+     "quote": "but their season ended with a four-game sweep against the Cleveland Cavaliers."
     }
    }
   }
@@ -25014,15 +25005,6 @@
       }
      ]
     }
-   },
-   "story": {
-    "kind": "record",
-    "text": "That season he strung together the third-longest run of 30-point games in NBA history.",
-    "source": {
-     "name": "Wikipedia contributors (CC BY-SA 4.0)",
-     "url": "https://en.wikipedia.org/wiki/James_Harden",
-     "quote": "Harden set the third-longest streak in NBA history for games with 30-plus points."
-    }
    }
   }
  },
@@ -25453,15 +25435,6 @@
        "fact": "nba-harden19-msg-61"
       }
      ]
-    }
-   },
-   "story": {
-    "kind": "record",
-    "text": "It was his 42nd triple-double of the season, breaking Oscar Robertson's single-season record.",
-    "source": {
-     "name": "Wikipedia contributors (CC BY-SA 4.0)",
-     "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
-     "quote": "His historic 42nd triple-double, breaking Robertson's record of most triple-doubles in a season"
     }
    }
   }
@@ -26251,7 +26224,7 @@
    },
    "story": {
     "kind": "relationship",
-    "text": "Weeks earlier, Kevin Durant scored the same total against the same Bucks, a record for a Game 7.",
+    "text": "Days earlier, Kevin Durant scored the same total against the same Bucks, a record for a Game 7.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
@@ -29765,12 +29738,12 @@
     }
    ],
    "story": {
-    "kind": "record",
-    "text": "That season Miami won 27 straight games, then the second-longest streak in NBA history.",
+    "kind": "context",
+    "text": "LeBron James won his fourth MVP award that season, and Miami then beat San Antonio in a seven-game Finals.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
-     "quote": "During the season, the Heat embarked on a 27-game winning streak, which at the time ranked as the second"
+     "quote": "James won his fourth NBA Most Valuable Player Award at the end of the season"
     }
    }
   }
@@ -30947,11 +30920,11 @@
    ],
    "story": {
     "kind": "record",
-    "text": "No one else averaged a triple-double over a full season for more than half a century, until 2016–17.",
+    "text": "It took until Russell Westbrook for anyone else to average a triple-double over a full season.",
     "source": {
      "name": "Wikipedia contributors (CC BY-SA 4.0)",
      "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
-     "quote": "the record would stand for over half a century until 2016–17"
+     "quote": "joined Robertson as the only other player to average a triple-double for an entire season."
     }
    }
   }

@@ -162,6 +162,15 @@
         "supports": [
           "nba-detroit04-regular-wins"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "At midseason they traded Adrian Dantley to Dallas for Mark Aguirre.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1988%E2%80%9389_Detroit_Pistons_season",
+          "quote": "On February 15, 1989, the Pistons traded Adrian Dantley to the Dallas Mavericks for Mark Aguirre."
+        }
       }
     },
     {
@@ -249,6 +258,15 @@
           "nba-bibby02-regular-apg",
           "nba-turkoglu09-regular-apg"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "He and Bam Adebayo were both picked for the All-Star Game that season.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+          "quote": "Jimmy Butler and Bam Adebayo were both selected into 2020 NBA All-Star Game."
+        }
       }
     },
     {
@@ -312,6 +330,15 @@
         "supports": [
           "nba-howard09-regular-rpg"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Milwaukee then lost the conference finals to Toronto in six games, despite winning the first two.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+          "quote": "where they faced the Toronto Raptors and lost to the eventual NBA Champion in six games, despite taking the first two."
+        }
       }
     },
     {
@@ -373,6 +400,15 @@
           "Denver Nuggets"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "That season he became only the third player in NBA history to average a triple-double.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+          "quote": "He is only the third player in NBA history to average a triple-double in a season"
+        }
       }
     }
   ]

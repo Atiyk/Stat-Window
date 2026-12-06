@@ -1137,6 +1137,15 @@
     "references": [
      "nba-cp3-2022-perfect-playoff-shots"
     ]
+   },
+   "story": {
+    "kind": "significance",
+    "text": "It was Jordan's first NBA Finals and Magic Johnson's last.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
+     "quote": "It was Michael Jordan's first NBA Finals appearance, Magic Johnson's last"
+    }
    }
   }
  },
@@ -2191,7 +2200,16 @@
       "quote": "Bird, McHale, Parish and Johnson, all scoring at least 20 points"
      }
     }
-   ]
+   ],
+   "story": {
+    "kind": "record",
+    "text": "That team went 40–1 at home, 37–1 of it at Boston Garden.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+     "quote": "including a 40–1 record at home (37–1 at the Boston Garden, 3–0 at the Hartford Civic Center)."
+    }
+   }
   }
  },
  {
@@ -3135,6 +3153,15 @@
     "references": [
      "nba-curry16-13-threes"
     ]
+   },
+   "story": {
+    "kind": "context",
+    "text": "Boston's Chris Ford is credited with the NBA's first three-pointer, in October 1979.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+     "quote": "Chris Ford of the Boston Celtics is credited with making the first three-point shot in NBA history on October 12, 1979."
+    }
    }
   }
  },
@@ -4161,6 +4188,15 @@
     "references": [
      "nba-detroit04-regular-wins"
     ]
+   },
+   "story": {
+    "kind": "context",
+    "text": "At midseason they traded Adrian Dantley to Dallas for Mark Aguirre.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1988%E2%80%9389_Detroit_Pistons_season",
+     "quote": "On February 15, 1989, the Pistons traded Adrian Dantley to the Dallas Mavericks for Mark Aguirre."
+    }
    }
   }
  },
@@ -16233,6 +16269,15 @@
       }
      ]
     }
+   },
+   "story": {
+    "kind": "context",
+    "text": "In the playoffs Denver swept the seventh-seeded Lakers in the conference finals.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+     "quote": "by sweeping the 7th seeded Los Angeles Lakers in the Conference Finals"
+    }
    }
   }
  },
@@ -16664,6 +16709,15 @@
        "fact": "nba-gsw16-start"
       }
      ]
+    }
+   },
+   "story": {
+    "kind": "context",
+    "text": "Their Finals against the Lakers opened with a 107–101 overtime win in Los Angeles.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+     "quote": "The 76ers won Game 1 over the Lakers on the road in overtime, 107–101 at the Staples Center,"
     }
    }
   }
@@ -17200,6 +17254,15 @@
     "references": [
      "nba-spurs99-wins"
     ]
+   },
+   "story": {
+    "kind": "record",
+    "text": "Their Finals opponent, the Knicks, were the first eighth seed in North American sports to reach a championship series.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
+     "quote": "becoming the first team in North American sports history to reach a championship series as an eighth seed"
+    }
    }
   }
  },
@@ -20461,6 +20524,15 @@
       }
      ]
     }
+   },
+   "story": {
+    "kind": "context",
+    "text": "He and Bam Adebayo were both picked for the All-Star Game that season.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+     "quote": "Jimmy Butler and Bam Adebayo were both selected into 2020 NBA All-Star Game."
+    }
    }
   }
  },
@@ -22783,6 +22855,15 @@
     "references": [
      "nba-howard09-regular-rpg"
     ]
+   },
+   "story": {
+    "kind": "context",
+    "text": "Milwaukee then lost the conference finals to Toronto in six games, despite winning the first two.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+     "quote": "where they faced the Toronto Raptors and lost to the eventual NBA Champion in six games, despite taking the first two."
+    }
    }
   }
  },
@@ -25758,7 +25839,16 @@
       "quote": "after James Harden (2018) and Luka Dončić (2022)"
      }
     }
-   ]
+   ],
+   "story": {
+    "kind": "record",
+    "text": "That season he became only the third player in NBA history to average a triple-double.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+     "quote": "He is only the third player in NBA history to average a triple-double in a season"
+    }
+   }
   }
  },
  {
@@ -25827,6 +25917,15 @@
     "references": [
      "nba-kobe03-threes"
     ]
+   },
+   "story": {
+    "kind": "context",
+    "text": "In Game 7 he missed a potential game-winning shot with 2.0 seconds left.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+     "quote": "In Game 7, Carter missed a potential game-winning shot with 2.0 seconds remaining."
+    }
    }
   }
  },
@@ -25890,7 +25989,16 @@
       "quote": "Cavaliers defeated the Warriors 93–89"
      }
     }
-   ]
+   ],
+   "story": {
+    "kind": "significance",
+    "text": "The title ended a 52-year championship drought for Cleveland's pro sports teams.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+     "quote": "ending a 52-year pro sports championship drought for the city of Cleveland"
+    }
+   }
   }
  },
  {
@@ -25973,6 +26081,15 @@
        "fact": "nba-wemby24-10-blocks-blazers"
       }
      ]
+    }
+   },
+   "story": {
+    "kind": "context",
+    "text": "The season before, as a rookie, he had led the league in both blocks per game and total blocks.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+     "quote": "the only rookies in NBA history to lead the league in blocks per game and total blocks in a season."
     }
    }
   }
@@ -29646,7 +29763,16 @@
       "quote": "Alonzo had suffered a season-ending and a possibly career-ending knee injury"
      }
     }
-   ]
+   ],
+   "story": {
+    "kind": "record",
+    "text": "That season Miami won 27 straight games, then the second-longest streak in NBA history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+     "quote": "During the season, the Heat embarked on a 27-game winning streak, which at the time ranked as the second"
+    }
+   }
   }
  },
  {
@@ -31588,7 +31714,16 @@
       "quote": "Wallace helped the Pistons win an unexpected NBA title, beating the heavily favored Lakers four games to one."
      }
     }
-   ]
+   ],
+   "story": {
+    "kind": "record",
+    "text": "He also holds the NBA record for career ejections, with 29.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+     "quote": "and he holds the NBA record for most career ejections with 29"
+    }
+   }
   }
  },
  {

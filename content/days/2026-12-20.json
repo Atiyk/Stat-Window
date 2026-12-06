@@ -167,6 +167,15 @@
         "supports": [
           "nba-curry16-13-threes"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Boston's Chris Ford is credited with the NBA's first three-pointer, in October 1979.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+          "quote": "Chris Ford of the Boston Celtics is credited with making the first three-point shot in NBA history on October 12, 1979."
+        }
       }
     },
     {
@@ -231,6 +240,15 @@
           "nba-heat13-wins",
           "nba-heat08-wins"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "That season Miami won 27 straight games, then the second-longest streak in NBA history.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+          "quote": "During the season, the Heat embarked on a 27-game winning streak, which at the time ranked as the second"
+        }
       }
     },
     {
@@ -374,6 +392,15 @@
           "Cleveland Cavaliers"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "significance",
+        "text": "The title ended a 52-year championship drought for Cleveland's pro sports teams.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+          "quote": "ending a 52-year pro sports championship drought for the city of Cleveland"
+        }
       }
     }
   ]

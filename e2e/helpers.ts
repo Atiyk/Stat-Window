@@ -101,7 +101,8 @@ export function collectErrors(page: Page): string[] {
     // Say what the gate compared, so an unexpected access-control failure is diagnosable from CI.
     errors.push(m.text().includes('access control') ? `${JSON.stringify(m.text())} (page origins: ${[...origins].join(', ') || 'none'})` : m.text());
   });
-  page.on('pageerror', (e) => errors.push(e.message));
+  // WebKit can deliver the same cancelled-request message as a page error rather than a console line.
+  page.on('pageerror', (e) => { if (!cancelledByNavigation(origins, e.message)) errors.push(e.message); });
   page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);

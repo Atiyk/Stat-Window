@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Story } from './Story';
 import { normalizeWindow } from '../engine/game';
 import { potentialPoints, scoreWindow, type RoundScore, type Window } from '../engine/scoring';
 import { contextLabel } from '../content/category';
@@ -214,6 +215,7 @@ export function TeachingPlay({
           <section className="story teaching-story" aria-label="Practice answer" ref={answerRef} tabIndex={-1} data-feedback={feedback.kind}>
             {storyLead}
             <p className="story-note">{q.note}</p>
+            {q.story && <Story story={q.story} question={q} />}
             <p className="teaching-why"><strong>{feedback.headline}</strong> {feedback.detail}</p>
             {example.why !== q.note && <p className="teaching-why">{example.why}</p>}
             {afterStory}

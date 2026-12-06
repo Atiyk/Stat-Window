@@ -76,9 +76,10 @@ test('Day 2: practice now lists Day 1, and the previous day is yesterday’s eli
   await expect(page.locator('.day-label')).toHaveText('Game 2');
   await expect(page.locator('.home-more__empty')).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Your first week' })).toContainText('Day 2 of 7');
-  await page.getByRole('button', { name: /^Practice/ }).click();
-  await expect(page.locator('.home-practice .archive-list button')).toHaveCount(1);
-  await expect(page.locator('.home-practice .archive-list button')).toContainText('Dec 2');
+  await page.getByRole('button', { name: /^Past games/ }).click();
+  await expect(page.locator('.archive-row')).toHaveCount(1);
+  await expect(page.locator('.archive-row')).toContainText('Dec 2');
+  await page.getByRole('button', { name: '← Today’s puzzle' }).click();
   await expect(page.getByRole('button', { name: /Scouting Report/ })).toBeVisible();
 });
 

@@ -41,7 +41,7 @@ test.describe('returning player, daily not started', () => {
     // Exactly one primary button on the page.
     await expect(page.locator('.ready-card .btn-primary')).toHaveCount(1);
     const more = page.getByRole('navigation', { name: 'More ways to play' });
-    await expect(more.getByRole('button', { name: /Practice/ })).toBeVisible();
+    await expect(more.getByRole('button', { name: /Past games/ })).toBeVisible();
     await expect(more.getByRole('button', { name: /Scouting Report/ })).toBeVisible();
     await expect(more.getByRole('button', { name: /Weekly Scoreboard/ })).toBeVisible();
     // Once on the page: the week glance does not repeat the row below it.
@@ -99,12 +99,11 @@ test.describe('returning player, daily not started', () => {
   test('practice is discoverable and keeps timed and untimed distinct', async ({ page }) => {
     await seed(page, at(TODAY), week(['2026-11-24']));
     await page.goto('/');
-    const practice = page.getByRole('button', { name: /^Practice/ });
-    await expect(practice).toHaveAttribute('aria-expanded', 'false');
-    await practice.click();
-    await expect(practice).toHaveAttribute('aria-expanded', 'true');
+    // One quiet row on the home; the list, timing choice and filters live in Past games (/?archive).
+    await page.getByRole('button', { name: /^Past games/ }).click();
+    await expect(page).toHaveURL(/\?archive$/);
     await page.getByLabel('Untimed').check();
-    await page.locator('.home-practice .archive-list button').first().click();
+    await page.locator('.archive-row').filter({ hasText: 'Nov 24' }).click();
     await expect(page.locator('.ready-card .context')).toHaveText('Untimed practice');
     await expect(page).toHaveURL(/practice=2026-11-24/);
   });

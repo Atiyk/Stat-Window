@@ -266,6 +266,18 @@ function parseChallenge(search, today, published) {
 		rounds
 	};
 }
+/**
+* How a personalized link left the sender's screen: Copy result (`copy`), the native Share
+* sheet (`share`), the X composer (`x`) or Copy link (`link`). One short, fixed tag (`&m=copy`)
+* so arrivals can be split by share method. It never changes what a link opens: parseChallenge
+* ignores it, and the server leaves it out of the preview image's canonical query.
+*/
+var SHARE_LINK_METHODS = [
+	"copy",
+	"share",
+	"x",
+	"link"
+];
 // src/engine/scoring.ts
 /** Number of decimals implied by a step (0.01 -> 2). */
 function stepDecimals(step) {
@@ -916,7 +928,7 @@ function drawKey(ctx, x, y, size, family) {
 	ctx.fillText("Tighter window, more points. Ball inside = correct.", x, y);
 }
 /** System colour-emoji faces; canvas falls back through them for the tier marks. */
-var EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+var EMOJI_FONT$1 = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
 /**
 * The performance signature (one tier emoji per question, performance.ts) where the key line
 * sat. Spoiler-free: the marks say how precise each catch was, never where the answer was.
@@ -931,13 +943,13 @@ function drawArchetype(ctx, m, right, y, size, family) {
 	ctx.fillStyle = C.ink;
 	ctx.fillText(m.archetype.name, right, y);
 	const nameW = ctx.measureText(m.archetype.name).width;
-	ctx.font = `${size}px ${EMOJI_FONT}`;
+	ctx.font = `${size}px ${EMOJI_FONT$1}`;
 	ctx.fillText(m.archetype.emoji, right - nameW - size * .4, y);
 	ctx.restore();
 }
 function drawSignature(ctx, m, x, y, size) {
 	ctx.save();
-	ctx.font = `${size}px ${EMOJI_FONT}`;
+	ctx.font = `${size}px ${EMOJI_FONT$1}`;
 	ctx.textBaseline = "alphabetic";
 	ctx.textAlign = "left";
 	ctx.fillStyle = C.ink;
@@ -1388,7 +1400,7 @@ function installLazyProp(inst, key, make, enumerable) {
 		}
 	});
 }
-// ../../stat-window/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var _a;
 var _zodDesc = {
 	value: void 0,
@@ -1488,7 +1500,7 @@ function config(newConfig) {
 	if (newConfig) Object.assign(globalConfig, newConfig);
 	return globalConfig;
 }
-// ../../stat-window/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 function _getMessage() {
 	const internals = this._zod;
 	internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -1540,7 +1552,7 @@ var initializer = (inst, def) => {
 	}
 };
 var $ZodRealError = /* @__PURE__ */ $constructor("$ZodError", initializer, void 0, { Parent: Error });
-// ../../stat-window/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 var _parse = (_Err) => {
 	const fn = (schema, value, _ctx, _params) => {
 		const ctx = _ctx ? {
@@ -1634,10 +1646,10 @@ var _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
 	};
 };
 var safeParseAsync = /* @__PURE__*/ _safeParseAsync($ZodRealError);
-// ../../stat-window/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var anyString = /^[\s\S]{0,}$/;
 var number$1 = /^-?\d+(?:\.\d+)?$/;
-// ../../stat-window/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /*@__PURE__*/ $constructor("$ZodCheck", (inst, def) => {
 	var _a;
 	inst._zod ?? (inst._zod = {});
@@ -1723,13 +1735,13 @@ var $ZodCheckRegex = /*@__PURE__*/ $constructor("$ZodCheckRegex", (inst, def) =>
 		});
 	};
 });
-// ../../stat-window/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
 	major: 4,
 	minor: 6,
 	patch: 7
 };
-// ../../stat-window/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /*@__PURE__*/ $constructor("$ZodType", (inst, def) => {
 	var _a;
 	inst ?? (inst = {});
@@ -2104,7 +2116,7 @@ var $ZodNullable = /*@__PURE__*/ $constructor("$ZodNullable", (inst, def) => {
 		return def.innerType._zod.run(payload, ctx);
 	};
 });
-// ../../stat-window/node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
 	if (def.checks) def.checks = [...def.checks];
 	return def;
@@ -2149,7 +2161,7 @@ function _regex(pattern, params) {
 		pattern
 	});
 }
-// ../../stat-window/node_modules/zod/v4/mini/schemas.js
+// node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /*@__PURE__*/ $constructor("ZodMiniType", (inst, def) => {
 	if (!inst._zod) throw new Error("Uninitialized schema in ZodMiniType.");
 	$ZodType.init(inst, def);
@@ -2581,6 +2593,15 @@ var LEBRON_KYRIE_G5 = {
 			derivation: "LeBron 41 + Kyrie 41 = 82 points combined, both figures in the cited sentence."
 		},
 		verified: VERIFIED,
+		story: {
+			kind: "significance",
+			text: "LeBron James was later named the unanimous Finals MVP.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+				quote: "LeBron James was named the unanimous Finals MVP"
+			}
+		},
 		meta: {
 			format: "recall",
 			family: "points-combined",
@@ -2618,6 +2639,15 @@ var MAGIC_ROOKIE_G6 = {
 			quote: "Magic Johnson scored 42 points, including all 14 of his free-throw attempts."
 		},
 		verified: VERIFIED,
+		story: {
+			kind: "context",
+			text: "He was only 20 years old, and had left college after two seasons.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/1980_NBA_Finals",
+				quote: "he was an NBA rookie—and, indeed, one who had left college after only two years, and was only 20 years old."
+			}
+		},
 		meta: {
 			format: "recall",
 			family: "points-game",
@@ -2664,6 +2694,15 @@ var WILT_AVERAGE = promoExample({
 			url: "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
 			quote: "Chamberlain averaged a single-season record 50.4 points per game"
 		},
+		story: {
+			kind: "context",
+			text: "In his first NBA season he had been named both Rookie of the Year and MVP.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+				quote: "he was named both Rookie of the Year and MVP that season."
+			}
+		},
 		meta: {
 			format: "recall",
 			family: "scoring-average",
@@ -2692,6 +2731,15 @@ var WILT_CROWD = promoExample({
 			name: WIKI,
 			url: "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
 			quote: "only 4,124 spectators paid to see the game"
+		},
+		story: {
+			kind: "context",
+			text: "The game was played at Hershey Sports Arena, an old, drafty gym built for ice hockey.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+				quote: "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."
+			}
 		},
 		meta: {
 			format: "recall",
@@ -2726,6 +2774,15 @@ var BAYLOR_RECORD = promoExample({
 			url: "https://en.wikipedia.org/wiki/Elgin_Baylor",
 			quote: "On November 15 of the 1960–61 season, Baylor set an NBA scoring record when he scored 71 points in a victory"
 		},
+		story: {
+			kind: "significance",
+			text: "He is often listed as the greatest NBA player never to win a championship.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/Elgin_Baylor",
+				quote: "He is often listed as the greatest NBA player never to win a championship"
+			}
+		},
 		meta: {
 			format: "recall",
 			family: "points-game",
@@ -2755,6 +2812,15 @@ var CELTICS_STREAK = promoExample({
 			url: "https://en.wikipedia.org/wiki/1993_NBA_Finals",
 			quote: "Boston Celtics won eight in a row from 1959 to 1966."
 		},
+		story: {
+			kind: "relationship",
+			text: "No team won even three straight titles again until Chicago completed its first three-peat in 1993.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/1993_NBA_Finals",
+				quote: "No team had won a third consecutive NBA title since the Boston Celtics won eight in a row from 1959 to 1966."
+			}
+		},
 		meta: {
 			format: "recall",
 			family: "titles",
@@ -2783,6 +2849,15 @@ var WEST_1969 = promoExample({
 			name: WIKI,
 			url: "https://en.wikipedia.org/wiki/1969_NBA_Finals",
 			quote: "He used this freedom to score 53 points on opposing guards"
+		},
+		story: {
+			kind: "record",
+			text: "West was named Finals MVP, still the only time it has gone to a player on the losing team.",
+			source: {
+				name: WIKI,
+				url: "https://en.wikipedia.org/wiki/1969_NBA_Finals",
+				quote: "it remains the only time in NBA Finals history that the MVP was awarded to a player on the losing team."
+			}
 		},
 		meta: {
 			format: "recall",
@@ -4024,6 +4099,56 @@ function referralChannel(search, referrer, userAgent = "") {
 	}
 }
 new Set(Object.values(aliases));
+/** A whole number 0-100, written without leading zeros or signs. */
+var SCORE = /^(?:0|[1-9]\d?|100)$/;
+/**
+* The claimed score on a question link, or null when there is none or it is malformed (empty,
+* out of range, a leading zero, a decimal, a repeated `s`). A bad method is dropped, not fatal.
+*/
+function parseQuestionClaim(search) {
+	if (search.length > 300) return null;
+	let params;
+	try {
+		params = new URLSearchParams(search);
+	} catch {
+		return null;
+	}
+	const scores = params.getAll("s");
+	if (scores.length !== 1 || !SCORE.test(scores[0])) return null;
+	const methods = params.getAll("m");
+	const method = methods.length === 1 && SHARE_LINK_METHODS.includes(methods[0]) ? methods[0] : null;
+	return {
+		score: Number(scores[0]),
+		method
+	};
+}
+// src/share/question-result.ts
+/**
+* The words of a standalone question challenge (`/q/<slug>?s=…`, docs/V7-SPRINT.md 4.2): the text a
+* player shares after a question's reveal, the X composer, and what the recipient reads before and
+* after their own try. Pure and deterministic, shared by the app, the share function's preview
+* metadata (server/share.ts) and the question card (question-card.ts).
+*
+* Spoiler-safe: the text carries the question as asked (the same prompt the link opens on), the
+* score out of 100 and its tier. Never the answer, the window, its bounds or the miss direction.
+*/
+/** The tier for one question's own result: a miss is a Brick, a catch is graded by its points. */
+function questionResultTier(r) {
+	return r.hit ? catchTier(r.points) ?? tierById("bucket") : tierById("brick");
+}
+/**
+* The tier a claimed score can honestly carry. Above 0 only a catch can score, so the tier follows.
+* A 0 is either a Brick or a catch too wide to score, so it gets none rather than a guess.
+*/
+function claimTier(score) {
+	return score > 0 ? catchTier(score) : null;
+}
+/** What the recipient reads on arrival, and the preview title the link unfurls with. */
+function claimInvite(score) {
+	if (score === 0) return "They scored 0/100. Can you do better?";
+	if (score === 100) return "Can you match 100/100?";
+	return `Can you beat ${score}/100?`;
+}
 // src/share/question-card.ts
 var QUESTION_CARD_SIZE = {
 	width: 1200,
@@ -4051,7 +4176,39 @@ function questionCardModel(q) {
 		unit: q.unit.plural
 	};
 }
+/** The short challenge on the card itself (the score is right next to it). */
+function cardInvite(points) {
+	if (points === 100) return "Can you match it?";
+	return points === 0 ? "Can you do better?" : `Can you beat ${points}?`;
+}
+/**
+* The card for a question challenge. `hit` is what the sharer's own browser knows; the share
+* function only has the claimed score, so it passes null and a 0 stays an unknown outcome.
+*/
+function questionResultCardModel(q, r) {
+	const outcome = r.hit === null ? r.points > 0 ? "hit" : "unknown" : r.hit ? "hit" : "miss";
+	const tier = outcome === "unknown" ? claimTier(r.points) : questionResultTier({
+		hit: outcome === "hit",
+		points: r.points
+	});
+	return {
+		...questionCardModel(q),
+		result: {
+			points: r.points,
+			outcome,
+			tier: tier ? {
+				emoji: tier.emoji,
+				name: tier.name
+			} : null,
+			invite: cardInvite(r.points)
+		}
+	};
+}
 function questionCardAlt(m) {
+	if (m.result) {
+		const tier = m.result.tier ? `, ${m.result.tier.name}` : "";
+		return `Stat Window question card: “${m.prompt}” A friend’s score: ${m.result.points} out of 100${tier}. ${m.result.invite}`;
+	}
 	return `Stat Window question card: “${m.prompt}” Guess a range between ${m.low} and ${m.high} ${m.unit}.`;
 }
 var setFont = (ctx, weight, size, family) => {
@@ -4066,14 +4223,9 @@ function roundedRect(ctx, x, y, w, h, r) {
 	ctx.arcTo(x, y, x + w, y, r);
 	ctx.closePath();
 }
-/** Paints the card onto a context already sized to QUESTION_CARD_SIZE. */
-function paintQuestionCard(ctx, m, family = SHARE_FONT) {
-	const { width: W, height: H } = QUESTION_CARD_SIZE;
-	const pad = 72;
-	const inner = W - 144;
-	ctx.save();
-	ctx.fillStyle = SHARE_COLORS.paper;
-	ctx.fillRect(0, 0, W, H);
+/** System colour-emoji faces (render.ts uses the same list for the tier marks). */
+var EMOJI_FONT = "'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+function drawMasthead(ctx, pad, W, inner, family) {
 	const mark = 56;
 	drawSymbol(ctx, pad - mark * .08, 40, mark, {
 		line: SHARE_COLORS.navy,
@@ -4083,13 +4235,28 @@ function paintQuestionCard(ctx, m, family = SHARE_FONT) {
 	ctx.textAlign = "left";
 	setFont(ctx, 820, 36, family);
 	ctx.fillStyle = SHARE_COLORS.ink;
-	ctx.fillText("Stat Window", 130.24, 68);
+	ctx.fillText("Stat Window", pad + mark * 1.04, 68);
 	setFont(ctx, 650, 28, family);
 	ctx.fillStyle = SHARE_COLORS.soft;
 	ctx.textAlign = "right";
 	ctx.fillText(SHARE_HOST, W - pad, 68);
 	ctx.fillStyle = "rgba(19, 42, 71, 0.18)";
 	ctx.fillRect(pad, 124, inner, 2);
+}
+/** Paints the card onto a context already sized to QUESTION_CARD_SIZE. */
+function paintQuestionCard(ctx, m, family = SHARE_FONT, options = {}) {
+	const { width: W, height: H } = QUESTION_CARD_SIZE;
+	const pad = 72;
+	const inner = W - 144;
+	ctx.save();
+	ctx.fillStyle = SHARE_COLORS.paper;
+	ctx.fillRect(0, 0, W, H);
+	drawMasthead(ctx, pad, W, inner, family);
+	if (m.result) {
+		paintResult(ctx, m, m.result, pad, inner, family, options);
+		ctx.restore();
+		return;
+	}
 	ctx.textAlign = "left";
 	ctx.textBaseline = "alphabetic";
 	const bandTop = 140;
@@ -4174,6 +4341,127 @@ function paintQuestionCard(ctx, m, family = SHARE_FONT) {
 		ctx.fillText(cue, W / 2, labelY);
 	}
 	ctx.restore();
+}
+/**
+* The challenge layout: the question, then the score and tier on the left with a symbolic window
+* on the right, and the invitation over the address. The window is always centred on a bare
+* hairline (no numbers), sized only by the points, exactly like the spoiler-safe daily cards.
+*/
+function paintResult(ctx, m, r, pad, inner, family, options) {
+	const W = QUESTION_CARD_SIZE.width;
+	ctx.textAlign = "left";
+	ctx.textBaseline = "alphabetic";
+	const bandTop = 146;
+	let head = fitLines(ctx, m.prompt, {
+		width: inner,
+		size: 46,
+		min: 36,
+		weight: 800,
+		maxLines: 3,
+		family
+	});
+	if (head.lines.length > 3 || head.lines.length * head.size * 1.14 > 172) head = fitLines(ctx, m.prompt, {
+		width: inner,
+		size: 36,
+		min: 30,
+		weight: 800,
+		maxLines: 4,
+		family
+	});
+	const lineH = head.size * 1.14;
+	setFont(ctx, 800, head.size, family);
+	ctx.fillStyle = SHARE_COLORS.ink;
+	head.lines.forEach((line, i) => ctx.fillText(line, pad, bandTop + head.size + i * lineH));
+	const base = 452;
+	setFont(ctx, 800, 132, family);
+	ctx.fillStyle = SHARE_COLORS.navy;
+	const score = String(r.points);
+	ctx.fillText(score, pad - 4, base);
+	const sw = ctx.measureText(score).width;
+	setFont(ctx, 650, 44, family);
+	ctx.fillStyle = SHARE_COLORS.soft;
+	ctx.fillText("/100", pad + sw + 2, base);
+	if (r.tier) {
+		let x = pad;
+		if (options.emoji) {
+			ctx.font = `38px ${EMOJI_FONT}`;
+			ctx.fillStyle = SHARE_COLORS.ink;
+			ctx.fillText(r.tier.emoji, x, 506);
+			x += 54;
+		}
+		setFont(ctx, 760, 38, family);
+		ctx.fillStyle = SHARE_COLORS.ink;
+		ctx.fillText(r.tier.name, x, 506);
+	}
+	const trackX = 560;
+	const trackW = W - pad - trackX;
+	const cy = 418;
+	const h = 76;
+	const hair = 4;
+	const mid = trackX + trackW / 2;
+	ctx.fillStyle = SHARE_COLORS.track;
+	ctx.fillRect(trackX, cy - hair / 2, trackW, hair);
+	ctx.fillRect(trackX, 398, hair, 40);
+	ctx.fillRect(trackX + trackW - hair, 398, hair, 40);
+	if (r.outcome === "unknown") {
+		const w = 180;
+		ctx.fillStyle = SHARE_COLORS.paper;
+		roundedRect(ctx, mid - w / 2, cy - h / 2, w, h, 16);
+		ctx.fill();
+		ctx.strokeStyle = SHARE_COLORS.navy;
+		ctx.lineWidth = 5;
+		roundedRect(ctx, mid - w / 2 + 2.5, 382.5, 175, 71, 14);
+		ctx.stroke();
+		setFont(ctx, 820, 48, family);
+		ctx.fillStyle = SHARE_COLORS.copper;
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		ctx.fillText("?", mid, 420);
+		ctx.textAlign = "left";
+		ctx.textBaseline = "alphabetic";
+	} else {
+		const w = r.outcome === "hit" ? Math.max(8, trackW * widthShare(r.points)) : trackW * .36;
+		const left = mid - w / 2;
+		const radius = Math.min(16, w / 2);
+		if (r.outcome === "hit" && r.points > 0) {
+			ctx.fillStyle = SHARE_COLORS.navy;
+			roundedRect(ctx, left, cy - h / 2, w, h, radius);
+			ctx.fill();
+		} else {
+			ctx.fillStyle = SHARE_COLORS.paper;
+			roundedRect(ctx, left, cy - h / 2, w, h, radius);
+			ctx.fill();
+			ctx.save();
+			if (r.outcome === "miss") ctx.setLineDash([16, 11]);
+			ctx.strokeStyle = r.outcome === "miss" ? SHARE_COLORS.soft : SHARE_COLORS.navy;
+			ctx.lineWidth = 5;
+			roundedRect(ctx, left + 2.5, 382.5, w - 5, 71, radius);
+			ctx.stroke();
+			ctx.restore();
+		}
+		if (r.outcome === "hit") {
+			ctx.fillStyle = SHARE_COLORS.copper;
+			ctx.beginPath();
+			ctx.arc(mid, cy, 20, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.strokeStyle = SHARE_COLORS.paper;
+			ctx.lineWidth = 4;
+			ctx.stroke();
+		}
+	}
+	const footer = 540;
+	ctx.fillStyle = SHARE_COLORS.navy;
+	ctx.fillRect(pad, footer, inner, 3);
+	setFont(ctx, 800, 40, family);
+	ctx.fillStyle = SHARE_COLORS.navy;
+	ctx.textBaseline = "middle";
+	ctx.fillText(r.invite, pad, 586);
+	setFont(ctx, 650, 30, family);
+	ctx.fillStyle = SHARE_COLORS.soft;
+	ctx.textAlign = "right";
+	ctx.fillText("One NBA question · No timer", W - pad, 586);
+	ctx.textAlign = "left";
+	ctx.textBaseline = "alphabetic";
 }
 // server/share.ts
 /**
@@ -4314,16 +4602,27 @@ var GENERIC = {
 	description: "Five NBA stats every day. Set a range for each answer. A tighter hit scores more. Free to play, no account needed.",
 	imageAlt: "Stat Window: five real NBA numbers. Bracket your best guess."
 };
-var QUESTION = { description: "One NBA question. Guess the range and see how close you get, then play today’s five. Free, no account." };
-var questionCardPath = (slug) => `/q/${slug}/card.png?v=1`;
-/** A question link's preview metadata, as crawlers see it (also exported by the Social Content Studio). */
-function questionPreview(promo, origin) {
-	const card = questionCardModel(promo.example.question);
+var QUESTION = {
+	description: "One NBA question. Guess the range and see how close you get, then play today’s five. Free, no account.",
+	challenge: "One NBA question, no timer. Beat the score, then play today’s five. Free, no account."
+};
+/** The card for a question, or for a challenge of it with a claimed score. Bounded: 101 scores per live slug. */
+var questionCardPath = (slug, score = null) => `/q/${slug}/card.png?v=2${score === null ? "" : `&s=${score}`}`;
+/**
+* A question link's preview metadata, as crawlers see it (also exported by the Social Content Studio).
+* With a claimed score (a question challenge, docs/V7-SPRINT.md 4.2) the title, image and alt are
+* personalised from that bounded integer alone; no other parameter ever reaches the metadata.
+*/
+function questionPreview(promo, origin, score = null) {
+	const card = score === null ? questionCardModel(promo.example.question) : questionResultCardModel(promo.example.question, {
+		points: score,
+		hit: null
+	});
 	return {
-		url: `${origin}/q/${promo.slug}`,
-		title: `${card.prompt} · Stat Window`,
-		description: QUESTION.description,
-		image: `${origin}${questionCardPath(promo.slug)}`,
+		url: `${origin}/q/${promo.slug}${score === null ? "" : `?s=${score}`}`,
+		title: score === null ? `${card.prompt} · Stat Window` : `${claimInvite(score)} ${card.prompt}`,
+		description: score === null ? QUESTION.description : QUESTION.challenge,
+		image: `${origin}${questionCardPath(promo.slug, score)}`,
 		imageAlt: questionCardAlt(card),
 		width: QUESTION_CARD_SIZE.width,
 		height: QUESTION_CARD_SIZE.height
@@ -4347,17 +4646,22 @@ async function handleQuestionCard(request, url, deps) {
 	const raw = url.searchParams.get("slug");
 	const promo = promoBySlug(raw);
 	if (!promo || promoHeld(promo.slug, deps.today())) return fallback();
+	const score = parseQuestionClaim(url.search)?.score ?? null;
 	const keys = [...url.searchParams.keys()].filter((k) => k !== "_k").sort().join(",");
-	if (raw !== promo.slug || url.searchParams.get("v") !== "1" || keys !== "slug,v") return new Response(null, {
+	if (raw !== promo.slug || url.searchParams.get("v") !== "2" || keys !== (score === null ? "slug,v" : "s,slug,v")) return new Response(null, {
 		status: 301,
 		headers: {
-			Location: `${deps.origin}${questionCardPath(promo.slug)}`,
+			Location: `${deps.origin}${questionCardPath(promo.slug, score)}`,
 			"Cache-Control": "public, max-age=86400"
 		}
 	});
-	if (!deps.renderQuestion || deps.allowRender && !deps.allowRender(`q:${promo.slug}`)) return fallback();
+	if (!deps.renderQuestion || deps.allowRender && !deps.allowRender(`q:${promo.slug}${score === null ? "" : `:${score}`}`)) return fallback();
 	try {
-		const png = await deps.renderQuestion(questionCardModel(promo.example.question));
+		const model = score === null ? questionCardModel(promo.example.question) : questionResultCardModel(promo.example.question, {
+			points: score,
+			hit: null
+		});
+		const png = await deps.renderQuestion(model);
 		return new Response(request.method === "HEAD" ? null : png, { headers: {
 			"Content-Type": "image/png",
 			"Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable",
@@ -4382,6 +4686,11 @@ function handleQuestion(request, url, origin, today) {
 	const target = new URLSearchParams();
 	const slug = promo?.slug ?? (raw && raw.length <= 60 && PROMO_SLUG.test(raw.trim().toLowerCase()) ? raw.trim().toLowerCase() : null);
 	if (slug) target.set("q", slug);
+	const claim = promo ? parseQuestionClaim(url.search) : null;
+	if (claim) {
+		target.set("s", String(claim.score));
+		if (claim.method) target.set("m", claim.method);
+	}
 	for (const [k, v] of url.searchParams) if (/^utm_(source|medium|campaign|content)$/.test(k) && v.length <= 60) target.set(k, v);
 	if (!target.has("utm_source")) {
 		const channel = referralChannel("", request.headers.get("referer") ?? "", request.headers.get("user-agent") ?? "");
@@ -4390,7 +4699,7 @@ function handleQuestion(request, url, origin, today) {
 	}
 	const query = target.toString();
 	const href = query ? `/?${query}` : "/";
-	const preview = promo && !(today && promoHeld(promo.slug, today)) ? questionPreview(promo, origin) : null;
+	const preview = promo && !(today && promoHeld(promo.slug, today)) ? questionPreview(promo, origin, claim?.score ?? null) : null;
 	const html = sharePage({
 		origin,
 		url: preview?.url ?? `${origin}/`,

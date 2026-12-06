@@ -31,7 +31,6 @@ import { WarmUp } from './ui/WarmUp';
 import { Weekly, WeekGlance } from './ui/Weekly';
 import { FirstWeek } from './ui/FirstWeek';
 import { hasFinishedOfficialRun } from './ui/use-history';
-import { Archive } from './ui/Archive';
 import { ArchiveNext, type ArchiveSource } from './ui/ArchiveNext';
 // Kept in the main chunk: it listens for the browser's install offer from page load, and the lazy
 // Results chunk could load too late to catch it.
@@ -42,6 +41,7 @@ import './ui/InstallPrompt';
 // at the final lock, so finishing a game never waits on the network.
 const loadResults = () => import('./ui/Results');
 const Results = lazy(() => loadResults().then((m) => ({ default: m.Results })));
+const Archive = lazy(() => import('./ui/Archive').then((m) => ({ default: m.Archive })));
 const Scouting = lazy(() => import('./ui/Scouting').then((m) => ({ default: m.Scouting })));
 
 // Survival is its own chunk, and is absent from the build while the flag is off.
@@ -519,7 +519,9 @@ export function App() {
         ) : view === 'weekly' ? (
           <Weekly store={store} today={today} config={SEASON} onBack={backToToday} />
         ) : view === 'archive' ? (
-          <Archive today={today} config={SEASON} source={archiveSource} onBack={backToToday} onPlay={openPractice} />
+          <Suspense fallback={<p className="loading" aria-live="polite">Loading past games…</p>}>
+            <Archive today={today} config={SEASON} source={archiveSource} onBack={backToToday} onPlay={openPractice} />
+          </Suspense>
         ) : session ? (
           <Game
             key={`${session.kind}:${session.timing}:${session.day}`}

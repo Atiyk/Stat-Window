@@ -23,7 +23,7 @@ for (const when of [NBA_FIRST, NBA_MIDDLE, NBA_LAST]) {
       await expect(page.locator('.puzzle-theme, .theme-subtitle')).toHaveCount(0);
       await lockAndSettle(page);
       await expect(page.locator('.sources, .story-extra-title')).toHaveCount(0);
-      await expect(page.locator('.story-extra-text')).toHaveCount(slate.questions[i]!.funFacts?.length ? 1 : 0);
+      await expect(page.locator('.story-extra-text')).toHaveCount(slate.questions[i]!.funFacts?.length && !slate.questions[i]!.story ? 1 : 0);
       await expect(page.locator('.story-reaction')).toHaveText(/\.$/);
       await next(page);
     }

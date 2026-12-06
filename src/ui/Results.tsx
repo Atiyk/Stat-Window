@@ -449,7 +449,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       : null;
   const statText = statLine(model);
   // V7: what the final question did to its objective (engine/final-shot.ts), only when no other verdict is shown.
-  const finalLine = verdict || untimedPractice || (mode === 'daily' && vs === null && !officialHighlight) ? null
+  // Against a friend the race (or the total-only outcome) is the payoff line, never the tier gap (P-03).
+  const finalLine = verdict || untimedPractice || vs !== null || (mode === 'daily' && vs === null && !officialHighlight) ? null
     : finalRecap({ results, friend: vs !== null ? { total: vs, ms: vsTime } : null, best: officialHighlight?.lastBest ?? null, priorGames: stats.played - 1, practice: mode !== 'daily', ms: answerMs });
 
   const archetype = model.archetype;
@@ -482,6 +483,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {finalLine && <p className="results-verdict results-final-line">{finalLine}</p>}
       {/* Against a total-only link the outcome is the headline: it sits with the score, above Share. */}
       {vs !== null && !vsRounds && <p className="versus">{friendLine(total, vs, answerMs, vsTime)}</p>}
+      {/* A race: the verdict is the payoff, with the score and above the share buttons; the table follows. */}
+      {race && vs !== null && <p className="race-verdict">{raceHeadline(total, vs, answerMs, vsTime)}</p>}
     </header>
   );
 
@@ -806,6 +809,15 @@ function ShareGlyph() {
   );
 }
 
+/** Who won a race with a friend's v2 link, in one line: the results hero's payoff (P-03). */
+export function raceHeadline(total: number, vs: number, answerMs: number | null, vsTime: number | null): string {
+  const outcome = raceOutcome(total, vs, answerMs, vsTime);
+  const by = `${outcome.margin} ${outcome.margin === 1 ? 'point' : 'points'}`;
+  return outcome.result === 'tie' ? `Tied at ${total}.`
+    : outcome.byTime ? (outcome.result === 'won' ? `You won on time, tied at ${total}.` : `Your friend won on time, tied at ${total}.`)
+    : outcome.result === 'won' ? `You won by ${by}.` : `Your friend won by ${by}.`;
+}
+
 /**
  * Head to head with a friend's v2 link: who won, every round side by side, and one
  * true sentence about how it went. The friend's numbers come from the link as sent.
@@ -820,13 +832,9 @@ function RaceResult({ you, friend, total, vs, answerMs, vsTime }: {
 }) {
   const outcome = raceOutcome(total, vs, answerMs, vsTime);
   const highlight = raceHighlight(you, friend);
-  const by = `${outcome.margin} ${outcome.margin === 1 ? 'point' : 'points'}`;
-  const headline = outcome.result === 'tie' ? `Tied at ${total}.`
-    : outcome.byTime ? (outcome.result === 'won' ? `You won on time, tied at ${total}.` : `Your friend won on time, tied at ${total}.`)
-    : outcome.result === 'won' ? `You won by ${by}.` : `Your friend won by ${by}.`;
   return (
     <section className="race-result" aria-labelledby="race-result-title" data-result={outcome.result}>
-      <h2 id="race-result-title" className="race-result__title">{headline}</h2>
+      <h2 id="race-result-title" className="race-result__title">Round by round</h2>
       <table className="race-table">
         <caption className="sr-only">Your points and your friend’s, question by question</caption>
         <thead>
@@ -843,7 +851,7 @@ function RaceResult({ you, friend, total, vs, answerMs, vsTime }: {
             <td className="tabular race-table__total">{total}</td>
           </tr>
           <tr data-row="friend">
-            <th scope="row">Friend</th>
+            <th scope="row">Friend <span className="race-table__claim">claimed</span></th>
             {friend.map((p, i) => <td key={i} className="tabular" data-won={p > you[i]! || undefined}>{p}</td>)}
             <td className="tabular race-table__total">{vs}</td>
           </tr>

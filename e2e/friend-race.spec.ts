@@ -56,7 +56,10 @@ test('a race link reveals the friend round by round, then compares every round',
 
   const race = page.locator('.race-result');
   await expect(race).toBeVisible();
-  await expect(race.locator('h2')).toHaveText(/^(You won by \d+ points?\.|Your friend won by \d+ points?\.|Tied at \d+\.|You won on time, tied at \d+\.|Your friend won on time, tied at \d+\.)$/);
+  // The race verdict is the hero's payoff line, with the score (P-03); the table follows below.
+  await expect(page.locator('.results-head .race-verdict')).toHaveText(/^(You won by \d+ points?\.|Your friend won by \d+ points?\.|Tied at \d+\.|You won on time, tied at \d+\.|Your friend won on time, tied at \d+\.)$/);
+  // The friend's row is labelled as claimed (P-09).
+  await expect(race.locator('tr[data-row="friend"] th')).toHaveText('Friend claimed');
   await expect(race.locator('tr[data-row="friend"] td')).toHaveText(['48', '61', '0', '100', '38', '247']);
   await expect(race.locator('tr[data-row="you"] td')).toHaveCount(6);
   // The legacy total-only line is not shown twice.
@@ -69,6 +72,25 @@ test('a race link reveals the friend round by round, then compares every round',
   const rounds = url.searchParams.get('r')!.split('.').map(Number);
   expect(rounds.reduce((a, b) => a + b, 0)).toBe(Number(url.searchParams.get('vs')));
   expect(errors).toEqual([]);
+});
+
+// P-03: on race results the verdict is the top payoff, with the score and above the share
+// buttons, on the first screen at 320×568.
+test('race results at 320×568: the verdict sits with the score, above the primary action, on the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openAt(page, AFTER_MIDNIGHT, RACE);
+  for (let q = 0; q < 5; q++) { await lockAndSettle(page); await next(page); }
+  const primary = page.locator('.share-primary');
+  await expect(primary).toHaveText(/Send it back/);
+  const verdict = page.locator('.race-verdict');
+  await expect(verdict).toHaveText(/^Your friend won by \d+ points?\.$/);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(verdict).toBeInViewport({ ratio: 1 });
+  const v = (await verdict.boundingBox())!;
+  const c = (await primary.boundingBox())!;
+  expect(v.y + v.height).toBeLessThanOrEqual(c.y);
+  // Said once: no second headline in the race section.
+  await expect(page.getByText(/Your friend won by \d+ points?\./)).toHaveCount(1);
 });
 
 test('a legacy link from a 1-point friend reads "1 point", not "1 points"', async ({ page }) => {
@@ -149,7 +171,7 @@ test.describe('rematch loop', () => {
     await expect(b.locator('h1')).toHaveText('Beat 89/500');
     await b.getByRole('button', { name: 'Start the challenge' }).click();
     await finish(b, 60, 80); // 53: B loses
-    await expect(b.locator('.race-result h2')).toHaveText('Your friend won by 36 points.');
+    await expect(b.locator('.race-verdict')).toHaveText('Your friend won by 36 points.');
     // One primary: the existing button, reframed.
     await expect(b.locator('.btn-primary:visible')).toHaveCount(1);
     await b.getByRole('button', { name: 'Send it back' }).click();

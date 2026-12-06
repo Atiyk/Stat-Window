@@ -178,7 +178,9 @@ test.describe('BUG-04: the percentile slot while games are gathering', () => {
   });
 });
 
-test.describe('BUG-06: practice and challenge results lead with "Copy result"', () => {
+// V7 (contract 4.3): a friend's challenge reframes the same primary as "Send it back"; its outcome
+// line reads first, above it. Practice still leads with "Copy result".
+test.describe('BUG-06: practice results lead with "Copy result", challenge results with "Send it back"', () => {
   const firstAction = (page: Page) => page.locator('.results-actions .btn').first();
 
   /** The challenge link (Copy link); the copied result itself names only statwindow.app. */
@@ -210,7 +212,9 @@ test.describe('BUG-06: practice and challenge results lead with "Copy result"', 
     await openAt(page, NOV21, '/?day=2026-11-18&vs=250');
     await playFive(page);
     await expect(page.locator('.versus')).toBeVisible();
-    await expect(firstAction(page)).toHaveText('Copy result');
+    await expect(firstAction(page)).toHaveText('Send it back');
+    const v = (await page.locator('.versus').boundingBox())!;
+    expect(v.y + v.height, 'the outcome line reads before the primary').toBeLessThanOrEqual((await firstAction(page).boundingBox())!.y);
     const total = await page.locator('.results-score').textContent();
     await page.screenshot({ path: `${shots}/bug06-challenge-results.png` });
     expect(await sharedText(page)).toMatch(new RegExp(`/c\\?day=2026-11-18&vs=${total}&time=\\d+(&v=2&r=\\d+(\\.\\d+){4}&g=[HT0-9a-j]{5})?&m=link$`));

@@ -95,6 +95,15 @@
           "nba-heat13-wins",
           "nba-raptors19-regular-wins"
         ]
+      },
+      "story": {
+        "kind": "significance",
+        "text": "Kawhi Leonard was named MVP of that Finals rematch.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+          "quote": "San Antonio's Kawhi Leonard was named the Finals Most Valuable Player (FMVP)."
+        }
       }
     },
     {

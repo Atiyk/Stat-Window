@@ -85,6 +85,15 @@
           "nba-rockets94-start",
           "nba-sonics94-opening-streak"
         ]
+      },
+      "story": {
+        "kind": "significance",
+        "text": "They went on to break the 1995–96 Bulls' record for the best regular season in NBA history.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+          "quote": "The Warriors broke the 1995–96 Chicago Bulls' record for best regular season in NBA history"
+        }
       }
     },
     {
@@ -146,6 +155,15 @@
           "Sacramento Kings"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "No one else averaged a triple-double over a full season for more than half a century, until 2016–17.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+          "quote": "the record would stand for over half a century until 2016–17"
+        }
       }
     },
     {
@@ -209,6 +227,15 @@
         "supports": [
           "nba-celtics24-wins"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Hit hard by injuries, New York was then upset by Indiana in seven games in the second round.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_New_York_Knicks_season",
+          "quote": "they were upset by the Indiana Pacers in seven games in the second round."
+        }
       }
     },
     {
@@ -270,6 +297,15 @@
           "Golden State Warriors"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "Green had missed Game 5, suspended after reaching his fourth flagrant foul point of the playoffs.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+          "quote": "Having accumulated his fourth flagrant foul point in the playoffs, Green was suspended for Game 5,"
+        }
       }
     },
     {

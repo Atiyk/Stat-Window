@@ -127,6 +127,15 @@
         "supports": [
           "nba-jordan93-finals-ppg"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Phoenix remains one of ten franchises that have never won the NBA Finals.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1993_NBA_Finals",
+          "quote": "The Suns are still one of ten franchises to have never won an NBA Finals."
+        }
       }
     },
     {
@@ -213,6 +222,15 @@
           "nba-lakers01-39",
           "nba-nuggets09-hornets-margin-v52a"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "The 1998 Finals drew the highest Nielsen TV ratings in NBA history.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
+          "quote": "The 1998 Finals garnered the highest Nielsen TV ratings in NBA history at 18.7"
+        }
       }
     },
     {
@@ -276,6 +294,15 @@
         "supports": [
           "nba-lebron15-g1-fga"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Only 4,124 spectators paid to see it, on a cold, rainy Friday night in Hershey.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+          "quote": "On a cold, rainy Friday night, only 4,124 spectators paid to see the game"
+        }
       }
     },
     {
@@ -358,6 +385,15 @@
           "nba-miller92-57",
           "nba-harden19-msg-61"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "That season he and Klay Thompson set the record for threes by a duo, with 483.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+          "quote": "Curry and teammate Klay Thompson set the record for most 3-pointers by a duo with 483, 48 more than the previous record."
+        }
       }
     }
   ]

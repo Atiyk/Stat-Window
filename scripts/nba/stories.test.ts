@@ -9,7 +9,7 @@ const dayOf = (date: string) => real.calendar.days.find((d) => d.date === date)!
 
 describe('stories.ts', () => {
   it('sets the story on the fact in that slot of an unpublished day', () => {
-    const day = dayOf('2026-12-10');
+    const day = dayOf('2026-12-30');
     const batch: StoryBatch = { batch: 't', editor: 'e', stories: [{ day: day.date, slot: 2, id: day.questions[1]!, story }] };
     const next = applyStories(real, batch, '2026-12-05');
     expect(next.facts.find((f) => f.id === day.questions[1])!.question.story).toEqual(story);
@@ -19,7 +19,7 @@ describe('stories.ts', () => {
   it('refuses a published day (on or before today), a wrong id for the slot, and a duplicate', () => {
     const pub = dayOf('2026-12-05');
     expect(() => applyStories(real, { batch: 't', editor: 'e', stories: [{ day: pub.date, slot: 1, id: pub.questions[0]!, story }] }, '2026-12-05')).toThrow(/published/);
-    const day = dayOf('2026-12-10');
+    const day = dayOf('2026-12-30');
     expect(() => applyStories(real, { batch: 't', editor: 'e', stories: [{ day: day.date, slot: 1, id: day.questions[1]!, story }] }, '2026-12-05')).toThrow(/slot 1 is/);
     const twice = { day: day.date, slot: 1, id: day.questions[0]!, story };
     expect(() => applyStories(real, { batch: 't', editor: 'e', stories: [twice, twice] }, '2026-12-05')).toThrow(/twice/);

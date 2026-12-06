@@ -91,6 +91,15 @@
           "nba-lebron13-g7",
           "nba-green16-g7"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "In Game 4 he had blocked Deandre Ayton's potential game-tying alley-oop with 1:14 left.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+          "quote": "Antetokounmpo blocked a potential game-tying alley-oop by Ayton with 1:14 left"
+        }
       }
     },
     {

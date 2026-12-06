@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PROMO_QUESTIONS } from '../../src/content/promo';
-import { checkSubject, dayAfter, SPOILER_RULE, type CheckDay } from './spoiler-check';
+import { checkSubject, dayAfter, keyTokens as normalizeTokens, SPOILER_RULE, type CheckDay } from './spoiler-check';
 
 const day = (date: string, questions: CheckDay['questions']): CheckDay => ({ date, questions });
 const q = (prompt: string, subjects: string[] = [], context = '') => ({ prompt, context, meta: { subjects } });
@@ -37,7 +37,9 @@ describe('spoiler check (today and upcoming official days)', () => {
       expect(json).not.toContain(x.prompt);
       if (x.context) expect(json).not.toContain(x.context);
     }
-    expect(Object.keys(r).sort()).toEqual(['clear', 'lastAffected', 'related', 'rule', 'until', 'upcoming']);
+    expect(Object.keys(r).sort()).toEqual(['clear', 'lastAffected', 'matched', 'related', 'rule', 'until', 'upcoming', 'weak']);
+    // Matched tokens come from the operator's own text, never from a prompt or an answer.
+    for (const t of r.matched) for (const w of t.token.split(' ')) expect(normalizeTokens('Kobe Bryant 81 points')).toContain(w);
   });
 
   it('matches teams, surnames, accents and numbers in prompts, and is case-insensitive', () => {
@@ -45,7 +47,9 @@ describe('spoiler check (today and upcoming official days)', () => {
     expect(checkSubject('lakers', opts).upcoming).toBe(2);
     expect(checkSubject('Doncic 73', opts)).toMatchObject({ upcoming: 1, lastAffected: '2027-01-17' });
     expect(checkSubject('Mitchell', opts).upcoming).toBe(1);
-    expect(checkSubject('the 81-point game', opts)).toMatchObject({ upcoming: 2, lastAffected: '2027-01-11' });
+    // A number alone is a weak match (V6 F-03): reported, not gated. With a name it counts.
+    expect(checkSubject('the 81-point game', opts)).toMatchObject({ clear: true, upcoming: 0, weak: 2 });
+    expect(checkSubject('Kobe 81', opts).matched).toEqual([{ token: 'kobe', kind: 'name', days: 4 }, { token: '81', kind: 'number', days: 2 }]);
     expect(checkSubject('Hawks', opts).upcoming).toBe(1);
   });
 
@@ -83,6 +87,38 @@ describe('spoiler check (today and upcoming official days)', () => {
     const later = checkSubject('Dirk Nowitzki', { days: [], today: '2026-12-10', promos: PROMO_QUESTIONS });
     expect(later.related.map((x) => x.slug)).toContain('dirk-perfect-free-throws');
     expect(checkSubject('Steve Nash', { days: [], today: '2026-12-05', promos: PROMO_QUESTIONS }).related).toEqual([]);
+  });
+
+  it('weights full names and surnames over common first names (V6 F-03)', () => {
+    const days = [
+      day('2027-02-01', [q('How many rebounds did Larry Bird grab in 1986?', ['Larry Bird', 'Boston Celtics'])]),
+      day('2027-02-02', [q('How many points did Larry Nance score in the dunk final?', ['Larry Nance'])]),
+      day('2027-02-03', [q('How many threes did Steve Kerr make in 1996?', ['Steve Kerr', 'Chicago Bulls'])]),
+      day('2027-02-04', [q('How many assists did Steve Nash average?', ['Steve Nash', 'Phoenix Suns'])]),
+      day('2027-02-05', [q('How many points did LeBron James score in 2016?', ['LeBron James'])]),
+    ];
+    const opts = { days, today: '2027-01-31', promos: [] };
+    // A common first name alone is weak: both Larrys are listed as weak, nothing is gated.
+    expect(checkSubject('Larry Kenon had 11 steals', opts)).toMatchObject({ clear: true, upcoming: 0, weak: 2 });
+    // The surname is what identifies the player.
+    expect(checkSubject('Steve Kerr', opts)).toMatchObject({ upcoming: 1, lastAffected: '2027-02-03' });
+    expect(checkSubject('Steve Kerr', opts).matched).toEqual([{ token: 'steve kerr', kind: 'full-name', days: 1 }]);
+    expect(checkSubject('Kerr', opts).matched).toEqual([{ token: 'kerr', kind: 'surname', days: 1 }]);
+    expect(checkSubject('Bird', opts)).toMatchObject({ upcoming: 1, lastAffected: '2027-02-01' });
+    expect(checkSubject('Larry Bird', opts).matched).toEqual([{ token: 'larry bird', kind: 'full-name', days: 1 }]);
+    // A distinctive first name still identifies the player; a surname that is also a first name is a surname here.
+    expect(checkSubject('LeBron', opts).upcoming).toBe(1);
+    expect(checkSubject('James', opts).matched).toEqual([{ token: 'james', kind: 'surname', days: 1 }]);
+    // Two weak tokens on the same question add up to a match.
+    expect(checkSubject('Larry 1986', opts)).toMatchObject({ upcoming: 1, lastAffected: '2027-02-01' });
+  });
+
+  it('cuts the V6 F-03 noise against the real calendar: Larry Kenon flags only his own day', () => {
+    const dir = new URL('../../content/days/', import.meta.url);
+    const days = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as CheckDay);
+    const r = checkSubject('Larry Kenon had 11 steals', { days, today: '2026-12-26', promos: PROMO_QUESTIONS });
+    expect(r).toMatchObject({ upcoming: 1, lastAffected: '2026-12-26' });
+    expect(r.matched.map((m) => m.token)).toContain('larry kenon');
   });
 
   it('gives the next calendar day', () => {

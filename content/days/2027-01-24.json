@@ -59,7 +59,7 @@
       "meta": {
         "format": "recall",
         "family": "scoring-average",
-        "era": "2000s",
+        "era": "cross-era",
         "subjects": [
           "Michael Jordan",
           "Chicago Bulls"

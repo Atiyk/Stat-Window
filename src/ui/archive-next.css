@@ -1,0 +1,4 @@
+/* Results: one quiet continuation line under the come-back-tomorrow line. */
+.archive-next { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.archive-next strong { color: var(--ink); font-weight: 700; }
+.archive-next .btn-link { font-size: inherit; }

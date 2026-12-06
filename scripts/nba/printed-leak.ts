@@ -3,7 +3,8 @@
  * player can read it before that day?
  *
  * Exposures are the player-visible text of every day file (prompt, context, note, fun
- * facts, chart title, labels and values, and the revealed answer), dated by that day,
+ * facts, chart title, labels and values, the revealed answer, and the V7 reveal story with its
+ * comparison bars), dated by that day (a story also counts against later slots that day),
  * plus always-visible text: the in-app guide and link-only promo questions
  * (src/content/teaching.ts, promo.ts) and the public quiz pages (public/*.html).
  *
@@ -17,8 +18,17 @@
  * An exposure that belongs to a question about the same player is matched clause by
  * clause even when that clause does not repeat the name ("built on 11 threes").
  *
- * Reviewed coincidences go in printed-leak-waivers.json as "<question id>@<source>", or
- * "<question id>@*" when one coincidence recurs across many sources.
+ * V7 fix (critic E-07): exposures and targets carry their facts.json relation (player, franchise,
+ * season). Text belonging to a question about the same player, or the same franchise in the same
+ * season, is matched in every clause whatever its wording ("They went 17–0", "Miami won 27
+ * straight", "drafted him 27th"): any figure equal to the answer counts, whatever noun follows it,
+ * and so does a record that, subtracted from a total record printed earlier for the same
+ * relation (or in the question's own prompt), leaves the answer (72–10 minus "39–2 at home" = 33).
+ * Everywhere, ordinals count as numbers, a team is also named by its city ("Atlanta"), and a game
+ * figure ("17 games") counts against a wins or losses answer.
+ *
+ * Reviewed coincidences go in printed-leak-waivers.json as "<question id>@<source>", one entry per
+ * source (V7: no "@*" wildcards, so a new exposure such as a story is never waived unseen).
  * Not covered: arithmetic over three or more numbers (e.g. 169 + 147 − 100).
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -34,7 +44,20 @@ export type Exposure = {
   texts: string[];
   /** Chart bars ("Kobe '06 81"): always matched by name, never through the question's subjects. */
   labels?: string[];
+  /**
+   * V7: the slot (1-5) of a reveal story on its own day. A story is read after its own answer but
+   * before the rest of that day's questions, so it also counts against later slots of `date`.
+   */
+  slot?: number;
+  /** facts.json relation of the question this text belongs to (V7 fix). */
+  rel?: Rel;
 };
+
+/** A question's facts.json relation: who and which team-season it is about. */
+export type Rel = { player: string | null; franchise: string | null; season: string | null };
+/** Same player, or same franchise in the same season. */
+export const related = (a?: Rel, b?: Rel): boolean =>
+  !!a && !!b && ((!!a.player && a.player === b.player) || (!!a.franchise && !!a.season && a.franchise === b.franchise && a.season === b.season));
 
 export type Target = {
   id: string;
@@ -47,6 +70,7 @@ export type Target = {
   unit: string;
   prompt: string;
   subjects: string[];
+  rel?: Rel;
 };
 
 export type Hit = { id: string; date: string; slot: number; answer: number; src: string; why: string; clause: string };
@@ -62,6 +86,7 @@ type QuestionLike = {
   funFacts?: { text: string }[];
   chart?: { title: string; points: { label: string; value: number | null }[] };
   meta?: { subjects?: string[] };
+  story?: { text: string; compare?: { label: string; value: number }[] | undefined } | undefined;
 };
 type DayLike = { date: string; questions: QuestionLike[] };
 
@@ -73,21 +98,44 @@ export function questionTexts(q: QuestionLike): string[] {
   return out.filter((t) => t.trim());
 }
 
+/**
+ * V7: the reveal story's visible text, and each comparison bar as a "label value" line. Bars are
+ * text, not labels: a bar on a question about the same player counts without naming him.
+ */
+export const storyTexts = (q: QuestionLike): string[] =>
+  q.story ? [q.story.text, ...(q.story.compare ?? []).map((c) => `${c.label} ${c.value}`)] : [];
+
 /** Chart bars as "label value" lines (the hidden bar has no value). */
 export const chartLabels = (q: QuestionLike): string[] => (q.chart?.points ?? []).filter((p) => p.value !== null).map((p) => `${p.label} ${p.value}`);
 
 const isPercent = (q: Pick<QuestionLike, 'unit'>) => /percent|%/.test(`${q.unit.singular} ${q.unit.plural}`);
 
-export function dayExposures(days: DayLike[]): { exposures: Exposure[]; targets: Target[] } {
+export function dayExposures(days: DayLike[], relOf: (id: string) => Rel | undefined = () => undefined): { exposures: Exposure[]; targets: Target[] } {
   const exposures: Exposure[] = [];
   const targets: Target[] = [];
   for (const d of days)
     d.questions.forEach((q, i) => {
       const subjects = q.meta?.subjects ?? [];
-      exposures.push({ src: `day:${d.date}#Q${i + 1}`, date: d.date, subjects, texts: questionTexts(q), labels: chartLabels(q) });
-      targets.push({ id: q.id, date: d.date, slot: i + 1, answer: q.answer, step: q.step, percent: isPercent(q), unit: q.unit.plural, prompt: q.prompt, subjects });
+      const rel = relOf(q.id);
+      const r = rel ? { rel } : {};
+      exposures.push({ src: `day:${d.date}#Q${i + 1}`, date: d.date, subjects, texts: questionTexts(q), labels: chartLabels(q), ...r });
+      if (q.story) exposures.push({ src: `story:${d.date}#Q${i + 1}`, date: d.date, slot: i + 1, subjects, texts: storyTexts(q), ...r });
+      targets.push({ id: q.id, date: d.date, slot: i + 1, answer: q.answer, step: q.step, percent: isPercent(q), unit: q.unit.plural, prompt: q.prompt, subjects, ...r });
     });
   return { exposures, targets };
+}
+
+/**
+ * Reveal text only (note, fun facts, story and its bars), as exposures dated by their day: what a
+ * player reads after answering. Survival holds a reserve fact whose answer this prints (critic E-12).
+ */
+export function revealExposures(days: DayLike[], relOf: (id: string) => Rel | undefined = () => undefined): Exposure[] {
+  return days.flatMap((d) =>
+    d.questions.map((q, i): Exposure => {
+      const rel = relOf(q.id);
+      return { src: `reveal:${d.date}#Q${i + 1}`, date: d.date, subjects: q.meta?.subjects ?? [], texts: [q.note ?? '', ...(q.funFacts ?? []).map((f) => f.text), ...storyTexts(q)].filter((t) => t.trim()), ...(rel ? { rel } : {}) };
+    }),
+  );
 }
 
 const decode = (s: string) =>
@@ -117,8 +165,8 @@ export function htmlExposures(dir: string): Exposure[] {
 }
 
 type ExampleLike = { id: string; question: QuestionLike; why?: string };
-export function exampleExposure(src: string, e: ExampleLike, extra: string[] = []): Exposure {
-  return { src, date: '', subjects: e.question.meta?.subjects ?? [], texts: [...questionTexts(e.question), e.why ?? '', ...extra].filter(Boolean), labels: chartLabels(e.question) };
+export function exampleExposure(src: string, e: ExampleLike, extra: string[] = [], rel?: Rel): Exposure {
+  return { ...(rel ? { rel } : {}), src, date: '', subjects: e.question.meta?.subjects ?? [], texts: [...questionTexts(e.question), ...storyTexts(e.question), e.why ?? '', ...extra].filter(Boolean), labels: chartLabels(e.question) };
 }
 
 /** Clauses: sentences, and the parts of a "label · label" context line. */
@@ -128,10 +176,10 @@ export function clauses(text: string): string[] {
 
 const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\\.|Feb\\.|Dec\\.|Nov\\.)';
 /** Season labels, decades, game numbers, ordinals, dates and '93-style years: never a figure. */
-const MASK = new RegExp(
-  [`\\b\\d{4}s?[–-]\\d{2,4}s?\\b`, `\\b(?:Game|Games|No\\.|Q|game|games)\\s+\\d+\\b`, `\\b\\d+(?:st|nd|rd|th)\\b`, `\\b${MONTH}\\s+\\d{1,2}\\b`, `['’]\\d{2}\\b`].join('|'),
-  'g',
-);
+const MASK_PARTS = [`\\b\\d+[–-]\\d+(?:\\s+[\\w-]+)?\\s+run\\b`, `\\b\\d{4}s?[–-]\\d{2,4}s?\\b`, `\\b(?:Game|Games|No\\.|Q|game|games)\\s+\\d+\\b`, `\\b${MONTH}\\s+\\d{1,2}(?:st|nd|rd|th)?\\b`, `['’]\\d{2}\\b`];
+const MASK = new RegExp([...MASK_PARTS, `\\b\\d+(?:st|nd|rd|th)\\b`].join('|'), 'g');
+/** The leak scan reads ordinals ("27th overall", "his 42nd") as numbers (V7 fix). */
+const MASK_KEEP_ORDINALS = new RegExp(MASK_PARTS.join('|'), 'g');
 
 /**
  * Numbers printed in a clause. Season labels (1961–62), game numbers (Game 5), ordinals and
@@ -156,17 +204,30 @@ export function nounAfter(rest: string): string | null {
   return null;
 }
 /** Numbers in a clause with the stat noun that follows each (see numbersIn for what is dropped). */
-export function figuresIn(clause: string): { n: number; noun: string | null }[] {
-  const masked = clause.replace(MASK, (m) => ' '.repeat(m.length));
+export function figuresIn(clause: string, { ordinals = false } = {}): { n: number; noun: string | null }[] {
+  const masked = clause.replace(ordinals ? MASK_KEEP_ORDINALS : MASK, (m) => ' '.repeat(m.length));
   const out: { n: number; noun: string | null }[] = [];
   for (const m of masked.matchAll(/(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.,])\d+(?:\.\d+)?/g)) {
     const n = Number(m[0].replace(/,/g, ''));
     if (Number.isInteger(n) && n >= 1900 && n <= 2030) continue;
-    out.push({ n, noun: nounAfter(masked.slice(m.index! + m[0].length)) });
+    const after = masked.slice(m.index! + m[0].length).replace(/^(?:st|nd|rd|th)\b/, '');
+    out.push({ n, noun: nounAfter(after) });
   }
   return out;
 }
-const unitNouns = (unit: string) => new Set(NOUNS.filter(([re]) => unit.toLowerCase().split(/\s+/).some((w, i, ws) => re.test(ws.slice(i).join(' ')))).map(([, n]) => n));
+const unitNouns = (unit: string) => {
+  const set = new Set(NOUNS.filter(([re]) => unit.toLowerCase().split(/\s+/).some((w, i, ws) => re.test(ws.slice(i).join(' ')))).map(([, n]) => n));
+  // "won 17 games" prints a 17-win answer (V7 fix).
+  if (set.has('win') || set.has('loss')) set.add('game');
+  return set;
+};
+
+/** Win–loss records "a–b" in a clause (season labels dropped); at most a full season plus playoffs. */
+export function recordsIn(clause: string): [number, number][] {
+  return [...clause.replace(/\b\d{4}[–-]\d{2,4}\b/g, ' ').matchAll(/(?<![\w.])(\d{1,3})[–-](\d{1,3})(?!\w|\.\d)/g)]
+    .map((m): [number, number] => [Number(m[1]), Number(m[2])])
+    .filter(([w, l]) => w + l <= 110);
+}
 
 /** Game scores "a–b" (en dash or hyphen) in a clause. */
 export function scoresIn(clause: string): [number, number][] {
@@ -193,15 +254,25 @@ export function subjectKeys(subjects: string[]): string[] {
   } else {
     for (const t of subjects) {
       keys.add(t.toLowerCase());
-      keys.add(TEAM_WORDS.exec(t)![1]!.toLowerCase());
+      const nick = TEAM_WORDS.exec(t)![1]!;
+      keys.add(nick.toLowerCase());
+      // The city or region alone names the team too ("Atlanta went 17–0").
+      const city = t.slice(0, t.length - nick.length).trim();
+      if (city) keys.add(city.toLowerCase());
     }
   }
   return [...keys];
 }
 
+const nameRes = new Map<string, RegExp>();
+const nameRe = (k: string) => {
+  let re = nameRes.get(k);
+  if (!re) nameRes.set(k, (re = new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z])`)));
+  return re;
+};
 const names = (clause: string, keys: string[]) => {
   const c = clause.toLowerCase();
-  return keys.some((k) => new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z])`).test(c));
+  return keys.some((k) => nameRe(k).test(c));
 };
 const players = (subjects: string[]) => new Set(subjects.filter((s) => !TEAM_WORDS.test(s)));
 
@@ -210,6 +281,8 @@ export const MIN_DIRECT = 4;
 
 export function scan(targets: Target[], exposures: Exposure[], waivers: Record<string, string> = {}): Hit[] {
   const hits: Hit[] = [];
+  // Clauses and their win–loss records, split once per exposure.
+  const split = new Map(exposures.map((e) => [e, e.texts.flatMap(clauses).map((c) => ({ c, records: recordsIn(c) }))]));
   const everyone = [...new Set(targets.flatMap((t) => [...players(t.subjects)]))];
   for (const t of targets) {
     const keys = subjectKeys(t.subjects);
@@ -218,19 +291,41 @@ export function scan(targets: Target[], exposures: Exposure[], waivers: Record<s
     const units = unitNouns(t.unit);
     const near = (x: number) => Math.abs(x - t.answer) < Math.max(t.step, 1e-9) / 2;
     const promptNums = t.percent ? numbersIn(t.prompt) : [];
+    const visible = (e: Exposure) => !(e.date && (e.date > t.date || (e.date === t.date && !(e.slot !== undefined && e.slot < t.slot))));
+    // Total records printed for this relation before the day, or in the question's own prompt.
+    // Total records (a season or more) printed before the day for this relation or naming this
+    // subject ("a year after going 72–10"), or in the question's own prompt.
+    const totals = [
+      ...recordsIn(t.prompt),
+      ...exposures.filter((e) => visible(e)).flatMap((e) => split.get(e)!.filter((x) => x.records.length && (related(e.rel, t.rel) || names(x.c, keys))).flatMap((x) => x.records)),
+    ].filter(([W, L]) => W + L >= 40);
+    // A record's figures ("16–19") count only against a wins, losses or games answer.
+    const recordUnit = units.size === 0 || units.has('game');
     for (const e of exposures) {
-      if (e.date && e.date >= t.date) continue;
-      if (waivers[`${t.id}@${e.src}`] || waivers[`${t.id}@*`]) continue;
+      // Visible only from its day on; a story also before the later questions of its own day.
+      if (!visible(e)) continue;
+      if (waivers[`${t.id}@${e.src}`]) continue;
       // Text of a question about the same player counts even when a clause omits the name,
       // unless the clause is about another player.
       const samePlayer = [...players(e.subjects)].some((p) => mine.has(p));
+      // V7 fix: text of a question with the same facts.json player or team-season counts in every clause.
+      const linkedText = related(e.rel, t.rel);
       const check = (c: string, byName: boolean) => {
-        if (!names(c, keys) && !(byName && samePlayer && !names(c, others))) return;
-        const figures = figuresIn(c);
+        // Chart bars name other players and teams: they are always matched by name.
+        const linked = linkedText && byName;
+        if (!linked && !names(c, keys) && !(byName && samePlayer && !names(c, others))) return;
+        const figures = figuresIn(c, { ordinals: true });
         const nums = figures.map((f) => f.n);
         const why: string[] = [];
-        // "28 free throws" does not print a 28-point answer; a bare 28 or "28 points" does.
-        if (t.answer >= MIN_DIRECT && figures.some((f) => f.n === t.answer && (!f.noun || units.has(f.noun)))) why.push('direct');
+        // "28 free throws" does not print a 28-point answer; a bare 28 or "28 points" does. On linked
+        // text any noun counts ("17 games" in a story about the same team-season).
+        const records = recordsIn(c);
+        const inRecord = new Set(recordUnit ? [] : records.flat());
+        if (t.answer >= MIN_DIRECT && figures.some((f) => f.n === t.answer && !inRecord.has(f.n) && (linked || !f.noun || units.has(f.noun)))) why.push('direct');
+        if (linked && recordUnit && t.answer >= MIN_DIRECT)
+          for (const [w, l] of records.filter(([w, l]) => w + l >= 10))
+            for (const [W, L] of totals)
+              if (W + L > w + l && W >= w && L >= l && (W - w === t.answer || L - l === t.answer)) why.push(`record difference ${W}–${L} − ${w}–${l}`);
         for (const [a, b] of scoresIn(c)) {
           if (a + b === t.answer && t.answer >= 10) why.push(`score sum ${a}–${b}`);
           if (Math.abs(a - b) === t.answer && t.answer >= 5) why.push(`score margin ${a}–${b}`);
@@ -244,7 +339,7 @@ export function scan(targets: Target[], exposures: Exposure[], waivers: Record<s
         }
         if (why.length) hits.push({ id: t.id, date: t.date, slot: t.slot, answer: t.answer, src: e.src, why: [...new Set(why)].join(', '), clause: c.slice(0, 200) });
       };
-      for (const text of e.texts) for (const c of clauses(text)) check(c, true);
+      for (const { c } of split.get(e)!) check(c, true);
       for (const label of e.labels ?? []) check(label, false);
     }
   }

@@ -123,6 +123,13 @@
 /* The outcome against a friend's total-only link sits under the verdict, with the score:
    set compactly so Challenge a friend stays close (on the first screen in short landscape). */
 .results-simple .results-head .versus { margin-top: 4px; font-size: 0.9375rem; line-height: 1.3; }
+/* A race (link v2): its verdict is the payoff line under the score (P-03), so it reads before the
+   share buttons at 320; the round-by-round table below keeps a quiet label, not a second verdict. */
+.results-simple .results-head .race-verdict { margin: 4px 0 0; line-height: 1.3; color: var(--ink); font-size: 1.0625rem; font-weight: 750; letter-spacing: -0.01em; }
+.results-simple .race-result__title,
+.results-simple .race-result[data-result='won'] .race-result__title { font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); }
+/* The friend's numbers came with the link: labelled in the table itself (P-09). */
+.race-table__claim { display: block; font-size: 0.6875rem; font-weight: 600; line-height: 1.2; color: var(--ink-soft); }
 
 /* Short landscape (phones on their side): the score and Challenge a friend share the first
    screen. Two columns: score, verdict and the share on the left; court, cells and time on the

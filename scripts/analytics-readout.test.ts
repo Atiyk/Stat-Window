@@ -209,7 +209,8 @@ describe('growth scorecard', () => {
   it('suppresses rates under 10 and qualifies rates under 30', () => {
     const small = scorecard(parseCounts('/e/home/view/new,14\n/e/home/play/new,7\n/e/start/daily,8\n/e/complete/daily,7'), 'beta');
     const s = (m: string) => small.find((r) => r.metric.startsWith(m))!;
-    expect(s('New-player activation').rate).toMatch(/^50\.0% \(95% CI 26\.\d–73\.\d\), small sample$/);
+    // Whole percents under n = 100: a decimal on 14 browsers is false precision (V6 F-10).
+    expect(s('New-player activation').rate).toBe('50% (95% CI 27–73), small sample');
     expect(s('New-player activation').status).toBe('not assessed (n < 30)');
     expect(s('Daily completion').rate).toBe('suppressed (n = 8 < 10)');
     expect(s('Daily completion').status).toBe('not assessed (n < 10)');
@@ -335,8 +336,10 @@ describe('export formats (V6)', () => {
 describe('rates with small-sample rules (V6)', () => {
   it('suppresses under 10, qualifies under min, and shows a Wilson interval otherwise', () => {
     expect(rateText(3, 9)).toBe('suppressed (n = 9 < 10)');
-    expect(rateText(7, 14)).toMatch(/^50\.0% \(95% CI \d+\.\d–\d+\.\d\), small sample$/);
-    expect(rateText(30, 60)).toMatch(/^50\.0% \(95% CI \d+\.\d–\d+\.\d\)$/);
+    expect(rateText(7, 14)).toBe('50% (95% CI 27–73), small sample');
+    expect(rateText(30, 60)).toMatch(/^50% \(95% CI \d+–\d+\)$/);
+    // One decimal only from n = 100.
+    expect(rateText(45, 100)).toMatch(/^45\.0% \(95% CI \d+\.\d–\d+\.\d\)$/);
     expect(rateText(5, 0)).toBe('no denominator');
     expect(rateText(12, 10)).toBe('n/a (count exceeds its denominator)');
   });
@@ -352,9 +355,9 @@ describe('period comparison (V6)', () => {
     expect(starts.verdict).toMatch(/directional/);
     const act = rows.find((r) => r.metric === 'New-player activation')!;
     expect(act.kind).toBe('rate');
-    expect(act.currentRate).toMatch(/^50\.0%/);
-    expect(act.priorRate).toMatch(/^40\.0%/);
-    expect(act.change).toBe('+10.0 points');
+    expect(act.currentRate).toMatch(/^50%/);
+    expect(act.priorRate).toMatch(/^40%/);
+    expect(act.change).toBe('+10 points');
     expect(act.verdict).toMatch(/^directional only/);
     for (const r of rows) expect(r.verdict).not.toMatch(/significant/i);
   });

@@ -152,6 +152,15 @@
           "nba-west69-g1",
           "nba-magic80-g6-points"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "It became the first Finals sweep by the team without home-court advantage.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1975_NBA_Finals",
+          "quote": "This was the first time in NBA Finals history in which the team who did not have home court advantage swept the series."
+        }
       }
     },
     {
@@ -213,6 +222,15 @@
           "Boston Celtics"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "Boston went 1–8 that postseason in games where it committed 16 or more turnovers.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2022_NBA_Finals",
+          "quote": "Boston also committed 22 turnovers, dropping to 1–8 this postseason when committing 16 or more."
+        }
       }
     },
     {
@@ -276,6 +294,15 @@
         "supports": [
           "nba-noah11-rebounds-average"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "He was the youngest player ever to win Defensive Player of the Year, and the Magic's first.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Orlando_Magic_season",
+          "quote": "becoming the youngest player to win the award as well as the first player of the Magic to do so."
+        }
       }
     },
     {
@@ -358,6 +385,15 @@
           "nba-brunson24-philly-47",
           "nba-butler23-56-bucks-upset"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Minnesota went on to win the series in Game 7, after trailing by 20 points.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2024_NBA_playoffs",
+          "quote": "The Timberwolves overcame a 20–point deficit to win game 7 against the Nuggets"
+        }
       }
     }
   ]

@@ -235,7 +235,7 @@ Use `https://www.statwindow.app/?utm_source=reddit&utm_medium=social&utm_campaig
 
 ## Campaigns and question links (Growth V2)
 
-**Campaigns.** `utm_campaign` is read against the allow-list `CAMPAIGNS` in `src/lib/campaigns.ts` (seeded with generic ids: `organic`, `x-launch`, `x-1`, `reddit-nba`, `reddit-1`, `threads-1`, `bluesky-1`, `tiktok-1`, `instagram-1`, `youtube-1`, `creator-1`, `creator-2`, `discord-1`, `groupchat-1`, `directory-1`, `newsletter-1`), plus, since V6, fixed platform-by-placement ids seeded once so a post never needs a code edit (`ig-bio`, `ig-story`, `tt-bio`, `yt-short`, `x-post`, `x-reply`, `threads-post`, `bsky-post`, `reddit-post`, `reddit-comment`, `dm`; the Social Studio's `--placement <id>` sets the matching `utm_source` and `utm_campaign`) and one id per static SEO page (`seo-nba-trivia`, `seo-finals`, `seo-history`, `seo-stats`, `seo-how-to-play`). Per-post identity is the question slug (`/e/q/<slug>/…`), never a per-post campaign id; keep any post-to-slug log outside the repo. An id on the list is sent as is; any other value, malformed or not, is sent as `other`, so a typed or hostile tag can never create a path. A missing or blank tag sends nothing. The list is capped at 32 ids (unit-tested; all 32 are used), so campaign paths are at most 33 × 3 = 99 per cohort prefix. Raising the cap again needs a reason and a path-budget check. Never put a person's handle or other personal data in an id; to use a new id, add it to the list and redeploy before posting the link, or its arrivals count as `other`.
+**Campaigns.** `utm_campaign` is read against the allow-list `CAMPAIGNS` in `src/lib/campaigns.ts` (seeded with generic ids: `organic`, `x-launch`, `x-1`, `reddit-nba`, `reddit-1`, `threads-1`, `bluesky-1`, `tiktok-1`, `instagram-1`, `youtube-1`, `creator-1`, `creator-2`, `discord-1`, `groupchat-1`, `directory-1`, `newsletter-1`), plus, since V6, fixed platform-by-placement ids seeded once so a post never needs a code edit (`ig-bio`, `ig-story`, `tt-bio`, `yt-short`, `x-post`, `x-reply`, `threads-post`, `bsky-post`, `reddit-post`, `reddit-comment`, `dm`; the Social Studio's `--placement <id>` sets the matching `utm_source` and `utm_campaign`) and one id per static SEO page (`seo-nba-trivia`, `seo-finals`, `seo-history`, `seo-stats`, `seo-how-to-play`). Per-post identity is the question slug (`/e/q/<slug>/…`), never a per-post campaign id; keep any post-to-slug log outside the repo. An id on the list is sent as is; any other value, malformed or not, is sent as `other`, so a typed or hostile tag can never create a path. A missing or blank tag sends nothing. The list is capped at 32 ids (unit-tested; all 32 are used), so campaign paths are at most 33 × 3 = 99 per cohort prefix. Raising the cap again needs a reason and a path-budget check. The cap is full (V6 F-11): to add an id, retire an unused one first (check its `campaign/<id>/landing` count over the last 30 days is zero), in the same commit. Never put a person's handle or other personal data in an id; to use a new id, add it to the list and redeploy before posting the link, or its arrivals count as `other`.
 
 The tab keeps the campaign for the rest of the Eastern puzzle day in session storage (`stat-window:campaign:<cohort>`), with the referral rules: reloads, history restores, untagged internal navigation and the `/q` hop (which forwards `utm_*`) keep it; a new tagged arrival replaces it; a new `utm_source` without a campaign, an external arrival, a new day, another cohort, or play counts switched off clear it. Example link: `https://www.statwindow.app/q/biggest-blowout?utm_source=x&utm_campaign=x-launch`. Read it as `campaign/<id>/start` ÷ `campaign/<id>/landing` per id; it counts events, not people.
 
@@ -250,3 +250,41 @@ The five static guide pages (the four quiz pages and how-to-play) load `public/s
 | `/e/s1/seo/{nba-trivia,finals,history,stats,how-to-play}/view` | a guide page is opened (each load, reloads included) |
 
 Pages come from a fixed allow-list, so this adds 5 paths per cohort prefix. Capacity: one event per guide-page view, against the 50,000-a-month Hobby pool; at about 10 guide views a day that is about 300 a month. Read the funnel per page as `seo/<page>/view` → `campaign/seo-<page>/landing` (clicks into the app, tagged `utm_campaign=seo-nba-trivia`, `seo-finals`, `seo-history`, `seo-stats`, `seo-how-to-play`) → `campaign/seo-<page>/start`. The cohort is the constant `SEO_COHORT` in the script; `src/lib/seo-count.test.ts` fails when the app's season changes and it needs updating. Production receipt of these views is not yet verified.
+
+**Kill switch divergence (V6 F-09).** `seo-count.js` is a static file, so the build-time `VITE_ANALYTICS=off` switch does **not** reach it: setting it stops the app's events but guide-page views keep counting. Only the exact production hosts send (localhost, previews and other hosts never do), so this matters only when collection must stop on production. To stop it, set `SEO_HOSTS = []` in `public/seo-count.js` in the same deploy that sets `VITE_ANALYTICS=off`, and restore both together.
+
+## V7 events (contract: docs/V7-SPRINT.md 4.1)
+
+New paths only; every V6 series continues unchanged. **Series breaks:** none renamed. `share` gains the `question` mode, so `/e/share/<mode>/<method>` totals from the V7 deploy date include question shares; compare daily-share series by mode, not in total. The rematch and race series start at zero on the deploy date: do not read them as growth.
+
+| Path | Trigger | Dedup | Denominator | Kind |
+| --- | --- | --- | --- | --- |
+| `/e/q/<slug>/share` | a share action on a question result | once per browser, slug, day | `/e/q/<slug>/complete` | intent |
+| `/e/share/question/<method>` | the share UI's outcome for that action | per action | `/e/q/<slug>/share` | outcome of the UI, never proof of a post |
+| `/e/q/<slug>/vs-open` | `/q/<slug>` opened with a valid `s=` | once per browser, slug, day | `/e/q/<slug>/open` | arrival |
+| `/e/q/<slug>/vs-complete` | that recipient revealed the answer | once per browser, slug, day | `vs-open` | outcome |
+| `/e/q/<slug>/vs-start` | that recipient started today's daily from the page | once per page | `vs-open` | outcome |
+| `/e/race/<won\|lost\|tie>` | friend challenge finished against a claimed score | once per browser and run | challenge completions | outcome vs an unverified claim |
+| `/e/rematch/send` | rematch or reply share attempted | once per browser, step, day | race_end total | intent |
+| `/e/rematch/open`, `/complete` | rematch link arrived / that game finished | once per browser, step, day | `send` (open), `open` (complete) | arrival, outcome |
+| `/e/final/<friend\|best\|tier>/<made\|missed>`, `/e/final/none` | Q5 resolved in an official or challenge run | once per run | completed runs | outcome |
+| `/e/archive/<open\|start\|complete>/<home\|results\|link>` | archive opened, past game started, finished | once per browser, step, day | `open` (start), `start` (complete) | funnel |
+| `/e/failure/share-image` | the share image could not be produced when needed | once per page | results views | reliability |
+
+**Capacity.** At most 35 slugs × 4 question steps = 140 paths, plus 3 + 3 + 7 + 9 + 1 = 23 fixed paths, per cohort prefix. Events per completed daily rise by at most about 3 (final, race or rematch, one share), so at 300 completions a day V7 adds roughly 900 events a day against the 50,000-a-month Hobby pool: check the usage page a week after release, and drop `/e/final/*` first if the pool runs short.
+
+**Privacy.** No identifiers, scores, answers, tokens or free text in any path. The `rv` token and the `s` claim are never sent (checked by `e2e/inapp-v7.spec.ts`).
+
+### Post-release plan (V7)
+
+Read nothing before the minimum sample; until then report counts only, never rates. Thresholds are decision rules set before the data, not targets.
+
+| Question | Minimum before reading | Keep if | Revisit if |
+| --- | --- | --- | --- |
+| Do question-challenge links pull recipients in? | 50 `/q` arrivals with a claim (`vs-open`) | `vs-complete / vs-open` ≥ 50% and `vs-start / vs-open` ≥ 10% | `vs-complete` < 30%: the claim framing is not motivating |
+| Does home convert eligible visitors? | 100 eligible home visitors (`/e/home/view/{new,return}`) | `home/play / home/view` within 3 points of the V6 rate or better | more than 5 points below V6 |
+| Do rematches create return play? | 100 completed dailies with a friend challenge | `rematch/open / rematch/send` ≥ 25% | below 10% after 100 sends |
+| Do V7 players come back? | a mature cohort: first game at least 8 days before reading, 100+ players | D1 and D7 not below the V6 cohort's by more than the CI overlap | both lower with non-overlapping 95% CIs |
+| Does share-image failure stay rare? | 100 results views | `/e/failure/share-image` < 1% of results views | ≥ 2%: file a device bug with the in-app UA mix |
+
+Report every rate with its count and a 95% CI (`npm run -s growth:report`), whole percents under n=100.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PROMO_QUESTIONS } from '../content/promo';
-import { paintQuestionCard, QUESTION_CARD_SIZE, questionCardAlt, questionCardModel } from './question-card';
+import { paintQuestionCard, QUESTION_CARD_SIZE, questionCardAlt, questionCardModel, questionResultCardModel } from './question-card';
 
 // The brand symbol is drawn with Path2D, which Node lacks; the recorder never reads it.
 (globalThis as { Path2D?: unknown }).Path2D ??= class { constructor(_d?: string) {} };
@@ -80,5 +80,63 @@ describe('question card model', () => {
   it('describes the image for screen readers with the question and the scale, never the answer', () => {
     const q = PROMO_QUESTIONS.find((p) => p.slug === 'biggest-blowout')!.example.question;
     expect(questionCardAlt(questionCardModel(q))).toBe(`Stat Window question card: “${q.prompt}” Guess a range between 25 and 100 points.`);
+  });
+});
+
+describe('question result card (personalised, docs/V7-SPRINT.md 4.2)', () => {
+  const q = PROMO_QUESTIONS.find((p) => p.slug === 'biggest-blowout')!.example.question;
+
+  it('adds only the score, its outcome class, the tier and the invite to the spoiler-safe model', () => {
+    const m = questionResultCardModel(q, { points: 86, hit: true });
+    expect(m.result).toEqual({ points: 86, outcome: 'hit', tier: { emoji: '🎯', name: 'Sniper' }, invite: 'Can you beat 86?' });
+    expect(Object.keys(m).sort()).toEqual(['context', 'high', 'low', 'prompt', 'result', 'unit']);
+  });
+
+  it('from a claim alone, a 0 is an unknown outcome with no tier', () => {
+    expect(questionResultCardModel(q, { points: 0, hit: null }).result).toEqual({ points: 0, outcome: 'unknown', tier: null, invite: 'Can you do better?' });
+    expect(questionResultCardModel(q, { points: 0, hit: false }).result).toMatchObject({ outcome: 'miss', tier: { name: 'Brick' } });
+    expect(questionResultCardModel(q, { points: 100, hit: true }).result?.invite).toBe('Can you match it?');
+  });
+
+  it('paints the question, the score out of 100, the tier name and the invite, never the answer or the scale ends', () => {
+    const { ctx, drawn } = recorder();
+    paintQuestionCard(ctx, questionResultCardModel(q, { points: 86, hit: true }));
+    const text = drawn.join('\n');
+    expect(text).toContain('86');
+    expect(text).toContain('/100');
+    expect(text).toContain('Sniper');
+    expect(text).toContain('Can you beat 86?');
+    expect(text).not.toContain('Guess the range');
+    expect(drawn).not.toContain('73');
+    // The window on this card is symbolic: no scale numbers at all.
+    expect(drawn).not.toContain('25');
+    expect(drawn).not.toContain('100');
+    // No colour-emoji font on the server: the mark is drawn only when asked.
+    expect(text).not.toContain('🎯');
+    const browser = recorder();
+    paintQuestionCard(browser.ctx, questionResultCardModel(q, { points: 86, hit: true }), undefined, { emoji: true });
+    expect(browser.drawn).toContain('🎯');
+  });
+
+  it.each(PROMO_QUESTIONS.map((p) => [p.slug, p] as const))('%s: no answer, note or reveal for any outcome', (_, p) => {
+    const pq = p.example.question;
+    for (const r of [{ points: 86, hit: true }, { points: 0, hit: false }, { points: 0, hit: null }] as const) {
+      const m = questionResultCardModel(pq, r);
+      const { ctx, drawn } = recorder();
+      paintQuestionCard(ctx, m, undefined, { emoji: true });
+      const text = drawn.join('\n');
+      expect(text).not.toContain(pq.note);
+      expect(text).not.toContain(p.example.why);
+      if (![86, 0, 100].includes(pq.answer) && !pq.prompt.includes(String(pq.answer))) {
+        expect(drawn.some((s) => s.split(/[^0-9.,]+/).includes(String(pq.answer)))).toBe(false);
+      }
+    }
+  });
+
+  it('describes the personalised image for screen readers without the answer', () => {
+    expect(questionCardAlt(questionResultCardModel(q, { points: 86, hit: true })))
+      .toBe(`Stat Window question card: “${q.prompt}” A friend’s score: 86 out of 100, Sniper. Can you beat 86?`);
+    expect(questionCardAlt(questionResultCardModel(q, { points: 0, hit: null })))
+      .toBe(`Stat Window question card: “${q.prompt}” A friend’s score: 0 out of 100. Can you do better?`);
   });
 });

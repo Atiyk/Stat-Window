@@ -95,6 +95,15 @@
           "nba-kings02-regular-wins",
           "nba-mavs07-wins"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "In the playoffs Denver swept the seventh-seeded Lakers in the conference finals.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+          "quote": "by sweeping the 7th seeded Los Angeles Lakers in the Conference Finals"
+        }
       }
     },
     {
@@ -158,6 +167,15 @@
         "supports": [
           "nba-cp3-2022-perfect-playoff-shots"
         ]
+      },
+      "story": {
+        "kind": "significance",
+        "text": "It was Jordan's first NBA Finals and Magic Johnson's last.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
+          "quote": "It was Michael Jordan's first NBA Finals appearance, Magic Johnson's last"
+        }
       }
     },
     {
@@ -219,6 +237,15 @@
           "Portland Trail Blazers"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "He also holds the NBA record for career ejections, with 29.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+          "quote": "and he holds the NBA record for most career ejections with 29"
+        }
       }
     },
     {
@@ -263,11 +290,11 @@
           }
         },
         {
-          "text": "The Sixers reached a 42–14 record at one point but went 14–12 over the rest of the regular season.",
+          "text": "Larry Brown was named Coach of the Year, one of several individual awards for that Sixers team.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
             "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
-            "quote": "At one point, the team's record was 42–14, but finished 14–12 the rest of the way"
+            "quote": "Head coach Larry Brown was named the NBA Coach of the Year"
           }
         }
       ],
@@ -300,6 +327,15 @@
           "nba-rockets94-start",
           "nba-gsw16-start"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Their Finals against the Lakers opened with a 107–101 overtime win in Los Angeles.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+          "quote": "The 76ers won Game 1 over the Lakers on the road in overtime, 107–101 at the Staples Center,"
+        }
       }
     },
     {
@@ -363,6 +399,15 @@
         "supports": [
           "nba-kobe03-threes"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "In Game 7 he missed a potential game-winning shot with 2.0 seconds left.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+          "quote": "In Game 7, Carter missed a potential game-winning shot with 2.0 seconds remaining."
+        }
       }
     }
   ]

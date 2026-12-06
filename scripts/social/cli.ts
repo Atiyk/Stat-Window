@@ -120,6 +120,8 @@ async function main(argv: readonly string[]): Promise<void> {
         console.log(r.clear
           ? 'Clear: no upcoming official day touches this subject.'
           : `Spoiler risk: ${r.upcoming} upcoming official day${r.upcoming === 1 ? '' : 's'} touch${r.upcoming === 1 ? 'es' : ''} this subject (the last on ${r.lastAffected}).\nRule: ${r.rule}`);
+        if (r.matched.length) console.log(`Matched: ${r.matched.map((m) => `${m.token} (${m.kind.replace('-', ' ')}, ${m.days} day${m.days === 1 ? '' : 's'})`).join(', ')}`);
+        if (r.weak) console.log(`Weak only (a common first name or a number alone, not gated): ${r.weak} upcoming day${r.weak === 1 ? '' : 's'}.`);
         if (r.related.length) {
           console.log('\nRelated live questions:');
           for (const x of r.related) console.log(`  ${x.slug}  ${x.url}`);

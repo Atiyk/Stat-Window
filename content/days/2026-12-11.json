@@ -64,6 +64,15 @@
           "Chicago Bulls"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "Before Chicago traded for Dennis Rodman, Michael Jordan and Scottie Pippen had to approve the deal, Rodman later wrote.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1995%E2%80%9396_Chicago_Bulls_season",
+          "quote": "Rodman wrote that Michael Jordan and Scottie Pippen had to approve the trade."
+        }
       }
     },
     {
@@ -145,6 +154,15 @@
           "nba-warriors75-season-wins",
           "nba-sonics79-season-wins"
         ]
+      },
+      "story": {
+        "kind": "significance",
+        "text": "The Bucks reached their first Finals in only their third year of existence.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+          "quote": "The Bucks made their way into the Finals for the first time in NBA history in just their third year of existence."
+        }
       }
     },
     {
@@ -289,6 +307,15 @@
           "nba-kobe03-threes",
           "nba-dame21-playoffs-12-threes"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "That season ended in Game 6 of the Finals, when he tore his ACL and left with 30 points already scored.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+          "quote": "in Game 6, Thompson tore his ACL and left with 30 points"
+        }
       }
     },
     {
@@ -352,6 +379,15 @@
         "supports": [
           "nba-luka20-clippers-buzzer-43"
         ]
+      },
+      "story": {
+        "kind": "relationship",
+        "text": "Days earlier, Kevin Durant scored the same total against the same Bucks, a record for a Game 7.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+          "quote": "He also set an NBA record for most points in a Game 7 with 48 against the Milwaukee Bucks."
+        }
       }
     }
   ]

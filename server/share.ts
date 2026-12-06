@@ -23,7 +23,10 @@ import { decodeRounds } from '../src/share/outcome.ts';
 import type { ShareFormat } from '../src/share/render.ts';
 import { PROMO_SLUG, promoBySlug, promoHeld, type PromoQuestion } from '../src/content/promo.ts';
 import { referralChannel } from '../src/lib/referral.ts';
-import { QUESTION_CARD_SIZE, questionCardAlt, questionCardModel, type QuestionCardModel } from '../src/share/question-card.ts';
+import { QUESTION_CARD_SIZE, questionCardAlt, questionCardModel, questionResultCardModel, type QuestionCardModel } from '../src/share/question-card.ts';
+import { CLAIM_PARAM, parseQuestionClaim } from '../src/engine/question-challenge.ts';
+import { claimInvite } from '../src/share/question-result.ts';
+import { SHARE_METHOD_PARAM } from '../src/engine/challenge.ts';
 
 export type ShareDeps = {
   origin: string;
@@ -100,6 +103,8 @@ export async function parseShare(search: string, deps: Pick<ShareDeps, 'today' |
     if (g && model.rounds.every((r) => r.kind !== 'unknown')) query.set('g', g);
     if (model.timeMs !== null) query.set('s', String(Math.ceil(model.timeMs / 1000)));
   }
+  // Only the fields above reach the card: a rematch token (`rv`, contract 4.3) or share-method tag never does,
+  // so every rematch link shares one cached image and the token is never part of a rendered URL.
   // Render version: bump CARD_VERSION when the card's look changes, so year-long cached images refresh.
   query.set('cv', CARD_VERSION);
   return { ok: true, day, vs: link.vs, timeMs: link.vsTime, model, query };
@@ -107,6 +112,7 @@ export async function parseShare(search: string, deps: Pick<ShareDeps, 'today' |
 
 function gameHref(search: string): string {
   // The existing in-app challenge link: same parameters, at the root.
+  // `rv` rides along untouched: the app alone validates it and keeps it in the browser.
   const params = new URLSearchParams(search);
   params.delete('s');
   params.set('via', 'card');
@@ -154,21 +160,31 @@ const GENERIC = {
 
 const QUESTION = {
   description: 'One NBA question. Guess the range and see how close you get, then play today’s five. Free, no account.',
+  challenge: 'One NBA question, no timer. Beat the score, then play today’s five. Free, no account.',
 };
 
-/** Bump when the question card's look changes; cached images are keyed by it and the slug. */
-export const QUESTION_CARD_VERSION = '1';
+/**
+ * Bump when the question card's look changes; cached images are keyed by it, the slug and the
+ * claimed score. v2 (V7): the personalised challenge card (`&s=<0-100>`).
+ */
+export const QUESTION_CARD_VERSION = '2';
 
-export const questionCardPath = (slug: string): string => `/q/${slug}/card.png?v=${QUESTION_CARD_VERSION}`;
+/** The card for a question, or for a challenge of it with a claimed score. Bounded: 101 scores per live slug. */
+export const questionCardPath = (slug: string, score: number | null = null): string =>
+  `/q/${slug}/card.png?v=${QUESTION_CARD_VERSION}${score === null ? '' : `&${CLAIM_PARAM}=${score}`}`;
 
-/** A question link's preview metadata, as crawlers see it (also exported by the Social Content Studio). */
-export function questionPreview(promo: PromoQuestion, origin: string) {
-  const card = questionCardModel(promo.example.question);
+/**
+ * A question link's preview metadata, as crawlers see it (also exported by the Social Content Studio).
+ * With a claimed score (a question challenge, docs/V7-SPRINT.md 4.2) the title, image and alt are
+ * personalised from that bounded integer alone; no other parameter ever reaches the metadata.
+ */
+export function questionPreview(promo: PromoQuestion, origin: string, score: number | null = null) {
+  const card = score === null ? questionCardModel(promo.example.question) : questionResultCardModel(promo.example.question, { points: score, hit: null });
   return {
-    url: `${origin}/q/${promo.slug}`,
-    title: `${card.prompt} · Stat Window`,
-    description: QUESTION.description,
-    image: `${origin}${questionCardPath(promo.slug)}`,
+    url: `${origin}/q/${promo.slug}${score === null ? '' : `?${CLAIM_PARAM}=${score}`}`,
+    title: score === null ? `${card.prompt} · Stat Window` : `${claimInvite(score)} ${card.prompt}`,
+    description: score === null ? QUESTION.description : QUESTION.challenge,
+    image: `${origin}${questionCardPath(promo.slug, score)}`,
     imageAlt: questionCardAlt(card),
     width: QUESTION_CARD_SIZE.width,
     height: QUESTION_CARD_SIZE.height,
@@ -188,13 +204,17 @@ async function handleQuestionCard(request: Request, url: URL, deps: ShareDeps): 
   const promo = promoBySlug(raw);
   // A link held from promotion (it prints an upcoming answer; promo.ts PROMO_HELD) gets no card yet.
   if (!promo || promoHeld(promo.slug, deps.today())) return fallback();
+  // A challenge card is keyed by its claimed score; anything else about the score (a leading zero,
+  // out of range, repeated) canonicalises to the plain card, and every other parameter is dropped.
+  const score = parseQuestionClaim(url.search)?.score ?? null;
   const keys = [...url.searchParams.keys()].filter((k) => k !== '_k').sort().join(',');
-  if (raw !== promo.slug || url.searchParams.get('v') !== QUESTION_CARD_VERSION || keys !== 'slug,v') {
-    return new Response(null, { status: 301, headers: { Location: `${deps.origin}${questionCardPath(promo.slug)}`, 'Cache-Control': 'public, max-age=86400' } });
+  if (raw !== promo.slug || url.searchParams.get('v') !== QUESTION_CARD_VERSION || keys !== (score === null ? 'slug,v' : 's,slug,v')) {
+    return new Response(null, { status: 301, headers: { Location: `${deps.origin}${questionCardPath(promo.slug, score)}`, 'Cache-Control': 'public, max-age=86400' } });
   }
-  if (!deps.renderQuestion || (deps.allowRender && !deps.allowRender(`q:${promo.slug}`))) return fallback();
+  if (!deps.renderQuestion || (deps.allowRender && !deps.allowRender(`q:${promo.slug}${score === null ? '' : `:${score}`}`))) return fallback();
   try {
-    const png = await deps.renderQuestion(questionCardModel(promo.example.question));
+    const model = score === null ? questionCardModel(promo.example.question) : questionResultCardModel(promo.example.question, { points: score, hit: null });
+    const png = await deps.renderQuestion(model);
     return new Response(request.method === 'HEAD' ? null : png, {
       headers: {
         'Content-Type': 'image/png',
@@ -224,6 +244,13 @@ export function handleQuestion(request: Request, url: URL, origin: string, today
   // available and count the miss; anything else is dropped.
   const slug = promo?.slug ?? (raw && raw.length <= 60 && PROMO_SLUG.test(raw.trim().toLowerCase()) ? raw.trim().toLowerCase() : null);
   if (slug) target.set('q', slug);
+  // A question challenge's claimed score (and how it was shared) rides along to the app, only for a
+  // live question and only when well formed; the app shows it as the friend's unverified score.
+  const claim = promo ? parseQuestionClaim(url.search) : null;
+  if (claim) {
+    target.set(CLAIM_PARAM, String(claim.score));
+    if (claim.method) target.set(SHARE_METHOD_PARAM, claim.method);
+  }
   for (const [k, v] of url.searchParams) if (/^utm_(source|medium|campaign|content)$/.test(k) && v.length <= 60) target.set(k, v);
   if (!target.has('utm_source')) {
     // In-app browsers often send no referrer; their user agent names the app (fixed channel only).
@@ -235,7 +262,7 @@ export function handleQuestion(request: Request, url: URL, origin: string, today
   const href = query ? `/?${query}` : '/';
   // A held link still works for people, but crawlers get the generic preview: its prompt or card
   // would print an upcoming answer (promo.ts PROMO_HELD).
-  const preview = promo && !(today && promoHeld(promo.slug, today)) ? questionPreview(promo, origin) : null;
+  const preview = promo && !(today && promoHeld(promo.slug, today)) ? questionPreview(promo, origin, claim?.score ?? null) : null;
   const html = sharePage({
     origin,
     url: preview?.url ?? `${origin}/`,

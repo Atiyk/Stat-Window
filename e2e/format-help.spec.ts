@@ -265,6 +265,9 @@ test.describe('the guide: one replayable worked example per format', () => {
       await page.clock.install({ time: BETA_DAY });
       await page.goto('/');
       await expect(page.locator('.ready-card')).toBeVisible();
+      // The home's once-a-day view mark is written in an effect after paint; take the baseline after
+      // it, so the comparison below measures only what the examples write (it raced in WebKit).
+      await expect.poll(() => page.evaluate(() => localStorage.getItem('stat-window:sent') ?? '')).toContain('home:view:');
       const before = await snapshot(page);
       await page.getByRole('button', { name: 'How to play', exact: true }).click();
       await expect(guide(page)).toBeVisible();

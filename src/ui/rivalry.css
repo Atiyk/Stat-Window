@@ -1,0 +1,64 @@
+/* Head-to-head with a friend (V7 rivals): one quiet block, no card, same rules as the race result. */
+.rivalry {
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+.rivalry__title:focus { outline: none; }
+.rivalry__title:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.rivalry__title {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.rivalry__list { margin: 0; padding: 0; list-style: none; }
+.rivalry__row { padding: 8px 0; }
+.rivalry__row + .rivalry__row { border-top: 1px solid var(--line); }
+.rivalry__head { display: flex; align-items: baseline; gap: 12px; min-height: 32px; }
+.rivalry__name { font-weight: 650; color: var(--ink); }
+.rivalry__rename, .rivalry__forget { font-size: .875rem; }
+.rivalry__forget { color: var(--ink-soft); }
+/* Forget: an inline second step, no native dialog. */
+.rivalry__confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 8px; }
+.rivalry__confirm .rivalry__line { flex-basis: 100%; margin: 0; color: var(--ink); }
+.rivalry__name-form { display: flex; align-items: center; gap: 12px; }
+.rivalry__input {
+  inline-size: 14rem;
+  max-inline-size: 60vw;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.rivalry__score {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--brand-press);
+  font-variant-numeric: tabular-nums;
+}
+.rivalry__line {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.rivalry__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+.rivalry__hint { color: var(--ink-soft); font-size: .875rem; }
+.rivalry__note {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+/* Full width, so its rule matches the first-week and Past games rules around it (P-05). */
+.rivalry--home { width: 100%; margin: 14px 0 0; padding: 10px 0 0; }
+.rivalry--home .rivalry__line { margin: 0; color: var(--ink); }
+.rivalry--home .rivalry__line + .rivalry__line { margin-top: 4px; }
+.rivalry__waiting { color: var(--ink-soft); }

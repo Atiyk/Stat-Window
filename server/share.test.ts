@@ -49,6 +49,26 @@ describe('challenge page', () => {
     expect(person).toContain('url=/?day=2026-12-02&amp;vs=245&amp;time=58213&amp;v=2&amp;r=84.61.0.100.0&amp;g=HHhH3&amp;m=copy&amp;via=card">');
   });
 
+  it('passes a rematch token (rv) through to the game, but never into the preview image or its title', async () => {
+    const withRv = await (await handleShare(get(`/c?${LINK}&rv=ab12cd34&m=copy`), deps())).text();
+    const plain = await (await handleShare(get(`/c?${LINK}&m=copy`), deps())).text();
+    expect(meta(withRv, 'og:image')).toBe(meta(plain, 'og:image'));
+    expect(meta(withRv, 'og:image')).not.toContain('rv');
+    expect(meta(withRv, 'og:title')).toBe(meta(plain, 'og:title'));
+    const person = await (await handleShare(get(`/c?${LINK}&rv=ab12cd34&m=copy`, SAFARI), deps())).text();
+    expect(person).toContain('&amp;rv=ab12cd34&amp;m=copy&amp;via=card">');
+    // A card URL carrying rv is not canonical: it is redirected to the shared image, never rendered per token.
+    const card = await handleShare(get(`/c/card.png?day=2026-12-02&vs=245&r=84.61.0.100.0&g=HHhH3&s=59&cv=${CARD_VERSION}&rv=ab12cd34`), deps());
+    expect(card.status).toBe(301);
+    expect(card.headers.get('location')).not.toContain('rv');
+  });
+
+  it('keeps a link with a malformed rematch token working as a plain challenge', async () => {
+    const res = await parseShare(`${LINK}&rv=NOT-OK!!`, deps());
+    expect(res.ok && res.vs).toBe(245);
+    expect(res.ok && res.query.has('rv')).toBe(false);
+  });
+
   it('opens a past day’s link on that day, with its score', async () => {
     const res = await handleShare(get('/c?day=2026-11-30&vs=245&time=58213&v=2&r=84.61.0.100.0&g=HHhH3&m=share', SAFARI), deps());
     const html = await res.text();
@@ -345,5 +365,107 @@ describe('campaign tags through a question link', () => {
     const req = new Request('https://www.statwindow.app/api/share?_k=q&slug=biggest-blowout&utm_campaign=finals-week', { headers: { 'user-agent': SAFARI, referer: 'https://t.co/' } });
     const html = await (await handleShare(req, deps())).text();
     expect(html).toContain('url=/?q=biggest-blowout&amp;utm_campaign=finals-week&amp;utm_source=x"');
+  });
+});
+
+describe('question challenge links (/q/<slug>?s=<0-100>&m=…, docs/V7-SPRINT.md 4.2)', () => {
+  const q = (slug: string, extra: string, ua = TWITTERBOT, method = 'GET') =>
+    new Request(`https://www.statwindow.app/api/share?_k=q&slug=${slug}${extra}`, { method, headers: { 'user-agent': ua } });
+  const img = (slug: string, extra: string) =>
+    new Request(`https://www.statwindow.app/api/share?_k=qcard&slug=${slug}${extra}`, { headers: { 'user-agent': TWITTERBOT } });
+  const qdeps = (over: Partial<ShareDeps> = {}) => deps({ renderQuestion: vi.fn(async () => PNG), ...over });
+
+  it('personalises the crawler preview from the score alone: title, description, image and alt', async () => {
+    const res = await handleShare(q('warriors-2016-wins', '&s=86&m=copy'), qdeps());
+    const html = await res.text();
+    expect(res.status).toBe(200);
+    expect(meta(html, 'og:title')).toBe('Can you beat 86/100? How many regular-season games did the 2015–16 Golden State Warriors win?');
+    expect(meta(html, 'og:description')).toBe('One NBA question, no timer. Beat the score, then play today’s five. Free, no account.');
+    expect(meta(html, 'og:url')).toBe('https://www.statwindow.app/q/warriors-2016-wins?s=86');
+    expect(html).toContain('<link rel="canonical" href="https://www.statwindow.app/q/warriors-2016-wins?s=86">');
+    expect(meta(html, 'og:image')).toBe(`https://www.statwindow.app/q/warriors-2016-wins/card.png?v=${QUESTION_CARD_VERSION}&amp;s=86`);
+    expect(meta(html, 'og:image:alt')).toContain('A friend’s score: 86 out of 100, Sniper. Can you beat 86?');
+    expect(html).not.toContain('http-equiv="refresh"');
+    // The answer (73 wins) is nowhere; the share method never reaches the metadata (only the app link).
+    expect(html).not.toMatch(/\b73\b/);
+    expect(html.split('</head>')[0]).not.toContain('m=copy');
+    expect(res.headers.get('cache-control')).toBe('private, no-store');
+  });
+
+  it('a claimed 0 and a perfect 100 get honest titles', async () => {
+    expect(meta(await (await handleShare(q('biggest-blowout', '&s=0'), qdeps())).text(), 'og:title')).toMatch(/^They scored 0\/100\. Can you do better\? /);
+    expect(meta(await (await handleShare(q('biggest-blowout', '&s=100'), qdeps())).text(), 'og:title')).toMatch(/^Can you match 100\/100\? /);
+  });
+
+  it('carries a valid score and method on the refresh into the app, and drops malformed ones', async () => {
+    const ok = await (await handleShare(q('biggest-blowout', '&s=86&m=x', SAFARI), qdeps())).text();
+    expect(ok).toContain('url=/?q=biggest-blowout&amp;s=86&amp;m=x&amp;utm_source=question"');
+    const badMethod = await (await handleShare(q('biggest-blowout', '&s=86&m=sms', SAFARI), qdeps())).text();
+    expect(badMethod).toContain('url=/?q=biggest-blowout&amp;s=86&amp;utm_source=question"');
+    for (const bad of ['&s=101', '&s=086', '&s=-1', '&s=8.5', '&s=', '&s=86&s=40', '&s=%3Cscript%3E', `&s=${'9'.repeat(400)}`]) {
+      const html = await (await handleShare(q('biggest-blowout', bad, SAFARI), qdeps())).text();
+      expect(html).toContain('url=/?q=biggest-blowout&amp;utm_source=question"');
+      expect(html).not.toContain('<script');
+      const crawl = await (await handleShare(q('biggest-blowout', bad), qdeps())).text();
+      // The plain question preview, as if there were no score.
+      expect(meta(crawl, 'og:image')).toBe(`https://www.statwindow.app/q/biggest-blowout/card.png?v=${QUESTION_CARD_VERSION}`);
+      expect(meta(crawl, 'og:title')).toMatch(/· Stat Window$/);
+    }
+  });
+
+  it('never personalises an unknown or held question, and drops the score on its way to the app', async () => {
+    const unknown = await handleShare(q('retired-question', '&s=86', SAFARI), qdeps());
+    expect(unknown.status).toBe(404);
+    const html = await unknown.text();
+    expect(html).toContain('url=/?q=retired-question&amp;utm_source=question"'.replace('&amp;utm_source=question', ''));
+    expect(html).not.toContain('s=86');
+    const held = await (await handleShare(q('dirk-perfect-free-throws', '&s=86'), qdeps({ today: () => '2026-12-05' }))).text();
+    expect(meta(held, 'og:image')).toBe('https://www.statwindow.app/og.png');
+    expect(meta(held, 'og:title')).toBe('Stat Window · Daily NBA trivia and stats game');
+  });
+
+  it('renders the personalised card from the canonical query only, keyed by slug and score', async () => {
+    const d = qdeps();
+    const budget = vi.fn(() => true);
+    const res = await handleShare(img('warriors-2016-wins', `&v=${QUESTION_CARD_VERSION}&s=86`), { ...d, allowRender: budget });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toBe('public, max-age=86400, s-maxage=31536000, immutable');
+    expect(budget).toHaveBeenCalledWith('q:warriors-2016-wins:86');
+    expect(d.renderQuestion).toHaveBeenCalledWith(expect.objectContaining({
+      result: { points: 86, outcome: 'hit', tier: { emoji: '🎯', name: 'Sniper' }, invite: 'Can you beat 86?' },
+    }));
+    const zero = qdeps();
+    await handleShare(img('warriors-2016-wins', `&v=${QUESTION_CARD_VERSION}&s=0`), zero);
+    expect(zero.renderQuestion).toHaveBeenCalledWith(expect.objectContaining({ result: expect.objectContaining({ outcome: 'unknown', tier: null }) }));
+  });
+
+  it('redirects tampered card queries to their canonical form before any rendering', async () => {
+    const base = `https://www.statwindow.app/q/warriors-2016-wins/card.png?v=${QUESTION_CARD_VERSION}`;
+    for (const [extra, to] of [
+      [`&v=${QUESTION_CARD_VERSION}&s=86&m=copy`, `${base}&s=86`],
+      [`&v=${QUESTION_CARD_VERSION}&s=086`, base],
+      [`&v=${QUESTION_CARD_VERSION}&s=101`, base],
+      [`&v=${QUESTION_CARD_VERSION}&s=86&s=87`, base],
+      [`&v=${QUESTION_CARD_VERSION}&s=86&x=1`, `${base}&s=86`],
+      ['&v=1&s=86', `${base}&s=86`],
+      ['&s=86', `${base}&s=86`],
+    ] as const) {
+      const d = qdeps();
+      const res = await handleShare(img('warriors-2016-wins', extra), d);
+      expect(res.status, extra).toBe(301);
+      expect(res.headers.get('location'), extra).toBe(to);
+      expect(d.renderQuestion).not.toHaveBeenCalled();
+    }
+  });
+
+  it('a held question gets no personalised card either', async () => {
+    const d = qdeps({ today: () => '2026-12-05' });
+    const res = await handleShare(img('dirk-perfect-free-throws', `&v=${QUESTION_CARD_VERSION}&s=86`), d);
+    expect(res.headers.get('location')).toBe('https://www.statwindow.app/og.png');
+    expect(d.renderQuestion).not.toHaveBeenCalled();
+  });
+
+  it('bounds the number of distinct images: one per live slug and score 0-100', () => {
+    expect(QUESTION_CARD_VERSION).toBe('2');
   });
 });

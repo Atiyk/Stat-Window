@@ -67,6 +67,15 @@
         "supports": [
           "nba-curry19-g3"
         ]
+      },
+      "story": {
+        "kind": "significance",
+        "text": "He was named Finals MVP for the first time in his career.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2022_NBA_Finals",
+          "quote": "Golden State's Stephen Curry was named the Finals Most Valuable Player (MVP) for the first time in his career."
+        }
       }
     },
     {
@@ -149,6 +158,15 @@
           "nba-howard09-regular-rpg",
           "nba-noah11-rebounds-average"
         ]
+      },
+      "story": {
+        "kind": "relationship",
+        "text": "With Chicago he went on to win a third straight title, his fifth ring.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+          "quote": "the Bulls won their third title in a row and Rodman his fifth ring"
+        }
       }
     },
     {
@@ -212,6 +230,15 @@
         "supports": [
           "nba-allen10-g2-threes"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "It was the 12th Finals meeting between Boston and the Lakers.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
+          "quote": "This was the 12th Finals played between the two rival teams."
+        }
       }
     },
     {
@@ -273,6 +300,15 @@
           "Los Angeles Lakers"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "New York still won the game in overtime, 111–108.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+          "quote": "the Knicks were able to win, 111–108."
+        }
       }
     },
     {

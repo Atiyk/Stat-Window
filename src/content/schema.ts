@@ -35,6 +35,27 @@ export const FunFactSchema = z.object({
   }),
 });
 
+/**
+ * V7 (docs/V7-SPRINT.md 4.4): one memorable, sourced line shown after the answer, chosen from a
+ * small set of reveal patterns. `compare` draws honest zero-based bars in the answer's own unit;
+ * exactly one bar is the answer itself. Optional: questions without it keep note + fun fact.
+ */
+export const STORY_KINDS = ['significance', 'comparison', 'record', 'context', 'relationship'] as const;
+export const StorySchema = z.object({
+  kind: z.enum(STORY_KINDS),
+  text: text(20, 180),
+  compare: z.optional(
+    z.array(z.object({ label: text(2, 40), value: z.number().check(z.gte(0)), answer: z.optional(z.literal(true)) }))
+      .check(z.minLength(2), z.maxLength(3)),
+  ),
+  source: z.object({
+    name: text(2, 100),
+    url: z.url({ protocol: /^https$/ }),
+    quote: text(10, 160),
+  }),
+});
+export type Story = z.infer<typeof StorySchema>;
+
 export const QuestionSchema = z
   .object({
     id: z.string().check(z.regex(/^[a-z0-9-]+$/, 'Lowercase id with dashes')),
@@ -63,6 +84,8 @@ export const QuestionSchema = z
     chart: z.optional(QuestionChartSchema),
     /** V5: format and classification. Absent on earlier days, which are plain recall. */
     meta: z.optional(QuestionMetaSchema),
+    /** V7: the reveal's one storytelling line (docs/V7-SPRINT.md 4.4). */
+    story: z.optional(StorySchema),
   })
   .check(
     z.superRefine((q, ctx) => {
@@ -88,6 +111,12 @@ export const QuestionSchema = z
         if (q.meta?.format !== 'missing-point') ctx.issues.push({ code: 'custom', input: q, message: `${q.id}: only missing-point questions carry a chart` });
       } else if (q.meta?.format === 'missing-point') {
         ctx.issues.push({ code: 'custom', input: q, message: `${q.id}: a missing-point question needs its chart` });
+      }
+      if (q.story?.compare) {
+        const answers = q.story.compare.filter((c) => c.answer === true);
+        if (answers.length !== 1 || answers[0]!.value !== q.answer) {
+          ctx.issues.push({ code: 'custom', input: q, message: `${q.id}: a story comparison marks exactly one bar as the answer, with the answer's value` });
+        }
       }
       if (!hasFigure && !q.source.derivation) {
         ctx.issues.push({ code: 'custom', input: q, message: `${q.id}: source quote must contain the answer, or give a derivation` });

@@ -95,6 +95,15 @@
           "nba-nuggets23-regular-wins",
           "nba-celtics24-wins"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "In the Finals they became the fifth team to win the title after losing the first two games.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+          "quote": "becoming the fifth team in NBA history to win the championship after losing the first two games"
+        }
       }
     },
     {
@@ -157,6 +166,15 @@
         "supports": [
           "nba-spurs99-wins"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "Their Finals opponent, the Knicks, were the first eighth seed in North American sports to reach a championship series.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
+          "quote": "becoming the first team in North American sports history to reach a championship series as an eighth seed"
+        }
       }
     },
     {
@@ -217,6 +235,15 @@
           "Phoenix Suns"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "It was Phoenix's first trip to the Finals since 1993.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+          "quote": "advancing to the NBA Finals for the first time since 1993"
+        }
       }
     },
     {
@@ -278,6 +305,15 @@
           "Boston Celtics"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "That team went 40–1 at home, 37–1 of it at Boston Garden.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+          "quote": "including a 40–1 record at home (37–1 at the Boston Garden, 3–0 at the Hartford Civic Center)."
+        }
       }
     },
     {
@@ -360,6 +396,15 @@
           "nba-hakeem90-quadruple-blocks",
           "nba-giannis21-finals-g6-blocks"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "The season before, as a rookie, he had led the league in both blocks per game and total blocks.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+          "quote": "the only rookies in NBA history to lead the league in blocks per game and total blocks in a season."
+        }
       }
     }
   ]

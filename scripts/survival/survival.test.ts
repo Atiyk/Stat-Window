@@ -95,9 +95,14 @@ describe('catalog', () => {
   it('every scheduled question’s notBefore is after its own day', () => {
     for (const t of Object.values(catalog.tags)) if (t.day !== null) expect(t.notBefore! > t.day).toBe(true);
   });
-  it('reserves in the catalog are exactly the calendar reserve', () => {
-    expect(catalog.reserves.map((q) => q.id)).toEqual(calendar.reserve);
-    for (const id of calendar.reserve) expect(catalog.tags[id]!.day).toBeNull();
+  it('reserves in the catalog are the calendar reserve, minus those a public reveal prints (V7 hold)', () => {
+    const ids = catalog.reserves.map((q) => q.id);
+    // Same order, nothing added: only reserve facts whose answer a daily reveal prints are held out
+    // (scripts/nba/survival.ts printedReserves, tested in scripts/nba). The hold is bounded.
+    expect(ids).toEqual(calendar.reserve.filter((id) => ids.includes(id)));
+    expect(calendar.reserve.length - ids.length).toBeLessThanOrEqual(20);
+    expect(ids).not.toContain('nba-klay16-wcf-threes');
+    for (const id of ids) expect(catalog.tags[id]!.day).toBeNull();
   });
   it('holds displaced future daily questions until after their original publication dates', () => {
     const embargoes = [
@@ -145,8 +150,10 @@ describe('supply and the beta gate', () => {
     // the independent scan above, to flag any further unintended movement.
     // V5.2 editorial (re-rated and replaced official-season questions) moved
     // the first passing day again, from Dec 5 to Dec 4, with the same gates.
-    const dayBefore = '2026-12-03';
-    const firstPassing = '2026-12-04';
+    // V7 held out reserve facts whose answers public reveals print (klay16 and others), which
+    // moved the first passing day back from Dec 4 to Dec 5, again with unchanged gates.
+    const dayBefore = '2026-12-04';
+    const firstPassing = '2026-12-05';
     expect(supplyOf(poolOn(dayBefore), dayBefore).beta).toBe(false);
     expect(supplyOf(poolOn(firstPassing), firstPassing).beta).toBe(true);
     expect(first).toBe(firstPassing);

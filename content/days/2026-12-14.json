@@ -91,6 +91,15 @@
           "nba-iverson01-g1",
           "nba-curry22-g4"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "In Game 6, San Antonio had led by five with 28.2 seconds left.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2013_NBA_Finals",
+          "quote": "With 28.2 remaining, the Spurs were up 94–89,"
+        }
       }
     },
     {
@@ -153,6 +162,15 @@
         "supports": [
           "nba-nets02-improvement"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "His active-duty service with the Navy delayed his first NBA game until 1989.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/David_Robinson",
+          "quote": "but because he had to fulfill his active-duty obligation with the Navy, he would not play his first game until 1989."
+        }
       }
     },
     {
@@ -216,6 +234,15 @@
         "supports": [
           "nba-gsw16-start"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "That June, Cleveland beat them to become the first team to overturn a 3–1 deficit in the Finals.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+          "quote": "the first team in NBA history to come back from a 3–1 series deficit"
+        }
       }
     },
     {
@@ -303,6 +330,15 @@
           "nba-robinson20-season-ppg",
           "nba-webber02-season-ppg"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "New Orleans' season ended in a Game 7 against the defending champion Spurs.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+          "quote": "On May 19 the Hornets season ended after they were eliminated in game 7 by the defending champions San Antonio Spurs"
+        }
       }
     },
     {
@@ -364,6 +400,15 @@
           "Chicago Bulls"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "He made six threes in that half, also a record.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+          "quote": "This included six first-half threes (also a record)."
+        }
       }
     }
   ]

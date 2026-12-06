@@ -60,11 +60,13 @@ const X_EASE = 'cubic-bezier(.45, 0, .25, 1)';
  * where the current window would take it if the answer is inside. Positions come
  * straight from props, so the outline tracks the brackets with no easing or lag.
  */
-export function LiveCourtRun({ earned, potential, record = null, animate = false, friend = null }: {
+export function LiveCourtRun({ earned, potential, record = null, recordTag = 'new best', animate = false, friend = null }: {
   earned: number;
   potential: number | null;
   /** The total that would beat the verified personal best, when it is in reach this round. */
   record?: number | null;
+  /** What reaching `record` means: a new best, or after a single earlier game, beating it. */
+  recordTag?: string;
   /** True only for a result that just landed in this tab: never on restore or adoption. */
   animate?: boolean;
   /** A friend race: the friend's total after the rounds this player has finished. */
@@ -180,7 +182,7 @@ export function LiveCourtRun({ earned, potential, record = null, animate = false
       </CourtSvg>
       {ghost && (
         <span className="live-court__tag" data-anchor={anchor(ghost.x)} style={{ left: percentX(ghost.x) }} aria-hidden="true">
-          <b className="tabular">{potential}</b> if inside{record !== null && potential! >= record ? ' · new best' : ''}
+          <b className="tabular">{potential}</b> if inside{record !== null && potential! >= record ? ` · ${recordTag}` : ''}
         </span>
       )}
     </div>

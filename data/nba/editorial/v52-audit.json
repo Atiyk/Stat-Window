@@ -824,9 +824,10 @@
    "id": "nba-spurs14-streak",
    "verdict": "reframed",
    "format": "missing-point",
-   "note": "The streak chart was out of chronological order and mixed in an opening streak. Four famous midseason runs now read left to right by season, so the Spurs' March surge is placed among the Bulls, Rockets and Warriors.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V7 leak fix (critic E-09): the note's 'perfect 16–0 March' printed the answer to 2027-01-06 Q1 nba-spurs14-march-wins (16). Note rewritten without the month split; answer, scale and format unchanged.",
+   "batch": "v7-fix-editorial-notes",
+   "editor": "Stat Window editorial (V7 fix-editorial; critic E-09 and the strengthened leak gate)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-16",
@@ -999,9 +1000,10 @@
    "id": "nba-sixers01-opening-streak",
    "verdict": "reframed",
    "format": "missing-point",
-   "note": "Comparing with the Warriors' 24–0 alone only gave a ceiling. A chart of season-opening streaks (Seattle's 10, Houston's 15, Golden State's 24) tells a coherent story about hot starts and places Iverson's Sixers among them.; remediation: chart near-collision fix: Sonics '94 (10, equal) dropped",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V7 leak fix (strengthened gate): the fun fact '42–14 ... then 14–12' adds up to 56, the answer to 2026-12-24 Q1 nba-sixers01-regular-wins. Replaced by Larry Brown's Coach of the Year (Wikipedia quote). Answer, scale and format unchanged.",
+   "batch": "v7-fix-editorial-notes",
+   "editor": "Stat Window editorial (V7 fix-editorial; critic E-09 and the strengthened leak gate)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-19",
@@ -1943,12 +1945,14 @@
   {
    "day": "2027-01-07",
    "slot": 3,
-   "id": "nba-klay16-wcf-threes",
-   "verdict": "reframed",
+   "id": "nba-russell60-51-rebounds",
+   "replaced": "nba-klay16-wcf-threes",
+   "verdict": "replaced",
    "format": "missing-point",
-   "note": "The chart tracks the playoff three-point record story: Battier's 6, Curry's 9 and Lillard's 12 around Klay's elimination game. Bars now chronological.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V6 CRITIC F-05 / V7: the 2026-12-04 Q5 reveal prints Klay Thompson's playoff-record 11 threes from this same game, so the answer is already public. Replaced, format-matched (missing-point, hard), by Bill Russell's 51-rebound game of February 1960, a new fact verified on Wikipedia. Every chart bar (Wilt '60 55, Rodman '92 34, Love '10 31) is played before 01-07. Klay's fact returns to the reserve with the usual embargo, not quarantine, because the 01-15 Q5 chart (nba-murray20-utah-g6-nine-threes) still shows it as a bar; its answer is already public since 12-04.",
+   "batch": "v7-0107-klay-leak",
+   "editor": "Stat Window editorial (V7 editorial agent, Wikipedia-verified 2026-12-05)",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-07",

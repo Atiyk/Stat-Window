@@ -140,8 +140,11 @@ test('timed archive practice cannot resume or change an unfinished official dail
   await page.goto('about:blank');
   await page.clock.setFixedTime(new Date(`${addDays(day, 1)}T15:00:00Z`));
   await page.goto('/');
-  await page.getByRole('button', { name: /^Practice/ }).click();
-  await page.getByRole('button', { name: new RegExp(`^${formatDay(day)}(?:\\s|$)`) }).click();
+  // Past games (/?archive) lists the unfinished official day; choosing it only ever opens practice.
+  await page.getByRole('button', { name: /^Past games/ }).click();
+  const row = page.locator('.archive-row').filter({ hasText: formatDay(day) });
+  await expect(row).toContainText('Daily not finished');
+  await row.click();
   await page.getByRole('button', { name: 'Start practice' }).click();
   await expect(page.locator('.round-meta')).toContainText('Practice · Question 1 of 5');
 

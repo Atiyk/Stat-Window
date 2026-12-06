@@ -40,7 +40,8 @@ export function pageRows(text: string): { path: string; count: number }[] {
 /** A count, or null when the export has no row under the prefix (missing is not zero). */
 export const maybe = (c: Counts, ...prefixes: string[]): number | null =>
   [...c.keys()].some((p) => prefixes.some((x) => p === x || p.startsWith(`${x}/`))) ? sum(c, ...prefixes) : null;
-const v = (n: number | null) => (n === null ? 'no row' : String(n));
+// Missing is not zero: say so in words rather than print 0.
+const v = (n: number | null) => (n === null ? 'not in this export' : String(n));
 const matching = (c: Counts, re: RegExp) => [...c].filter(([p]) => re.test(p));
 const total = (rows: [string, number][]) => rows.reduce((n, [, v]) => n + v, 0);
 
@@ -188,7 +189,7 @@ type Report = ReturnType<typeof growthReport>;
 export function renderGrowthReport(rep: Report): string {
   if ('empty' in rep) return `# Stat Window growth report\n\n${rep.cohortNote}\n\n${rep.empty}\n`;
   const o: string[] = ['# Stat Window growth report', '', rep.cohortNote, `Rates: suppressed under 10, a 95% Wilson interval otherwise, "small sample" under ${rep.min}; none is called significant. Events count browsers and actions, not people.`, ''];
-  const table = (cols: string[], rows: (string | number | null)[][]) => [`| ${cols.join(' | ')} |`, `|${cols.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map((v) => (v === null ? 'no row' : v)).join(' | ')} |`)].join('\n');
+  const table = (cols: string[], rows: (string | number | null)[][]) => [`| ${cols.join(' | ')} |`, `|${cols.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.map((v) => (v === null ? 'not in export' : v)).join(' | ')} |`)].join('\n');
   const a = rep.acquisition;
   o.push('## Acquisition', '', table(['Measure', 'Count'], [
     ['Root page views (`/`, all cohorts)', a.rootPageViews], ...a.otherPages.map((p) => [`Page views \`${p.path}\``, p.count]),
@@ -202,9 +203,10 @@ export function renderGrowthReport(rep: Report): string {
   o.push('', '## Starts and completions', '', table(['Mode', 'Starts', 'Completions', 'Completion'], rep.modes.map((m) => [m.mode, m.starts, m.completions, m.rate])));
   o.push('', '## Returning', '', `Returning browser-days: ${v(rep.returning.returningBrowserDays)}.`);
   if (rep.returning.returnStarts.length) o.push('', table(['Official starts by gap since last finish', 'Starts'], rep.returning.returnStarts.map((g) => [g.gap, g.starts])));
-  for (const d of [rep.returning.d1, rep.returning.d7]) o.push('', d.basis === 'not supplied' ? `${d.metric}: not supplied (${d.equation}).` : `${d.metric}: ${d.numerator} of ${d.denominator}, ${d.rate} (${d.basis}; ${d.status}). ${d.equation}.`);
-  o.push('', '## Sharing', '', `Share taps: ${v(rep.sharing.taps)}. ${rep.sharing.byMethod.map((m) => `${m.method} ${m.count}`).join(', ') || 'No share outcome rows.'}`,
-    `Share actions per completion: ${rep.sharing.actionsPerCompletion.rate} (${rep.sharing.actionsPerCompletion.status}).`);
+  for (const d of [rep.returning.d1, rep.returning.d7]) o.push('', d.basis === 'not supplied' ? `${d.metric}: not supplied. Formula: ${d.equation}.` : `${d.metric}: ${d.numerator} of ${d.denominator}, ${d.rate}. Basis: ${d.basis}; ${d.status}. Formula: ${d.equation}.`);
+  const outcomes = rep.sharing.byMethod.map((m) => `${m.method} ${m.count}`).join(', ');
+  o.push('', '## Sharing', '', `Share taps: ${v(rep.sharing.taps)}. ${outcomes ? `Share outcomes: ${outcomes}.` : 'No share outcome rows.'}`,
+    `Share actions per completion: ${rep.sharing.actionsPerCompletion.rate}; ${rep.sharing.actionsPerCompletion.status}.`);
   const ch = rep.challenge;
   o.push('', '## Challenges', '', `Arrivals ${v(ch.arrivals)} (playable ${ch.playable}), starts ${ch.starts}, finishes ${ch.completions}. Finishes per playable arrival: ${ch.finishesPerPlayableArrival}.`);
   if (ch.arrivalPaths.length) o.push('', table(['Arrival path', 'Count'], ch.arrivalPaths.map((x) => [x.path, x.count])));

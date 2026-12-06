@@ -85,7 +85,8 @@ test('the ball follows earned points through a hit, miss, timeout, zero-point ca
   await expect(page.locator('.outcome-word')).toContainText('too wide to score');
   await expectCourt(page, 100);
   await next(page);
-  await expect(page.locator('.round-record-target')).toHaveCount(0);
+  // A first game has no history: the final question aims at the next archetype instead (V7).
+  await expect(page.locator('.round-record-target')).toHaveText('100 points to reach Starter.');
   await submit(page, made(last));
   await expectCourt(page, 200);
   await next(page);
@@ -206,16 +207,18 @@ test('the final target compares real prior scores and resolves from the fifth aw
   await seed(page, { [day]: { results: prefix, advanced: 4 }, [previousDay]: best });
   await page.clock.setFixedTime(now);
   await page.goto('/');
-  await expect(page.locator('.round-record-target')).toHaveText(`${needed} points for a new personal best.`);
+  // One earlier game: it is "your last game", not a personal best (V6 F-13).
+  await expect(page.locator('.round-record-target')).toHaveText(`${needed} points to beat your last game.`);
   await expectCourt(page, 200);
   const flag = progress(page).locator('[data-court-record]');
   const record = courtPosition(totalPoints(best.results) + 1);
   await expect(flag).toHaveAttribute('transform', `translate(${record.x} ${record.y})`);
   await typeWindow(page, made(last).lo, made(last).hi);
-  await expect(progress(page).locator('.live-court__tag')).toHaveText(`${200 + potential(last, made(last))} if inside · new best`);
+  await expect(progress(page).locator('.live-court__tag')).toHaveText(`${200 + potential(last, made(last))} if inside · beats last game`);
   await lockAndSettle(page);
   await expect(flag).toHaveCount(0);
-  await expect(page.locator('.round-record-target')).toHaveText('New personal best.');
+  await expect(page.locator('.round-record-target')).toHaveCount(0);
+  await expect(page.locator('.story-payoff-line')).toHaveText(`${101 - needed} points better than your last game.`);
   await next(page);
   // One earlier game only: results say what it is, not a personal best (retention audit D#3).
   await expect(page.locator('.results-verdict')).toHaveText(`${101 - needed} points better than your last game.`);
@@ -226,18 +229,19 @@ test('a final window below the target can still lock', async ({ page }) => {
   await seed(page, { [day]: { results: prefix, advanced: 4 }, [previousDay]: best });
   await page.clock.setFixedTime(now);
   await page.goto('/');
-  await expect(page.locator('.round-record-target')).toContainText('for a new personal best');
+  await expect(page.locator('.round-record-target')).toContainText('to beat your last game');
   await submit(page, catchZero(last));
-  await expect(page.locator('.round-record-target')).toHaveText(`Personal best remains ${totalPoints(best.results)} points.`);
+  await expect(page.locator('.story-payoff-line')).toHaveText(`${totalPoints(best.results) - 200} points short of your last game.`);
 });
 
 test('the final question acknowledges a record already secured', async ({ page }) => {
-  await seed(page, { [day]: { results: prefix, advanced: 4 }, [previousDay]: previousRecord(1) });
+  const beaten = previousRecord(1);
+  await seed(page, { [day]: { results: prefix, advanced: 4 }, [previousDay]: beaten });
   await page.clock.setFixedTime(now);
   await page.goto('/');
-  await expect(page.locator('.round-record-target')).toHaveText('You’ve already set a new personal best.');
+  await expect(page.locator('.round-record-target')).toHaveText('Already past your last game. 75 points to reach All-Star.');
   await submit(page, missed(last));
-  await expect(page.locator('.round-record-target')).toHaveText('New personal best.');
+  await expect(page.locator('.story-payoff-line')).toHaveText(`${200 - totalPoints(beaten.results)} points better than your last game. 75 points short of All-Star.`);
 });
 
 test('unattainable records and practice history do not supply a target', async ({ page }) => {
@@ -256,7 +260,8 @@ test('a same-day challenge uses the existing timed run without a new personal-be
   await page.goto(`/?day=${day}&vs=250`);
   await expect(page.locator('.round-label')).toContainText('Final window');
   await expect(page.getByRole('timer')).toHaveText('24s');
-  await expect(page.locator('.round-record-target')).toHaveCount(0);
+  // The friend's claimed total is the objective, never this browser's own record.
+  await expect(page.locator('.round-record-target')).toHaveText('51 points to finish ahead of your friend.');
 });
 
 test('an official round settled in another tab appears at its earned position without replay', async ({ page, context }) => {
@@ -286,7 +291,7 @@ test('finishing yesterday in another tab updates the record used by the final sh
   });
   await page.clock.setFixedTime(now);
   await page.goto('/');
-  await expect(page.locator('.round-record-target')).toHaveText('1 point for a new personal best.');
+  await expect(page.locator('.round-record-target')).toHaveText('1 point to beat your last game.');
 
   const other = await context.newPage();
   await other.route('**/api/scores*', (route) => route.fulfill({ status: 503, body: '{}' }));
@@ -294,7 +299,9 @@ test('finishing yesterday in another tab updates the record used by the final sh
   await other.goto('/');
   await other.getByRole('button', { name: 'See your day' }).click();
   await expect(other.getByRole('heading', { name: 'Score 500 of 500' })).toBeVisible();
-  await expect(page.locator('.round-record-target')).toHaveCount(0);
+  // 500 is out of reach: the record target gives way to the next archetype.
+  await expect(page.locator('.round-record-target')).toContainText('to reach');
+  await expect(page.locator('.round-record-target')).not.toContainText('best');
   await other.close();
 });
 
@@ -345,7 +352,7 @@ test('the final window and completed courts fit requested phone, tablet and desk
   await seed(page, { [day]: { results: prefix, advanced: 4 }, [previousDay]: previousRecord(2, true) });
   await page.clock.setFixedTime(now);
   await page.goto('/');
-  await expect(page.locator('.round-record-target')).toContainText('new personal best');
+  await expect(page.locator('.round-record-target')).toContainText('to beat your last game');
   const sizes = [[320, 568], [375, 812], [390, 844], [430, 932], [720, 450], [768, 1024], [1024, 768], [1440, 900]];
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width: width!, height: height! });

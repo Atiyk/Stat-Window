@@ -186,7 +186,9 @@ test.describe('rematch loop', () => {
     // The token stays in B's browser; nothing about it in the page text.
     await expect(b.locator('body')).not.toContainText(token);
 
-    // A opens the reply: the record counts the day both scores are known here.
+    // A opens the reply: the record counts the day both scores are known here. (Let A's lazy chunks
+    // finish first, so a navigation-aborted request isn't read as an app error.)
+    await a.waitForLoadState('networkidle');
     await a.goto(appPath(linkOf(reply)));
     await expect(a.locator('.results-title')).toBeVisible();
     await expect(a.locator('.rivalry .rivalry__score')).toHaveText('You 1 · Them 0');
@@ -198,6 +200,7 @@ test.describe('rematch loop', () => {
 
     // Next day: A plays the daily and sends a rematch to the same rival from the head-to-head slot.
     await a.clock.setFixedTime(DAY3);
+    await a.waitForLoadState('networkidle');
     await a.goto('/');
     await expect(a.locator('.rivalry--home')).toContainText('You 1 · Them 0');
     await startDailyIfNeeded(a);
@@ -306,7 +309,7 @@ test.describe('rematch loop', () => {
     await expect(record.getByRole('button', { name: 'Forget Sam' })).toBeFocused();
     await record.getByRole('button', { name: 'Forget Sam' }).click();
     await record.getByRole('button', { name: 'Forget record' }).click();
-    await expect(p.getByText('Record forgotten. Nothing about it is left on this device.')).toBeFocused();
+    await expect(p.getByText('Record forgotten in this browser. Opening one of their old rematch links would start a new one.')).toBeFocused();
     const book = await p.evaluate(() => JSON.parse(localStorage.getItem('stat-window:rivals:v1') ?? '{}'));
     expect(book).toEqual({ rivals: {}, replies: {} });
     expect(errors).toEqual([]);

@@ -162,7 +162,7 @@ export function useRematch(ctx: RivalryContext | undefined, g: Game): { reply: R
   return { reply, slot };
 }
 
-const FORGOTTEN = 'Record forgotten. Nothing about it is left on this device.';
+const FORGOTTEN = 'Record forgotten in this browser. Opening one of their old rematch links would start a new one.';
 
 /** What stays after the last shown record is forgotten: one line, focused so the place isn't lost. */
 function ForgottenNote() {

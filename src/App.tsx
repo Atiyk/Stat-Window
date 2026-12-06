@@ -116,7 +116,18 @@ type Session = { mode: Mode; kind: RunKind; timing: PracticeTiming; day: string;
  * serves its old name and the import fails. Reload once to pick up the new
  * version; the guard stops a reload loop if the file is missing for another reason.
  */
+// A page that is already being left (a link, a typed address, back) aborts its in-flight chunk and
+// day-file requests. Those failures are not a stale deploy: reloading then would cancel the
+// navigation the player asked for and drop them back on this page (seen in WebKit).
+let leaving = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeunload', () => { leaving = true; });
+  window.addEventListener('pagehide', () => { leaving = true; });
+  window.addEventListener('pageshow', () => { leaving = false; });
+}
+
 export function reloadForNewVersion(): boolean {
+  if (leaving) return false;
   try {
     const key = 'stat-window:reloaded-at';
     const last = Number(window.sessionStorage.getItem(key) ?? 0);

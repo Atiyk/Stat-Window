@@ -230,7 +230,9 @@ test('archive events follow contract 4.1 once a day', async ({ page }) => {
   test.skip(!process.env.ANALYTICS_E2E, 'needs a VITE_ANALYTICS=vercel build');
   await page.route('**/_vercel/insights/script.js', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   const views = () => page.evaluate(() =>
-    ((window as unknown as { vaq?: unknown[][] }).vaq ?? []).filter((c) => c[0] === 'pageview').map((c) => (c[1] as { path: string }).path));
+    ((window as unknown as { vaq?: unknown[][] }).vaq ?? []).filter((c) => c[0] === 'pageview').map((c) => (c[1] as { path: string }).path))
+    // The season cohort prefixes every path once the season is live (/e/s1/…); compare without it.
+    .then((paths) => paths.map((p) => p.replace(/^\/e\/s1\//, '/e/')));
   await returning(page);
   await page.goto('/');
   await page.getByRole('button', { name: /^Past games/ }).click();

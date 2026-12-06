@@ -70,13 +70,14 @@ test('an ordinary daily queues five views before sharing, then the tap and its o
   await expect(page.locator('.results-score')).toBeVisible();
   await expect.poll(() => views(page)).toEqual([
     '/', '/e/visit/new', '/e/home/view/new', '/e/home/play/new', '/e/start/daily', '/e/return-start/daily/first',
-    expect.stringMatching(/^\/e\/complete\/daily\//), '/e/streak/daily/1', '/e/results/daily',
+    // V7: the final question's objective outcome (contract 4.1), once per run.
+    expect.stringMatching(/^\/e\/complete\/daily\//), '/e/streak/daily/1', expect.stringMatching(/^\/e\/final\//), '/e/results/daily',
   ]);
   await page.getByRole('button', { name: 'Copy result' }).click();
-  await expect.poll(async () => (await views(page)).slice(9)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard']);
+  await expect.poll(async () => (await views(page)).slice(10)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard']);
   // A second copy counts the tap again but not a second completed share (one per results view).
   await page.getByRole('button', { name: 'Copied' }).click();
-  await expect.poll(async () => (await views(page)).slice(9)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard', '/e/tap-share/daily/copy']);
+  await expect.poll(async () => (await views(page)).slice(10)).toEqual(['/e/tap-share/daily/copy', '/e/share/daily/clipboard', '/e/tap-share/daily/copy']);
   await page.waitForTimeout(300);
   expect((await views(page)).filter((v) => v === '/e/share/daily/clipboard')).toHaveLength(1);
   // Continued play from the results is measured with the existing events.
@@ -151,7 +152,8 @@ test('challenge links count as challenges, never as the daily', async ({ page })
     await next(page);
   }
   await expect(page.locator('.results-score')).toBeVisible();
-  await expect.poll(async () => (await views(page)).slice(4)).toEqual([expect.stringMatching(/^\/e\/complete\/challenge\//), '/e/results/challenge']);
+  // V7: the final objective and the race outcome against the claimed 274 (contract 4.1), once per run.
+  await expect.poll(async () => (await views(page)).slice(4)).toEqual([expect.stringMatching(/^\/e\/complete\/challenge\//), expect.stringMatching(/^\/e\/final\//), '/e/results/challenge', expect.stringMatching(/^\/e\/race\/(won|lost|tie)$/)]);
   await openAt(page, NBA_FIRST, '/?day=2099-01-01');
   await expect.poll(() => views(page)).toContain('/e/challenge-open/future');
   expect(await views(page)).not.toContain('/e/start/challenge');
@@ -533,7 +535,7 @@ test('a campaign-tagged question link: one landing, per-question counts, and the
     '/', '/e/referral/x/landing', '/e/campaign/x-launch/landing', '/e/visit/new',
     '/e/warmup/link/open', '/e/q/biggest-blowout/open', '/e/warmup/link/start', '/e/warmup/link/complete', '/e/q/biggest-blowout/complete', '/e/warmup/link/play',
     '/e/start/daily', '/e/referral/x/start', '/e/campaign/x-launch/start', '/e/q/biggest-blowout/start', '/e/return-start/daily/first',
-    expect.stringMatching(/^\/e\/complete\/daily\//), '/e/referral/x/complete', '/e/campaign/x-launch/complete', '/e/streak/daily/1', '/e/results/daily',
+    expect.stringMatching(/^\/e\/complete\/daily\//), '/e/referral/x/complete', '/e/campaign/x-launch/complete', '/e/streak/daily/1', expect.stringMatching(/^\/e\/final\//), '/e/results/daily',
   ]);
   // A reload of the finished day sends no second per-question count, start or finish. (Tagged-reload
   // landings are covered above with a real navigation type; Playwright's fake clock hides it here.)

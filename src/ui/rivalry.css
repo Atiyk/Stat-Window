@@ -57,7 +57,8 @@
   font-size: .8125rem;
   line-height: 1.4;
 }
-.rivalry--home { margin: 14px 0 0; padding: 10px 0 0; }
+/* Full width, so its rule matches the first-week and Past games rules around it (P-05). */
+.rivalry--home { width: 100%; margin: 14px 0 0; padding: 10px 0 0; }
 .rivalry--home .rivalry__line { margin: 0; color: var(--ink); }
 .rivalry--home .rivalry__line + .rivalry__line { margin-top: 4px; }
 .rivalry__waiting { color: var(--ink-soft); }

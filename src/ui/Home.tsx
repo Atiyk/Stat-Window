@@ -12,6 +12,7 @@ import { WeekGlance } from './Weekly';
 import { FirstWeek } from './FirstWeek';
 import { hasFinishedOfficialRun, useOfficialHistory } from './use-history';
 import { SiteLinks } from './SiteLinks';
+import { RivalryHome } from './RivalryRecord';
 import './home.css';
 
 
@@ -88,6 +89,7 @@ export function Home({ gameNumber, store, today, config, onStart, previous, stre
         </div>
         {!hasHistory && <p className="home-terms">Free<span aria-hidden="true"> · </span>No account<span aria-hidden="true"> · </span>24 seconds a question<span aria-hidden="true"> · </span>New game every day</p>}
       </div>
+      {hasHistory && <RivalryHome runs={store.load().runs} today={today} />}
       {!hasHistory && (
         <section className="home-warmup" aria-labelledby={warmUpTitle}>
           <WarmUp example={HOME_WARMUP} where="home" today={today} headingId={warmUpTitle}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, DAY2, lockAndSettle, next, openAt, typeWindow } from './helpers';
+import { collectErrors, DAY2, lockAndSettle, next, openAt, startDailyIfNeeded, typeWindow } from './helpers';
 
 // Friend Ghost Race (challenge link v2): the friend's five round scores travel in the
 // link, and each one appears only after the recipient finishes the same round.
@@ -101,4 +101,143 @@ test('the sender’s link carries five round scores that add up to the total', a
   expect(url.searchParams.get('vs')).toBe(String(total));
   expect(url.searchParams.get('v')).toBe('2');
   expect(url.searchParams.get('r')).toMatch(/^\d{1,3}(\.\d{1,3}){4}$/);
+});
+
+// V7 rematch loop (contract 4.3): a reply carries a random `rv` token, and each browser keeps its
+// own head-to-head from days where its own finished daily meets a claimed score that came by link.
+test.describe('rematch loop', () => {
+  const DAY3 = new Date('2026-11-17T15:00:00Z');
+  const RV = /[?&]rv=([a-z0-9]{8})(?:&|$)/;
+  const linkOf = (text: string) => new URL(text.match(/https?:\/\/\S+/)![0]);
+  const appPath = (u: URL) => `/?${u.searchParams.toString()}`;
+  const copied = (page: Page) => page.evaluate(() => document.body.dataset.shared ?? '');
+  async function finish(page: Page, lo: number, hi: number) {
+    await typeWindow(page, lo, hi);
+    for (let i = 0; i < 5; i++) {
+      await lockAndSettle(page);
+      await next(page);
+    }
+    await expect(page.locator('.results-title')).toBeVisible();
+  }
+  const newPlayer = async (browser: import('@playwright/test').Browser) => {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t: string) => { document.body.dataset.shared = t; } } });
+    });
+    return { ctx, page };
+  };
+
+  test('A shares, B plays and sends it back, A sees an honest record, then a later daily rematch', async ({ browser }) => {
+    const A = await newPlayer(browser);
+    const a = A.page;
+    const errors = collectErrors(a);
+    await openAt(a, DAY2);
+    await finish(a, 70, 75); // 89
+    await expect(a.locator('.rivalry')).toHaveCount(0);
+    await a.getByRole('button', { name: 'Copy result' }).click();
+    const shared = await copied(a);
+    // A public share never carries a rematch token.
+    expect(shared).not.toMatch(RV);
+
+    // B: a separate clean browser, same day, so this is B's own daily.
+    const B = await newPlayer(browser);
+    const b = B.page;
+    await b.clock.setFixedTime(DAY2);
+    await b.goto(appPath(linkOf(shared)));
+    await expect(b.locator('h1')).toHaveText('Beat 89/500');
+    await b.getByRole('button', { name: 'Start the challenge' }).click();
+    await finish(b, 60, 80); // 53: B loses
+    await expect(b.locator('.race-result h2')).toHaveText('Your friend won by 36 points.');
+    // One primary: the existing button, reframed.
+    await expect(b.locator('.btn-primary:visible')).toHaveCount(1);
+    await b.getByRole('button', { name: 'Send it back' }).click();
+    const reply = await copied(b);
+    expect(reply.split('\n').slice(-2, -1)[0]).toBe('Your 89 beat my 53. See the race:');
+    const token = reply.match(RV)![1]!;
+    await expect(b.getByRole('button', { name: 'Copied' })).toBeVisible();
+    await expect(b.locator('.rivalry .rivalry__score')).toHaveText('You 0 · Them 1');
+    // The token stays in B's browser; nothing about it in the page text.
+    await expect(b.locator('body')).not.toContainText(token);
+
+    // A opens the reply: the record counts the day both scores are known here.
+    await a.goto(appPath(linkOf(reply)));
+    await expect(a.locator('.results-title')).toBeVisible();
+    await expect(a.locator('.rivalry .rivalry__score')).toHaveText('You 1 · Them 0');
+    await expect(a.locator('.rivalry__note')).toContainText('Their scores are as sent, not checked.');
+    // B already has A's score for this day: no Send it back for A.
+    await expect(a.getByRole('button', { name: 'Send it back' })).toHaveCount(0);
+
+    // Next day: A plays the daily and sends a rematch to the same rival from the head-to-head slot.
+    await a.clock.setFixedTime(DAY3);
+    await a.goto('/');
+    await expect(a.locator('.rivalry--home')).toContainText('You 1 · Them 0');
+    await startDailyIfNeeded(a);
+    await finish(a, 0, 100);
+    await a.getByRole('button', { name: /^Send today’s score to / }).click();
+    const rematch = await copied(a);
+    expect(rematch.match(RV)![1]).toBe(token);
+    expect(rematch).toContain('Beat my score:');
+
+    // B opens the rematch on Day 3, plays it as their daily, and can send it back again with the same token.
+    await b.clock.setFixedTime(DAY3);
+    await b.goto(appPath(linkOf(rematch)));
+    await b.getByRole('button', { name: 'Start the challenge' }).click();
+    await finish(b, 0, 100);
+    await b.getByRole('button', { name: 'Send it back' }).click();
+    expect((await copied(b)).match(RV)![1]).toBe(token);
+    await expect(b.locator('.rivalry .rivalry__score')).toHaveText(/^You \d · Them \d( · Tied \d)?$/);
+    // Two counted days now (Day 2 and Day 3) on B's side.
+    const counted = await b.locator('.rivalry .rivalry__score').textContent();
+    const n = [...counted!.matchAll(/\d/g)].reduce((s, m) => s + Number(m[0]), 0);
+    expect(n).toBe(2);
+    expect(errors).toEqual([]);
+    await A.ctx.close();
+    await B.ctx.close();
+  });
+
+  test('win, loss and tie replies say exactly what happened, one record per sender', async ({ browser }) => {
+    const { ctx, page } = await newPlayer(browser);
+    // First challenge: B scores 89 (all five at 0 s under the fixed clock).
+    await page.clock.setFixedTime(DAY2);
+    await page.goto('/?day=2026-11-16&vs=50&time=0&v=2&r=50.0.0.0.0');
+    await page.getByRole('button', { name: 'Start the challenge' }).click();
+    await finish(page, 70, 75);
+    const cases: [string, string][] = [
+      ['/?day=2026-11-16&vs=50&time=0&v=2&r=50.0.0.0.0', 'I beat your 50 by 39. See the race:'],
+      ['/?day=2026-11-16&vs=200&time=0&v=2&r=100.100.0.0.0', 'Your 200 beat my 89. See the race:'],
+      ['/?day=2026-11-16&vs=89&time=0&v=2&r=89.0.0.0.0', 'Tied at 89. See the race:'],
+    ];
+    const tokens = new Set<string>();
+    for (const [path, line] of cases) {
+      await page.goto(path);
+      await expect(page.locator('.results-title')).toBeVisible();
+      await page.getByRole('button', { name: 'Send it back' }).click();
+      const text = await copied(page);
+      expect(text.split('\n').slice(-2, -1)[0]).toBe(line);
+      tokens.add(text.match(RV)![1]!);
+    }
+    // Three different senders in one group chat: three tokens, three separate records.
+    expect(tokens.size).toBe(3);
+    const book = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:rivals:v1')!));
+    expect(Object.keys(book.rivals).sort()).toEqual([...tokens].sort());
+    await ctx.close();
+  });
+
+  test('a malformed or repeated rv is ignored: the challenge still opens and no record is made from it', async ({ browser }) => {
+    const { ctx, page } = await newPlayer(browser);
+    await page.clock.setFixedTime(DAY2);
+    await page.goto('/?day=2026-11-16&vs=50&time=0&v=2&r=50.0.0.0.0&rv=BAD-TOKN');
+    await expect(page.locator('h1')).toHaveText('Beat 50/500');
+    await page.goto('/?day=2026-11-16&vs=50&time=0&v=2&r=50.0.0.0.0&rv=abcd1234&rv=abcd1234');
+    await page.getByRole('button', { name: 'Start the challenge' }).click();
+    await finish(page, 70, 75);
+    expect(await page.evaluate(() => localStorage.getItem('stat-window:rivals:v1'))).toBeNull();
+    // A valid token with no claimed score files nothing either.
+    await page.goto('/?day=2026-11-16&rv=abcd1234');
+    await expect(page.locator('.results-title')).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('stat-window:rivals:v1'))).toBeNull();
+    await ctx.close();
+  });
 });

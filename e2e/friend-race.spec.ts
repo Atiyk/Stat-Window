@@ -199,8 +199,10 @@ test.describe('rematch loop', () => {
     await expect(a.getByRole('button', { name: /^Send today’s score to / })).toHaveCount(0);
 
     // Next day: A plays the daily and sends a rematch to the same rival from the head-to-head slot.
+    // A leaves the page first, then the day changes: a live page would start its midnight check
+    // (/launch.json) on the new time and the goto would cancel it mid-flight.
+    await a.goto('about:blank');
     await a.clock.setFixedTime(DAY3);
-    await a.waitForLoadState('networkidle');
     await a.goto('/');
     await expect(a.locator('.rivalry--home')).toContainText('You 1 · Them 0');
     await startDailyIfNeeded(a);

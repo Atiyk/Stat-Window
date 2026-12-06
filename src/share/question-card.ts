@@ -12,7 +12,7 @@ import { formatValue } from '../lib/format';
 import { fitLines, SHARE_COLORS as C, SHARE_FONT, SHARE_HOST } from './render';
 import { drawSymbol } from '../brand/symbol';
 import { widthShare } from './outcome';
-import { claimTier, questionResultTier } from './question-result';
+import { claimTier, questionPrompt, questionResultTier } from './question-result';
 
 export const QUESTION_CARD_SIZE = { width: 1200, height: 630 } as const;
 
@@ -40,23 +40,10 @@ export type QuestionCardResult = {
   readonly invite: string;
 };
 
-/**
- * A missing-point prompt opens by describing its chart ("Each bar is…"). The card draws no chart,
- * so a leading sentence about bars or the chart is left out; the question itself stays verbatim.
- */
-function promptWithoutChart(q: Pick<Question, 'prompt' | 'chart'>): string {
-  if (!q.chart) return q.prompt;
-  const sentences = q.prompt.match(/[^.?!]+[.?!]+(?:\s+|$)/g);
-  if (!sentences || sentences.length < 2) return q.prompt;
-  let i = 0;
-  while (i < sentences.length - 1 && /\b(bars?|chart)\b/i.test(sentences[i]!)) i++;
-  return sentences.slice(i).join('').trim();
-}
-
 /** What the question shows before a guess, and nothing else. */
 export function questionCardModel(q: Pick<Question, 'prompt' | 'context' | 'min' | 'max' | 'step' | 'unit' | 'chart'>): QuestionCardModel {
   return {
-    prompt: promptWithoutChart(q),
+    prompt: questionPrompt(q),
     context: q.context,
     low: formatValue(q.min, q.step),
     high: formatValue(q.max, q.step),

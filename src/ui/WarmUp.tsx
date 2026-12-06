@@ -6,13 +6,11 @@ import type { ShareLinkMethod } from '../engine/challenge';
 import { inAppChannel } from '../lib/referral';
 import { CANONICAL_ORIGIN } from '../lib/site';
 import { track, trackOnce, type ShareMethod } from '../lib/track';
-import { questionCardAlt, questionCardModel, questionResultCardModel } from '../share/question-card';
-import { renderQuestionCardBlob } from '../share/question-result-card';
 import {
-  CLAIM_NOTE, claimInvite, claimTier, comparisonLine, questionResultText, questionResultTier, xQuestionIntent,
+  CLAIM_NOTE, claimInvite, claimTier, comparisonLine, questionPrompt, questionResultText, questionResultTier, xQuestionIntent,
 } from '../share/question-result';
 import { copyText } from './clipboard';
-import { downloadBlob } from './use-share-assets';
+import { downloadQuestionCard, preloadQuestionCard, renderQuestionResultCard } from './question-card-loader';
 import { TeachingPlay } from './TeachingPlay';
 import './warm-up.css';
 
@@ -214,21 +212,22 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
 
   const q = example.question;
   const outcome = score ? { hit: score.hit, points: score.points } : null;
-  const prompt = useMemo(() => questionCardModel(q).prompt, [q]);
-  const model = useMemo(() => (outcome ? questionResultCardModel(q, outcome) : null), [q, outcome?.hit, outcome?.points]); // eslint-disable-line react-hooks/exhaustive-deps
+  const prompt = useMemo(() => questionPrompt(q), [q]);
+  const model = useMemo(() => (outcome ? { hit: outcome.hit, points: outcome.points } : null), [outcome?.hit, outcome?.points]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Wide screens show the card a friend's link unfurls to; phones share the text, and the link brings the card.
   const wide = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 720px)').matches;
   useEffect(() => {
     setCard(null);
-    if (!slug || !model || !wide) return;
+    if (!slug || !model) return;
+    if (!wide) { preloadQuestionCard(); return; }
     let live = true;
     let url: string | null = null;
-    void renderQuestionCardBlob(model).then((blob) => {
+    void renderQuestionResultCard(q, model).then((made) => {
       if (!live) return;
-      if (!blob) { reportImageFailure(); return; }
-      url = URL.createObjectURL(blob);
-      setCard({ url, blob, alt: questionCardAlt(model) });
+      if (!made) { reportImageFailure(); return; }
+      url = URL.createObjectURL(made.blob);
+      setCard({ url, blob: made.blob, alt: made.alt });
     });
     return () => { live = false; if (url) URL.revokeObjectURL(url); };
   }, [slug, model, wide]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -295,14 +294,14 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
   const saveImage = async () => {
     if (!model || !begin()) return;
     try {
-      const blob = card?.blob ?? await renderQuestionCardBlob(model);
+      const blob = card?.blob ?? (await renderQuestionResultCard(q, model))?.blob;
       if (!blob) {
         reportImageFailure();
         setToast('Couldn’t make the image. Try again.');
         report('failed');
         return;
       }
-      downloadBlob(blob, `stat-window-${slug}-${outcome.points}.png`);
+      await downloadQuestionCard(blob, `stat-window-${slug}-${outcome.points}.png`);
       // A started download is not a saved file, and in-app browsers often drop it.
       setToast(typeof navigator !== 'undefined' && inAppChannel(navigator.userAgent) !== null ? IN_APP_SAVE : 'Downloading the image.');
       report('image-saved');

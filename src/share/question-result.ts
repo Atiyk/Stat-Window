@@ -7,6 +7,7 @@
  * Spoiler-safe: the text carries the question as asked (the same prompt the link opens on), the
  * score out of 100 and its tier. Never the answer, the window, its bounds or the miss direction.
  */
+import type { Question } from '../content/schema';
 import { catchTier, tierById, type Tier } from './performance';
 import { claimComparison } from '../engine/question-challenge';
 
@@ -92,3 +93,16 @@ export function comparisonLine(mine: number, theirs: number): string {
 
 /** Claims come from the link: say so wherever one is shown. */
 export const CLAIM_NOTE = 'Their score came with the link. Stat Window doesn’t check it.';
+
+/**
+ * A missing-point prompt opens by describing its chart ("Each bar is…"). The card draws no chart,
+ * so a leading sentence about bars or the chart is left out; the question itself stays verbatim.
+ */
+export function questionPrompt(q: Pick<Question, 'prompt' | 'chart'>): string {
+  if (!q.chart) return q.prompt;
+  const sentences = q.prompt.match(/[^.?!]+[.?!]+(?:\s+|$)/g);
+  if (!sentences || sentences.length < 2) return q.prompt;
+  let i = 0;
+  while (i < sentences.length - 1 && /\b(bars?|chart)\b/i.test(sentences[i]!)) i++;
+  return sentences.slice(i).join('').trim();
+}

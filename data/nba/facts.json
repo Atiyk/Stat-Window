@@ -5928,7 +5928,7 @@
    "format": {
     "kind": "missing-point",
     "chart": {
-     "title": "Champions' regular-season wins",
+     "title": "Champions' wins (Bucks '21 played 72 games)",
      "unit": "wins",
      "points": [
       {
@@ -21053,7 +21053,7 @@
    "format": {
     "kind": "missing-point",
     "chart": {
-     "title": "Modest records, deep playoff runs",
+     "title": "Modest records, deep runs ('20, '21 shortened)",
      "unit": "wins",
      "points": [
       {
@@ -31017,6 +31017,7 @@
   "family": "seasons-count",
   "scope": "career",
   "season": "2018-19",
+  "firstSeason": "1998-99",
   "eventDate": null,
   "franchise": "DAL",
   "player": "Dirk Nowitzki",
@@ -31285,6 +31286,7 @@
   "family": "scoring-average",
   "scope": "career",
   "season": "2002-03",
+  "firstSeason": "1984-85",
   "eventDate": null,
   "franchise": "CHI",
   "player": "Michael Jordan",
@@ -31383,7 +31385,7 @@
    "format": {
     "kind": "missing-point",
     "chart": {
-     "title": "Recent champions' regular-season wins",
+     "title": "Recent champions' wins (Bucks '21: 72 games)",
      "unit": "wins",
      "points": [
       {

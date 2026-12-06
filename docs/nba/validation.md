@@ -40,7 +40,7 @@ All gates pass: 0 errors.
 | daily_slate_questions | 360 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `6f8fb81fa0f405c96d72aa845b9e728cdf312d124046670f5403e6b6f9e80510`.
+Canonical dump sha256 (status as of 2026-11-16): `e6c7576110ef738e780f4447973ef3db415375b9e480ca1118c24c1e71868a63`.
 
 ## Difficulty
 

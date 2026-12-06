@@ -55,6 +55,8 @@ export type Fact = {
   family: string;
   scope: (typeof SCOPES)[number];
   season: string | null;
+  /** First season of a career total; `season` is the one it ended in. Only sets the day file era (V6 F-07). */
+  firstSeason?: string;
   eventDate: string | null;
   franchise: string | null;
   player: string | null;

@@ -824,9 +824,10 @@
    "id": "nba-spurs14-streak",
    "verdict": "reframed",
    "format": "missing-point",
-   "note": "The streak chart was out of chronological order and mixed in an opening streak. Four famous midseason runs now read left to right by season, so the Spurs' March surge is placed among the Bulls, Rockets and Warriors.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V7 leak fix (critic E-09): the note's 'perfect 16–0 March' printed the answer to 2027-01-06 Q1 nba-spurs14-march-wins (16). Note rewritten without the month split; answer, scale and format unchanged.",
+   "batch": "v7-fix-editorial-notes",
+   "editor": "Stat Window editorial (V7 fix-editorial; critic E-09 and the strengthened leak gate)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-16",
@@ -999,9 +1000,10 @@
    "id": "nba-sixers01-opening-streak",
    "verdict": "reframed",
    "format": "missing-point",
-   "note": "Comparing with the Warriors' 24–0 alone only gave a ceiling. A chart of season-opening streaks (Seattle's 10, Houston's 15, Golden State's 24) tells a coherent story about hot starts and places Iverson's Sixers among them.; remediation: chart near-collision fix: Sonics '94 (10, equal) dropped",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V7 leak fix (strengthened gate): the fun fact '42–14 ... then 14–12' adds up to 56, the answer to 2026-12-24 Q1 nba-sixers01-regular-wins. Replaced by Larry Brown's Coach of the Year (Wikipedia quote). Answer, scale and format unchanged.",
+   "batch": "v7-fix-editorial-notes",
+   "editor": "Stat Window editorial (V7 fix-editorial; critic E-09 and the strengthened leak gate)",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-19",

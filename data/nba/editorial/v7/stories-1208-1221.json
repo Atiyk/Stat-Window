@@ -1,0 +1,916 @@
+{
+ "batch": "v7-stories-1208-1221",
+ "editor": "Stat Window editorial (V7 editorial agent; each quote copied from the fetched Wikipedia page, 2026-12-06)",
+ "stories": [
+  {
+   "day": "2026-12-08",
+   "slot": 1,
+   "id": "nba-detroit04-regular-wins",
+   "story": {
+    "kind": "context",
+    "text": "They won the title without a single player later named to the NBA's 75th Anniversary Team.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2003%E2%80%9304_Detroit_Pistons_season",
+     "quote": "to win an NBA title before 2021 without a single player named to the 2021 NBA 75th Anniversary Team."
+    }
+   }
+  },
+  {
+   "day": "2026-12-08",
+   "slot": 2,
+   "id": "nba-dirk-dallas-21-seasons",
+   "story": {
+    "kind": "significance",
+    "text": "His 2011 Finals MVP run brought Dallas the first championship in franchise history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+     "quote": "The championship was the first in the history of the franchise."
+    }
+   }
+  },
+  {
+   "day": "2026-12-08",
+   "slot": 3,
+   "id": "nba-horry05-g5",
+   "story": {
+    "kind": "context",
+    "text": "The winning three fell with 5.8 seconds left in overtime.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2005_NBA_Finals",
+     "quote": "Horry was left alone to sink the game-winning basket with 5.8 seconds remaining in the OT."
+    }
+   }
+  },
+  {
+   "day": "2026-12-08",
+   "slot": 4,
+   "id": "nba-jordan93-finals-ppg",
+   "story": {
+    "kind": "record",
+    "text": "The series made Jordan the second three-time Finals MVP, joining Magic Johnson.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1993_NBA_Finals",
+     "quote": "He joined Magic Johnson as the only other player to win the award three times."
+    }
+   }
+  },
+  {
+   "day": "2026-12-08",
+   "slot": 5,
+   "id": "nba-harden19-msg-61",
+   "story": {
+    "kind": "record",
+    "text": "That season he strung together the third-longest run of 30-point games in NBA history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/James_Harden",
+     "quote": "Harden set the third-longest streak in NBA history for games with 30-plus points."
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "slot": 1,
+   "id": "nba-gsw16-start",
+   "story": {
+    "kind": "significance",
+    "text": "They went on to break the 1995–96 Bulls' record for the best regular season in NBA history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+     "quote": "The Warriors broke the 1995–96 Chicago Bulls' record for best regular season in NBA history"
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "slot": 2,
+   "id": "nba-oscar62-season-rpg-v52a",
+   "story": {
+    "kind": "record",
+    "text": "No one else averaged a triple-double over a full season for more than half a century, until 2016–17.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+     "quote": "the record would stand for over half a century until 2016–17"
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "slot": 3,
+   "id": "nba-knicks24-wins-v5",
+   "story": {
+    "kind": "context",
+    "text": "Hit hard by injuries, New York was then upset by Indiana in seven games in the second round.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_New_York_Knicks_season",
+     "quote": "they were upset by the Indiana Pacers in seven games in the second round."
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "slot": 4,
+   "id": "nba-green16-g7",
+   "story": {
+    "kind": "context",
+    "text": "Green had missed Game 5, suspended after reaching his fourth flagrant foul point of the playoffs.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+     "quote": "Having accumulated his fourth flagrant foul point in the playoffs, Green was suspended for Game 5,"
+    }
+   }
+  },
+  {
+   "day": "2026-12-10",
+   "slot": 2,
+   "id": "nba-jordan93-g4-55",
+   "story": {
+    "kind": "context",
+    "text": "Phoenix remains one of ten franchises that have never won the NBA Finals.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1993_NBA_Finals",
+     "quote": "The Suns are still one of ten franchises to have never won an NBA Finals."
+    }
+   }
+  },
+  {
+   "day": "2026-12-10",
+   "slot": 3,
+   "id": "nba-bulls98-g3-margin-v5",
+   "story": {
+    "kind": "record",
+    "text": "The 1998 Finals drew the highest Nielsen TV ratings in NBA history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
+     "quote": "The 1998 Finals garnered the highest Nielsen TV ratings in NBA history at 18.7"
+    }
+   }
+  },
+  {
+   "day": "2026-12-10",
+   "slot": 4,
+   "id": "nba-wilt-100-fga",
+   "story": {
+    "kind": "context",
+    "text": "Only 4,124 spectators paid to see it, on a cold, rainy Friday night in Hershey.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+     "quote": "On a cold, rainy Friday night, only 4,124 spectators paid to see the game"
+    }
+   }
+  },
+  {
+   "day": "2026-12-10",
+   "slot": 5,
+   "id": "nba-curry13-knicks-54",
+   "story": {
+    "kind": "record",
+    "text": "That season he and Klay Thompson set the record for threes by a duo, with 483.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_NBA_season",
+     "quote": "Curry and teammate Klay Thompson set the record for most 3-pointers by a duo with 483, 48 more than the previous record."
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 1,
+   "id": "nba-bulls96-combined-wins",
+   "story": {
+    "kind": "record",
+    "text": "They lost only twice at home all season, going 39–2 at the United Center.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1995%E2%80%9396_Chicago_Bulls_season",
+     "quote": "the team also posted a league-best 39–2 home record at the United Center"
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 2,
+   "id": "nba-bucks71-wins",
+   "story": {
+    "kind": "record",
+    "text": "The season included a 20-game winning streak, the NBA's longest at the time.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+     "quote": "This season included a 20-game winning streak, the NBA's longest at the time, and still ranked fifth all-time"
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 4,
+   "id": "nba-klay18-14-threes-v52a",
+   "story": {
+    "kind": "context",
+    "text": "That season ended in Game 6 of the Finals, when he tore his ACL and left with 30 points already scored.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+     "quote": "in Game 6, Thompson tore his ACL and left with 30 points"
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 5,
+   "id": "nba-trae21-bucks-g1-48",
+   "story": {
+    "kind": "relationship",
+    "text": "Weeks earlier, Kevin Durant scored the same total against the same Bucks, a record for a Game 7.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+     "quote": "He also set an NBA record for most points in a Game 7 with 48 against the Milwaukee Bucks."
+    }
+   }
+  },
+  {
+   "day": "2026-12-12",
+   "slot": 1,
+   "id": "nba-rodman-reb-titles",
+   "story": {
+    "kind": "context",
+    "text": "Detroit had drafted him 27th overall, the third pick of the second round.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+     "quote": "as the third pick in the second round (27th overall)"
+    }
+   }
+  },
+  {
+   "day": "2026-12-12",
+   "slot": 2,
+   "id": "nba-barry75-finals-g2-points",
+   "story": {
+    "kind": "record",
+    "text": "It became the first Finals sweep by the team without home-court advantage.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1975_NBA_Finals",
+     "quote": "This was the first time in NBA Finals history in which the team who did not have home court advantage swept the series."
+    }
+   }
+  },
+  {
+   "day": "2026-12-12",
+   "slot": 3,
+   "id": "nba-tatum22-turnovers",
+   "story": {
+    "kind": "context",
+    "text": "Boston went 1–8 that postseason in games where it committed 16 or more turnovers.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2022_NBA_Finals",
+     "quote": "Boston also committed 22 turnovers, dropping to 1–8 this postseason when committing 16 or more."
+    }
+   }
+  },
+  {
+   "day": "2026-12-12",
+   "slot": 4,
+   "id": "nba-howard09-regular-rpg",
+   "story": {
+    "kind": "record",
+    "text": "He was the youngest player ever to win Defensive Player of the Year, and the Magic's first.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2008%E2%80%9309_Orlando_Magic_season",
+     "quote": "becoming the youngest player to win the award as well as the first player of the Magic to do so."
+    }
+   }
+  },
+  {
+   "day": "2026-12-12",
+   "slot": 5,
+   "id": "nba-ant24-nuggets-g1-43",
+   "story": {
+    "kind": "context",
+    "text": "Minnesota went on to win the series in Game 7, after trailing by 20 points.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2024_NBA_playoffs",
+     "quote": "The Timberwolves overcame a 20–point deficit to win game 7 against the Nuggets"
+    }
+   }
+  },
+  {
+   "day": "2026-12-13",
+   "slot": 1,
+   "id": "nba-curry22-g4",
+   "story": {
+    "kind": "significance",
+    "text": "He was named Finals MVP for the first time in his career.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2022_NBA_Finals",
+     "quote": "Golden State's Stephen Curry was named the Finals Most Valuable Player (MVP) for the first time in his career."
+    }
+   }
+  },
+  {
+   "day": "2026-12-13",
+   "slot": 2,
+   "id": "nba-rodman96-rpg",
+   "story": {
+    "kind": "relationship",
+    "text": "With Chicago he went on to win a third straight title, his fifth ring.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+     "quote": "the Bulls won their third title in a row and Rodman his fifth ring"
+    }
+   }
+  },
+  {
+   "day": "2026-12-13",
+   "slot": 3,
+   "id": "nba-allen10-g3-fga",
+   "story": {
+    "kind": "context",
+    "text": "It was the 12th Finals meeting between Boston and the Lakers.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
+     "quote": "This was the 12th Finals played between the two rival teams."
+    }
+   }
+  },
+  {
+   "day": "2026-12-13",
+   "slot": 4,
+   "id": "nba-west70-60-foot",
+   "story": {
+    "kind": "context",
+    "text": "New York still won the game in overtime, 111–108.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+     "quote": "the Knicks were able to win, 111–108."
+    }
+   }
+  },
+  {
+   "day": "2026-12-13",
+   "slot": 5,
+   "id": "nba-westbrook17-50-nuggets-winner",
+   "story": {
+    "kind": "record",
+    "text": "It was his 42nd triple-double of the season, breaking Oscar Robertson's single-season record.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+     "quote": "His historic 42nd triple-double, breaking Robertson's record of most triple-doubles in a season"
+    }
+   }
+  },
+  {
+   "day": "2026-12-14",
+   "slot": 1,
+   "id": "nba-lebron13-g7",
+   "story": {
+    "kind": "context",
+    "text": "In Game 6, San Antonio had led by five with 28.2 seconds left.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2013_NBA_Finals",
+     "quote": "With 28.2 remaining, the Spurs were up 94–89,"
+    }
+   }
+  },
+  {
+   "day": "2026-12-14",
+   "slot": 2,
+   "id": "nba-spurs90-improvement",
+   "story": {
+    "kind": "context",
+    "text": "His active-duty service with the Navy delayed his first NBA game until 1989.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/David_Robinson",
+     "quote": "but because he had to fulfill his active-duty obligation with the Navy, he would not play his first game until 1989."
+    }
+   }
+  },
+  {
+   "day": "2026-12-14",
+   "slot": 3,
+   "id": "nba-kerr16-games-missed",
+   "story": {
+    "kind": "context",
+    "text": "That June, Cleveland beat them to become the first team to overturn a 3–1 deficit in the Finals.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+     "quote": "the first team in NBA history to come back from a 3–1 series deficit"
+    }
+   }
+  },
+  {
+   "day": "2026-12-14",
+   "slot": 4,
+   "id": "nba-west08-season-ppg",
+   "story": {
+    "kind": "context",
+    "text": "New Orleans' season ended in a Game 7 against the defending champion Spurs.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+     "quote": "On May 19 the Hornets season ended after they were eliminated in game 7 by the defending champions San Antonio Spurs"
+    }
+   }
+  },
+  {
+   "day": "2026-12-14",
+   "slot": 5,
+   "id": "nba-jordan92-finals-shrug-first-half-35",
+   "story": {
+    "kind": "record",
+    "text": "He made six threes in that half, also a record.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+     "quote": "This included six first-half threes (also a record)."
+    }
+   }
+  },
+  {
+   "day": "2026-12-15",
+   "slot": 1,
+   "id": "nba-hawks15-regular-wins",
+   "story": {
+    "kind": "record",
+    "text": "They went 17–0 in January, unbeaten for a full calendar month.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+     "quote": "January: 17–0 (home: 9–0; road: 8–0)"
+    }
+   }
+  },
+  {
+   "day": "2026-12-15",
+   "slot": 2,
+   "id": "nba-kobe09-finals-ppg",
+   "story": {
+    "kind": "significance",
+    "text": "It was his first championship without Shaquille O'Neal.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
+     "quote": "winning his first championship and succeeding in the playoffs without the presence of former Lakers center Shaquille O'Neal"
+    }
+   }
+  },
+  {
+   "day": "2026-12-15",
+   "slot": 3,
+   "id": "nba-bucks21-nets-g3-points",
+   "story": {
+    "kind": "context",
+    "text": "Milwaukee had lost the first two games of the series before this win.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+     "quote": "after beginning the series in a 0–2 deficit"
+    }
+   }
+  },
+  {
+   "day": "2026-12-15",
+   "slot": 5,
+   "id": "nba-lebron11-finals-g4-eight",
+   "story": {
+    "kind": "context",
+    "text": "Dirk Nowitzki had been questionable for that game with a flu.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+     "quote": "Nowitzki was questionable for the game with a flu."
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 1,
+   "id": "nba-heat20-regular-wins",
+   "story": {
+    "kind": "context",
+    "text": "When the season resumed, Miami was one of 22 teams invited to the NBA Bubble.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+     "quote": "On June 4, the Heat were one of 22 teams invited to the NBA Bubble."
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 2,
+   "id": "nba-spurs14-streak",
+   "story": {
+    "kind": "record",
+    "text": "In the Finals they outscored Miami by 14.0 points a game, the widest margin in Finals history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+     "quote": "The Spurs outscored the Heat in the series by the largest per game average point differential (14.0) in Finals history."
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 5,
+   "id": "nba-durant21-nets-bucks-g5-49",
+   "story": {
+    "kind": "record",
+    "text": "He became the first player with 45 points, 15 rebounds and 10 assists in a playoff game.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+     "quote": "Kevin Durant became the first player in NBA history with 45 points, 15 rebounds, and 10 assists in a single playoff game."
+    }
+   }
+  },
+  {
+   "day": "2026-12-20",
+   "slot": 1,
+   "id": "nba-spurs14-season-wins",
+   "story": {
+    "kind": "significance",
+    "text": "Kawhi Leonard was named MVP of that Finals rematch.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+     "quote": "San Antonio's Kawhi Leonard was named the Finals Most Valuable Player (FMVP)."
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 3,
+   "id": "nba-kobe16-final-game",
+   "story": {
+    "kind": "context",
+    "text": "He needed a career-high 50 shots to get there.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+     "quote": "Bryant scored an NBA season-high 60 points on a career-high 50 shots"
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 4,
+   "id": "nba-wilt60-55-rebounds-v52b",
+   "story": {
+    "kind": "record",
+    "text": "He is still the only player to grab more than 2,000 rebounds in a single season.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+     "quote": "the first and still the only player to exceed 2,000 rebounds in a single season, grabbing 2,149 boards."
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "slot": 1,
+   "id": "nba-jokic-draft-pick",
+   "story": {
+    "kind": "record",
+    "text": "He joined Jason Kidd as the only players with a triple-double in their Finals debut.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+     "quote": "joining Jason Kidd of the then- New Jersey Nets as the only NBA players with a triple-double in their finals debuts."
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "slot": 2,
+   "id": "nba-celtics85-memorial-day-margin-v52b",
+   "story": {
+    "kind": "record",
+    "text": "Los Angeles went on to become the first road team to clinch a title at Boston Garden.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1985_NBA_Finals",
+     "quote": "Los Angeles became the first road team to clinch a title at the Boston Garden"
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "slot": 3,
+   "id": "nba-celtics02-19-threes",
+   "story": {
+    "kind": "context",
+    "text": "Later that postseason Boston beat New Jersey after trailing by 21 entering the fourth quarter.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+     "quote": "winning 94–90 after trailing by as much as 21 prior to the fourth quarter"
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "slot": 4,
+   "id": "nba-rockets18-27-misses",
+   "story": {
+    "kind": "context",
+    "text": "That season Houston had set a franchise record for regular-season wins.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Houston_Rockets_season",
+     "quote": "The Rockets also broke their franchise record for most wins in a season"
+    }
+   }
+  },
+  {
+   "day": "2026-12-17",
+   "slot": 5,
+   "id": "nba-shaq00-finals-g2-24-boards",
+   "story": {
+    "kind": "context",
+    "text": "It was Indiana's first appearance in the NBA Finals.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+     "quote": "This marked Indiana's first NBA Finals appearance."
+    }
+   }
+  },
+  {
+   "day": "2026-12-21",
+   "slot": 1,
+   "id": "nba-bucks21-regular-wins",
+   "story": {
+    "kind": "record",
+    "text": "In the Finals they became the fifth team to win the title after losing the first two games.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+     "quote": "becoming the fifth team in NBA history to win the championship after losing the first two games"
+    }
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "slot": 1,
+   "id": "nba-giannis21-g6",
+   "story": {
+    "kind": "context",
+    "text": "In Game 4 he had blocked Deandre Ayton's potential game-tying alley-oop with 1:14 left.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+     "quote": "Antetokounmpo blocked a potential game-tying alley-oop by Ayton with 1:14 left"
+    }
+   }
+  },
+  {
+   "day": "2026-12-21",
+   "slot": 3,
+   "id": "nba-suns21-g1-ft",
+   "story": {
+    "kind": "context",
+    "text": "It was Phoenix's first trip to the Finals since 1993.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+     "quote": "advancing to the NBA Finals for the first time since 1993"
+    }
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "slot": 3,
+   "id": "nba-butler20-regular-apg",
+   "story": {
+    "kind": "context",
+    "text": "He and Bam Adebayo were both picked for the All-Star Game that season.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+     "quote": "Jimmy Butler and Bam Adebayo were both selected into 2020 NBA All-Star Game."
+    }
+   }
+  },
+  {
+   "day": "2026-12-20",
+   "slot": 5,
+   "id": "nba-kyrie16-finals-g7-shot-53-sec",
+   "story": {
+    "kind": "significance",
+    "text": "The title ended a 52-year championship drought for Cleveland's pro sports teams.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+     "quote": "ending a 52-year pro sports championship drought for the city of Cleveland"
+    }
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "slot": 2,
+   "id": "nba-pistons89-wins",
+   "story": {
+    "kind": "context",
+    "text": "At midseason they traded Adrian Dantley to Dallas for Mark Aguirre.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1988%E2%80%9389_Detroit_Pistons_season",
+     "quote": "On February 15, 1989, the Pistons traded Adrian Dantley to the Dallas Mavericks for Mark Aguirre."
+    }
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "slot": 4,
+   "id": "nba-giannis19-regular-rpg",
+   "story": {
+    "kind": "context",
+    "text": "Milwaukee then lost the conference finals to Toronto in six games, despite winning the first two.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+     "quote": "where they faced the Toronto Raptors and lost to the eventual NBA Champion in six games, despite taking the first two."
+    }
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "slot": 5,
+   "id": "nba-jokic25-61-point-triple-double",
+   "story": {
+    "kind": "record",
+    "text": "That season he became only the third player in NBA history to average a triple-double.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+     "quote": "He is only the third player in NBA history to average a triple-double in a season"
+    }
+   }
+  },
+  {
+   "day": "2026-12-19",
+   "slot": 1,
+   "id": "nba-nuggets23-regular-wins",
+   "story": {
+    "kind": "context",
+    "text": "In the playoffs Denver swept the seventh-seeded Lakers in the conference finals.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+     "quote": "by sweeping the 7th seeded Los Angeles Lakers in the Conference Finals"
+    }
+   }
+  },
+  {
+   "day": "2026-12-19",
+   "slot": 2,
+   "id": "nba-jordan91-straight-makes",
+   "story": {
+    "kind": "significance",
+    "text": "It was Jordan's first NBA Finals and Magic Johnson's last.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
+     "quote": "It was Michael Jordan's first NBA Finals appearance, Magic Johnson's last"
+    }
+   }
+  },
+  {
+   "day": "2026-12-19",
+   "slot": 3,
+   "id": "nba-rasheed01-technicals",
+   "story": {
+    "kind": "record",
+    "text": "He also holds the NBA record for career ejections, with 29.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+     "quote": "and he holds the NBA record for most career ejections with 29"
+    }
+   }
+  },
+  {
+   "day": "2026-12-19",
+   "slot": 4,
+   "id": "nba-sixers01-opening-streak",
+   "story": {
+    "kind": "context",
+    "text": "Their Finals against the Lakers opened with a 107–101 overtime win in Los Angeles.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+     "quote": "The 76ers won Game 1 over the Lakers on the road in overtime, 107–101 at the Staples Center,"
+    }
+   }
+  },
+  {
+   "day": "2026-12-19",
+   "slot": 5,
+   "id": "nba-vince01-sixers-first-half-eight-threes",
+   "story": {
+    "kind": "context",
+    "text": "In Game 7 he missed a potential game-winning shot with 2.0 seconds left.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+     "quote": "In Game 7, Carter missed a potential game-winning shot with 2.0 seconds remaining."
+    }
+   }
+  },
+  {
+   "day": "2026-12-20",
+   "slot": 2,
+   "id": "nba-barry80-threes",
+   "story": {
+    "kind": "context",
+    "text": "Boston's Chris Ford is credited with the NBA's first three-pointer, in October 1979.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+     "quote": "Chris Ford of the Boston Celtics is credited with making the first three-point shot in NBA history on October 12, 1979."
+    }
+   }
+  },
+  {
+   "day": "2026-12-20",
+   "slot": 3,
+   "id": "nba-heat13-turnaround-v5",
+   "story": {
+    "kind": "record",
+    "text": "That season Miami won 27 straight games, then the second-longest streak in NBA history.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+     "quote": "During the season, the Heat embarked on a 27-game winning streak, which at the time ranked as the second"
+    }
+   }
+  },
+  {
+   "day": "2026-12-21",
+   "slot": 2,
+   "id": "nba-spurs99-final36-wins",
+   "story": {
+    "kind": "record",
+    "text": "Their Finals opponent, the Knicks, were the first eighth seed in North American sports to reach a championship series.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
+     "quote": "becoming the first team in North American sports history to reach a championship series as an eighth seed"
+    }
+   }
+  },
+  {
+   "day": "2026-12-21",
+   "slot": 4,
+   "id": "nba-bird85-opener-steals",
+   "story": {
+    "kind": "record",
+    "text": "That team went 40–1 at home, 37–1 of it at Boston Garden.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+     "quote": "including a 40–1 record at home (37–1 at the Boston Garden, 3–0 at the Hartford Civic Center)."
+    }
+   }
+  },
+  {
+   "day": "2026-12-21",
+   "slot": 5,
+   "id": "nba-wemby24-10-blocks-blazers",
+   "story": {
+    "kind": "context",
+    "text": "The season before, as a rookie, he had led the league in both blocks per game and total blocks.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+     "quote": "the only rookies in NBA history to lead the league in blocks per game and total blocks in a season."
+    }
+   }
+  }
+ ]
+}

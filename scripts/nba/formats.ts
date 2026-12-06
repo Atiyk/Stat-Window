@@ -40,6 +40,8 @@ export type FormatFact = {
   id: string;
   family: string;
   season: string | null;
+  /** First season of a career total: its `season` is the one it ended in (V6 F-07). */
+  firstSeason?: string;
   franchise: string | null;
   player: string | null;
   answer: number;
@@ -199,7 +201,8 @@ export function metaOf(f: FormatFact, byId: ReadonlyMap<string, FormatFact>, fra
   const supports = supportsOf(f);
   const own = decade(f.season);
   // A comparison across decades is labelled as such rather than filed under one of them.
-  const eras = new Set([own, ...supports.map((id) => decade(byId.get(id)?.season ?? null))].filter((e): e is string => e !== null));
+  // A career total names its first season too, so one spanning decades is cross-era (V6 F-07).
+  const eras = new Set([own, decade(f.firstSeason ?? null), ...supports.map((id) => decade(byId.get(id)?.season ?? null))].filter((e): e is string => e !== null));
   const era = eras.size > 1 ? 'cross-era' : own ?? 'timeless';
   const subjects = [f.player, f.franchise ? franchiseName(f.franchise) : null].filter((s): s is string => !!s);
   return { format: f.question.format?.kind ?? 'recall', family: f.family, era, subjects, supports };

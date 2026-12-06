@@ -95,6 +95,15 @@
           "nba-raptors19-regular-wins",
           "nba-celtics24-wins"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "When the season resumed, Miami was one of 22 teams invited to the NBA Bubble.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+          "quote": "On June 4, the Heat were one of 22 teams invited to the NBA Bubble."
+        }
       }
     },
     {
@@ -181,6 +190,15 @@
           "nba-rockets08-streak",
           "nba-gsw16-start"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "In the Finals they outscored Miami by 14.0 points a game, the widest margin in Finals history.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+          "quote": "The Spurs outscored the Heat in the series by the largest per game average point differential (14.0) in Finals history."
+        }
       }
     },
     {
@@ -244,6 +262,15 @@
         "supports": [
           "nba-kobe-81"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "He needed a career-high 50 shots to get there.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+          "quote": "Bryant scored an NBA season-high 60 points on a career-high 50 shots"
+        }
       }
     },
     {
@@ -307,6 +334,15 @@
         "supports": [
           "nba-wilt60-half-reb"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "He is still the only player to grab more than 2,000 rebounds in a single season.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+          "quote": "the first and still the only player to exceed 2,000 rebounds in a single season, grabbing 2,149 boards."
+        }
       }
     },
     {
@@ -368,6 +404,15 @@
           "Brooklyn Nets"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "He became the first player with 45 points, 15 rebounds and 10 assists in a playoff game.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+          "quote": "Kevin Durant became the first player in NBA history with 45 points, 15 rebounds, and 10 assists in a single playoff game."
+        }
       }
     }
   ]

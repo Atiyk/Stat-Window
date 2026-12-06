@@ -383,3 +383,13 @@ Reframed, answers unchanged: 12-09 Q2 fun fact (Westbrook's 42, the 01-01 Q1 ans
 **Open, with deadline:** 01-07 Q3 `nba-klay16-wcf-threes` (11): the 12-04 Q5 reveal prints "a playoff-record 11 threes" from the same game. It needs a new missing-point/hard fact whose chart bars were all played before 01-07; no clean candidate was ready in this pass. Its waiver is marked OPEN and the gate fails from **2027-01-06**, so it must be replaced before then. Also review: 01-21 Q3 (2022–23 Heat, 44) sits beside a "Heat '20 44" bar on 12-23, a different season with the same total.
 
 The new facts and reframes need independent editorial review before release. 12-08 goes live 2026-12-08 05:00Z.
+
+## V7 reveal stories: writing and gating — 2026-12-06
+
+A story (`question.story`, docs/V7-SPRINT.md 4.4) is one sourced sentence shown after the answer. It adds what the note and fun facts do not: why the number matters, a record, a relationship, or what happened next.
+
+**Writing.** One sentence, 20–180 characters, sentence case, no hype. Pick the strongest kind for the question (significance, comparison, record, context, relationship). Every claim comes from a Wikipedia page actually fetched; the `source.quote` (10–160 characters) is copied from that page and supports the whole sentence. Prefer phrasing without numerals: a story is read before the rest of the day and long before later days, so it must never print another question's unpublished answer or a figure that answer follows from (the same game, series or season is the usual trap: 1993 Finals Game 4's 55 cannot appear in a 1993 Finals story on an earlier day). Compare bars only when a zero-based, same-unit comparison adds something the question's chart or reference figure does not; none of the first 65 needed one.
+
+**Flow.** Write a batch (`data/nba/editorial/v7/stories-*.json`: day, slot, fact id, story), then `node --experimental-strip-types scripts/nba/stories.ts --batch <file> --check`, apply without `--check`, and run `npm run content:publish`. Never hand-edit `content/days`. `stories.ts` refuses published days (their files are frozen), a fact that is no longer in that slot, and duplicates. Promo link-only questions take stories in `src/content/promo.ts` (story fields only).
+
+**Gates.** `validateNba` (schema, approved host, no repeat of the reveal or a fun fact, no later same-day answer, no Survival-reserve answer for the same player or team-season), the printed-leak test (story text and bars against every later answer), the promo upcoming-answer test (story text, quote and bars), and `content:trivia:check`. A clash is rewritten, never waived. Published days get no stories: adding one changes a locked file.

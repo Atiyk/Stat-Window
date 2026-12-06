@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { puzzleDay } from '../../src/engine/daily.ts';
-import { clauses, formatHit, numbersIn, scan, subjectKeys, type Exposure, type Target } from './printed-leak.ts';
+import { clauses, dayExposures, exampleExposure, formatHit, numbersIn, scan, subjectKeys, type Exposure, type Target } from './printed-leak.ts';
 import { realInputs } from './printed-leak-inputs.ts';
 
 const WAIVERS = JSON.parse(readFileSync(join(import.meta.dirname, 'printed-leak-waivers.json'), 'utf8')) as Record<string, string>;
@@ -51,16 +51,68 @@ describe('printed-leak scanner', () => {
     expect(subjectKeys(['Wilt Chamberlain', 'Golden State Warriors'])).toEqual(['wilt chamberlain', 'wilt', 'chamberlain']);
     expect(subjectKeys(['Boston Celtics'])).toEqual(['boston celtics', 'celtics']);
   });
+  it('V7: a reveal story and its comparison bars are exposures, dated by the story’s own day', () => {
+    type St = { kind: string; text: string; compare?: { label: string; value: number; answer?: boolean }[]; source: unknown };
+    const q = (id: string, answer: number, subjects: string[], story?: St) => ({
+      id, prompt: `Prompt for ${id}?`, answer, step: 1, unit: { singular: 'three', plural: 'threes' }, meta: { subjects }, ...(story ? { story } : {}),
+    });
+    const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' };
+    const klay = ['Klay Thompson', 'Golden State Warriors'];
+    // Story text: Klay's 11 printed on 12-04 spoils a later Klay question answered 11.
+    const byText = dayExposures([
+      { date: '2026-12-04', questions: [q('a', 37, klay, { kind: 'record', text: 'Klay later hit 11 threes in a West finals game.', source })] },
+      { date: '2027-01-07', questions: [q('b', 11, klay)] },
+    ]);
+    expect(scan(byText.targets, byText.exposures).map((h) => `${h.id}<-${h.src}:${h.why}`)).toEqual(['b<-story:2026-12-04#Q1:direct']);
+    // Comparison bars: a bar naming the subject prints the later answer, even when the text does not.
+    const bars = { kind: 'comparison', text: 'Only a handful of players have ever made this many in a game.', source,
+      compare: [{ label: 'This game', value: 37, answer: true }, { label: "Klay '16 WCF", value: 11 }] };
+    const byBar = dayExposures([
+      { date: '2026-12-04', questions: [q('a', 37, ['Stephen Curry'], bars)] },
+      { date: '2027-01-07', questions: [q('b', 11, klay)] },
+    ]);
+    expect(scan(byBar.targets, byBar.exposures).map((h) => h.id)).toEqual(['b']);
+    // A bar about the same player as its own question needs no name to count.
+    const unnamed = { ...bars, compare: [{ label: 'That night', value: 37, answer: true }, { label: 'His playoff high', value: 11 }] };
+    const same = dayExposures([
+      { date: '2026-12-04', questions: [q('a', 37, klay, unnamed)] },
+      { date: '2027-01-07', questions: [q('b', 11, klay)] },
+    ]);
+    expect(scan(same.targets, same.exposures).map((h) => h.id)).toEqual(['b']);
+    // Score arithmetic in a story is modelled like any other text.
+    const margin = target({ id: 'm', answer: 22, date: '2027-01-07', subjects: ['Boston Celtics'] });
+    const scored = dayExposures([{ date: '2026-12-04', questions: [q('a', 37, ['Boston Celtics'], { kind: 'context', text: 'The Celtics had won the opener 131–109.', source })] }]);
+    expect(scan([margin], scored.exposures)[0]!.why).toMatch(/score margin/);
+  });
+  it('V7: a story also spoils a LATER question on its own day, never an earlier one', () => {
+    const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' };
+    const q = (id: string, answer: number, story?: { kind: string; text: string; source: unknown }) => ({
+      id, prompt: `Prompt for ${id}?`, answer, step: 1, unit: { singular: 'point', plural: 'points' }, meta: { subjects: ['Wilt Chamberlain'] }, ...(story ? { story } : {}),
+    });
+    const story = { kind: 'context', text: 'Wilt also scored 50 a night that season.', source };
+    const early = dayExposures([{ date: '2026-12-10', questions: [q('one', 30, story), q('two', 31), q('three', 50)] }]);
+    expect(scan(early.targets, early.exposures).map((h) => `${h.id}<-${h.src}`)).toEqual(['three<-story:2026-12-10#Q1']);
+    const late = dayExposures([{ date: '2026-12-10', questions: [q('one', 50), q('two', 31), q('three', 30, story)] }]);
+    expect(scan(late.targets, late.exposures)).toEqual([]);
+  });
+  it('V7: a promo or guide example’s story is always visible', () => {
+    const source = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/X', quote: 'a verified supporting excerpt' };
+    const e = exampleExposure('promo:x', { id: 'x', question: { id: 'x', prompt: 'Prompt?', answer: 37, step: 1, unit: { singular: 'point', plural: 'points' }, meta: { subjects: ['Wilt Chamberlain'] },
+      story: { kind: 'record', text: 'Wilt went on to score 28 at the line that night.', source } } as never });
+    expect(scan([target({})], [e]).map((h) => h.src)).toEqual(['promo:x']);
+  });
   it('honours a reviewed waiver', () => {
     expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@s': 'reviewed' })).toEqual([]);
-    expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@*': 'reviewed' })).toEqual([]);
+    // V7 (V6 F-04): wildcards are gone; each waiver names one source.
+    expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@*': 'reviewed' })).toHaveLength(1);
   });
 });
 
 describe('printed-leak gate on the real calendar', () => {
   const today = puzzleDay(new Date());
   const { targets, exposures } = realInputs();
-  const future = targets.filter((t) => t.date > today);
+  // Unpublished answers: later days, and today's live day (a player may not have played it yet).
+  const future = targets.filter((t) => t.date >= today);
   it('no upcoming answer is printed before its day (waivers reviewed in printed-leak-waivers.json)', () => {
     const hits = scan(future, exposures, WAIVERS);
     expect(hits.map(formatHit)).toEqual([]);
@@ -80,7 +132,13 @@ describe('printed-leak gate on the real calendar', () => {
       expect(reason.trim().length, key).toBeGreaterThan(10);
       const [id] = key.split('@');
       // A waiver for a question already played is harmless; one for a future question must match a hit.
-      if (future.some((t) => t.id === id)) expect(unwaived.some((h) => `${h.id}@${h.src}` === key || `${h.id}@*` === key), `stale waiver ${key}`).toBe(true);
+      if (future.some((t) => t.id === id)) expect(unwaived.some((h) => `${h.id}@${h.src}` === key), `stale waiver ${key}`).toBe(true);
+    }
+  });
+  it('no waiver is a wildcard, and no waiver covers a reveal story (V7: a story that prints an answer is rewritten)', () => {
+    for (const key of Object.keys(WAIVERS)) {
+      expect(key, key).toMatch(/^[a-z0-9-]+@(day|story|teaching|promo|public):\S+$/);
+      expect(key.split('@')[1], key).not.toMatch(/^story:|\*/);
     }
   });
 });

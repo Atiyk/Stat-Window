@@ -119,6 +119,8 @@ const LEBRON_KYRIE_G5: TeachingExample = {
       derivation: 'LeBron 41 + Kyrie 41 = 82 points combined, both figures in the cited sentence.',
     },
     verified: VERIFIED,
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "significance", text: "LeBron James was later named the unanimous Finals MVP.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/2016_NBA_Finals", quote: "LeBron James was named the unanimous Finals MVP"}},
     meta: { format: 'recall', family: 'points-combined', era: '2010s', subjects: ['LeBron James', 'Kyrie Irving', 'Cleveland Cavaliers'], supports: [] },
   },
 };
@@ -144,6 +146,8 @@ const MAGIC_ROOKIE_G6: TeachingExample = {
       quote: 'Magic Johnson scored 42 points, including all 14 of his free-throw attempts.',
     },
     verified: VERIFIED,
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "context", text: "He was only 20 years old, and had left college after two seasons.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/1980_NBA_Finals", quote: "he was an NBA rookie—and, indeed, one who had left college after only two years, and was only 20 years old."}},
     meta: { format: 'recall', family: 'points-game', era: '1980s', subjects: ['Magic Johnson', 'Los Angeles Lakers'], supports: [] },
   },
 };
@@ -183,6 +187,8 @@ const WILT_AVERAGE = promoExample({
     step: 0.1,
     note: '50.4 points per game, a single-season record.',
     source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game', quote: 'Chamberlain averaged a single-season record 50.4 points per game' },
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "context", text: "In his first NBA season he had been named both Rookie of the Year and MVP.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/Wilt_Chamberlain", quote: "he was named both Rookie of the Year and MVP that season."}},
     meta: { format: 'recall', family: 'scoring-average', era: '1960s', subjects: ['Wilt Chamberlain', 'Philadelphia Warriors'], supports: [] },
   },
 });
@@ -200,6 +206,8 @@ const WILT_CROWD = promoExample({
     step: 100,
     note: 'Only 4,124 paid to get in.',
     source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game', quote: 'only 4,124 spectators paid to see the game' },
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "context", text: "The game was played at Hershey Sports Arena, an old, drafty gym built for ice hockey.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game", quote: "The game was played at Hershey Sports Arena, an old, drafty gym originally built for ice hockey."}},
     meta: { format: 'recall', family: 'attendance', era: '1960s', subjects: ['Wilt Chamberlain', 'Philadelphia Warriors', 'New York Knicks'], supports: [] },
   },
 });
@@ -217,6 +225,8 @@ const BAYLOR_RECORD = promoExample({
     step: 1,
     note: '71, a record until Wilt passed it the next season.',
     source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/Elgin_Baylor', quote: 'On November 15 of the 1960–61 season, Baylor set an NBA scoring record when he scored 71 points in a victory' },
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "significance", text: "He is often listed as the greatest NBA player never to win a championship.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/Elgin_Baylor", quote: "He is often listed as the greatest NBA player never to win a championship"}},
     meta: { format: 'recall', family: 'points-game', era: '1960s', subjects: ['Elgin Baylor', 'Los Angeles Lakers'], supports: [] },
   },
 });
@@ -234,6 +244,8 @@ const CELTICS_STREAK = promoExample({
     step: 1,
     note: 'Eight straight.',
     source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/1993_NBA_Finals', quote: 'Boston Celtics won eight in a row from 1959 to 1966.' },
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "relationship", text: "No team won even three straight titles again until Chicago completed its first three-peat in 1993.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/1993_NBA_Finals", quote: "No team had won a third consecutive NBA title since the Boston Celtics won eight in a row from 1959 to 1966."}},
     meta: { format: 'recall', family: 'titles', era: '1960s', subjects: ['Boston Celtics'], supports: [] },
   },
 });
@@ -251,6 +263,8 @@ const WEST_1969 = promoExample({
     step: 1,
     note: '53, in a Lakers win.',
     source: { name: WIKI, url: 'https://en.wikipedia.org/wiki/1969_NBA_Finals', quote: 'He used this freedom to score 53 points on opposing guards' },
+    // V7 reveal story, quote copied from the fetched page (2026-12-06).
+    story: {kind: "record", text: "West was named Finals MVP, still the only time it has gone to a player on the losing team.", source: {name: WIKI, url: "https://en.wikipedia.org/wiki/1969_NBA_Finals", quote: "it remains the only time in NBA Finals history that the MVP was awarded to a player on the losing team."}},
     meta: { format: 'recall', family: 'points-game', era: '1960s', subjects: ['Jerry West', 'Los Angeles Lakers', 'Boston Celtics'], supports: [] },
   },
 });

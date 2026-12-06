@@ -10,7 +10,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { answerSpellings, type Question, type Slate } from '../../src/content/schema.ts';
+import { answerSpellings, StorySchema, type Question, type Slate } from '../../src/content/schema.ts';
 import { addDays } from '../../src/engine/daily.ts';
 import { potentialPoints } from '../../src/engine/scoring.ts';
 import { formatIssues, metaOf, resolveChart, supportsOf, type FormatSpec } from './formats.ts';
@@ -55,6 +55,8 @@ export type Fact = {
   family: string;
   scope: (typeof SCOPES)[number];
   season: string | null;
+  /** First season of a career total; `season` is the one it ended in. Only sets the day file era (V6 F-07). */
+  firstSeason?: string;
   eventDate: string | null;
   franchise: string | null;
   player: string | null;
@@ -75,6 +77,11 @@ export type Fact = {
     difficultyReason: string;
     ratings: Ratings;
     funFacts?: Question['funFacts'];
+    /**
+     * V7 reveal story (docs/V7-SPRINT.md 4.4): one sourced line shown after the answer. Only on
+     * days not yet published: adding one to a published day changes its file, which publish refuses.
+     */
+    story?: Question['story'];
     /** V5 framing (reference, chart, derivation, ranking). Absent means plain recall. */
     format?: FormatSpec;
   };
@@ -276,6 +283,24 @@ export function validateNba(data: NbaData): Report {
           at(`fun fact ${index + 1} lacks short supporting evidence`);
       }
     }
+    if (q.story) {
+      const st = q.story;
+      const parsed = StorySchema.safeParse(st);
+      if (!parsed.success) at(`story is malformed: ${parsed.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+      try {
+        const host = new URL(st.source.url).host;
+        if (BANNED_HOSTS.test(host) || !approvedHosts.has(host)) at(`story uses an unapproved source: ${host}`);
+      } catch {
+        at('story has an invalid URL');
+      }
+      if (st.compare) {
+        const marked = st.compare.filter((c) => c.answer === true);
+        if (marked.length !== 1 || marked[0]!.value !== f.answer) at('story comparison must mark exactly one bar as the answer, with its value');
+      }
+      const norm = (x: string) => x.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (jaccard(st.text, q.reveal) >= 0.6) at('story repeats the reveal; say something the note does not');
+      if ((q.funFacts ?? []).some((x) => norm(x.text) === norm(st.text) || jaccard(x.text, st.text) >= 0.6)) at('story repeats a fun fact');
+    }
     const hasFigure = answerSpellings(f.answer, q.step).some((s) => quote.toLowerCase().includes(s.toLowerCase()));
     if (!hasFigure && !f.source.derivation) at('source quote must contain the answer, or give a derivation');
     if (AS_OF_WORDS.test(quote) && !f.source.asOf) at('quote describes a standing record ("still", "remains"…) but has no asOf date');
@@ -371,6 +396,14 @@ export function validateNba(data: NbaData): Report {
       if (f.question.difficulty !== LADDER[slot])
         at(`slot ${slot + 1} must be ${LADDER[slot]}, ${id} is ${f.question.difficulty}`);
     });
+    // V7: a story is read before the rest of its day, so it never prints a later answer that day.
+    fs.forEach((f, slot) => {
+      const st = f.question.story;
+      if (!st) return;
+      const shown = [st.text, ...(st.compare ?? []).map((c) => `${c.label} ${c.value}`)].join(' ');
+      for (const later of fs.slice(slot + 1))
+        if (leaksAnswer(shown, later.answer, later.question.step)) at(`${f.id} story may spoil later question ${later.id} (answer ${later.answer})`);
+    });
     // V3 future NBA mix: reject mechanically repetitive slates before they are published.
     // Published puzzles before the cutover keep their existing immutable fingerprints.
     if (d.date >= '2026-11-23' && fs.length === 5) {
@@ -413,6 +446,18 @@ export function validateNba(data: NbaData): Report {
   for (const id of calendar.reserve) {
     if (!byId.has(id)) errors.push(`reserve: unknown question ${id}`);
     if (used.has(id)) errors.push(`reserve: ${id} is also scheduled on ${used.get(id)}`);
+  }
+  // V7: a story never prints a Survival reserve answer about the same player, or the same team-season.
+  for (const f of facts) {
+    const st = f.question.story;
+    if (!st) continue;
+    const shown = [st.text, ...(st.compare ?? []).map((c) => `${c.label} ${c.value}`)].join(' ');
+    for (const id of calendar.reserve) {
+      const r = byId.get(id);
+      if (!r || r.id === f.id) continue;
+      const related = (!!f.player && f.player === r.player) || (!!f.franchise && f.franchise === r.franchise && !!f.season && f.season === r.season);
+      if (related && leaksAnswer(shown, r.answer, r.question.step)) errors.push(`${f.id}: story may disclose reserve ${r.id} (${r.answer})`);
+    }
   }
   // A future scheduled puzzle moved into reserve must not become playable in
   // Survival immediately. Reserve embargoes preserve the original daily
@@ -558,6 +603,7 @@ export function questionFromFact(
     ...(q.funFacts ? { funFacts: q.funFacts } : {}),
     ...(chart ? { chart } : {}),
     ...(v5 ? { meta: metaOf(f, v5.byId, v5.franchiseName) } : {}),
+    ...(q.story ? { story: q.story } : {}),
   };
 }
 

@@ -66,6 +66,15 @@
         "supports": [
           "nba-pistons06-wins"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "They won the title without a single player later named to the NBA's 75th Anniversary Team.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2003%E2%80%9304_Detroit_Pistons_season",
+          "quote": "to win an NBA title before 2021 without a single player named to the 2021 NBA 75th Anniversary Team."
+        }
       }
     },
     {
@@ -121,12 +130,21 @@
       "meta": {
         "format": "recall",
         "family": "seasons-count",
-        "era": "2010s",
+        "era": "cross-era",
         "subjects": [
           "Dirk Nowitzki",
           "Dallas Mavericks"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "significance",
+        "text": "His 2011 Finals MVP run brought Dallas the first championship in franchise history.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+          "quote": "The championship was the first in the history of the franchise."
+        }
       }
     },
     {
@@ -188,6 +206,15 @@
           "San Antonio Spurs"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "The winning three fell with 5.8 seconds left in overtime.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2005_NBA_Finals",
+          "quote": "Horry was left alone to sink the game-winning basket with 5.8 seconds remaining in the OT."
+        }
       }
     },
     {
@@ -275,6 +302,15 @@
           "nba-shaq00-finals-ppg",
           "nba-brown24-finals-ppg"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "The series made Jordan the second three-time Finals MVP, joining Magic Johnson.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1993_NBA_Finals",
+          "quote": "He joined Magic Johnson as the only other player to win the award three times."
+        }
       }
     },
     {
@@ -362,6 +398,15 @@
           "nba-robinson94-71",
           "nba-kobe-81"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "That season he strung together the third-longest run of 30-point games in NBA history.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/James_Harden",
+          "quote": "Harden set the third-longest streak in NBA history for games with 30-plus points."
+        }
       }
     }
   ]

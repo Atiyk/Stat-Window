@@ -207,6 +207,15 @@ describe('classification metadata', () => {
     expect(metaOf({ ...jordan, season: null }, index(jordan), (id) => id).era).toBe('timeless');
     expect(supportsOf(jordan)).toEqual([]);
   });
+  it('files a career total as cross-era, not under the decade it ended in (V6 F-07)', () => {
+    const career = { ...base('nba-c', 30.1), firstSeason: '1984-85' };
+    expect(metaOf(career, index(career), (id) => id).era).toBe('cross-era');
+    expect(metaOf({ ...career, firstSeason: '2001-02' }, index(career), (id) => id).era).toBe('2000s');
+    for (const id of ['nba-jordan-career-ppg', 'nba-dirk-dallas-21-seasons']) {
+      const f = real.facts.find((x) => x.id === id)!;
+      expect(metaOf(f, new Map(real.facts.map((x) => [x.id, x])), (x) => x).era).toBe('cross-era');
+    }
+  });
 });
 
 // ---------------------------------------------------------------------------

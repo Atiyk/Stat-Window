@@ -64,6 +64,15 @@
           "Chicago Bulls"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "They lost only twice at home all season, going 39–2 at the United Center.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1995%E2%80%9396_Chicago_Bulls_season",
+          "quote": "the team also posted a league-best 39–2 home record at the United Center"
+        }
       }
     },
     {
@@ -145,6 +154,15 @@
           "nba-warriors75-season-wins",
           "nba-sonics79-season-wins"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "The season included a 20-game winning streak, the NBA's longest at the time.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+          "quote": "This season included a 20-game winning streak, the NBA's longest at the time, and still ranked fifth all-time"
+        }
       }
     },
     {
@@ -289,6 +307,15 @@
           "nba-kobe03-threes",
           "nba-dame21-playoffs-12-threes"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "That season ended in Game 6 of the Finals, when he tore his ACL and left with 30 points already scored.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+          "quote": "in Game 6, Thompson tore his ACL and left with 30 points"
+        }
       }
     },
     {
@@ -352,6 +379,15 @@
         "supports": [
           "nba-luka20-clippers-buzzer-43"
         ]
+      },
+      "story": {
+        "kind": "relationship",
+        "text": "Weeks earlier, Kevin Durant scored the same total against the same Bucks, a record for a Game 7.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+          "quote": "He also set an NBA record for most points in a Game 7 with 48 against the Milwaukee Bucks."
+        }
       }
     }
   ]

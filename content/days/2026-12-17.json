@@ -65,6 +65,15 @@
           "Denver Nuggets"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "He joined Jason Kidd as the only players with a triple-double in their Finals debut.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+          "quote": "joining Jason Kidd of the then- New Jersey Nets as the only NBA players with a triple-double in their finals debuts."
+        }
       }
     },
     {
@@ -152,6 +161,15 @@
           "nba-bulls98-g3-margin-v5",
           "nba-lakers01-39"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "Los Angeles went on to become the first road team to clinch a title at Boston Garden.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/1985_NBA_Finals",
+          "quote": "Los Angeles became the first road team to clinch a title at the Boston Garden"
+        }
       }
     },
     {
@@ -214,6 +232,15 @@
         "supports": [
           "nba-magic09-kings-threes"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Later that postseason Boston beat New Jersey after trailing by 21 entering the fourth quarter.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+          "quote": "winning 94–90 after trailing by as much as 21 prior to the fourth quarter"
+        }
       }
     },
     {
@@ -274,6 +301,15 @@
           "Houston Rockets"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "That season Houston had set a franchise record for regular-season wins.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Houston_Rockets_season",
+          "quote": "The Rockets also broke their franchise record for most wins in a season"
+        }
       }
     },
     {
@@ -361,6 +397,15 @@
           "nba-jokic23-finals-g3-rebounds",
           "nba-giannis24-cup-final-rebounds-v5"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "It was Indiana's first appearance in the NBA Finals.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+          "quote": "This marked Indiana's first NBA Finals appearance."
+        }
       }
     }
   ]

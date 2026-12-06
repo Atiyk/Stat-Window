@@ -131,90 +131,99 @@
       }
     },
     {
-      "id": "nba-klay16-wcf-threes",
+      "id": "nba-russell60-51-rebounds",
       "sport": "NBA",
-      "prompt": "The chart shows three other playoff three-point nights. Facing elimination in 2016, how many threes did Klay Thompson make in Game 6 at OKC?",
-      "context": "2016 Western Conference finals · Game 6",
-      "answer": 11,
+      "prompt": "Other huge rebounding nights are charted. How many rebounds did Bill Russell grab against Syracuse in February 1960?",
+      "context": "Bill Russell · Boston Celtics · 1959–60",
+      "answer": 51,
       "unit": {
-        "singular": "three-pointer",
-        "plural": "three-pointers"
+        "singular": "rebound",
+        "plural": "rebounds"
       },
-      "min": 4,
-      "max": 23,
+      "min": 10,
+      "max": 70,
       "step": 1,
-      "note": "11, breaking the playoff record of nine. Damian Lillard pushed it to 12 in 2021.",
+      "note": "51, with 23 points, in a 124–100 Boston win.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-        "quote": "Klay Thompson made eleven three-pointers, breaking the NBA playoff record of nine."
+        "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+        "quote": "On February 5, 1960, Russell had 23 points, 51 rebounds, and 5 assists in a 124–100 win over the Syracuse Nationals."
       },
       "verified": {
-        "on": "2026-11-16",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Golden State was facing elimination after the Thunder had built a commanding series lead.",
+          "text": "Russell's Celtics won 11 championships in his 13 seasons.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "putting them down 1–3 in the Western Conference finals"
+            "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+            "quote": "He was the centerpiece of the Celtics dynasty that played for 12 NBA championships and won 11 during his 13-year career."
           }
         },
         {
-          "text": "All three of Curry, Thompson and Green were named All-NBA during the tense Oklahoma City series.",
+          "text": "He still ranks second all-time in both total rebounds and rebounds per game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "Stephen Curry, Draymond Green and Klay Thompson were named to the 2015–16 All-NBA Team"
+            "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+            "quote": "remains second all-time in both total rebounds and rebounds per game."
           }
         },
         {
-          "text": "The Warriors rallied to take the deciding game, but would later lose a Finals series after leading Cleveland.",
+          "text": "He also owns the Finals record for rebounds in a game, set in a Game 2 loss.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "they defeated the Thunder 96–88"
+            "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+            "quote": "Russell scored 21 points and grabbed an NBA Finals-record 40 rebounds, plus an assist, in a Game 2 loss,"
           }
         }
       ],
       "chart": {
-        "title": "Threes in a playoff game",
-        "unit": "threes",
+        "title": "Rebounds in a game",
+        "unit": "rebounds",
         "points": [
           {
-            "label": "Battier '13",
-            "value": 6
-          },
-          {
-            "label": "Klay '16",
+            "label": "Russell '60",
             "value": null
           },
           {
-            "label": "Curry '18",
-            "value": 9
+            "label": "Wilt '60",
+            "value": 55
           },
           {
-            "label": "Dame '21",
-            "value": 12
+            "label": "Rodman '92",
+            "value": 34
+          },
+          {
+            "label": "Love '10",
+            "value": 31
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "threes-game",
+        "family": "rebounds-game",
         "era": "cross-era",
         "subjects": [
-          "Klay Thompson",
-          "Golden State Warriors"
+          "Bill Russell",
+          "Boston Celtics"
         ],
         "supports": [
-          "nba-battier13-g7-threes",
-          "nba-curry18-g2-threes",
-          "nba-dame21-playoffs-12-threes"
+          "nba-wilt60-55-rebounds-v52b",
+          "nba-rodman92-34",
+          "nba-love10-knicks-thirty-one-boards"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "It was the NBA record for less than a year: that November, Wilt Chamberlain grabbed 55, against Russell's own Celtics.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+          "quote": "until November 24, 1960, when Chamberlain grabbed 55 rebounds against Russell,"
+        }
       }
     },
     {

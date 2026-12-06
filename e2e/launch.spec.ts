@@ -266,7 +266,9 @@ test.describe('committed Day 1', () => {
     await page.route('**/launch.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"launchDay":null}' }));
     await openAcrossMidnight(page);
     const reloaded = page.waitForEvent('load');
-    await page.clock.runFor(60_000);
+    // fastForward, not runFor: the clock also fakes AbortSignal.timeout, so ticking through the 5 s
+    // launch.json timeout while the routed response is in flight aborted the check (1 run in ~8 hung here).
+    await page.clock.fastForward(60_000);
     await reloaded;
     expect(await sameDocument(page)).toBe(false);
     // The reloaded bundle still has the committed schedule.

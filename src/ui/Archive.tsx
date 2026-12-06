@@ -83,7 +83,7 @@ export function Archive({ today, config, source, onBack, onPlay }: {
 
   return (
     <article className="archive-view" aria-labelledby="archive-view-title">
-      <button type="button" className="btn-link subpage-back" onClick={onBack}>← Today’s puzzle</button>
+      <button type="button" className="btn-link subpage-back" onClick={onBack}>← Today’s game</button>
       <header className="archive-view__head">
         <h1 id="archive-view-title" ref={headingRef} tabIndex={-1} className="archive-view__title">Past games</h1>
         <p className="archive-view__sub">Replay any earlier game as practice. Practice never changes your daily scores or streak.</p>

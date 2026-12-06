@@ -58,6 +58,11 @@ async function harden(page: Page, env: Env) {
     if (e.clipboard === 'none') {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
       Document.prototype.execCommand = () => false;
+    } else if (navigator.clipboard) {
+      // A working clipboard: keep what was copied so the test can read it.
+      const write = navigator.clipboard.writeText.bind(navigator.clipboard);
+      (w as unknown as { __copied: string[] }).__copied = [];
+      navigator.clipboard.writeText = async (t: string) => { (w as unknown as { __copied: string[] }).__copied.push(t); return write(t).catch(() => undefined); };
     }
   }, env);
 }
@@ -70,12 +75,13 @@ function laterRequests(page: Page): string[] {
   return urls;
 }
 
-/** What a share action produced: a native-share payload, or the selectable fallback's text. */
+/** What a share action produced: a native-share payload, the copied text, or the selectable fallback's text. */
 async function sharedText(page: Page): Promise<string> {
   await page.waitForTimeout(400);
   return page.evaluate(() => {
-    const shared = (window as unknown as { __shared: { text: string | null; url: string | null }[] }).__shared;
-    if (shared.length) return shared.map((s) => `${s.text ?? ''} ${s.url ?? ''}`).join('\n');
+    const w = window as unknown as { __shared: { text: string | null; url: string | null }[]; __copied?: string[] };
+    if (w.__shared.length) return w.__shared.map((s) => `${s.text ?? ''} ${s.url ?? ''}`).join('\n');
+    if (w.__copied?.length) return w.__copied.join('\n');
     const box = Array.from(document.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>('textarea, input[readonly]')).find((b) => b.value);
     return box?.value ?? '';
   });
@@ -155,7 +161,31 @@ for (const env of ENVS) {
       expect(errors.filter((e) => !/api\/scores|status of 503/.test(e))).toEqual([]);
     });
 
-    test('a rematch can be sent without Web Share or clipboard, and carries a fresh 8-character token', async ({ page }) => {
+    test('Send it back works without Web Share or clipboard; it carries a fresh token only where storage works', async ({ page }) => {
+      test.fixme(!RIVALRY, 'V7 B (rematch, contract 4.3) has not landed in this build');
+      await harden(page, env);
+      const errors = collectErrors(page);
+      // A plain challenge (no rv): the reply is this player's intentional send-back.
+      await page.goto(CHALLENGE);
+      await startDailyIfNeeded(page);
+      for (let i = 0; i < 5; i++) { await lockAndSettle(page); await next(page); }
+      await expect(page.locator('.results-score')).toBeVisible();
+      await page.getByRole('button', { name: 'Send it back' }).click();
+      const text = await sharedText(page);
+      // The reply still reaches the friend as a normal challenge link.
+      expect(text).toMatch(/[?&]vs=\d+/);
+      if (env.storage === 'blocked') {
+        // Contract 4.3: no storage, no record, so no token; the link still works as a plain challenge.
+        expect(text).not.toMatch(/[?&]rv=/);
+      } else {
+        const rv = text.match(/[?&]rv=([a-z0-9]{8})\b/)?.[1];
+        expect(rv).toBeDefined();
+        expect(rv).not.toBe(TOKEN);
+      }
+      expect(errors.filter((e) => !/api\/scores|status of 503/.test(e))).toEqual([]);
+    });
+
+    test('a rematch link (rv) files the friend\'s claim here; a reply is offered only when this browser cannot record it', async ({ page }) => {
       test.fixme(!RIVALRY, 'V7 B (rematch, contract 4.3) has not landed in this build');
       await harden(page, env);
       const errors = collectErrors(page);
@@ -163,12 +193,18 @@ for (const env of ENVS) {
       await startDailyIfNeeded(page);
       for (let i = 0; i < 5; i++) { await lockAndSettle(page); await next(page); }
       await expect(page.locator('.results-score')).toBeVisible();
-      await page.getByRole('button', { name: /rematch|send it back|reply|share|copy result/i }).first().click();
-      const text = await sharedText(page);
-      expect(text).toMatch(/[?&]rv=[a-z0-9]{8}\b/);
-      // Friend scores are claims, and the result still reads without storage.
-      await expect(page.locator('main')).toContainText(/claim/i);
-      expect(errors).toEqual([]);
+      const reply = page.getByRole('button', { name: 'Send it back' });
+      if (env.storage === 'blocked') {
+        // Nothing can be filed, so the friend may not have this score: the reply is offered, without a token.
+        await reply.click();
+        expect(await sharedText(page)).not.toMatch(/[?&]rv=/);
+      } else {
+        // The link came from the friend who already has this day's score from here (receiveClaim marks it sent).
+        await expect(reply).toHaveCount(0);
+        const book = await page.evaluate(() => window.localStorage.getItem('stat-window:rivals:v1'));
+        expect(JSON.parse(book ?? '{}').rivals?.[TOKEN]?.claims?.['2026-12-05']?.total).toBe(245);
+      }
+      expect(errors.filter((e) => !/api\/scores|status of 503/.test(e))).toEqual([]);
     });
 
     test('the archive (?archive) opens and starts a past game', async ({ page }) => {
@@ -176,7 +212,8 @@ for (const env of ENVS) {
       await harden(page, env);
       const errors = collectErrors(page);
       await page.goto('/?archive');
-      const start = page.getByRole('button', { name: /Nov|Dec|Game \d+|play/i }).first();
+      // Rows are named "Game N, <date>, …" ("How to play" must not match).
+      const start = page.locator('.archive-rows').getByRole('button', { name: /^Game \d+\s*,/ }).first();
       await expect(start).toBeVisible();
       await start.click();
       await startDailyIfNeeded(page);

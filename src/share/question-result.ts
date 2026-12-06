@@ -46,16 +46,29 @@ export function questionHook(r: QuestionOutcome): string {
  *   Think you can get closer?
  *   https://www.statwindow.app/q/warriors-2016-wins?s=86&m=copy
  */
-export function questionResultText(input: QuestionOutcome & { prompt: string; url: string }): string {
-  return ['Stat Window 🏀', input.prompt, scoreLine(input), questionHook(input), input.url].join('\n');
+export function questionResultText(input: QuestionOutcome & { prompt: string; url: string; vs?: number | null }): string {
+  return ['Stat Window 🏀', input.prompt, scoreLine(input), closer(input), input.url].join('\n');
 }
+
+/**
+ * A recipient who played a friend's claim sends the result back, in the voice of a `/c` reply
+ * (rivalry.ts replyLine): "I beat your 47 by 15." Their link still carries only their own score.
+ */
+export function questionReplyLine(mine: number, theirs: number): string {
+  const c = claimComparison(mine, theirs);
+  if (c.result === 'tie') return `Tied at ${theirs}.`;
+  return c.result === 'won' ? `I beat your ${theirs} by ${c.by}.` : `Your ${theirs} beat my ${mine}.`;
+}
+
+const closer = (input: QuestionOutcome & { vs?: number | null }): string =>
+  input.vs == null ? questionHook(input) : questionReplyLine(input.points, input.vs);
 
 /** X counts a link as 23 characters; this keeps the post well inside 280 with the question in it. */
 const X_TEXT_MAX = 240;
 
 /** The X composer: question (when it fits), score, tier and hook; X adds the link from `url`. */
-export function xQuestionIntent(input: QuestionOutcome & { prompt: string; url: string }): string {
-  const line = `${scoreLine(input)} on Stat Window. ${questionHook(input)}`;
+export function xQuestionIntent(input: QuestionOutcome & { prompt: string; url: string; vs?: number | null }): string {
+  const line = `${scoreLine(input)} on Stat Window. ${closer(input)}`;
   const withPrompt = `${input.prompt}\n${line}`;
   const u = new URL('https://x.com/intent/tweet');
   u.searchParams.set('text', withPrompt.length <= X_TEXT_MAX ? withPrompt : line);

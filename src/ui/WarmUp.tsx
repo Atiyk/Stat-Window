@@ -67,7 +67,7 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
   // must not have to answer it first. The home page already has its own Play above the warm-up.
   const skip = () => { once('skip'); (onSkip ?? onPlay)(); };
   const link = where === 'link';
-  const share = useQuestionShare(link && shareable && slug ? slug : null, example, last, today);
+  const share = useQuestionShare(link && shareable && slug ? slug : null, example, last, today, vs?.score ?? null);
   const tier = last ? questionResultTier({ hit: last.hit, points: last.points }) : null;
   const claimed = vs ? claimTier(vs.score) : null;
 
@@ -129,7 +129,7 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
               {share ? (
                 <>
                   <button type="button" className="btn btn-quiet warm-up__challenge" aria-disabled={share.busy || undefined} onClick={share.challenge}>
-                    {share.native ? (vs ? 'Challenge someone else' : 'Challenge a friend') : 'Copy challenge'}
+                    {vs ? (share.native ? 'Send it back' : 'Copy result') : share.native ? 'Challenge a friend' : 'Copy challenge'}
                   </button>
                   {share.fallback && (
                     <textarea
@@ -138,7 +138,7 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
                       readOnly
                       value={share.fallback}
                       rows={share.fallback.split('\n').length}
-                      aria-label="Your challenge to copy"
+                      aria-label={vs ? 'Your result to copy' : 'Your challenge to copy'}
                       onFocus={(e) => e.currentTarget.select()}
                     />
                   )}
@@ -189,7 +189,7 @@ const IN_APP_SAVE = 'If nothing saved, open Stat Window in your browser and try 
  * sheet is a choice and says nothing; nothing ever claims a post went out. Null when no challenge
  * is offered (home warm-up, held link, or before the reveal).
  */
-function useQuestionShare(slug: string | null, example: TeachingExample, score: RoundScore | null, today: string) {
+function useQuestionShare(slug: string | null, example: TeachingExample, score: RoundScore | null, today: string, vs: number | null = null) {
   const [toast, setToastText] = useState<string | null>(null);
   const [toastShown, setToastShown] = useState(0);
   const [fallback, setFallback] = useState<string | null>(null);
@@ -236,7 +236,7 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
   if (!slug || !outcome) return null;
 
   const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const textFor = (method: ShareLinkMethod) => questionResultText({ prompt, ...outcome, url: questionChallengeUrl(CANONICAL_ORIGIN, slug, outcome.points, method) });
+  const textFor = (method: ShareLinkMethod) => questionResultText({ prompt, ...outcome, vs, url: questionChallengeUrl(CANONICAL_ORIGIN, slug, outcome.points, method) });
   const intent = () => trackOnce(`promo:share:${slug}:${today}`, today, { name: 'promo', slug, step: 'share' });
   const report = (method: ShareMethod) => track({ name: 'share', mode: 'question', method });
   function reportImageFailure() {
@@ -271,7 +271,7 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
   const challenge = () => {
     if (!begin()) return;
     if (!nativeShare) {
-      void copyFallback('Challenge copied. Paste it anywhere.').finally(done);
+      void copyFallback(vs === null ? 'Challenge copied. Paste it anywhere.' : 'Result copied. Paste it anywhere.').finally(done);
       return;
     }
     let sharing: Promise<void>;
@@ -285,7 +285,7 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
       () => report('native'),
       async (e: unknown) => {
         if (e instanceof DOMException && e.name === 'AbortError') { report('cancelled'); return; }
-        await copyFallback('Sharing isn’t available here, so the challenge was copied.');
+        await copyFallback(`Sharing isn’t available here, so the ${vs === null ? 'challenge' : 'result'} was copied.`);
       },
     ).finally(done);
   };
@@ -318,7 +318,7 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
     fallback,
     fallbackRef,
     card: card ? { url: card.url, alt: card.alt } : null,
-    xUrl: xQuestionIntent({ prompt, ...outcome, url: questionChallengeUrl(CANONICAL_ORIGIN, slug, outcome.points, 'x') }),
+    xUrl: xQuestionIntent({ prompt, ...outcome, vs, url: questionChallengeUrl(CANONICAL_ORIGIN, slug, outcome.points, 'x') }),
     challenge,
     postedToX,
     saveImage: () => void saveImage(),

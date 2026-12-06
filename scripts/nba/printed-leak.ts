@@ -125,6 +125,19 @@ export function dayExposures(days: DayLike[], relOf: (id: string) => Rel | undef
   return { exposures, targets };
 }
 
+/**
+ * Reveal text only (note, fun facts, story and its bars), as exposures dated by their day: what a
+ * player reads after answering. Survival holds a reserve fact whose answer this prints (critic E-12).
+ */
+export function revealExposures(days: DayLike[], relOf: (id: string) => Rel | undefined = () => undefined): Exposure[] {
+  return days.flatMap((d) =>
+    d.questions.map((q, i): Exposure => {
+      const rel = relOf(q.id);
+      return { src: `reveal:${d.date}#Q${i + 1}`, date: d.date, subjects: q.meta?.subjects ?? [], texts: [q.note ?? '', ...(q.funFacts ?? []).map((f) => f.text), ...storyTexts(q)].filter((t) => t.trim()), ...(rel ? { rel } : {}) };
+    }),
+  );
+}
+
 const decode = (s: string) =>
   s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 /** Visible text; block ends and table rows become clause breaks, links are dropped. */

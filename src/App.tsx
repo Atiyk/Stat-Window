@@ -190,6 +190,8 @@ export function App() {
   const storage = useMemo(() => safeLocalStorage(), []);
   const store = useMemo(() => createSaveStore(storage), [storage]);
   const untimedStore = useMemo(() => createSaveStore(storage, UNTIMED_PRACTICE_KEY), [storage]);
+  // A player who already finished today lands on results: fetch that chunk beside the slate, not after it.
+  useEffect(() => { if ((store.load().runs[puzzleDay(new Date())]?.results.length ?? 0) >= ROUNDS) void loadResults().catch(() => undefined); }, [store]);
   const [view, setView] = useState<View>(() => viewFromSearch(window.location.search));
   const [survivalSource, setSurvivalSource] = useState<'cta' | 'link'>('link');
   const [archiveSource, setArchiveSource] = useState<ArchiveSource>('link');
@@ -918,7 +920,8 @@ function Game(props: {
         <RangeLedger rounds={friendRounds} compact owner="friend" />
       </div>
     ) : null;
-    const puzzle = isToday ? 'today’s puzzle' : `${formatDay(session.day)} puzzle`;
+    // Name a game the way the home, header and archive rows do: by its number (and date when past).
+    const gameName = isToday ? pub.display : `${pub.display} · ${formatDay(session.day)}`;
     const gate = untimedPractice
       ? { context: 'Untimed practice', title: 'Ready for five?', body: 'Only daily games count toward your stats.', cta: 'Start practice' }
       : session.viaLink
@@ -930,7 +933,7 @@ function Game(props: {
         }
         : daily
           ? { context: 'Daily puzzle', title: 'How well do you know ball?', body: 'Five NBA questions, 24 seconds each. Frame each answer between two brackets.', cta: `Play Game ${pub.number}` }
-          : { context: `Practice · ${puzzle}`, title: 'Ready for five?', body: '24 seconds per question. Not counted in your stats.', cta: 'Start practice' };
+          : { context: `Practice · ${gameName}`, title: 'Ready for five?', body: '24 seconds per question. Not counted in your stats.', cta: 'Start practice' };
     return (
       <article className="ready-card">
         <p className="context">{gate.context}</p>

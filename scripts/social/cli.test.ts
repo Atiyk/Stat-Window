@@ -37,4 +37,9 @@ describe('social CLI stdout', () => {
     }
     expect(social('check', 'zzzz qqqq', '--today', '2026-12-05').status).toBe(0);
   }, 60_000);
+
+  it('check names the operator tokens that matched and how strongly (V6 F-03)', () => {
+    const r = social('check', 'Larry Kenon had 11 steals', '--today', '2026-12-26');
+    expect(r.stdout).toMatch(/Matched: larry kenon \(full name, 1 day\)/);
+  }, 60_000);
 });

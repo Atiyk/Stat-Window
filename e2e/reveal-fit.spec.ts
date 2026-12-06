@@ -57,7 +57,8 @@ for (const size of [{ width: 844, height: 390 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(size);
     await openAt(page, new Date('2026-11-17T05:05:00Z'), '/?day=2026-11-16&vs=500');
     for (let q = 0; q < 5; q++) { await lockAndSettle(page); await next(page); }
-    const challenge = page.getByRole('button', { name: /Copy result/ });
+    // On a friend's challenge the primary is Send it back (V7 rematch, contract 4.3).
+    const challenge = page.getByRole('button', { name: /Send it back/ });
     await expect(challenge).toBeVisible({ timeout: 15_000 });
     const versus = page.locator('.versus');
     await expect(versus).toContainText('Your friend leads by');

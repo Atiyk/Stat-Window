@@ -183,6 +183,14 @@ export function setLabel(book: RivalBook, token: string, label: string): RivalBo
   return { ...book, rivals: { ...book.rivals, [token]: { ...existing, label: clean || undefined } } };
 }
 
+/** Forget one rival on this device: the record and every reply key that points to it. */
+export function forgetRival(book: RivalBook, token: string): RivalBook {
+  if (!book.rivals[token]) return book;
+  const { [token]: _gone, ...rivals } = book.rivals;
+  const replies = Object.fromEntries(Object.entries(book.replies).filter(([, t]) => t !== token));
+  return { rivals, replies };
+}
+
 export type OwnRun = { total: number; ms: number | null };
 
 /** This browser's finished official runs (pass `runs`, never `practice`). */

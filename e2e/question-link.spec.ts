@@ -218,6 +218,7 @@ test('sender to recipient: the friend opens the personalised link in a clean bro
   // The recipient: a separate, empty browser context, opening the same path and query.
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const friend = await ctx.newPage();
+  await stubShare(friend, 'ok');
   await friend.clock.setFixedTime(NBA_FIRST);
   await friend.goto(`${link.pathname}${link.search}`);
   const w = friend.locator('.warm-up--link');
@@ -236,7 +237,15 @@ test('sender to recipient: the friend opens the personalised link in a clean bro
   await expect(w.locator('.warm-up__vs-note')).toHaveText('Their score came with the link. Stat Window doesn’t check it.');
   // One shot against a claim: no retry; the next challenge goes to someone else.
   await expect(w.getByRole('button', { name: 'Try another window' })).toHaveCount(0);
-  await expect(w.getByRole('button', { name: /Challenge someone else|Copy challenge/ })).toBeVisible();
+  // One share action, and it carries the result back with the recipient's own score (P-02).
+  await w.getByRole('button', { name: 'Send it back' }).click();
+  const reply = (await friend.evaluate(() => (window as unknown as { shared?: ShareData[] }).shared ?? []));
+  expect(reply).toHaveLength(1);
+  const lines = reply[0]!.text!.split('\n');
+  const back = mine > 19 ? `I beat your 19 by ${mine - 19}.` : mine < 19 ? `Your 19 beat my ${mine}.` : 'Tied at 19.';
+  expect(lines.at(-2)).toBe(back);
+  expect(new URL(lines.at(-1)!).pathname).toBe(link.pathname);
+  expect(new URL(lines.at(-1)!).search).toBe(`?s=${mine}&m=share`);
   // The claim is never saved as anyone's result.
   expect(JSON.stringify(await friend.evaluate(() => ({ ...localStorage })))).not.toContain('"19"');
   expect((await saved(friend)).runs ?? {}).toEqual({});
@@ -305,8 +314,26 @@ for (const size of [{ width: 320, height: 568 }, { width: 1440, height: 900 }]) 
     const w = await playQuestion(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
     await expect(w.getByRole('button', { name: 'Play today’s game' })).toBeInViewport();
-    await w.getByRole('button', { name: 'Challenge someone else' }).scrollIntoViewIfNeeded();
-    await expect(w.getByRole('button', { name: 'Challenge someone else' })).toBeInViewport();
+    await w.getByRole('button', { name: 'Send it back' }).scrollIntoViewIfNeeded();
+    await expect(w.getByRole('button', { name: 'Send it back' })).toBeInViewport();
     await expect(w.locator('.warm-up__vs-line')).toContainText('86');
+  });
+}
+
+// P-01: the comparison is the recipient's whole reward, so it leads the reveal and nothing covers it.
+for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
+  test(`challenge result at ${size.width}×${size.height}: the comparison is on screen, clear of the action bar, without scrolling`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.clock.setFixedTime(NBA_FIRST);
+    await page.goto('/q/biggest-blowout?s=47&m=copy');
+    const w = await playQuestion(page);
+    const line = w.locator('.warm-up__vs-line');
+    await expect(line).toHaveText('They win by 28: 47 to your 19.');
+    await expect(line).toBeInViewport({ ratio: 1 });
+    const box = (await line.boundingBox())!;
+    const bar = (await w.locator('.action-bar').boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
+    // It sits with the answer and points, before the explanation.
+    expect(await w.locator('.field .warm-up__vs-line').count()).toBe(1);
   });
 }

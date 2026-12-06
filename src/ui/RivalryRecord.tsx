@@ -3,7 +3,7 @@ import { raceOutcome } from '../engine/friend-race';
 import type { ShareLinkMethod } from '../engine/challenge';
 import {
   headToHead, mintToken, ownRunsFrom, parseRematchToken, readBook, receiveClaim, recordLine, recordRematch,
-  recordReply, rematchText, replyKey, replyLine, rivalName, setLabel, weekLine, withToken, writeBook,
+  forgetRival, recordReply, rematchText, replyKey, replyLine, rivalName, setLabel, weekLine, withToken, writeBook,
   type Claim, type Rival, type RivalBook,
 } from '../engine/rivalry';
 import type { SavedRun, StorageLike } from '../engine/storage';
@@ -66,6 +66,8 @@ export type Reply = {
   label: string;
   toast: string;
   text: (method: ShareLinkMethod) => string;
+  /** The share card's closing line on a reply: the reply's own words, no link (P-04). */
+  cardLine: string;
   /** Call after a copy or share attempt: the token is saved only now. */
   sent: () => void;
 };
@@ -82,6 +84,8 @@ export function useRematch(ctx: RivalryContext | undefined, g: Game): { reply: R
   const [candidate] = useState(() => mintToken());
   // Once sent from this screen, the button keeps its job (and its "Copied" state) until the page changes.
   const [sentHere, setSentHere] = useState(false);
+  // A record forgotten from this screen leaves one focused line saying so, then nothing.
+  const [forgotten, setForgotten] = useState(false);
   const challenge = g.playMode === 'challenge' && g.vs !== null && !g.untimed;
   const claim: Claim | null = challenge ? { total: g.vs!, ms: g.vsTime } : null;
   const key = claim ? replyKey(g.day, claim, g.vsRounds) : null;
@@ -109,6 +113,7 @@ export function useRematch(ctx: RivalryContext | undefined, g: Game): { reply: R
   const reply: Reply | null = challenge && (!theyHaveIt || sentHere) ? {
     label: 'Send it back',
     toast: 'Copied. Paste it back to your friend.',
+    cardLine: replyLine(g.total, g.answerMs, g.vs!, g.vsTime),
     text: (method) => {
       const line = replyLine(g.total, g.answerMs, g.vs!, g.vsTime);
       // Storage blocked: still a reply, just without a token or a record.
@@ -130,7 +135,7 @@ export function useRematch(ctx: RivalryContext | undefined, g: Game): { reply: R
   else if (book && g.official && g.playMode === 'daily') {
     shown = Object.values(book.rivals).sort((a, b) => b.touched.localeCompare(a.touched)).slice(0, MAX_SHOWN);
   }
-  const slot = shown.length > 0 ? (
+  const slot = forgotten && shown.length === 0 ? <ForgottenNote /> : shown.length > 0 ? (
     <RivalryRecord
       rivals={shown}
       own={ownRunsFrom(ctx.runs())}
@@ -147,12 +152,30 @@ export function useRematch(ctx: RivalryContext | undefined, g: Game): { reply: R
         const fresh = readBook(storage);
         if (fresh) save(setLabel(fresh, r.token, label));
       }}
+      onForget={(r) => {
+        const fresh = readBook(storage);
+        if (fresh) { save(forgetRival(fresh, r.token)); setForgotten(true); }
+      }}
+      forgotten={forgotten}
     />
   ) : null;
   return { reply, slot };
 }
 
-function RivalryRecord({ rivals, own, today, day, rematch, onSent, onLabel }: {
+const FORGOTTEN = 'Record forgotten. Nothing about it is left on this device.';
+
+/** What stays after the last shown record is forgotten: one line, focused so the place isn't lost. */
+function ForgottenNote() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { ref.current?.focus(); }, []);
+  return (
+    <section className="rivalry" aria-label="Head-to-head">
+      <p ref={ref} className="rivalry__line" tabIndex={-1} role="status">{FORGOTTEN}</p>
+    </section>
+  );
+}
+
+function RivalryRecord({ rivals, own, today, day, rematch, onSent, onLabel, onForget, forgotten }: {
   rivals: readonly Rival[];
   own: ReturnType<typeof ownRunsFrom>;
   today: string;
@@ -160,12 +183,18 @@ function RivalryRecord({ rivals, own, today, day, rematch, onSent, onLabel }: {
   rematch: ((r: Rival) => string) | null;
   onSent: (r: Rival) => void;
   onLabel: (r: Rival, label: string) => void;
+  onForget: (r: Rival) => void;
+  forgotten: boolean;
 }) {
+  const title = useRef<HTMLHeadingElement>(null);
+  // One of several records forgotten: the heading takes focus and the status says what happened.
+  useEffect(() => { if (forgotten) title.current?.focus(); }, [forgotten, rivals.length]);
   return (
     <section className="rivalry" aria-labelledby="rivalry-title">
-      <h2 id="rivalry-title" className="rivalry__title">Head-to-head</h2>
+      <h2 id="rivalry-title" ref={title} tabIndex={-1} className="rivalry__title">Head-to-head</h2>
+      {forgotten && <p className="rivalry__line" role="status">{FORGOTTEN}</p>}
       <ul className="rivalry__list">
-        {rivals.map((r) => <RivalRow key={r.token} rival={r} own={own} today={today} day={day} rematch={rematch} onSent={onSent} onLabel={onLabel} />)}
+        {rivals.map((r) => <RivalRow key={r.token} rival={r} own={own} today={today} day={day} rematch={rematch} onSent={onSent} onLabel={onLabel} onForget={onForget} />)}
       </ul>
       <p className="rivalry__note">
         Counts days you finished your daily and their score came by link. Their scores are as sent, not checked. Kept only on this device.
@@ -174,7 +203,7 @@ function RivalryRecord({ rivals, own, today, day, rematch, onSent, onLabel }: {
   );
 }
 
-function RivalRow({ rival, own, today, day, rematch, onSent, onLabel }: {
+function RivalRow({ rival, own, today, day, rematch, onSent, onLabel, onForget }: {
   rival: Rival;
   own: ReturnType<typeof ownRunsFrom>;
   today: string;
@@ -182,6 +211,7 @@ function RivalRow({ rival, own, today, day, rematch, onSent, onLabel }: {
   rematch: ((r: Rival) => string) | null;
   onSent: (r: Rival) => void;
   onLabel: (r: Rival, label: string) => void;
+  onForget: (r: Rival) => void;
 }) {
   const h = headToHead(rival, own, today);
   const name = rivalName(rival, formatDay);
@@ -189,9 +219,27 @@ function RivalRow({ rival, own, today, day, rematch, onSent, onLabel }: {
   const [draft, setDraft] = useState(rival.label ?? '');
   const [copied, setCopied] = useState(false);
   const [fallback, setFallback] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (editing) input.current?.focus(); }, [editing]);
+  const renameRef = useRef<HTMLButtonElement>(null);
+  const forgetRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLButtonElement>(null);
+  // Where focus goes back to after the name form or the forget step closes (E4).
+  const back = useRef<'rename' | 'forget' | null>(null);
+  useEffect(() => {
+    if (editing) { input.current?.focus(); return; }
+    if (back.current === 'rename') renameRef.current?.focus();
+    back.current = null;
+  }, [editing]);
+  useEffect(() => {
+    if (confirming) { confirmRef.current?.focus(); return; }
+    if (back.current === 'forget') forgetRef.current?.focus();
+    back.current = null;
+  }, [confirming]);
+  const closeForm = () => { back.current = 'rename'; setEditing(false); };
   const sent = rival.out.includes(day);
+  // Both scores for this day are already known on both sides: nothing left to send (P-06).
+  const settled = sent && rival.claims[day] !== undefined;
   const last = h?.days.at(-1);
 
   const send = async () => {
@@ -208,7 +256,11 @@ function RivalRow({ rival, own, today, day, rematch, onSent, onLabel }: {
     <li className="rivalry__row">
       <div className="rivalry__head">
         {editing ? (
-          <form className="rivalry__name-form" onSubmit={(e) => { e.preventDefault(); onLabel(rival, draft); setEditing(false); }}>
+          <form
+            className="rivalry__name-form"
+            onSubmit={(e) => { e.preventDefault(); onLabel(rival, draft); closeForm(); }}
+            onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); setDraft(rival.label ?? ''); closeForm(); } }}
+          >
             <label className="sr-only" htmlFor={`rival-${rival.token}`}>Name for this rival (stays on this device)</label>
             <input id={`rival-${rival.token}`} ref={input} className="rivalry__input" value={draft} maxLength={24} autoComplete="off" onChange={(e) => setDraft(e.target.value)} />
             <button type="submit" className="btn-link">Save</button>
@@ -216,10 +268,22 @@ function RivalRow({ rival, own, today, day, rematch, onSent, onLabel }: {
         ) : (
           <>
             <span className="rivalry__name">{name}</span>
-            <button type="button" className="btn-link rivalry__rename" onClick={() => setEditing(true)} aria-label={`Rename ${name}`}>{rival.label ? 'Rename' : 'Name'}</button>
+            {/* The accessible name starts with the visible word (WCAG 2.5.3). */}
+            <button type="button" ref={renameRef} className="btn-link rivalry__rename" onClick={() => { setConfirming(false); setEditing(true); }}
+              aria-label={rival.label ? `Rename ${name}` : `Name this rival, ${name}`}>{rival.label ? 'Rename' : 'Name'}</button>
+            <button type="button" ref={forgetRef} className="btn-link rivalry__forget" onClick={() => setConfirming(true)}
+              aria-label={`Forget ${name}`} aria-expanded={confirming}>Forget</button>
           </>
         )}
       </div>
+      {confirming && (
+        <div className="rivalry__confirm" role="group" aria-label={`Forget ${name}`}
+          onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); back.current = 'forget'; setConfirming(false); } }}>
+          <p className="rivalry__line">Forget this record? This can’t be undone.</p>
+          <button type="button" ref={confirmRef} className="btn btn-quiet btn-small" onClick={() => onForget(rival)}>Forget record</button>
+          <button type="button" className="btn-link" onClick={() => { back.current = 'forget'; setConfirming(false); }}>Keep</button>
+        </div>
+      )}
       {h === null ? (
         <p className="rivalry__line">This link reached more than one player, so no record is kept for it.</p>
       ) : h.days.length === 0 ? (
@@ -237,7 +301,7 @@ function RivalRow({ rival, own, today, day, rematch, onSent, onLabel }: {
           })()}
         </>
       )}
-      {rematch && (
+      {rematch && !settled && (
         <div className="rivalry__actions">
           <button type="button" className="btn btn-quiet btn-small" onClick={() => void send()} aria-label={`Send today’s score to ${name}`}>
             {copied ? 'Copied' : sent ? 'Send again' : 'Send today’s score'}
@@ -271,7 +335,8 @@ export function RivalryHome({ runs, today }: { runs: Readonly<Record<string, Sav
         const waiting = r.claims[today] && !own[today];
         return (
           <p key={r.token} className="rivalry__line">
-            <span className="rivalry__name">{rivalName(r, formatDay)}</span>{' '}
+            <span className="rivalry__name">{rivalName(r, formatDay)}</span>
+            <span className="rivalry__sep" aria-hidden="true"> · </span>
             <span className="tabular">{recordLine(h!)}</span>
             {waiting ? <span className="rivalry__waiting"> · Their score for today is in. Play to compare.</span> : null}
           </p>

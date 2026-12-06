@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, DAY2, lockAndSettle, next, openAt, startDailyIfNeeded, typeWindow } from './helpers';
 
@@ -56,7 +57,10 @@ test('a race link reveals the friend round by round, then compares every round',
 
   const race = page.locator('.race-result');
   await expect(race).toBeVisible();
-  await expect(race.locator('h2')).toHaveText(/^(You won by \d+ points?\.|Your friend won by \d+ points?\.|Tied at \d+\.|You won on time, tied at \d+\.|Your friend won on time, tied at \d+\.)$/);
+  // The race verdict is the hero's payoff line, with the score (P-03); the table follows below.
+  await expect(page.locator('.results-head .race-verdict')).toHaveText(/^(You won by \d+ points?\.|Your friend won by \d+ points?\.|Tied at \d+\.|You won on time, tied at \d+\.|Your friend won on time, tied at \d+\.)$/);
+  // The friend's row is labelled as claimed (P-09).
+  await expect(race.locator('tr[data-row="friend"] th')).toHaveText('Friend claimed');
   await expect(race.locator('tr[data-row="friend"] td')).toHaveText(['48', '61', '0', '100', '38', '247']);
   await expect(race.locator('tr[data-row="you"] td')).toHaveCount(6);
   // The legacy total-only line is not shown twice.
@@ -69,6 +73,25 @@ test('a race link reveals the friend round by round, then compares every round',
   const rounds = url.searchParams.get('r')!.split('.').map(Number);
   expect(rounds.reduce((a, b) => a + b, 0)).toBe(Number(url.searchParams.get('vs')));
   expect(errors).toEqual([]);
+});
+
+// P-03: on race results the verdict is the top payoff, with the score and above the share
+// buttons, on the first screen at 320×568.
+test('race results at 320×568: the verdict sits with the score, above the primary action, on the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openAt(page, AFTER_MIDNIGHT, RACE);
+  for (let q = 0; q < 5; q++) { await lockAndSettle(page); await next(page); }
+  const primary = page.locator('.share-primary');
+  await expect(primary).toHaveText(/Send it back/);
+  const verdict = page.locator('.race-verdict');
+  await expect(verdict).toHaveText(/^Your friend won by \d+ points?\.$/);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(verdict).toBeInViewport({ ratio: 1 });
+  const v = (await verdict.boundingBox())!;
+  const c = (await primary.boundingBox())!;
+  expect(v.y + v.height).toBeLessThanOrEqual(c.y);
+  // Said once: no second headline in the race section.
+  await expect(page.getByText(/Your friend won by \d+ points?\./)).toHaveCount(1);
 });
 
 test('a legacy link from a 1-point friend reads "1 point", not "1 points"', async ({ page }) => {
@@ -149,12 +172,14 @@ test.describe('rematch loop', () => {
     await expect(b.locator('h1')).toHaveText('Beat 89/500');
     await b.getByRole('button', { name: 'Start the challenge' }).click();
     await finish(b, 60, 80); // 53: B loses
-    await expect(b.locator('.race-result h2')).toHaveText('Your friend won by 36 points.');
+    await expect(b.locator('.race-verdict')).toHaveText('Your friend won by 36 points.');
     // One primary: the existing button, reframed.
     await expect(b.locator('.btn-primary:visible')).toHaveCount(1);
     await b.getByRole('button', { name: 'Send it back' }).click();
     const reply = await copied(b);
     expect(reply.split('\n').slice(-2, -1)[0]).toBe('Your 89 beat my 53. See the race:');
+    // The share card says the same thing as the reply, not "Beat my score." (P-04).
+    await expect(b.locator('.share-preview img')).toHaveAttribute('alt', /Your 89 beat my 53\.$/);
     const token = reply.match(RV)![1]!;
     await expect(b.getByRole('button', { name: 'Copied' })).toBeVisible();
     await expect(b.locator('.rivalry .rivalry__score')).toHaveText('You 0 · Them 1');
@@ -168,6 +193,8 @@ test.describe('rematch loop', () => {
     await expect(a.locator('.rivalry__note')).toContainText('Their scores are as sent, not checked.');
     // B already has A's score for this day: no Send it back for A.
     await expect(a.getByRole('button', { name: 'Send it back' })).toHaveCount(0);
+    // Nor a "Send again" in the record: each already has the other's score for this day (P-06).
+    await expect(a.getByRole('button', { name: /^Send today’s score to / })).toHaveCount(0);
 
     // Next day: A plays the daily and sends a rematch to the same rival from the head-to-head slot.
     await a.clock.setFixedTime(DAY3);
@@ -239,5 +266,50 @@ test.describe('rematch loop', () => {
     await expect(page.locator('.results-title')).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem('stat-window:rivals:v1'))).toBeNull();
     await ctx.close();
+  });
+
+  test('the record: rename keeps its visible word and returns focus; forget is local and two-step', async ({ browser }) => {
+    const P = await newPlayer(browser);
+    const p = P.page;
+    const errors = collectErrors(p);
+    await p.addInitScript(() => {
+      if (localStorage.getItem('stat-window:rivals:v1')) return;
+      localStorage.setItem('stat-window:rivals:v1', JSON.stringify({
+        rivals: { abcd2345: { token: 'abcd2345', minted: false, since: '2026-11-16', touched: '2026-11-16', claims: { '2026-11-16': { total: 40, ms: null } }, out: [] } },
+        replies: {},
+      }));
+    });
+    await openAt(p, DAY2);
+    await finish(p, 70, 75);
+    const record = p.locator('.rivalry');
+    await expect(record.locator('.rivalry__score')).toHaveText('You 1 · Them 0');
+    // E3: the accessible name starts with the visible word.
+    const name = record.getByRole('button', { name: 'Name this rival, Friend since Nov 16' });
+    await expect(name).toHaveText('Name');
+    expect((await new AxeBuilder({ page: p }).include('.rivalry').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations.map((v) => v.id)).toEqual([]);
+    // E4: Save returns focus to the control; Escape cancels and does the same.
+    await name.click();
+    await p.keyboard.type('Sam');
+    await p.keyboard.press('Enter');
+    const rename = record.getByRole('button', { name: 'Rename Sam' });
+    await expect(rename).toBeFocused();
+    await rename.click();
+    await p.keyboard.type('xx');
+    await p.keyboard.press('Escape');
+    await expect(rename).toBeFocused();
+    await expect(record.locator('.rivalry__name')).toHaveText('Sam');
+    // Forget: an inline confirmation, no native dialog; Keep backs out.
+    p.on('dialog', () => { throw new Error('no native dialogs'); });
+    await record.getByRole('button', { name: 'Forget Sam' }).click();
+    await expect(record.getByText('Forget this record? This can’t be undone.')).toBeVisible();
+    await record.getByRole('button', { name: 'Keep' }).click();
+    await expect(record.getByRole('button', { name: 'Forget Sam' })).toBeFocused();
+    await record.getByRole('button', { name: 'Forget Sam' }).click();
+    await record.getByRole('button', { name: 'Forget record' }).click();
+    await expect(p.getByText('Record forgotten. Nothing about it is left on this device.')).toBeFocused();
+    const book = await p.evaluate(() => JSON.parse(localStorage.getItem('stat-window:rivals:v1') ?? '{}'));
+    expect(book).toEqual({ rivals: {}, replies: {} });
+    expect(errors).toEqual([]);
+    await P.ctx.close();
   });
 });

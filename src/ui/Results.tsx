@@ -152,7 +152,15 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'link'), [model]);
   const xLink = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'x'), [model]);
   const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
-  const assets = useShareAssets(model, filenameBase);
+  // On a friend's challenge the same primary becomes Send it back: the outcome line and a rematch token.
+  const rematch = useRematch(rivalry, {
+    day: slate.date, playMode, official: mode === 'daily', untimed: untimedPractice, vs, vsTime, vsRounds, total, answerMs,
+    link: (m) => shareLink(CANONICAL_ORIGIN, model, m), base: (m) => resultTextOf(model, m) ?? shareLink(CANONICAL_ORIGIN, model, m),
+  });
+  // A reply's card closes on the reply's own words, not "Beat my score." (P-04).
+  const cardLine = rematch.reply?.cardLine ?? null;
+  const cardModel = useMemo(() => (cardLine ? { ...model, closer: cardLine } : model), [model, cardLine]);
+  const assets = useShareAssets(cardModel, filenameBase);
   // The prepared portrait as a data URL (the deployed CSP blocks blob: images), shown beside the results on wide screens.
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   useEffect(() => {
@@ -229,11 +237,6 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const canShareFiles = nativeShare && coarse && typeof navigator.canShare === 'function';
   /** The copied result (format E), ending on the challenge link: the only text Copy result and Share send. */
-  // On a friend's challenge the same primary becomes Send it back: the outcome line and a rematch token.
-  const rematch = useRematch(rivalry, {
-    day: slate.date, playMode, official: mode === 'daily', untimed: untimedPractice, vs, vsTime, vsRounds, total, answerMs,
-    link: (m) => shareLink(CANONICAL_ORIGIN, model, m), base: (m) => resultTextOf(model, m) ?? shareLink(CANONICAL_ORIGIN, model, m),
-  });
   const text = rematch.reply?.text('copy') ?? resultTextOf(model, 'copy') ?? shareLink(CANONICAL_ORIGIN, model, 'copy');
   const sheetText = rematch.reply?.text('share') ?? resultTextOf(model, 'share') ?? shareLink(CANONICAL_ORIGIN, model, 'share');
 
@@ -316,7 +319,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
 
   const saveImage = async (format: 'portrait' | 'story') => {
     const ready = format === 'portrait' ? assets.portrait : assets.story;
-    const blob = ready?.blob ?? await renderSharePng(model, format);
+    const blob = ready?.blob ?? await renderSharePng(cardModel, format);
     if (!blob) throw new Error('Card unavailable');
     downloadBlob(blob, `${filenameBase}${format === 'story' ? '-story' : ''}.png`);
   };
@@ -449,7 +452,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       : null;
   const statText = statLine(model);
   // V7: what the final question did to its objective (engine/final-shot.ts), only when no other verdict is shown.
-  const finalLine = verdict || untimedPractice || (mode === 'daily' && vs === null && !officialHighlight) ? null
+  // Against a friend the race (or the total-only outcome) is the payoff line, never the tier gap (P-03).
+  const finalLine = verdict || untimedPractice || vs !== null || (mode === 'daily' && vs === null && !officialHighlight) ? null
     : finalRecap({ results, friend: vs !== null ? { total: vs, ms: vsTime } : null, best: officialHighlight?.lastBest ?? null, priorGames: stats.played - 1, practice: mode !== 'daily', ms: answerMs });
 
   const archetype = model.archetype;
@@ -482,6 +486,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {finalLine && <p className="results-verdict results-final-line">{finalLine}</p>}
       {/* Against a total-only link the outcome is the headline: it sits with the score, above Share. */}
       {vs !== null && !vsRounds && <p className="versus">{friendLine(total, vs, answerMs, vsTime)}</p>}
+      {/* A race: the verdict is the payoff, with the score and above the share buttons; the table follows. */}
+      {race && vs !== null && <p className="race-verdict">{raceHeadline(total, vs, answerMs, vsTime)}</p>}
     </header>
   );
 
@@ -743,7 +749,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {previewSlot && (
         <figure className="share-preview" aria-busy={!previewUrl || undefined}>
           {previewUrl
-            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${model.closer}`} />
+            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${cardModel.closer}`} />
             : <span className="share-preview__slot" aria-hidden="true" />}
           <figcaption>Your share card. {rematch.reply ? 'Send it back' : 'Copy result'} sends text with your challenge link.</figcaption>
         </figure>
@@ -806,6 +812,15 @@ function ShareGlyph() {
   );
 }
 
+/** Who won a race with a friend's v2 link, in one line: the results hero's payoff (P-03). */
+export function raceHeadline(total: number, vs: number, answerMs: number | null, vsTime: number | null): string {
+  const outcome = raceOutcome(total, vs, answerMs, vsTime);
+  const by = `${outcome.margin} ${outcome.margin === 1 ? 'point' : 'points'}`;
+  return outcome.result === 'tie' ? `Tied at ${total}.`
+    : outcome.byTime ? (outcome.result === 'won' ? `You won on time, tied at ${total}.` : `Your friend won on time, tied at ${total}.`)
+    : outcome.result === 'won' ? `You won by ${by}.` : `Your friend won by ${by}.`;
+}
+
 /**
  * Head to head with a friend's v2 link: who won, every round side by side, and one
  * true sentence about how it went. The friend's numbers come from the link as sent.
@@ -820,13 +835,9 @@ function RaceResult({ you, friend, total, vs, answerMs, vsTime }: {
 }) {
   const outcome = raceOutcome(total, vs, answerMs, vsTime);
   const highlight = raceHighlight(you, friend);
-  const by = `${outcome.margin} ${outcome.margin === 1 ? 'point' : 'points'}`;
-  const headline = outcome.result === 'tie' ? `Tied at ${total}.`
-    : outcome.byTime ? (outcome.result === 'won' ? `You won on time, tied at ${total}.` : `Your friend won on time, tied at ${total}.`)
-    : outcome.result === 'won' ? `You won by ${by}.` : `Your friend won by ${by}.`;
   return (
     <section className="race-result" aria-labelledby="race-result-title" data-result={outcome.result}>
-      <h2 id="race-result-title" className="race-result__title">{headline}</h2>
+      <h2 id="race-result-title" className="race-result__title">Round by round</h2>
       <table className="race-table">
         <caption className="sr-only">Your points and your friend’s, question by question</caption>
         <thead>
@@ -843,7 +854,7 @@ function RaceResult({ you, friend, total, vs, answerMs, vsTime }: {
             <td className="tabular race-table__total">{total}</td>
           </tr>
           <tr data-row="friend">
-            <th scope="row">Friend</th>
+            <th scope="row">Friend <span className="race-table__claim">claimed</span></th>
             {friend.map((p, i) => <td key={i} className="tabular" data-won={p > you[i]! || undefined}>{p}</td>)}
             <td className="tabular race-table__total">{vs}</td>
           </tr>

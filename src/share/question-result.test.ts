@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PROMO_QUESTIONS } from '../content/promo';
 import {
-  CLAIM_NOTE, claimInvite, claimTier, comparisonLine, questionHook, questionResultText, questionResultTier, xQuestionIntent,
+  CLAIM_NOTE, claimInvite, claimTier, comparisonLine, questionHook, questionReplyLine, questionResultText, questionResultTier, xQuestionIntent,
 } from './question-result';
 
 const URL_ = 'https://www.statwindow.app/q/warriors-2016-wins?s=86&m=copy';
@@ -84,5 +84,23 @@ describe('recipient copy', () => {
   });
   it('labels the claim as unverified', () => {
     expect(CLAIM_NOTE).toMatch(/link/);
+  });
+});
+
+describe('a recipient sends their result back (P-02)', () => {
+  it('states the factual result against the claim, in the /c reply voice', () => {
+    expect(questionReplyLine(62, 47)).toBe('I beat your 47 by 15.');
+    expect(questionReplyLine(42, 47)).toBe('Your 47 beat my 42.');
+    expect(questionReplyLine(47, 47)).toBe('Tied at 47.');
+  });
+  it('replaces the hook with the result line; the link still carries their own score', () => {
+    const url = 'https://www.statwindow.app/q/warriors-2016-wins?s=62&m=share';
+    expect(questionResultText({ prompt: PROMPT, hit: true, points: 62, url, vs: 47 })).toBe([
+      'Stat Window 🏀', PROMPT, '62/100 · 👌 Good Look', 'I beat your 47 by 15.', url,
+    ].join('\n'));
+  });
+  it('the X composer carries the same result line', () => {
+    const u = new URL(xQuestionIntent({ prompt: PROMPT, hit: true, points: 42, url: URL_, vs: 47 }));
+    expect(u.searchParams.get('text')).toContain('42/100 · 👌 Good Look on Stat Window. Your 47 beat my 42.');
   });
 });

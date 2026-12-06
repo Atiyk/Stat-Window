@@ -264,9 +264,15 @@ export function subjectKeys(subjects: string[]): string[] {
   return [...keys];
 }
 
+const nameRes = new Map<string, RegExp>();
+const nameRe = (k: string) => {
+  let re = nameRes.get(k);
+  if (!re) nameRes.set(k, (re = new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z])`)));
+  return re;
+};
 const names = (clause: string, keys: string[]) => {
   const c = clause.toLowerCase();
-  return keys.some((k) => new RegExp(`(^|[^a-z])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z])`).test(c));
+  return keys.some((k) => nameRe(k).test(c));
 };
 const players = (subjects: string[]) => new Set(subjects.filter((s) => !TEAM_WORDS.test(s)));
 
@@ -275,6 +281,8 @@ export const MIN_DIRECT = 4;
 
 export function scan(targets: Target[], exposures: Exposure[], waivers: Record<string, string> = {}): Hit[] {
   const hits: Hit[] = [];
+  // Clauses and their win–loss records, split once per exposure.
+  const split = new Map(exposures.map((e) => [e, e.texts.flatMap(clauses).map((c) => ({ c, records: recordsIn(c) }))]));
   const everyone = [...new Set(targets.flatMap((t) => [...players(t.subjects)]))];
   for (const t of targets) {
     const keys = subjectKeys(t.subjects);
@@ -289,7 +297,7 @@ export function scan(targets: Target[], exposures: Exposure[], waivers: Record<s
     // subject ("a year after going 72–10"), or in the question's own prompt.
     const totals = [
       ...recordsIn(t.prompt),
-      ...exposures.filter((e) => visible(e)).flatMap((e) => e.texts.flatMap(clauses).filter((c) => related(e.rel, t.rel) || names(c, keys)).flatMap(recordsIn)),
+      ...exposures.filter((e) => visible(e)).flatMap((e) => split.get(e)!.filter((x) => x.records.length && (related(e.rel, t.rel) || names(x.c, keys))).flatMap((x) => x.records)),
     ].filter(([W, L]) => W + L >= 40);
     // A record's figures ("16–19") count only against a wins, losses or games answer.
     const recordUnit = units.size === 0 || units.has('game');
@@ -331,7 +339,7 @@ export function scan(targets: Target[], exposures: Exposure[], waivers: Record<s
         }
         if (why.length) hits.push({ id: t.id, date: t.date, slot: t.slot, answer: t.answer, src: e.src, why: [...new Set(why)].join(', '), clause: c.slice(0, 200) });
       };
-      for (const text of e.texts) for (const c of clauses(text)) check(c, true);
+      for (const { c } of split.get(e)!) check(c, true);
       for (const label of e.labels ?? []) check(label, false);
     }
   }

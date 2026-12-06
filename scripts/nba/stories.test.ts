@@ -25,7 +25,7 @@ describe('stories.ts', () => {
     expect(() => applyStories(real, { batch: 't', editor: 'e', stories: [twice, twice] }, '2026-12-05')).toThrow(/twice/);
   });
   it('a null story removes the story from that slot (a reviewed drop, e.g. a story that printed a later answer)', () => {
-    const day = dayOf('2026-12-12');
+    const day = dayOf('2026-12-14');
     expect(real.facts.find((f) => f.id === day.questions[0])!.question.story).toBeDefined();
     const next = applyStories(real, { batch: 't', editor: 'e', stories: [{ day: day.date, slot: 1, id: day.questions[0]!, story: null }] }, '2026-12-05');
     expect(next.facts.find((f) => f.id === day.questions[0])!.question).not.toHaveProperty('story');

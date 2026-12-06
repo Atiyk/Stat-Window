@@ -310,3 +310,21 @@ for (const size of [{ width: 320, height: 568 }, { width: 1440, height: 900 }]) 
     await expect(w.locator('.warm-up__vs-line')).toContainText('86');
   });
 }
+
+// P-01: the comparison is the recipient's whole reward, so it leads the reveal and nothing covers it.
+for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
+  test(`challenge result at ${size.width}×${size.height}: the comparison is on screen, clear of the action bar, without scrolling`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.clock.setFixedTime(NBA_FIRST);
+    await page.goto('/q/biggest-blowout?s=47&m=copy');
+    const w = await playQuestion(page);
+    const line = w.locator('.warm-up__vs-line');
+    await expect(line).toHaveText('They win by 28: 47 to your 19.');
+    await expect(line).toBeInViewport({ ratio: 1 });
+    const box = (await line.boundingBox())!;
+    const bar = (await w.locator('.action-bar').boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
+    // It sits with the answer and points, before the explanation.
+    expect(await w.locator('.field .warm-up__vs-line').count()).toBe(1);
+  });
+}

@@ -37,6 +37,7 @@ export function TeachingPlay({
   coach = false,
   courtRun = false,
   status,
+  payoff,
   storyLead,
   afterStory,
   actions,
@@ -55,6 +56,12 @@ export function TeachingPlay({
   courtRun?: boolean;
   /** The top row above the prompt; a function receives the phase. */
   status?: ReactNode | ((phase: TeachingPhase) => ReactNode);
+  /**
+   * Optional line read with the answer itself, under the verdict inside the field once the answer
+   * has landed: the top payoff a caller must keep on the first screen (a question link's
+   * comparison with a friend's claimed score).
+   */
+  payoff?: ReactNode;
   /**
    * Optional lead of the resolved explanation, before the note: the result a caller wants read
    * first (a question link's tier and a friend's comparison). The explanation follows it unchanged.
@@ -192,6 +199,7 @@ export function TeachingPlay({
             <p className="reveal-answer"><span className="tabular">{formatValue(q.answer, q.step)}</span> {unitFor(q.answer, q.unit)}</p>
           )}
           {landed && verdictLine}
+          {landed && payoff}
           <Readout question={q} window={window} editable={editable} caption={landed ? 'Your window' : undefined} onChange={change} />
           <div className="sr-only" role="status">{announcement}</div>
           {!landed && verdictLine}

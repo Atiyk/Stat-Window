@@ -100,12 +100,12 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
             )}
           </>
         )}
+        payoff={vs && last ? <p className="warm-up__vs-line">{comparisonLine(last.points, vs.score)}</p> : null}
         storyLead={link && last && tier ? (
           <div className="warm-up__outcome">
             <p className="warm-up__result"><span aria-hidden="true">{tier.emoji}</span> {tier.name} · <span className="tabular">{last.points}/100</span></p>
             {vs && (
               <div className="warm-up__vs">
-                <p className="warm-up__vs-line">{comparisonLine(last.points, vs.score)}</p>
                 <p className="warm-up__vs-note">{CLAIM_NOTE}</p>
               </div>
             )}

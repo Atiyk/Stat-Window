@@ -152,7 +152,15 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'link'), [model]);
   const xLink = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'x'), [model]);
   const filenameBase = `stat-window-${slate.date}${untimedPractice ? '-untimed' : ''}`;
-  const assets = useShareAssets(model, filenameBase);
+  // On a friend's challenge the same primary becomes Send it back: the outcome line and a rematch token.
+  const rematch = useRematch(rivalry, {
+    day: slate.date, playMode, official: mode === 'daily', untimed: untimedPractice, vs, vsTime, vsRounds, total, answerMs,
+    link: (m) => shareLink(CANONICAL_ORIGIN, model, m), base: (m) => resultTextOf(model, m) ?? shareLink(CANONICAL_ORIGIN, model, m),
+  });
+  // A reply's card closes on the reply's own words, not "Beat my score." (P-04).
+  const cardLine = rematch.reply?.cardLine ?? null;
+  const cardModel = useMemo(() => (cardLine ? { ...model, closer: cardLine } : model), [model, cardLine]);
+  const assets = useShareAssets(cardModel, filenameBase);
   // The prepared portrait as a data URL (the deployed CSP blocks blob: images), shown beside the results on wide screens.
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   useEffect(() => {
@@ -229,11 +237,6 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   const nativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const canShareFiles = nativeShare && coarse && typeof navigator.canShare === 'function';
   /** The copied result (format E), ending on the challenge link: the only text Copy result and Share send. */
-  // On a friend's challenge the same primary becomes Send it back: the outcome line and a rematch token.
-  const rematch = useRematch(rivalry, {
-    day: slate.date, playMode, official: mode === 'daily', untimed: untimedPractice, vs, vsTime, vsRounds, total, answerMs,
-    link: (m) => shareLink(CANONICAL_ORIGIN, model, m), base: (m) => resultTextOf(model, m) ?? shareLink(CANONICAL_ORIGIN, model, m),
-  });
   const text = rematch.reply?.text('copy') ?? resultTextOf(model, 'copy') ?? shareLink(CANONICAL_ORIGIN, model, 'copy');
   const sheetText = rematch.reply?.text('share') ?? resultTextOf(model, 'share') ?? shareLink(CANONICAL_ORIGIN, model, 'share');
 
@@ -316,7 +319,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
 
   const saveImage = async (format: 'portrait' | 'story') => {
     const ready = format === 'portrait' ? assets.portrait : assets.story;
-    const blob = ready?.blob ?? await renderSharePng(model, format);
+    const blob = ready?.blob ?? await renderSharePng(cardModel, format);
     if (!blob) throw new Error('Card unavailable');
     downloadBlob(blob, `${filenameBase}${format === 'story' ? '-story' : ''}.png`);
   };
@@ -746,7 +749,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
       {previewSlot && (
         <figure className="share-preview" aria-busy={!previewUrl || undefined}>
           {previewUrl
-            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${model.closer}`} />
+            ? <img src={previewUrl} width={1080} height={1350} alt={`Your share card: ${model.headline} ${total} of ${MAX_TOTAL}.${model.archetype ? ` ${model.archetype.name}.` : ''} ${cardModel.closer}`} />
             : <span className="share-preview__slot" aria-hidden="true" />}
           <figcaption>Your share card. {rematch.reply ? 'Send it back' : 'Copy result'} sends text with your challenge link.</figcaption>
         </figure>

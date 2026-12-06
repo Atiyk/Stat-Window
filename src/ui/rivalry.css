@@ -4,6 +4,8 @@
   padding: 14px 0 0;
   border-top: 1px solid var(--line);
 }
+.rivalry__title:focus { outline: none; }
+.rivalry__title:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .rivalry__title {
   margin: 0 0 6px;
   font-size: 1.125rem;
@@ -16,7 +18,11 @@
 .rivalry__row + .rivalry__row { border-top: 1px solid var(--line); }
 .rivalry__head { display: flex; align-items: baseline; gap: 12px; min-height: 32px; }
 .rivalry__name { font-weight: 650; color: var(--ink); }
-.rivalry__rename { font-size: .875rem; }
+.rivalry__rename, .rivalry__forget { font-size: .875rem; }
+.rivalry__forget { color: var(--ink-soft); }
+/* Forget: an inline second step, no native dialog. */
+.rivalry__confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 8px; }
+.rivalry__confirm .rivalry__line { flex-basis: 100%; margin: 0; color: var(--ink); }
 .rivalry__name-form { display: flex; align-items: center; gap: 12px; }
 .rivalry__input {
   inline-size: 14rem;

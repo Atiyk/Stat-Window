@@ -233,7 +233,16 @@ function drawFooter(ctx: Ctx, m: ShareModel, x: number, y: number, w: number, h:
   ctx.fillStyle = C.navy;
   ctx.fillRect(x, y, w, Math.max(3, size * 0.07));
   ctx.textBaseline = 'middle';
-  font(ctx, 800, size, family);
+  // A reply's closer ("I beat your 371 by 18.") is longer than "Beat my score.": it steps down
+  // until it clears the address, so the two never touch.
+  font(ctx, 650, Math.round(size * 0.74), family);
+  const room = w - ctx.measureText(SHARE_HOST).width - size * 0.8;
+  let closerSize = size;
+  font(ctx, 800, closerSize, family);
+  while (closerSize > size * 0.6 && ctx.measureText(m.closer).width > room) {
+    closerSize = Math.floor(closerSize * 0.94);
+    font(ctx, 800, closerSize, family);
+  }
   ctx.fillStyle = C.navy;
   ctx.textAlign = 'left';
   ctx.fillText(m.closer, x, y + h / 2 + size * 0.1);

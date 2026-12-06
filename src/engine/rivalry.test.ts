@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RoundRecord } from './game';
 import {
-  EMPTY_BOOK, headToHead, mintToken, ownRunsFrom, parseRematchToken, readBook, receiveClaim, recordLine,
+  EMPTY_BOOK, forgetRival, headToHead, mintToken, ownRunsFrom, parseRematchToken, readBook, receiveClaim, recordLine,
   recordRematch, recordReply, replyKey, replyLine, rematchText, RIVALS_KEY, weekLine, withToken, writeBook,
   type RivalBook,
 } from './rivalry';
@@ -200,5 +200,14 @@ describe('copy', () => {
       ['Stat Window #8 🏀', '', '310 PTS', '🎯🏀🔥🧱🎯', '', 'I beat your 286 by 24. See the race:', url].join('\n'),
     );
     expect(rematchText(base, null, url).split('\n').slice(-2)).toEqual(['Beat my score:', url]);
+  });
+});
+
+describe('forgetRival', () => {
+  it('removes the record and every reply key that points to it, and nothing else', () => {
+    const rival = (token: string) => ({ token, minted: true, since: '2026-12-01', touched: '2026-12-01', claims: {}, out: [] });
+    const book = { rivals: { aaaaaaaa: rival('aaaaaaaa'), bbbbbbbb: rival('bbbbbbbb') }, replies: { k1: 'aaaaaaaa', k2: 'bbbbbbbb', k3: 'aaaaaaaa' } };
+    expect(forgetRival(book, 'aaaaaaaa')).toEqual({ rivals: { bbbbbbbb: rival('bbbbbbbb') }, replies: { k2: 'bbbbbbbb' } });
+    expect(forgetRival(book, 'zzzzzzzz')).toBe(book);
   });
 });

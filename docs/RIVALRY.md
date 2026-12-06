@@ -32,3 +32,6 @@ Why the token: it is the simplest option that gives a lasting record without an 
 - Time tie-break and the Results V2 hierarchy are unchanged: one primary button.
 - Malformed, repeated or upper-case `rv` values are ignored; a token without a claimed score files nothing. `/c` card canonicalisation drops `rv`.
 - Bounded storage under `stat-window:rivals:v1` (12 rivals, 60 days each); an optional rival name up to 24 characters stays on the device.
+- Forget: each record on the results screen has a Forget control with an inline second step ("Forget record" / "Keep", no native dialog). It removes the rival and every reply key that points to it from this browser (`forgetRival`); nothing is sent anywhere. Clearing the site's data removes all records.
+- Send actions follow what each side already has: the results record hides "Send today's score" once this browser has sent its score for the day and holds the friend's score for it (for example after opening their reply). A race shows its verdict as the results hero's payoff line; the round-by-round table labels the friend's row "claimed".
+- A `/q` recipient who played a claim shares their result back ("I beat your 47 by 15.") with only their own score in the link; no token, no record.

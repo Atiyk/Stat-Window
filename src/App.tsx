@@ -932,6 +932,7 @@ function Game(props: {
       courtRun={daily || session.vsRounds !== null}
       race={session.vsRounds}
       previousBest={comparesPersonalBest ? previousBest : null}
+      friend={session.vs !== null ? { total: session.vs, ms: session.vsTime } : null}
       challenge={session.viaLink && state.round === 0 && state.results.length === 0 ? { vs: session.vs, vsTime: session.vsTime, race: session.vsRounds !== null } : null}
       onFirstTouch={() => { props.onWindowActive(); props.onFirstTouch(); }}
       onGuide={(f: PlayerFormat) => props.onGuide(f)}

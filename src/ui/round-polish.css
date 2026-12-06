@@ -379,3 +379,4 @@
   white-space: nowrap;
 }
 .outcome-tier > span[aria-hidden] { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', var(--font); }
+.story-payoff .story-payoff-line { font-weight: 700; }

@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type Dispatch, type ReactNode } from 'react';
 import { canLock, currentQuestion, ROUNDS, totalPoints, type GameAction, type GameState, type PracticeTiming } from '../engine/game';
-import { finalShot, verifiedDailyRounds } from '../engine/final-shot';
+import { finalObjective, finalPayoff, priorOfficialGames, verifiedDailyRounds, type FinalContext } from '../engine/final-shot';
+import { createSaveStore } from '../engine/storage';
+import { seasonConfigFrom } from '../engine/season';
+import { LAUNCH_DAY } from '../engine/launch-config';
+import { answerTimeMs } from '../engine/summary';
+import { trackOnce } from '../lib/track';
+import { revealExtras, Story } from './Story';
 import { MAX_POINTS_PER_ROUND, potentialPoints } from '../engine/scoring';
 import { sharedShotKey, shotSessionKey } from '../engine/storage';
 import { formatValue, plural, unitFor } from '../lib/format';
@@ -41,6 +47,16 @@ type Props = {
   timing?: PracticeTiming;
   courtRun?: boolean;
   previousBest?: number | null;
+  /**
+   * Earlier official games this season, for wording only ("your last game" after just one).
+   * When omitted, Round counts them from this browser's save.
+   */
+  priorGames?: number | undefined;
+  /**
+   * A friend's claimed total for the whole game (challenge links, unverified), and their answer
+   * time when the link carried it. When omitted, a race link's five round scores supply the total.
+   */
+  friend?: { total: number; ms: number | null } | null | undefined;
   /**
    * Survival mode only. Everything else about the round (window, lock, reveal,
    * scoring) is the Daily Five's, unchanged; this only swaps the ledger, the
@@ -96,7 +112,7 @@ function savedShotStart(sessionKey: string, crossTabKey: string, shared: boolean
 }
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
-export function Round({ state, dispatch, label, challenge = null, onFirstTouch, timing = 'timed', courtRun = false, previousBest = null, survival, race = null, onGuide, coach = false }: Props) {
+export function Round({ state, dispatch, label, challenge = null, onFirstTouch, timing = 'timed', courtRun = false, previousBest = null, priorGames, friend, survival, race = null, onGuide, coach = false }: Props) {
   const q = currentQuestion(state);
   const reduced = usePrefersReducedMotion();
   const last = state.results[state.round];
@@ -105,7 +121,8 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
   const showWindow = !last?.timedOut;
   const timed = timing === 'timed' && survival === undefined;
   const [factSeed] = useState(browserFunFactSeed);
-  const extra = useMemo(() => pickFunFact(q, factSeed), [q, factSeed]);
+  // A story replaces the bonus fact: the note is the answer's caption, the story its one insight.
+  const { story, funFact: extra } = useMemo(() => revealExtras(q, pickFunFact(q, factSeed)), [q, factSeed]);
   // One short reaction per reveal, stable across refreshes and not repeated within a run.
   const reaction = useMemo(() => resolved && !resolved.timedOut
     ? pickReactions(
@@ -366,29 +383,43 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
   const lockLabel = lockable ? 'Lock the window'
     : survival && canLock(state) ? `Tighten to ${survival.need}+ to lock` : 'Pull the brackets in first';
   const nextLabel = survival ? survival.nextLabel : isLast ? 'See your day' : 'Next question';
-  const target = isLast && previousBest !== null && verifiedDailyRounds(state.slate, state.results)
-    ? finalShot(previousBest, totalPoints(state.results.slice(0, ROUNDS - 1)))
+  // The final question's one objective (engine/final-shot.ts): a friend's claimed total, a verified best, or the
+  // next archetype. Never in Survival or untimed practice. History is this browser's own; a new player has none.
+  const friendTotal = friend !== undefined ? friend
+    : race && race.length >= ROUNDS ? { total: race.slice(0, ROUNDS).reduce((a, b) => a + b, 0), ms: null } : null;
+  const verifiedBest = previousBest !== null && verifiedDailyRounds(state.slate, state.results) ? previousBest : null;
+  const counted = useMemo(() => priorGames ?? (verifiedBest === null ? undefined : storedPriorGames(state.slate.date)),
+    [priorGames, verifiedBest, state.slate.date]);
+  const finalCtx: FinalContext | null = isLast && !survival && timing === 'timed' && state.results.length >= ROUNDS - 1
+    ? {
+      running: totalPoints(state.results.slice(0, ROUNDS - 1)),
+      friend: friendTotal,
+      best: verifiedBest,
+      priorGames: counted,
+      practice: state.mode !== 'daily',
+    }
     : null;
+  const objective = finalCtx ? finalObjective(finalCtx) : null;
+  const payoff = finalCtx && resolved ? finalPayoff(objective, finalCtx, totalPoints(state.results), answerTimeMs(state.results)) : null;
+  // Once per run, when the final answer resolves in this page (a restored reveal is not a new outcome).
+  const finalAnalytics = finalCtx && (state.mode === 'daily' || friendTotal !== null)
+    ? `${friendTotal !== null ? 'challenge' : 'daily'}:${state.slate.date}` : null;
+  const finalTarget = objective === null ? 'none' : objective.target;
+  const finalOutcome = payoff?.outcome ?? null;
+  useEffect(() => {
+    if (!freshResult || !finalOutcome || !finalAnalytics) return;
+    trackOnce(`final_q:${finalAnalytics}`, state.slate.date,
+      { name: 'final_q', target: finalTarget, outcome: finalTarget === 'none' ? 'done' : finalOutcome });
+  }, [freshResult, finalOutcome, finalAnalytics, finalTarget, state.slate.date]);
   const markers = courtRunMarkers(state);
   // Equivalent rounds only: exactly the rounds whose points this player can already see.
   const visible = state.results.slice(0, state.phase === 'resolved' || state.phase === 'complete' ? state.round + 1 : state.round);
   const standing = race && !survival ? raceStanding(visible.map((r) => r.points), race) : null;
   const raceAnnouncement = resolved && standing ? ` ${raceSentence(standing)}` : '';
   // The flag marks the exact total that beats the record: one more than the best.
-  const recordTotal = target?.kind === 'target' && previousBest !== null ? previousBest + 1 : null;
-  let targetText: string | null = null;
-  if (target && previousBest !== null) {
-    if (!resolved) {
-      targetText = target.kind === 'surpassed' ? 'You’ve already set a new personal best.'
-        : `${target.points} ${target.points === 1 ? 'point' : 'points'} for a new personal best.`;
-    } else if (runningTotal > previousBest) {
-      targetText = 'New personal best.';
-    } else if (runningTotal === previousBest) {
-      targetText = 'Personal best matched.';
-    } else {
-      targetText = `Personal best remains ${previousBest} points.`;
-    }
-  }
+  const recordTotal = objective && 'goal' in objective && objective.target === 'best' ? objective.goal : null;
+  // Before the answer: the objective under the question. After it: the payoff leads the story instead.
+  const targetText = objective && !resolved ? objective.label : null;
 
   const verdictLine = (
     <div className="verdict-line">
@@ -493,6 +524,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
               earned={markers.earned}
               potential={markers.potential}
               record={resolved ? null : recordTotal}
+              recordTag={counted === 1 ? 'beats last game' : 'new best'}
               animate={!!freshResult}
               friend={standing && standing.completed > 0 ? standing.friend : null}
             />
@@ -562,7 +594,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
             />
           )}
 
-          <div className="sr-only" role="status">{announcement}{raceAnnouncement}</div>
+          <div className="sr-only" role="status">{announcement}{raceAnnouncement}{payoff?.line ? ` ${payoff.line}` : ''}</div>
           {!resolved && verdictLine}
           <Ruler
             question={q}
@@ -581,8 +613,11 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
 
       {resolved && (
         <section className={survival ? 'story' : 'story story-payoff'} aria-label="About this answer">
-          {reaction && !survival && <p className="story-reaction">{reaction}</p>}
+          {/* On the final question the real outcome (a best, a friend, an archetype) replaces the generic reaction. */}
+          {payoff?.line ? <p className="story-reaction story-payoff-line">{payoff.line}</p>
+            : reaction && !survival && <p className="story-reaction">{reaction}</p>}
           <p className="story-note">{q.note}</p>
+          {story && <Story story={story} question={q} />}
           {extra && (
             <aside className="story-extra" aria-label="Bonus sports fact">
               <p className="story-extra-text">{extra.text}</p>
@@ -606,6 +641,16 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
       </div>
     </article>
   );
+}
+
+/** Earlier official games this season in this browser's save; undefined when storage can't be read. */
+function storedPriorGames(day: string): number | undefined {
+  try {
+    const season = seasonConfigFrom({ launchDay: LAUNCH_DAY ?? undefined, preview: import.meta.env.VITE_LAUNCH_PREVIEW }, window.location.search);
+    return priorOfficialGames(createSaveStore(window.localStorage).load().runs, day, season);
+  } catch {
+    return undefined;
+  }
 }
 
 function SurvivalOutcome({ hit, points, need, perfect, missBy }: { hit: boolean; points: number; need: number; perfect: boolean; missBy: string }) {

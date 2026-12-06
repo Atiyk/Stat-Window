@@ -1,0 +1,42 @@
+/* V7 reveal story (src/ui/Story.tsx): one line of text, optionally three thin zero-based bars.
+   Flat, no container: it sits in the reveal's own column, under the note. */
+.reveal-story { margin: var(--space-3, 12px) 0 0; max-width: 62ch; }
+.reveal-story__text { margin: 0; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+
+.reveal-story__bars {
+  list-style: none;
+  margin: var(--space-2, 8px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 26rem;
+}
+.reveal-story__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 3px;
+  align-items: baseline;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+.reveal-story__label { overflow-wrap: anywhere; }
+.reveal-story__value { font-weight: 700; color: var(--ink); }
+.reveal-story__track { grid-column: 1 / -1; display: block; block-size: 6px; }
+.reveal-story__bar {
+  display: block;
+  block-size: 100%;
+  min-inline-size: 2px; /* a zero still shows where the scale starts */
+  border-radius: 0 2px 2px 0;
+  /* 3:1 on cream, the same weight as the chart's known bars */
+  background: color-mix(in srgb, var(--ink) 55%, var(--paper));
+}
+.reveal-story__row[data-answer] { color: var(--ink); font-weight: 600; }
+.reveal-story__row[data-answer] .reveal-story__value { color: var(--answer-on-light); }
+.reveal-story__row[data-answer] .reveal-story__bar { background: var(--answer-on-light); }
+
+@media (forced-colors: active) {
+  .reveal-story__bar { background: CanvasText; }
+  .reveal-story__row[data-answer] .reveal-story__bar { background: Highlight; }
+}

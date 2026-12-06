@@ -26,7 +26,13 @@ describe('growth report', () => {
     const md = renderGrowthReport(r);
     for (const h of ['Acquisition', 'Activation', 'Starts and completions', 'Returning', 'Sharing', 'Challenges', 'Question links', 'Campaigns', 'Errors', 'Capacity', 'Recommendations']) expect(md).toContain(`## ${h}`);
     expect(md).not.toMatch(/significant (change|difference|increase|drop)|~10%/);
-  });
+    // V6 F-10: whole percents under n = 100, plain phrasing, no doubled parentheses.
+    expect(md).toContain('| 7 | 14 | 50% (95% CI 27–73), small sample |');
+    expect(md).not.toMatch(/\d\.\d% \(95% CI/);
+    expect(md).toContain('Share taps: not in this export. Share outcomes: clipboard 2.');
+    expect(md).toMatch(/^D1 return: not supplied\. Formula: visit\/return\/\*\/day1 ÷ visit\/new in the same range \(range approximation; use --daily for cohorts\)\.$/m);
+    expect(md).not.toMatch(/\)\)/);
+  }, 20_000);
 
   it('discovers every referral channel and campaign from the paths, grouping placement and SEO ids', () => {
     const t = ['/e/s1/referral/bluesky/landing,12', '/e/s1/referral/foundplay/landing,3', '/e/s1/referral/reminder/landing,2',

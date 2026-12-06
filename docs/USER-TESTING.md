@@ -49,3 +49,24 @@ Whether strangers come back next week, how many share, or how Survival changes d
 
 ## Not yet tested by anyone on the team
 As of 2026-11-16: no session on a real iPhone (Safari) or Android phone, and nothing with VoiceOver or TalkBack. Automated checks ran in desktop Chrome and an emulated Pixel 7 only. Please note screen-reader or Safari problems if a tester uses them.
+
+## V7 five-person protocol (about 20 minutes each, run by the owner)
+
+Five people is enough to find the problems most people will hit, not to measure rates. Recruit from people you already know: two who have played Stat Window before, three who haven't; at least one iPhone and one Android; at least one person who mostly opens links inside Instagram or TikTok. No payment, no recording unless they agree, initials only on the sheet.
+
+**Setup.** The night before, finish today's game yourself and share a question result from `/q/biggest-blowout` to get a link with `?s=`. After session 1, also keep that tester's **Rematch** link to send to the next person.
+
+| # | What you do or say | Watch for (don't prompt) | Hypothesis |
+|---|---|---|---|
+| 1 | Send your `/q/...?s=` link in the app they'd normally use. "A friend sent you this." | Do they notice the friend's score is a claim? Do they answer before looking for the answer? Time to reveal. | V7-H1 |
+| 2 | (after the reveal) say nothing for 10 s | Do they read the story or comparison? Do they say anything about it ("didn't know that")? | V7-H2 |
+| 3 | "If you wanted to play the full game from here, what would you do?" | Find today's game unaided from the question page? | V7-H3 |
+| 4 | Let them play all five. | On question 5, do they read the target line aloud or change strategy? Any stall over 20 s. | V7-H4 |
+| 5 | "Send it back to whoever challenged you." | Find rematch or reply unaided; what they expect the friend to see. | V7-H5 |
+| 6 | Returning players only: "Is there anything else you'd want to play right now?" | Do they find the archive? Do they understand it doesn't affect their streak? | V7-H6 |
+
+**Afterwards.** "Would you send this to someone? Who, and why them?" and "What would make you come back tomorrow?" Write their words, not your summary.
+
+**V7 hypotheses.** V7-H1: 4 of 5 answer a challenged question before seeing the answer and understand the friend's score is claimed. V7-H2: 3 of 5 react to the story on at least one reveal. V7-H3: 4 of 5 reach today's game from a question link without help. V7-H4: 3 of 5 change their Q5 window because of the target. V7-H5: 3 of 5 find rematch or reply unaided. V7-H6: 2 of 2 returning players find the archive.
+
+**Reading it.** Same rule as above: two or more people hitting the same problem is a fix before the next release; one is a note. Nothing from this table is a rate: never quote "80% of users". Until real sessions are run, any write-up of this protocol is a simulation and must be labelled as one.

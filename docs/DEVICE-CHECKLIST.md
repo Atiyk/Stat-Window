@@ -1,6 +1,6 @@
 # Device checklist (manual, real hardware)
 
-What automation can't check: real phones, real share sheets, and the in-app browsers inside Instagram, TikTok, X and Facebook. Run it before a release that touches sharing, links, loading or the shot clock. It takes about 40 minutes with two phones.
+What automation can't check: real phones, real share sheets, and the in-app browsers inside Instagram, TikTok, X and Facebook. Run it before a release that touches sharing, links, loading or the shot clock. It takes about 45 minutes with two phones (section E, added for V7, is about 5 of them).
 
 Covered in CI or locally, so not repeated here: Chromium desktop and Pixel 7 emulation, the WebKit iPhone 13 project (CI only), in-app user agents and blocked or full storage in emulated Chrome, Slow 3G loads (`docs/QA.md`, "Growth V2 reliability").
 
@@ -67,5 +67,19 @@ Post or DM the question link and your /c link to yourself in each app, then tap 
 | D7 | Leave the results open past midnight Eastern, then come back to the tab | Results stay until you leave them. Home then shows the new day's game | ☐ Pass ☐ Fail |
 | D8 | Keep a tab open across a deploy, then go to the next question or open results | It loads, or reloads once onto the new version without losing the run | ☐ Pass ☐ Fail |
 | D9 | On a throttled connection (iPhone Settings › Developer › Network Link Conditioner, or Chrome remote DevTools), open the home cold | Play appears in under ~10 s (Slow 3G) or ~4 s (Fast 3G) with no layout jump when the font arrives | ☐ Pass ☐ Fail |
+
+## E. V7 surfaces (about 5 minutes)
+
+Use your own finished question result for E1 (its share text holds the link). For E3 use the **Reply** or **Rematch** link from a finished friend challenge. `s=` and `rv=` values are claims typed into a URL: the game must label the score as claimed and never trust it.
+
+| # | Step | Expected | Result |
+| --- | --- | --- | --- |
+| E1 | Answer a question on `/q/biggest-blowout`, share it, send the link to yourself in Instagram DM and open it there | The link has `?s=<0-100>&m=<method>`, the question opens unanswered, the sender's score is shown as claimed, and the answer appears only after you reveal | ☐ Pass ☐ Fail |
+| E2 | Edit that link to `?s=999` and to `?s=07`, open both | The question opens normally with no claimed score; no error | ☐ Pass ☐ Fail |
+| E3 | Open a rematch link (`...&rv=xxxxxxxx`) in TikTok's in-app browser, finish the game | Plays as a normal challenge; results label the friend's score as claimed; no crash when sharing back (copy or text-only sheet) | ☐ Pass ☐ Fail |
+| E4 | Paste the E1 and E3 links into iMessage and WhatsApp | Previews show at most the claimed score and tier, never the answer, the window or a miss direction | ☐ Pass ☐ Fail |
+| E5 | Open `https://www.statwindow.app/?archive` in Safari Private Browsing, start a past game, finish it | The archive lists past games only (never today or later), the game plays, and it does not change today's streak | ☐ Pass ☐ Fail |
+| E6 | On the reveal of each question, turn the phone to landscape and back | The answer story (comparison or context) stays readable, nothing overlaps the next button | ☐ Pass ☐ Fail |
+| E7 | Question 5 in a friend challenge | The final-question target line (friend, best or tier) is shown before you answer and matches the outcome on results | ☐ Pass ☐ Fail |
 
 Tester: ______  Date: ______  Build/commit: ______

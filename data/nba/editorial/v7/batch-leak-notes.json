@@ -1,0 +1,57 @@
+{
+ "batch": "v7-fix-editorial-notes",
+ "editor": "Stat Window editorial (V7 fix-editorial; critic E-09 and the strengthened leak gate)",
+ "decisions": [
+  {
+   "day": "2026-12-16",
+   "slot": 2,
+   "id": "nba-spurs14-streak",
+   "verdict": "reframed",
+   "revisit": true,
+   "note": "V7 leak fix (critic E-09): the note's 'perfect 16–0 March' printed the answer to 2027-01-06 Q1 nba-spurs14-march-wins (16). Note rewritten without the month split; answer, scale and format unchanged.",
+   "patch": {
+    "question": {
+     "reveal": "It ran from late February into early April, a run that ended with San Antonio back in the Finals."
+    }
+   }
+  },
+  {
+   "day": "2026-12-19",
+   "slot": 4,
+   "id": "nba-sixers01-opening-streak",
+   "verdict": "reframed",
+   "revisit": true,
+   "note": "V7 leak fix (strengthened gate): the fun fact '42–14 ... then 14–12' adds up to 56, the answer to 2026-12-24 Q1 nba-sixers01-regular-wins. Replaced by Larry Brown's Coach of the Year (Wikipedia quote). Answer, scale and format unchanged.",
+   "patch": {
+    "question": {
+     "funFacts": [
+      {
+       "text": "Philadelphia had built a 36–14 record by the All-Star break before its midseason roster overhaul.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+        "quote": "later on held a 36–14 record at the All-Star break"
+       }
+      },
+      {
+       "text": "Starting guard Eric Snow missed a large chunk of the season with a stress fracture in his right ankle.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+        "quote": "only played just 50 games due to a stress fracture in his right ankle"
+       }
+      },
+      {
+       "text": "Larry Brown was named Coach of the Year, one of several individual awards for that Sixers team.",
+       "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+        "quote": "Head coach Larry Brown was named the NBA Coach of the Year"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

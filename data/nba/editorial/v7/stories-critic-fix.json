@@ -1,0 +1,122 @@
+{
+ "batch": "v7-stories-critic-fix",
+ "editor": "Stat Window editorial (V7 fix-editorial; critic E-01..E-06, E-08, E-10, E-11, E-13; replacement quotes copied from the fetched Wikipedia pages, 2026-12-06)",
+ "stories": [
+  {
+   "day": "2026-12-08",
+   "slot": 5,
+   "id": "nba-harden19-msg-61",
+   "story": null
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 1,
+   "id": "nba-bulls96-combined-wins",
+   "story": {
+    "kind": "context",
+    "text": "Before Chicago traded for Dennis Rodman, Michael Jordan and Scottie Pippen had to approve the deal, Rodman later wrote.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1995%E2%80%9396_Chicago_Bulls_season",
+     "quote": "Rodman wrote that Michael Jordan and Scottie Pippen had to approve the trade."
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 2,
+   "id": "nba-bucks71-wins",
+   "story": {
+    "kind": "significance",
+    "text": "The Bucks reached their first Finals in only their third year of existence.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+     "quote": "The Bucks made their way into the Finals for the first time in NBA history in just their third year of existence."
+    }
+   }
+  },
+  {
+   "day": "2026-12-11",
+   "slot": 5,
+   "id": "nba-trae21-bucks-g1-48",
+   "story": {
+    "kind": "relationship",
+    "text": "Days earlier, Kevin Durant scored the same total against the same Bucks, a record for a Game 7.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+     "quote": "He also set an NBA record for most points in a Game 7 with 48 against the Milwaukee Bucks."
+    }
+   }
+  },
+  {
+   "day": "2026-12-12",
+   "slot": 1,
+   "id": "nba-rodman-reb-titles",
+   "story": null
+  },
+  {
+   "day": "2026-12-13",
+   "slot": 5,
+   "id": "nba-westbrook17-50-nuggets-winner",
+   "story": null
+  },
+  {
+   "day": "2026-12-15",
+   "slot": 1,
+   "id": "nba-hawks15-regular-wins",
+   "story": {
+    "kind": "context",
+    "text": "Their best season ended in the conference finals, swept in four games by Cleveland.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+     "quote": "but their season ended with a four-game sweep against the Cleveland Cavaliers."
+    }
+   }
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 2,
+   "id": "nba-spurs14-streak",
+   "story": {
+    "kind": "record",
+    "text": "They opened the season with an NBA-record ten international players on the roster.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+     "quote": "They also entered the season with an NBA-record ten international players."
+    }
+   }
+  },
+  {
+   "day": "2026-12-20",
+   "slot": 3,
+   "id": "nba-heat13-turnaround-v5",
+   "story": {
+    "kind": "context",
+    "text": "LeBron James won his fourth MVP award that season, and Miami then beat San Antonio in a seven-game Finals.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+     "quote": "James won his fourth NBA Most Valuable Player Award at the end of the season"
+    }
+   }
+  },
+  {
+   "day": "2026-12-09",
+   "slot": 2,
+   "id": "nba-oscar62-season-rpg-v52a",
+   "story": {
+    "kind": "record",
+    "text": "It took until Russell Westbrook for anyone else to average a triple-double over a full season.",
+    "source": {
+     "name": "Wikipedia contributors (CC BY-SA 4.0)",
+     "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+     "quote": "joined Robertson as the only other player to average a triple-double for an entire season."
+    }
+   }
+  }
+ ]
+}

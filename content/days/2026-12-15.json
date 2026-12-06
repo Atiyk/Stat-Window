@@ -66,12 +66,12 @@
         "supports": []
       },
       "story": {
-        "kind": "record",
-        "text": "They went 17–0 in January, unbeaten for a full calendar month.",
+        "kind": "context",
+        "text": "Their best season ended in the conference finals, swept in four games by Cleveland.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
           "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-          "quote": "January: 17–0 (home: 9–0; road: 8–0)"
+          "quote": "but their season ended with a four-game sweep against the Cleveland Cavaliers."
         }
       }
     },

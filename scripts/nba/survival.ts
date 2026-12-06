@@ -15,6 +15,12 @@
  * been played. For a scheduled question it is also never earlier than the day
  * after its own date: today's puzzle is never in Survival.
  *
+ * A reserve fact whose own answer a daily reveal prints (note, fun facts, story; matched like the
+ * printed-leak gate) is held out of Survival altogether (critic E-12, V6 F-08): the fact stays in
+ * data/nba because charts and references still use it, but a player may already have read its
+ * answer as trivia. Chart bars and reference prompts print reserve answers by design (they are why
+ * the reserve exists) and do not hold a fact.
+ *
  * Nothing here decides *eligibility on a date*: that is src/survival/pool.ts,
  * which runs in the browser against the real UTC date.
  *
@@ -23,8 +29,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { addDays } from '../../src/engine/daily.ts';
-import { eraOf, leaksAnswer, loadNbaData, questionFromFact, ROOT, v5Context, validateNba, type Fact, type NbaData } from './model.ts';
+import { buildSlates, eraOf, leaksAnswer, loadNbaData, questionFromFact, ROOT, v5Context, validateNba, type Fact, type NbaData } from './model.ts';
 import { supportsOf } from './formats.ts';
+import { revealExposures, scan, type Rel, type Target } from './printed-leak.ts';
 import type { SurvivalCatalog, SurvivalTag } from '../../src/survival/catalog.ts';
 
 export const CATALOG_PATH = join(ROOT, 'content', 'survival', 'catalog.json');
@@ -80,12 +87,27 @@ export function leakHorizon(f: Fact, scheduled: ReadonlyMap<string, string>, fac
   return { notBefore, leaks };
 }
 
+/** Reserve facts whose answer a published or upcoming daily reveal prints: never served. */
+export function printedReserves(data: NbaData): Set<string> {
+  const rels = new Map<string, Rel>(data.facts.map((f) => [f.id, { player: f.player, franchise: f.franchise, season: f.season }]));
+  const exposures = revealExposures(buildSlates(data) as never, (id) => rels.get(id));
+  const v5 = v5Context(data);
+  const byId = new Map(data.facts.map((f) => [f.id, f]));
+  const targets: Target[] = data.calendar.reserve.map((id) => {
+    const q = questionFromFact(byId.get(id)!, v5);
+    return { id, date: '9999-12-31', slot: 1, answer: q.answer, step: q.step, percent: /percent|%/.test(q.unit.plural), unit: q.unit.plural, prompt: q.prompt, subjects: q.meta?.subjects ?? [], rel: rels.get(id)! };
+  });
+  return new Set(scan(targets, exposures).map((h) => h.id));
+}
+
 export function buildCatalog(data: NbaData): SurvivalCatalog {
+  const held = printedReserves(data);
   const scheduled = new Map<string, string>();
   for (const d of data.calendar.days) for (const id of d.questions) scheduled.set(id, d.date);
   const byId = new Map(data.facts.map((f) => [f.id, f]));
   const v5 = v5Context(data);
-  const ids = [...data.calendar.days.flatMap((d) => d.questions), ...data.calendar.reserve];
+  const reserve = data.calendar.reserve.filter((id) => !held.has(id));
+  const ids = [...data.calendar.days.flatMap((d) => d.questions), ...reserve];
   const tags: Record<string, SurvivalTag> = {};
   for (const id of ids) {
     const f = byId.get(id);
@@ -111,7 +133,7 @@ export function buildCatalog(data: NbaData): SurvivalCatalog {
     version: 1,
     cutover: data.calendar.cutover,
     tags,
-    reserves: data.calendar.reserve.map((id) => questionFromFact(byId.get(id)!, v5)),
+    reserves: reserve.map((id) => questionFromFact(byId.get(id)!, v5)),
   };
 }
 

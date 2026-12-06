@@ -49,7 +49,7 @@ describe('printed-leak scanner', () => {
     expect(numbersIn('the 1950s–60s Celtics on October 29, 2018, his 3rd title')).toEqual([]);
     expect(clauses('A · B. C')).toEqual(['A', 'B.', 'C']);
     expect(subjectKeys(['Wilt Chamberlain', 'Golden State Warriors'])).toEqual(['wilt chamberlain', 'wilt', 'chamberlain']);
-    expect(subjectKeys(['Boston Celtics'])).toEqual(['boston celtics', 'celtics']);
+    expect(subjectKeys(['Boston Celtics'])).toEqual(['boston celtics', 'celtics', 'boston']);
   });
   it('V7: a reveal story and its comparison bars are exposures, dated by the story’s own day', () => {
     type St = { kind: string; text: string; compare?: { label: string; value: number; answer?: boolean }[]; source: unknown };
@@ -105,6 +105,41 @@ describe('printed-leak scanner', () => {
     expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@s': 'reviewed' })).toEqual([]);
     // V7 (V6 F-04): wildcards are gone; each waiver names one source.
     expect(scan([target({ id: 'q' })], [exposure('Wilt made 28.', { src: 's' })], { 'q@*': 'reviewed' })).toHaveLength(1);
+  });
+});
+
+describe('printed-leak relations (V7 fix: critic E-07)', () => {
+  // The critic's crafted inputs: a later Hawks 2014-15 question answered 17 (January wins).
+  const hawks = { player: null, franchise: 'ATL', season: '2014-15' };
+  const jan = target({ id: 'nba-hawks15-january-wins', date: '2027-01-14', slot: 1, answer: 17, unit: 'wins', subjects: ['Atlanta Hawks'], rel: hawks });
+  const story = (text: string, rel: Exposure['rel'], subjects: string[] = ['Atlanta Hawks']) => exposure(text, { src: 'story:2026-12-15#Q1', date: '2026-12-15', slot: 1, subjects, rel });
+  it('a pronoun-only sentence on a same team-season question prints the answer', () => {
+    expect(scan([jan], [story('They went 17–0 in January, unbeaten for a full calendar month.', hawks)]).map((h) => h.why)).toEqual(['direct']);
+  });
+  it('a city name or a different stat noun still counts', () => {
+    expect(scan([jan], [exposure('Atlanta went 17–0 that January.')])).toHaveLength(1);
+    expect(scan([jan], [exposure('The Hawks won 17 games in January.')])).toHaveLength(1);
+    expect(scan([jan], [story('That winter the team won 17 games in a row.', hawks)])).toHaveLength(1);
+  });
+  it('ordinals are numbers: "drafted 27th overall" answers a 27th-pick question', () => {
+    const rodman = { player: 'Dennis Rodman', franchise: 'DET', season: '1985-86' };
+    const draft = target({ id: 'nba-rodman86-draft', date: '2027-01-12', answer: 27, unit: 'overall pick', subjects: ['Dennis Rodman'], rel: rodman });
+    expect(scan([draft], [exposure('Rodman was drafted 27th overall.')])).toHaveLength(1);
+    // Same player through facts.json, any season: no name needed.
+    expect(scan([draft], [story('Detroit had drafted him 27th overall.', { player: 'Dennis Rodman', franchise: 'CHI', season: '1997-98' }, ['Dennis Rodman'])])).toHaveLength(1);
+    const td = target({ id: 'nba-westbrook17-td', date: '2027-01-01', answer: 42, unit: 'triple-doubles', subjects: ['Russell Westbrook'], rel: { player: 'Russell Westbrook', franchise: 'OKC', season: '2016-17' } });
+    expect(scan([td], [story('It was his 42nd of the season.', { player: 'Russell Westbrook', franchise: 'OKC', season: '2016-17' }, ['Russell Westbrook'])])).toHaveLength(1);
+  });
+  it('a record difference against a total printed earlier is an arithmetic leak (72-10 minus 39-2 home = 33 road)', () => {
+    const bulls = { player: null, franchise: 'CHI', season: '1995-96' };
+    const road = target({ id: 'nba-bulls96-road-wins', date: '2026-12-23', answer: 33, unit: 'wins', subjects: ['Chicago Bulls'], rel: bulls });
+    const exps = [exposure('How many games did the 72–10 Bulls win at home?', { src: 'day:2026-12-22#Q1', date: '2026-12-22', subjects: ['Chicago Bulls'], rel: bulls }), story('They went 39–2 at the United Center.', bulls, ['Chicago Bulls'])];
+    expect(scan([road], exps).map((h) => h.why).join(' ')).toMatch(/record difference 72–10 − 39–2/);
+  });
+  it('stays quiet on another team-season, another player, and an unrelated unnamed clause', () => {
+    expect(scan([jan], [story('They went 17–0 in January.', { player: null, franchise: 'ATL', season: '2015-16' })])).toEqual([]);
+    expect(scan([jan], [exposure('They went 17–0 in January.')])).toEqual([]);
+    expect(scan([jan], [exposure('The Celtics won 17 games in January.')])).toEqual([]);
   });
 });
 

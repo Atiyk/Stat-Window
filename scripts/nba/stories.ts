@@ -16,7 +16,8 @@ import { puzzleDay } from '../../src/engine/daily.ts';
 import type { Story } from '../../src/content/schema.ts';
 import { DATA_DIR, loadNbaData, validateNba, type NbaData } from './model.ts';
 
-export type StoryEntry = { day: string; slot: number; id: string; story: Story };
+/** `story: null` drops the slot's story (a reviewed removal, e.g. one that printed a later answer). */
+export type StoryEntry = { day: string; slot: number; id: string; story: Story | null };
 export type StoryBatch = { batch: string; editor: string; stories: StoryEntry[] };
 
 export function applyStories(data: NbaData, batch: StoryBatch, today: string): NbaData {
@@ -31,7 +32,9 @@ export function applyStories(data: NbaData, batch: StoryBatch, today: string): N
     if (id !== s.id) throw new Error(`${at}: slot ${s.slot} is ${id ?? 'empty'}, not ${s.id}`);
     if (seen.has(s.id)) throw new Error(`${at}: ${s.id} has a story twice in this batch`);
     seen.add(s.id);
-    next.facts.find((f) => f.id === s.id)!.question.story = s.story;
+    const q = next.facts.find((f) => f.id === s.id)!.question;
+    if (s.story) q.story = s.story;
+    else delete q.story;
   }
   return next;
 }

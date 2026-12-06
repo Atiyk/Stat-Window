@@ -242,12 +242,12 @@
         ]
       },
       "story": {
-        "kind": "record",
-        "text": "That season Miami won 27 straight games, then the second-longest streak in NBA history.",
+        "kind": "context",
+        "text": "LeBron James won his fourth MVP award that season, and Miami then beat San Antonio in a seven-game Finals.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
           "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
-          "quote": "During the season, the Heat embarked on a 27-game winning streak, which at the time ranked as the second"
+          "quote": "James won his fourth NBA Most Valuable Player Award at the end of the season"
         }
       }
     },

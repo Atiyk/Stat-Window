@@ -71,13 +71,14 @@ export async function next(page: Page) {
  * WebKit logs a same-origin request that a navigation (reload, goto) cancels as
  * "… cannot load <url> due to access control checks." (WebKit bugs 220621, 229515).
  * A same-origin load cannot fail an access-control check, so for the page's own origin (or a blob:
- * URL it made) this message only means "cancelled by leaving the page". Cross-origin access-control errors stay in the gate.
+ * URL it made) this message only means "cancelled by leaving the page". Cross-origin
+ * access-control errors stay in the gate.
  */
-function cancelledByNavigation(page: Page, text: string): boolean {
+function cancelledByNavigation(origins: ReadonlySet<string>, text: string): boolean {
   const m = /\s(?:blob:)?(https?:\/\/\S+) due to access control checks\.$/.exec(text);
   if (!m) return false;
   try {
-    return new URL(m[1]!).origin === new URL(page.url()).origin;
+    return origins.has(new URL(m[1]!).origin);
   } catch {
     return false;
   }
@@ -85,11 +86,20 @@ function cancelledByNavigation(page: Page, text: string): boolean {
 
 export function collectErrors(page: Page): string[] {
   const errors: string[] = [];
+  // Every origin this page's main frame has shown. page.url() alone is not enough: WebKit can
+  // report the cancelled request while the next document is still provisional.
+  const origins = new Set<string>();
+  const remember = (url: string) => { try { const o = new URL(url).origin; if (o !== 'null') origins.add(o); } catch { /* about:blank */ } };
+  page.on('framenavigated', (f) => { if (f === page.mainFrame()) remember(f.url()); });
+  page.on('request', (r) => { if (r.isNavigationRequest() && r.frame() === page.mainFrame()) remember(r.url()); });
   page.on('console', (m) => {
     // WebKit reports this unsupported, progressive-enhancement viewport token as
     // an error; Chromium uses it to resize the content for the virtual keyboard.
     // Keep every other console, runtime, network and HTTP error in the test gate.
-    if (m.type() === 'error' && m.text() !== 'Viewport argument key "interactive-widget" not recognized and ignored.' && !cancelledByNavigation(page, m.text())) errors.push(m.text());
+    if (m.type() !== 'error' || m.text() === 'Viewport argument key "interactive-widget" not recognized and ignored.') return;
+    if (cancelledByNavigation(origins, m.text())) return;
+    // Say what the gate compared, so an unexpected access-control failure is diagnosable from CI.
+    errors.push(m.text().includes('access control') ? `${JSON.stringify(m.text())} (page origins: ${[...origins].join(', ') || 'none'})` : m.text());
   });
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));

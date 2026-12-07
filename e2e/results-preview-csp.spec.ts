@@ -46,3 +46,18 @@ test('desktop share-card preview renders under the deployed CSP (data URL, not b
   await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(violations).toEqual([]);
 });
+
+test('the single-question result card also decodes under the deployed CSP', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The question card shows only on wide screens.');
+  await page.clock.setFixedTime(new Date(`${day}T15:00:00Z`));
+  await page.route((url) => url.pathname === '/', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': CSP } });
+  });
+  await page.goto('/?q=biggest-blowout');
+  await page.getByRole('slider', { name: 'Low end of your window' }).press('PageUp');
+  await page.getByRole('button', { name: 'Lock it in' }).click();
+  const img = page.locator('.warm-up__card img');
+  await expect(img).toHaveAttribute('src', /^data:image\//);
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+});

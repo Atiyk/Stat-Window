@@ -16,6 +16,7 @@
  *   and a small per-instance budget caps renders; over budget, crawlers get the static image.
  */
 import { parseChallenge } from '../src/engine/challenge.ts';
+import { scoringRuleForDay } from '../src/engine/scoring.ts';
 import { publicNumber, playableDays, type SeasonConfig } from '../src/engine/season.ts';
 import { formatDay } from '../src/lib/format.ts';
 import { buildShareModel, previewTitle, PREVIEW_DESCRIPTION, statLine, type ShareModel } from '../src/share/model.ts';
@@ -89,7 +90,7 @@ export async function parseShare(search: string, deps: Pick<ShareDeps, 'today' |
       day,
       label: pub.label,
       dateLabel: formatDay(day),
-      rounds: decodeRounds(link.rounds, g !== null && g.length === 5 ? g : null),
+      rounds: decodeRounds(link.rounds, g !== null && g.length === 5 ? g : null, scoringRuleForDay(day)),
       timeMs: link.vsTime,
       // No context line: the image for a link must not depend on when it was first fetched.
     });

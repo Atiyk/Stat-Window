@@ -18,6 +18,7 @@ import { join } from 'node:path';
 import { nextLock, parseSlate, type ContentLock } from '../../src/content/schema.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
 import { buildSlates, loadNbaData, ROOT, serializeSlate, validateNba } from './model.ts';
+import { publicThemeProjection, syncPublicThemes } from './public-themes.ts';
 
 export const DAYS_DIR = join(ROOT, 'content', 'days');
 export const LOCK_PATH = join(ROOT, 'content', 'published.lock.json');
@@ -35,12 +36,17 @@ export const laterDay = (a: string, b: string): string => (a > b ? a : b);
 export type PublishPlan = { write: { date: string; bytes: string }[]; remove: string[]; problems: string[] };
 
 /** What publishing would do, without touching disk. */
-export function planPublish(today: string, dir = DAYS_DIR): PublishPlan {
-  const data = loadNbaData();
+export function planPublish(today: string, dir = DAYS_DIR, data = loadNbaData()): PublishPlan {
   const problems = validateNba(data).errors.map((e) => `data/nba: ${e}`);
   const write: PublishPlan['write'] = [];
   const remove: string[] = [];
   if (problems.length) return { write, remove, problems };
+  try {
+    publicThemeProjection(data);
+  } catch (error) {
+    problems.push(error instanceof Error ? error.message : String(error));
+    return { write, remove, problems };
+  }
   if (data.calendar.cutover <= today && !existsSync(join(dir, `${data.calendar.cutover}.json`)))
     problems.push(`cutover ${data.calendar.cutover} is not in the future; reschedule with npm run nba:reschedule`);
   for (const slate of buildSlates(data)) {
@@ -77,14 +83,17 @@ function main() {
   };
   const today = laterDay(arg('--today') ?? '0000-00-00', puzzleDay(new Date()));
   const check = process.argv.includes('--check');
-  const plan = planPublish(today);
+  const data = loadNbaData();
+  const plan = planPublish(today, DAYS_DIR, data);
   const problems = [...plan.problems];
   if (check) {
     for (const w of plan.write) problems.push(`${w.date} is out of date with data/nba; run npm run content:publish`);
     for (const d of plan.remove) problems.push(`${d} is no longer in the NBA calendar; run npm run content:publish`);
   } else {
-    for (const w of plan.write) writeFileSync(join(DAYS_DIR, `${w.date}.json`), w.bytes);
-    for (const d of plan.remove) rmSync(join(DAYS_DIR, `${d}.json`));
+    if (!problems.length) {
+      for (const w of plan.write) writeFileSync(join(DAYS_DIR, `${w.date}.json`), w.bytes);
+      for (const d of plan.remove) rmSync(join(DAYS_DIR, `${d}.json`));
+    }
   }
 
   const slates = readdirSync(DAYS_DIR)
@@ -99,6 +108,7 @@ function main() {
     for (const p of problems) console.error(`error: ${p}`);
     process.exit(1);
   }
+  syncPublicThemes(data, check);
   if (!check && lockChanged) writeFileSync(LOCK_PATH, serializeLock(next));
   console.log(
     `${check ? 'Checked' : 'Published'} NBA calendar as of ${today} (${check ? 0 : plan.write.length} written). Lock holds ${Object.keys(next).length} days.`,

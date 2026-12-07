@@ -4221,7 +4221,7 @@
    "asOf": null
   },
   "question": {
-   "prompt": "Tracy McGrady once scored 13 points in 35 seconds. In Game 3 of the 1989 Finals, Joe Dumars scored how many points in a row?",
+   "prompt": "Tracy McGrady scored 13 points late to beat the Spurs. How many straight points did Joe Dumars score in Game 3 of the 1989 Finals?",
    "context": "1989 NBA Finals · Game 3 · at Los Angeles",
    "reveal": "On his way to 31 points, with Magic Johnson out injured; Dumars was named Finals MVP.",
    "min": 0,

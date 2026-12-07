@@ -11,7 +11,7 @@
  * clock, and derives the season from its own config. A browser key is never stored;
  * only a salted hash per day and season is, for at most a week.
  */
-import { scoreWindow, toSteps, rangeSteps, type Window } from '../src/engine/scoring.ts';
+import { scoreWindow, scoringRuleForDay, toSteps, rangeSteps, type Window } from '../src/engine/scoring.ts';
 import { emptyTally, midrankPercentile, PERCENTILE_MIN_SAMPLE, summarizeQuestion, type QuestionOutcome, type QuestionStat } from '../src/engine/percentile.ts';
 import { isIsoDay, parseLaunchDay, seasonOf, SEASONS } from '../src/engine/season.ts';
 import { LAUNCH_DAY } from '../src/engine/launch-config.ts';
@@ -209,6 +209,7 @@ export function verifyRounds(slate: ServerSlate, rounds: unknown): number | null
  */
 export function verifyRun(slate: ServerSlate, rounds: unknown): { total: number; outcomes: QuestionOutcome[] } | null {
   if (!Array.isArray(rounds) || rounds.length !== 5 || slate.questions.length !== 5) return null;
+  const scoring = scoringRuleForDay(slate.date);
   const ids = new Set<string>();
   const outcomes: QuestionOutcome[] = [];
   let total = 0;
@@ -223,7 +224,7 @@ export function verifyRun(slate: ServerSlate, rounds: unknown): { total: number;
     // On the step grid, inside the scale, at least one step wide (the game's own rules).
     const onGrid = (v: number, steps: number) => Math.abs(q.min + steps * q.step - v) <= q.step * 1e-6;
     if (!onGrid(w.lo, lo) || !onGrid(w.hi, hi) || lo < 0 || hi > rangeSteps(q) || hi - lo < 1) return null;
-    const scored = scoreWindow(q, w);
+    const scored = scoreWindow(q, w, scoring);
     total += scored.points;
     outcomes.push(lo === 0 && hi === rangeSteps(q) ? 't' : !scored.hit ? 'm' : scored.points === 0 ? 'z' : scored.points);
   }

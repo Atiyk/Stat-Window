@@ -19,7 +19,7 @@ export const justAfterMidnight = (day: string) => new Date(puzzleStartUtcMs(day)
 /** Shared with legacy browser tests: an intentional Start is now mandatory before Q1. */
 export async function startDailyIfNeeded(page: Page) {
   const skip = page.getByRole('button', { name: 'Skip tutorial and start' });
-  const start = page.getByRole('button', { name: /^(Play today’s game|Play Game \d+|Start today's five|Start the challenge|Start practice)$/ }).first();
+  const start = page.locator('.home-play').or(page.getByRole('button', { name: /^(Play today’s game|Play Game \d+|Start today's five|Start the challenge|Start practice)$/ })).first();
   await expect.poll(async () => {
     if (await skip.isVisible()) return 'skip';
     if (await start.isVisible()) return 'start';
@@ -83,10 +83,10 @@ export function collectErrors(page: Page): string[] {
   return errors;
 }
 
-/** The home's Play button (the warm-up's own Play appears only after its reveal). */
+/** The home’s immediate route to official play. The intro’s reveal has its own Play. */
 export const homePlay = (page: Page) => page.locator('.home-play');
 
-/** A new visitor's home carries the untimed warm-up below Play. */
+/** A new visitor’s first playable question. */
 export const warmUp = (page: Page) => page.locator('.home .warm-up');
 
 /** Sets the home warm-up's window with the keyboard and locks it; resolves once the answer has landed. */

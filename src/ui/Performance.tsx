@@ -1,5 +1,6 @@
 import type { ShareRound } from '../share/outcome';
-import { ARCHETYPES, TIERS, archetypeRange, questionTier, signatureLabel, UNKNOWN_MARK } from '../share/performance';
+import type { ScoringRule } from '../engine/scoring';
+import { archetypeRange, archetypesFor, questionTier, signatureLabel, tiersFor, UNKNOWN_MARK } from '../share/performance';
 
 /**
  * The performance signature: one tier mark per question, the exact sequence the copied
@@ -22,7 +23,7 @@ export function SignatureRow({ rounds, arrive = false }: { rounds: readonly Shar
 }
 
 /** A compact, closed-by-default key to the question marks and the game titles. */
-export function PerformanceLegend() {
+export function PerformanceLegend({ scoring }: { scoring?: ScoringRule }) {
   return (
     <details className="perf-legend">
       <summary>What the marks mean</summary>
@@ -30,7 +31,7 @@ export function PerformanceLegend() {
         <table className="perf-legend__table">
           <caption>Each question</caption>
           <tbody>
-            {[...TIERS].reverse().map((t) => (
+            {[...tiersFor(scoring)].reverse().map((t) => (
               <tr key={t.id}>
                 <th scope="row"><span aria-hidden="true">{t.emoji}</span> {t.name}</th>
                 <td>{t.meaning}</td>
@@ -41,10 +42,10 @@ export function PerformanceLegend() {
         <table className="perf-legend__table">
           <caption>Your game, by total</caption>
           <tbody>
-            {[...ARCHETYPES].reverse().map((a) => (
+            {[...archetypesFor(scoring)].reverse().map((a) => (
               <tr key={a.id}>
                 <th scope="row"><span aria-hidden="true">{a.emoji}</span> {a.name}</th>
-                <td className="tabular">{archetypeRange(a)}</td>
+                <td className="tabular">{archetypeRange(a, scoring)}</td>
               </tr>
             ))}
           </tbody>

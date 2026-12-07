@@ -1,29 +1,29 @@
 {
   "date": "2026-12-16",
   "theme": {
-    "title": "Past Meets Present",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "title": "Do-It-All Stars",
+    "subtitle": "The whole box score",
+    "recap": "Playmakers and rebounders drive these games, and a triple-double can carry a remarkable scoring night with it."
   },
   "questions": [
     {
-      "id": "nba-heat20-regular-wins",
+      "id": "nba-nash05-regular-apg",
       "sport": "NBA",
-      "prompt": "The chart shows regular-season wins for four other East finalists. How many did the 2019–20 Heat win before their Bubble run to the Finals?",
-      "context": "Miami · Jimmy Butler's first season · 73 games before the Bubble",
-      "answer": 44,
+      "prompt": "John Stockton averaged 14.5 assists a game in 1989–90. What was Steve Nash's average for the 2004–05 Suns?",
+      "context": "Phoenix Suns · 2004–05 regular season",
+      "answer": 11.5,
       "unit": {
-        "singular": "win",
-        "plural": "wins"
+        "singular": "assist per game",
+        "plural": "assists per game"
       },
-      "min": 22,
-      "max": 80,
-      "step": 1,
-      "note": "44–29, a fifth seed's record; Miami then knocked out top-seeded Milwaukee on the way to the Finals.",
+      "min": 6,
+      "max": 22,
+      "step": 0.1,
+      "note": "11.5, leading the league, as Phoenix jumped from 29 wins to 62 and Nash won MVP.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-        "quote": "Record | 44–29 (.603)"
+        "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
+        "quote": "Nash finished the season averaging 11.5 assists per game"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,98 +32,61 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "This was Miami's first complete season without retired Dwyane Wade.",
+          "text": "Nash shot 50.2% from the field and 43.1% from three during the regular season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-            "quote": "It was the first time since 2016-17 that Dwyane Wade was not on the Miami Heat roster"
+            "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
+            "quote": "while making 50.2% of his field goals and 43.1% of his three-pointers"
           }
         },
         {
-          "text": "Jimmy Butler was in his first season with Miami.",
+          "text": "Nash won MVP while Mike D'Antoni took Coach of the Year and Bryan Colangelo Executive of the Year.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-            "quote": "It was the first season for Jimmy Butler on the Heat"
+            "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
+            "quote": "He ended up winning the MVP award. D'Antoni was awarded Coach of the Year"
           }
         },
         {
-          "text": "Miami was among twenty-two teams invited to the NBA bubble.",
+          "text": "Quentin Richardson won the Three-Point Shootout during the same season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-            "quote": "the Heat were one of 22 teams invited to the NBA Bubble"
+            "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
+            "quote": "Quentin Richardson won the Three-Point Shootout"
           }
         }
       ],
-      "chart": {
-        "title": "East finalists' regular-season wins",
-        "unit": "wins",
-        "points": [
-          {
-            "label": "Celtics '08",
-            "value": 66
-          },
-          {
-            "label": "Hawks '15",
-            "value": 60
-          },
-          {
-            "label": "Raptors '19",
-            "value": 58
-          },
-          {
-            "label": "Heat '20",
-            "value": null
-          },
-          {
-            "label": "Celtics '24",
-            "value": 64
-          }
-        ]
-      },
       "meta": {
-        "format": "missing-point",
-        "family": "wins-season",
+        "format": "reference",
+        "family": "assists-average",
         "era": "cross-era",
         "subjects": [
-          "Miami Heat"
+          "Steve Nash",
+          "Phoenix Suns"
         ],
         "supports": [
-          "nba-celtics08-wins",
-          "nba-hawks15-regular-wins",
-          "nba-raptors19-regular-wins",
-          "nba-celtics24-wins"
+          "nba-stockton90-apg"
         ]
-      },
-      "story": {
-        "kind": "context",
-        "text": "When the season resumed, Miami was one of 22 teams invited to the NBA Bubble.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-          "quote": "On June 4, the Heat were one of 22 teams invited to the NBA Bubble."
-        }
       }
     },
     {
-      "id": "nba-spurs14-streak",
+      "id": "nba-frazier70-g7-ast",
       "sport": "NBA",
-      "prompt": "The chart shows three famous winning streaks. How long was the 2013–14 Spurs' longest winning streak?",
-      "context": "San Antonio Spurs · 2013–14 regular season",
+      "prompt": "The chart shows four other Finals assist games. Walt Frazier scored 36 in Game 7 of the 1970 Finals. How many assists did he add?",
+      "context": "1970 NBA Finals · Game 7 · vs Lakers",
       "answer": 19,
       "unit": {
-        "singular": "game",
-        "plural": "games"
+        "singular": "assist",
+        "plural": "assists"
       },
-      "min": 0,
-      "max": 30,
+      "min": 12,
+      "max": 38,
       "step": 1,
-      "note": "It ran from late February into early April, a run that ended with San Antonio back in the Finals.",
+      "note": "19, two shy of Magic's Finals record, as the Knicks won their first title.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
-        "quote": "Emboldened by a 19-game winning streak from late February to early April, including an unbeaten month in March (16–0)"
+        "url": "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+        "quote": "took it from there, finishing with 36 points and 19 assists as the Knicks won the championship, 113–99."
       },
       "verified": {
         "on": "2026-11-16",
@@ -132,93 +95,90 @@
       "difficulty": "medium",
       "funFacts": [
         {
-          "text": "San Antonio's title was revenge for a heartbreaking Finals loss to Miami the previous season.",
+          "text": "Clyde also registered six steals in the decider, showing how much of his masterpiece came on defense.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
-            "quote": "The Spurs avenged their 2013 NBA Finals loss and became NBA champions"
+            "url": "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+            "quote": "tallying 36 points, seven rebounds, 19 assists, and six steals"
           }
         },
         {
-          "text": "The team's run included an undefeated March, a remarkable display of consistency across a packed schedule.",
+          "text": "The Finals were the first to be broadcast nationally in full, with ABC calling the series.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
-            "quote": "including an unbeaten month in March (16–0)"
+            "url": "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+            "quote": "The 1970 NBA Finals were the first to be nationally televised in full, with ABC providing the coverage"
           }
         },
         {
-          "text": "Dallas nearly ruined the championship march, taking the Spurs to the limit in the opening playoff round.",
+          "text": "New Yorkers could not see the clincher live on local ABC television because the telecast was blacked out.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2014_NBA_Finals",
-            "quote": "the Mavericks in the regular season for 2 consecutive years. San Antonio won 4–3"
+            "url": "https://en.wikipedia.org/wiki/1970_NBA_Finals",
+            "quote": "the Knicks' victory in Game 7 was not seen live on broadcast TV in New York"
           }
         }
       ],
       "chart": {
-        "title": "Famous winning streaks, in games",
-        "unit": "games",
+        "title": "Assists in a Finals game",
+        "unit": "assists",
         "points": [
           {
-            "label": "Bulls '96",
-            "value": 18
-          },
-          {
-            "label": "Rockets '08",
-            "value": 22
-          },
-          {
-            "label": "Spurs '14",
+            "label": "Frazier '70",
             "value": null
           },
           {
-            "label": "Warriors '16",
-            "value": 24
+            "label": "Magic '84",
+            "value": 21
+          },
+          {
+            "label": "Diaw '14",
+            "value": 9
+          },
+          {
+            "label": "Tatum '22",
+            "value": 13
+          },
+          {
+            "label": "Shai '25",
+            "value": 12
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "win-streak",
+        "family": "assists-game",
         "era": "cross-era",
         "subjects": [
-          "San Antonio Spurs"
+          "Walt Frazier",
+          "New York Knicks"
         ],
         "supports": [
-          "nba-bulls96-18-streak",
-          "nba-rockets08-streak",
-          "nba-gsw16-start"
+          "nba-magic84-assists",
+          "nba-diaw14-heat-g4-assists",
+          "nba-tatum22-debut-ast",
+          "nba-shai25-finals-g7-12-assists"
         ]
-      },
-      "story": {
-        "kind": "record",
-        "text": "They opened the season with an NBA-record ten international players on the roster.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
-          "quote": "They also entered the season with an NBA-record ten international players."
-        }
       }
     },
     {
-      "id": "nba-kobe16-final-game",
+      "id": "nba-butler20-regular-apg",
       "sport": "NBA",
-      "prompt": "Kobe Bryant scored 81 in a January 2006 game. How many did he score in his final NBA game, at age 37?",
-      "context": "Lakers vs Utah Jazz · April 13, 2016",
-      "answer": 60,
+      "prompt": "The chart shows three other contenders' lead playmakers. What did Jimmy Butler average in his first Heat season?",
+      "context": "Miami · 2019–20 regular season",
+      "answer": 6,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "assist per game",
+        "plural": "assists per game"
       },
-      "min": 20,
-      "max": 80,
-      "step": 1,
-      "note": "60, and at 37 years, 234 days he became the oldest player ever to score 60 in a game.",
+      "min": 2,
+      "max": 16,
+      "step": 0.1,
+      "note": "6.0 a game alongside 19.9 points, with 103 steals in 58 games.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/List_of_National_Basketball_Association_single-game_scoring_leaders",
-        "quote": "the oldest is Bryant (60 points; 37 years and 234 days)"
+        "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+        "quote": "Jimmy Butler | SF | 58 | 58 | 1,959 | 386 | 350 | 103 | 32 | 1,157 | 33.8 | 6.7 | 6.0"
       },
       "verified": {
         "on": "2026-11-16",
@@ -227,49 +187,73 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "The Lakers later retired both of Kobe's jersey numbers, an unprecedented honor for one NBA player.",
+          "text": "Butler collected 103 steals in just fifty-eight appearances.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
-            "quote": "making him the only NBA player to have multiple numbers retired by one franchise"
+            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+            "quote": "Jimmy Butler | SF | 58 | 58 | 1,959 | 386 | 350 | 103"
           }
         },
         {
-          "text": "Kobe had entered the league straight from high school and won a slam dunk contest while still a teenager.",
+          "text": "He averaged 19.9 points while also organizing Miami's offense.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
-            "quote": "won the 1997 Slam Dunk Contest, the youngest dunk champion at age 18"
+            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+            "quote": "Jimmy Butler | SF | 58 | 58 | 1,959 | 386 | 350 | 103 | 32 | 1,157 | 33.8 | 6.7 | 6.0 | 1.8 | .6 | 19.9"
           }
         },
         {
-          "text": "His final seasons were repeatedly interrupted by injuries after the end of his championship years.",
+          "text": "Butler started all fifty-eight regular-season games he played.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
-            "quote": "His remaining playing career was hampered by injuries and reduced playing time"
+            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+            "quote": "Jimmy Butler | SF | 58 | 58"
           }
         }
       ],
+      "chart": {
+        "title": "Assists per game: lead playmakers",
+        "unit": "assists per game",
+        "points": [
+          {
+            "label": "Jackson '98",
+            "value": 8.7
+          },
+          {
+            "label": "Bibby '02",
+            "value": 5
+          },
+          {
+            "label": "Türkoğlu '09",
+            "value": 4.9
+          },
+          {
+            "label": "Butler '20",
+            "value": null
+          }
+        ]
+      },
       "meta": {
-        "format": "reference",
-        "family": "points-game",
+        "format": "missing-point",
+        "family": "assists-average",
         "era": "cross-era",
         "subjects": [
-          "Kobe Bryant",
-          "Los Angeles Lakers"
+          "Jimmy Butler",
+          "Miami Heat"
         ],
         "supports": [
-          "nba-kobe-81"
+          "nba-jackson98-regular-apg",
+          "nba-bibby02-regular-apg",
+          "nba-turkoglu09-regular-apg"
         ]
       },
       "story": {
         "kind": "context",
-        "text": "He needed a career-high 50 shots to get there.",
+        "text": "He and Bam Adebayo were both picked for the All-Star Game that season.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
-          "quote": "Bryant scored an NBA season-high 60 points on a career-high 50 shots"
+          "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+          "quote": "Jimmy Butler and Bam Adebayo were both selected into 2020 NBA All-Star Game."
         }
       }
     },
@@ -346,23 +330,23 @@
       }
     },
     {
-      "id": "nba-durant21-nets-bucks-g5-49",
+      "id": "nba-jokic25-61-point-triple-double",
       "sport": "NBA",
-      "prompt": "With the 2021 East semifinal tied 2–2, Kevin Durant led Brooklyn's comeback win over Milwaukee. How many did he score?",
-      "context": "Brooklyn Nets vs Milwaukee Bucks · East semifinals · Game 5",
-      "answer": 49,
+      "prompt": "In his historic 2025 triple-double against Minnesota, how many points did Nikola Jokić score despite Denver losing?",
+      "context": "Nikola Jokić · Nuggets vs Timberwolves · April 2025",
+      "answer": 61,
       "unit": {
         "singular": "point",
         "plural": "points"
       },
-      "min": 10,
-      "max": 120,
+      "min": 15,
+      "max": 135,
       "step": 1,
-      "note": "Plus 17 rebounds and 10 assists in a 114–108 win that put Brooklyn up 3–2.",
+      "note": "The highest-scoring triple-double in NBA history, in a 140–139 double-overtime loss.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
-        "quote": "Pts: Kevin Durant 49"
+        "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+        "quote": "61 points, 10 rebounds and 10 assists"
       },
       "verified": {
         "on": "2026-11-16",
@@ -371,27 +355,27 @@
       "difficulty": "expert",
       "funFacts": [
         {
-          "text": "Durant also hauled in 17 rebounds.",
+          "text": "Denver lost the double-overtime thriller.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
-            "quote": "Rebs: Kevin Durant 17"
+            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+            "quote": "140–139 double overtime loss"
           }
         },
         {
-          "text": "The Nets came back to win the game 114–108.",
+          "text": "It was an extraordinarily high-scoring triple-double.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
-            "quote": "leading the Nets to a 114–108 comeback victory"
+            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+            "quote": "highest-scoring triple-double in NBA history"
           }
         },
         {
-          "text": "Brooklyn moved ahead in the series.",
+          "text": "Harden and Luka had previously recorded 60-point triple-doubles.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
-            "quote": "Brooklyn leads series, 3–2"
+            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+            "quote": "after James Harden (2018) and Luka Dončić (2022)"
           }
         }
       ],
@@ -400,18 +384,18 @@
         "family": "points-game",
         "era": "2020s",
         "subjects": [
-          "Kevin Durant",
-          "Brooklyn Nets"
+          "Nikola Jokić",
+          "Denver Nuggets"
         ],
         "supports": []
       },
       "story": {
         "kind": "record",
-        "text": "He became the first player with 45 points, 15 rebounds and 10 assists in a playoff game.",
+        "text": "That season he became only the third player in NBA history to average a triple-double.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
-          "quote": "Kevin Durant became the first player in NBA history with 45 points, 15 rebounds, and 10 assists in a single playoff game."
+          "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+          "quote": "He is only the third player in NBA history to average a triple-double in a season"
         }
       }
     }

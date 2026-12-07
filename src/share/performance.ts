@@ -6,16 +6,13 @@
  *
  * Question tiers classify ANSWER QUALITY, not the round's reward:
  * - a window that missed the answer, or a shot-clock violation, is always a Brick;
- * - a window that caught the answer is graded by its precision: the points the window was
- *   worth, `round(100 × f²)` with `f` the share of the scale it ruled out (docs/SCORING.md).
- *   That is the same curve on every question (it is normalised to each question's own
- *   scale), it never falls as a window narrows, and the scorer has no speed bonus, streak
- *   multiplier or any other modifier that could inflate it. So for a catch, points ARE the
- *   normalised precision, and the tier never says more than the window earned.
+ * - a catch is graded by window precision. Each scoring rule has corresponding point bounds
+ *   so the words describe roughly the same window width (docs/SCORING.md).
  * - a round we know too little about (an older challenge link that only carried a 0)
  *   gets no tier at all rather than a guess.
  */
 import type { ShareRound } from './outcome';
+import type { ScoringRule } from '../engine/scoring';
 
 export type TierId = 'brick' | 'bucket' | 'good-look' | 'sniper' | 'on-fire';
 
@@ -43,13 +40,23 @@ export const TIERS: readonly Tier[] = [
   { id: 'on-fire', emoji: '🔥', name: 'On Fire', meaning: 'Caught it with a near-perfect window (90–100 points)', min: 90, max: 100 },
 ];
 
+const LOGARITHMIC_TIERS: readonly Tier[] = [
+  TIERS[0]!,
+  { ...TIERS[1]!, meaning: 'Caught it with a wide window (0–73 points)', min: 0, max: 73 },
+  { ...TIERS[2]!, meaning: 'Caught it with a solid window (74–90 points)', min: 74, max: 90 },
+  { ...TIERS[3]!, meaning: 'Caught it with a tight window (91–96 points)', min: 91, max: 96 },
+  { ...TIERS[4]!, meaning: 'Caught it with a near-perfect window (97–100 points)', min: 97, max: 100 },
+];
+
+export const tiersFor = (scoring?: ScoringRule): readonly Tier[] => scoring === 'logarithmic' ? LOGARITHMIC_TIERS : TIERS;
+
 const BY_ID = new Map(TIERS.map((t) => [t.id, t]));
 export const tierById = (id: TierId): Tier => BY_ID.get(id)!;
 
 /** The tier for a catch worth `precision` points (an integer 0-100), or null when that is not a valid value. */
-export function catchTier(precision: number): Tier | null {
+export function catchTier(precision: number, scoring?: ScoringRule): Tier | null {
   if (!Number.isInteger(precision) || precision < 0 || precision > 100) return null;
-  return TIERS.find((t) => t.min !== null && t.max !== null && precision >= t.min && precision <= t.max) ?? null;
+  return tiersFor(scoring).find((t) => t.min !== null && t.max !== null && precision >= t.min && precision <= t.max) ?? null;
 }
 
 /**
@@ -58,9 +65,9 @@ export function catchTier(precision: number): Tier | null {
  */
 export function questionTier(r: ShareRound): Tier | null {
   if (r.kind === 'miss' || r.kind === 'near' || r.kind === 'timeout') return tierById('brick');
-  if (r.kind === 'hit') return catchTier(r.tight ?? r.points);
+  if (r.kind === 'hit') return catchTier(r.tight ?? r.points, r.scoring);
   // 'unknown': an old link with points only. A scoring round must have been a catch; a 0 could be either.
-  return r.points > 0 ? catchTier(r.points) : null;
+  return r.points > 0 ? catchTier(r.points, r.scoring) : null;
 }
 
 /** Shown in place of a tier we can't know, so the sequence keeps one mark per question without inventing one. */
@@ -104,6 +111,11 @@ export const ARCHETYPES: readonly Archetype[] = [
   { id: 'hall-of-famer', emoji: '🐐', name: 'Hall of Famer', from: 425 },
 ];
 
+const LOGARITHMIC_ARCHETYPES = [0, 150, 250, 325, 400, 475].map((from, i) => ({ ...ARCHETYPES[i]!, from }));
+
+export const archetypesFor = (scoring?: ScoringRule): readonly Archetype[] =>
+  scoring === 'logarithmic' ? LOGARITHMIC_ARCHETYPES : ARCHETYPES;
+
 /** Points available per question (scoring.ts MAX_POINTS_PER_ROUND; a test keeps them equal). */
 const PER_QUESTION = 100;
 const STANDARD_QUESTIONS = 5;
@@ -112,19 +124,21 @@ const STANDARD_QUESTIONS = 5;
  * The archetype for a game's total. A game with another number of questions is scaled to
  * the five-question bounds (never padded or truncated). Returns null for an impossible total.
  */
-export function archetypeOf(total: number, questions = STANDARD_QUESTIONS): Archetype | null {
+export function archetypeOf(total: number, questions = STANDARD_QUESTIONS, scoring?: ScoringRule): Archetype | null {
   if (!Number.isInteger(questions) || questions < 1) return null;
   if (!Number.isInteger(total) || total < 0 || total > questions * PER_QUESTION) return null;
   const scaled = (total * STANDARD_QUESTIONS) / questions;
-  let found: Archetype = ARCHETYPES[0]!;
-  for (const a of ARCHETYPES) if (scaled >= a.from) found = a;
+  const archetypes = archetypesFor(scoring);
+  let found: Archetype = archetypes[0]!;
+  for (const a of archetypes) if (scaled >= a.from) found = a;
   return found;
 }
 
 /** The inclusive upper bound of an archetype, for the legend ("200–274"). */
-export function archetypeRange(a: Archetype): string {
-  const i = ARCHETYPES.indexOf(a);
-  const next = ARCHETYPES[i + 1];
+export function archetypeRange(a: Archetype, scoring?: ScoringRule): string {
+  const archetypes = archetypesFor(scoring);
+  const i = archetypes.findIndex(({ id }) => id === a.id);
+  const next = archetypes[i + 1];
   return `${a.from}–${next ? next.from - 1 : STANDARD_QUESTIONS * PER_QUESTION}`;
 }
 

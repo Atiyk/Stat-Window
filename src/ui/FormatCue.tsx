@@ -8,10 +8,11 @@ import './teaching.css';
  * A question's context and an optional format tip. The tip opens in place
  * without affecting the clock. The worked example is available after lock-in.
  */
-export function FormatCue({ question, context, live, onGuide }: {
+export function FormatCue({ question, context, contextId, live, onGuide }: {
   question: Question;
   /** The display category line (contextLabel). */
   context: string;
+  contextId?: string | undefined;
   /** A question is on screen and the window is still editable. */
   live: boolean;
   onGuide?: ((format: PlayerFormat) => void) | undefined;
@@ -23,7 +24,7 @@ export function FormatCue({ question, context, live, onGuide }: {
   return (
     <div className="format-cue" data-format={guide.format}>
       <p className="context">
-        <span className="context-text">{context}</span>
+        <span className="context-text" id={contextId}>{context}</span>
         <button
           type="button"
           className="format-cue__toggle"

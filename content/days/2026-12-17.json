@@ -1,29 +1,29 @@
 {
   "date": "2026-12-17",
   "theme": {
-    "title": "Beyond the Box Score",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "title": "The Jordan Era",
+    "subtitle": "Basketball from the mid-eighties through the nineties",
+    "recap": "The league around Michael Jordan had high-scoring stars, Finals fixtures and spectacular playoff moments."
   },
   "questions": [
     {
-      "id": "nba-jokic-draft-pick",
+      "id": "nba-jordan98-g6",
       "sport": "NBA",
-      "prompt": "In 2023 Nikola Jokić became the lowest draft pick ever to win Finals MVP. What overall pick was he in the 2014 draft?",
-      "context": "2014 NBA draft · Denver Nuggets",
-      "answer": 41,
+      "prompt": "The chart shows three other star Finals nights. How many points did Michael Jordan score in 1998 Finals Game 6, the night of his last shot?",
+      "context": "1998 NBA Finals · Game 6 · at Utah",
+      "answer": 45,
       "unit": {
-        "singular": "overall pick",
-        "plural": "overall pick"
+        "singular": "point",
+        "plural": "points"
       },
-      "min": 15,
+      "min": 30,
       "max": 80,
       "step": 1,
-      "note": "Denver's 41st pick led the franchise to its first championship after 47 NBA seasons.",
+      "note": "Capped by a steal from Karl Malone and the winner over Bryon Russell, with Pippen hobbled.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
-        "quote": "He became the lowest-selected player to ever win Finals MVP, being the 41st pick of the 2014 NBA draft"
+        "url": "https://en.wikipedia.org/wiki/1997%E2%80%9398_Chicago_Bulls_season",
+        "quote": "Jordan scored 45 points, and hit a memorable game-winning shot over Jazz forward Bryon Russell"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,48 +32,65 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Denver's championship was its first in nearly half a century as an NBA franchise.",
+          "text": "Scottie Pippen aggravated his back injury on the opening dunk of the title clincher.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
-            "quote": "winning their first championship in franchise history after 47 seasons in the NBA"
+            "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
+            "quote": "aggravated his injury when he dunked the opening basket of the game"
           }
         },
         {
-          "text": "The Nuggets became just the second club from the old ABA to win an NBA championship.",
+          "text": "Karl Malone led Utah with 31 points but could not prevent Chicago's final title.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
-            "quote": "They became the second former American Basketball Association (ABA) team to win an NBA title"
+            "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
+            "quote": "Pts: Karl Malone 31"
           }
         },
         {
-          "text": "Denver reached its first NBA Finals by sweeping the Lakers in the West finals.",
+          "text": "Jordan stripped the ball from Malone before setting up his winning jumper over Bryon Russell.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
-            "quote": "The Nuggets defeated the Lakers in four games, marking their first sweep of an opponent"
+            "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
+            "quote": "When John Stockton passed the ball to Karl Malone, Jordan stole the ball away"
           }
         }
       ],
-      "meta": {
-        "format": "recall",
-        "family": "draft-pick",
-        "era": "2010s",
-        "subjects": [
-          "Nikola Jokić",
-          "Denver Nuggets"
-        ],
-        "supports": []
+      "chart": {
+        "title": "Star nights in the NBA Finals",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Jordan '93",
+            "value": 55
+          },
+          {
+            "label": "Jordan '98",
+            "value": null
+          },
+          {
+            "label": "Iverson '01",
+            "value": 48
+          },
+          {
+            "label": "Wade '06",
+            "value": 42
+          }
+        ]
       },
-      "story": {
-        "kind": "record",
-        "text": "He joined Jason Kidd as the only players with a triple-double in their Finals debut.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
-          "quote": "joining Jason Kidd of the then- New Jersey Nets as the only NBA players with a triple-double in their finals debuts."
-        }
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Michael Jordan",
+          "Chicago Bulls"
+        ],
+        "supports": [
+          "nba-jordan93-g4-55",
+          "nba-iverson01-g1",
+          "nba-wade06-g3"
+        ]
       }
     },
     {
@@ -173,23 +190,23 @@
       }
     },
     {
-      "id": "nba-celtics02-19-threes",
+      "id": "nba-bird85-opener-steals",
       "sport": "NBA",
-      "prompt": "Orlando's 23 threes in 2009 set the regular-season record. How many did Boston hit to close out Philadelphia in the 2002 playoffs?",
-      "context": "2002 East first round · nine came in the fourth quarter",
-      "answer": 19,
+      "prompt": "In the 1985–86 opener, Larry Bird posted a triple-double. How many steals did he add?",
+      "context": "Celtics at New Jersey Nets · October 25, 1985",
+      "answer": 8,
       "unit": {
-        "singular": "three-pointer",
-        "plural": "three-pointers"
+        "singular": "steal",
+        "plural": "steals"
       },
-      "min": 10,
-      "max": 36,
+      "min": 0,
+      "max": 12,
       "step": 1,
-      "note": "A playoff record, nine of them in a fourth-quarter barrage that ended Allen Iverson's season.",
+      "note": "Part of a near quadruple-double: 21 points, 12 rebounds, 10 assists, in an overtime loss.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
-        "quote": "hitting an NBA playoff record nine of them in the 4th quarter and 19 in the game"
+        "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+        "quote": "recorded 21 points, 12 rebounds, 10 assists and 8 steals for the Celtics"
       },
       "verified": {
         "on": "2026-11-16",
@@ -198,138 +215,131 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Boston's barrage came in a winner-take-all first-round game against Allen Iverson's Philadelphia 76ers.",
+          "text": "Bird's near quadruple-double happened in an overtime defeat against New Jersey, not a Celtics victory.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
-            "quote": "This set the stage for a Game 5 in Boston to decide the series"
+            "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+            "quote": "They started their 1985–86 season campaign with a 109-113 OT loss to the New Jersey Nets"
           }
         },
         {
-          "text": "The Celtics' perimeter onslaught ended the Sixers' season and set up a series against Detroit.",
+          "text": "Bird also logged a triple-double in points, rebounds and assists during that opening-night thriller.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
-            "quote": "Boston won in a huge blowout, sending them to the conference semifinals to face second-seed Detroit"
+            "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+            "quote": "Bird, who recorded 21 points, 12 rebounds, 10 assists and 8 steals"
           }
         },
         {
-          "text": "The hot shooting was concentrated in the fourth quarter, when Boston's perimeter attack caught fire.",
+          "text": "Boston's four headliners—Bird, McHale, Parish and Johnson—all reached twenty points in a win over Milwaukee.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
-            "quote": "hitting an NBA playoff record nine of them in the 4th quarter"
-          }
-        }
-      ],
-      "meta": {
-        "format": "reference",
-        "family": "threes-game",
-        "era": "2000s",
-        "subjects": [
-          "Boston Celtics"
-        ],
-        "supports": [
-          "nba-magic09-kings-threes"
-        ]
-      },
-      "story": {
-        "kind": "context",
-        "text": "Later that postseason Boston beat New Jersey after trailing by 21 entering the fourth quarter.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
-          "quote": "winning 94–90 after trailing by as much as 21 prior to the fourth quarter"
-        }
-      }
-    },
-    {
-      "id": "nba-rockets18-27-misses",
-      "sport": "NBA",
-      "prompt": "In Game 7 of the 2018 West finals against Golden State, Houston missed how many three-pointers in a row?",
-      "context": "Houston Rockets vs Golden State · 2018 West finals · Game 7 · without Chris Paul",
-      "answer": 27,
-      "unit": {
-        "singular": "missed three",
-        "plural": "missed threes"
-      },
-      "min": 14,
-      "max": 52,
-      "step": 1,
-      "note": "A playoff record; with Chris Paul out injured, the slump decided the series.",
-      "source": {
-        "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Houston_Rockets_season",
-        "quote": "set an NBA Playoff record by missing 27 straight 3-point shots"
-      },
-      "verified": {
-        "on": "2026-11-16",
-        "by": "Stat Window editorial"
-      },
-      "difficulty": "hard",
-      "funFacts": [
-        {
-          "text": "Houston lost Chris Paul to a right hamstring injury late in Game 5; he missed the rest of the Warriors series.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2018_NBA_playoffs",
-            "quote": "Chris Paul suffered a \"right hamstring injury\" in the final minute. He did not play for the rest of the series"
-          }
-        },
-        {
-          "text": "The eventual champion Warriors were pushed to a deciding conference-finals Game 7 by Houston.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Houston_Rockets_season",
-            "quote": "They lost the conference finals to the eventual NBA champion Golden State Warriors in seven games"
-          }
-        },
-        {
-          "text": "Golden State's win set up a fourth straight NBA Finals meeting with LeBron James's Cavaliers.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2018_NBA_playoffs",
-            "quote": "the first time the same two NBA teams met in the NBA Finals four seasons in a row"
+            "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+            "quote": "Bird, McHale, Parish and Johnson, all scoring at least 20 points"
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "threes-attempts",
-        "era": "2010s",
+        "family": "steals-game",
+        "era": "1980s",
         "subjects": [
-          "Houston Rockets"
+          "Larry Bird",
+          "Boston Celtics"
         ],
         "supports": []
       },
       "story": {
-        "kind": "context",
-        "text": "That season Houston had set a franchise record for regular-season wins.",
+        "kind": "record",
+        "text": "That team went 40–1 at home, 37–1 of it at Boston Garden.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2017%E2%80%9318_Houston_Rockets_season",
-          "quote": "The Rockets also broke their franchise record for most wins in a season"
+          "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
+          "quote": "including a 40–1 record at home (37–1 at the Boston Garden, 3–0 at the Hartford Civic Center)."
         }
       }
     },
     {
-      "id": "nba-shaq00-finals-g2-24-boards",
+      "id": "nba-stockton91-28",
       "sport": "NBA",
-      "prompt": "The chart shows rebounds in other championship-round games. How many boards did Shaq grab, with Kobe hobbled, in Game 2 of the 2000 Finals?",
-      "context": "Shaquille O'Neal · Lakers vs Pacers · 2000 Finals",
-      "answer": 24,
+      "prompt": "Magic Johnson set the Finals record with 21 assists in 1984. How many did John Stockton have in his career-high game on January 15, 1991?",
+      "context": "Utah Jazz vs San Antonio Spurs · 1990–91",
+      "answer": 28,
       "unit": {
-        "singular": "rebound",
-        "plural": "rebounds"
+        "singular": "assist",
+        "plural": "assists"
       },
-      "min": 5,
-      "max": 65,
+      "min": 16,
+      "max": 48,
       "step": 1,
-      "note": "With 40 points, as Indiana kept sending him to the line.",
+      "note": "28, with 20 points against San Antonio, weeks after Scott Skiles set the record of 30.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
-        "quote": "Shaq led both teams with 40 points and 24 rebounds"
+        "url": "https://en.wikipedia.org/wiki/John_Stockton",
+        "quote": "On January 15, 1991, Stockton scored 20 points and dished out a career-high and franchise-record 28 assists"
+      },
+      "verified": {
+        "on": "2026-11-16",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Stockton also scored 20 points in the same home win against San Antonio.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "Stockton scored 20 points and dished out a career-high"
+          }
+        },
+        {
+          "text": "Utah won that game 124–102 at home against the Spurs.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "in a 124–102 home win against the San Antonio Spurs"
+          }
+        },
+        {
+          "text": "In 1995, Stockton passed Magic Johnson to become the league's all-time assists leader.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "he passed Magic Johnson (who had 9,921 assists) as the NBA's all-time leader in assists"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "assists-game",
+        "era": "cross-era",
+        "subjects": [
+          "John Stockton",
+          "Utah Jazz"
+        ],
+        "supports": [
+          "nba-magic84-assists"
+        ]
+      }
+    },
+    {
+      "id": "nba-jordan92-finals-shrug-first-half-35",
+      "sport": "NBA",
+      "prompt": "In Michael Jordan's famous 1992 Finals 'shrug' game against Portland, how many points did he score before halftime?",
+      "context": "Michael Jordan · Bulls vs Trail Blazers · 1992 Finals",
+      "answer": 35,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "note": "35 first-half points, with a barrage of threes that led to Jordan's iconic shrug.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+        "quote": "Jordan had 35, Baylor had 33"
       },
       "verified": {
         "on": "2026-11-16",
@@ -338,73 +348,47 @@
       "difficulty": "expert",
       "funFacts": [
         {
-          "text": "Kobe scored just two points in that game.",
+          "text": "Jordan sank six threes before halftime.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
-            "quote": "only 2 points in game 2"
+            "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+            "quote": "six first-half threes (also a record)"
           }
         },
         {
-          "text": "Shaq faced the hack-a-Shaq tactic repeatedly.",
+          "text": "He famously shrugged toward the broadcast table.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
-            "quote": "Shaq shot 39 free throws"
+            "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+            "quote": "famously shrugged"
           }
         },
         {
-          "text": "Los Angeles prevailed to take the series advantage.",
+          "text": "Chicago won Game 1 by a wide margin.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
-            "quote": "111–104 Lakers victory"
+            "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+            "quote": "122–89 win over the Portland Trail Blazers"
           }
         }
       ],
-      "chart": {
-        "title": "Rebounds in a title-round game",
-        "unit": "rebounds",
-        "points": [
-          {
-            "label": "Unseld '75",
-            "value": 20
-          },
-          {
-            "label": "Shaq '00",
-            "value": null
-          },
-          {
-            "label": "Jokić '23",
-            "value": 21
-          },
-          {
-            "label": "Giannis '24",
-            "value": 19
-          }
-        ]
-      },
       "meta": {
-        "format": "missing-point",
-        "family": "rebounds-game",
-        "era": "cross-era",
+        "format": "recall",
+        "family": "points-period",
+        "era": "1990s",
         "subjects": [
-          "Shaquille O'Neal",
-          "Los Angeles Lakers"
+          "Michael Jordan",
+          "Chicago Bulls"
         ],
-        "supports": [
-          "nba-unseld75-finals-g2-rebounds",
-          "nba-jokic23-finals-g3-rebounds",
-          "nba-giannis24-cup-final-rebounds-v5"
-        ]
+        "supports": []
       },
       "story": {
-        "kind": "context",
-        "text": "It was Indiana's first appearance in the NBA Finals.",
+        "kind": "record",
+        "text": "He made six threes in that half, also a record.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
-          "quote": "This marked Indiana's first NBA Finals appearance."
+          "url": "https://en.wikipedia.org/wiki/1992_NBA_Finals",
+          "quote": "This included six first-half threes (also a record)."
         }
       }
     }

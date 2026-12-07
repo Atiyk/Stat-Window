@@ -1,14 +1,15 @@
 import type { Slate } from '../content/schema';
 import { normalizeWindow, ROUNDS, totalPoints, type RoundRecord } from './game';
-import { MAX_POINTS_PER_ROUND, scoreWindow } from './scoring';
+import { MAX_POINTS_PER_ROUND, scoreWindow, scoringRuleForDay, type ScoringRule } from './scoring';
 import { EPOCH_DAY } from './daily';
 import { isIsoDay, seasonOf, type SeasonConfig } from './season';
 import type { SavedRun } from './storage';
 import { raceOutcome } from './friend-race';
-import { ARCHETYPES, archetypeOf } from '../share/performance';
+import { archetypeOf, archetypesFor } from '../share/performance';
 
 /** Match saved windows against the slate, using exactly the game's scoring rules. */
 export function verifiedDailyRounds(slate: Slate, results: readonly RoundRecord[]): boolean {
+  const scoring = scoringRuleForDay(slate.date);
   return results.length <= ROUNDS && results.every((saved, i) => {
     const question = slate.questions[i];
     if (!question || saved.questionId !== question.id) return false;
@@ -22,7 +23,7 @@ export function verifiedDailyRounds(slate: Slate, results: readonly RoundRecord[
     // Allow representation noise in legacy decimal saves, within a tiny fraction of one step.
     const onGrid = Math.abs(window.lo - saved.lo) <= step * 1e-9 && Math.abs(window.hi - saved.hi) <= step * 1e-9;
     if (!onGrid) return false;
-    const scored = scoreWindow(question, window);
+    const scored = scoreWindow(question, window, scoring);
     return saved.hit === scored.hit && saved.points === scored.points && saved.missBy === scored.missBy;
   });
 }
@@ -31,6 +32,7 @@ export function verifiedDailyRounds(slate: Slate, results: readonly RoundRecord[
 function priorRuns(runs: Readonly<Record<string, SavedRun>>, day: string, season: SeasonConfig) {
   return Object.entries(runs)
     .filter(([date, run]) => isIsoDay(date) && date >= EPOCH_DAY && date < day
+      && scoringRuleForDay(date) === scoringRuleForDay(day)
       && seasonOf(date, season) === seasonOf(day, season)
       && run.advanced === ROUNDS && run.results.length === ROUNDS);
 }
@@ -81,6 +83,7 @@ export type FinalContext = {
   priorGames?: number | undefined;
   /** Practice keeps no personal record, so it never aims at one. */
   practice?: boolean | undefined;
+  scoring?: ScoringRule;
 };
 
 export type FinalObjective =
@@ -138,7 +141,7 @@ export function finalObjective(ctx: FinalContext): FinalObjective | null {
     }
   }
 
-  const next = ARCHETYPES.find((a) => a.from > running);
+  const next = archetypesFor(ctx.scoring).find((a) => a.from > running);
   if (next && reach(next.from) <= MAX_POINTS_PER_ROUND) {
     const needed = reach(next.from);
     return withLock({ target: 'tier', needed, goal: next.from, label: `${pts(needed)} to reach ${next.name}.` }, locked, ctx);
@@ -193,11 +196,11 @@ export function finalPayoff(objective: FinalObjective | null, ctx: FinalContext,
       return { outcome: made ? 'made' : 'missed', line, recap: made ? null : line };
     }
     case 'tier': {
-      const reached = archetypeOf(total);
+      const reached = archetypeOf(total, ROUNDS, ctx.scoring);
       if (made && reached) {
         return { outcome: 'made', line: `${lead}You reached ${reached.name}.`, recap: `The final question took you to ${reached.name}.` };
       }
-      const name = ARCHETYPES.find((a) => a.from === objective.goal)!.name;
+      const name = archetypesFor(ctx.scoring).find((a) => a.from === objective.goal)!.name;
       const short = `${pts(objective.goal - total)} short of ${name}.`;
       return { outcome: 'missed', line: `${lead}${short}`, recap: short };
     }

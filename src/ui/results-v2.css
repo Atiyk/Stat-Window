@@ -250,5 +250,6 @@
 .results-tip, .results-next { margin: 0; max-width: 62ch; font-size: .9375rem; line-height: 1.45; text-wrap: pretty; }
 .results-tip { color: var(--ink); font-weight: 600; }
 .results-next { color: var(--ink-soft); }
+.results-next__theme { display: block; color: var(--ink); }
 .results-next .btn-link { color: var(--brand); font-weight: 700; }
 .results-tip--lead { margin-top: var(--space-3); }

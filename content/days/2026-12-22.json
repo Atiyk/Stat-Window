@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-jackson10-titles",
+      "id": "nba-spurs14-season-wins",
       "sport": "NBA",
-      "prompt": "Boston won 8 straight titles in the 1960s. After the Lakers' 2010 title, how many had coach Phil Jackson won in total?",
-      "context": "Bulls and Lakers · through 2010",
-      "answer": 11,
+      "prompt": "The chart shows four other champions' regular seasons. How many regular-season games did the 2013–14 Spurs win?",
+      "context": "San Antonio · the Beautiful Game title",
+      "answer": 62,
       "unit": {
-        "singular": "title",
-        "plural": "titles"
+        "singular": "win",
+        "plural": "wins"
       },
-      "min": 6,
-      "max": 19,
+      "min": 20,
+      "max": 86,
       "step": 1,
-      "note": "Six with Chicago and five with the Lakers; this one was also his first Finals Game 7 as a coach.",
+      "note": "Then a Finals rematch in which they beat Miami in five games.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
-        "quote": "Lakers head coach Phil Jackson earned his 11th NBA championship title"
+        "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+        "quote": "the best record in the league at 62–20"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,112 +32,53 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "That championship was Phil Jackson's first Finals Game 7 as a head coach despite his long title-winning career.",
+          "text": "San Antonio entered the season with a then-record ten international players.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
-            "quote": "as well as head coach Phil Jackson’s first-ever Finals Game 7"
+            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+            "quote": "an NBA-record ten international players"
           }
         },
         {
-          "text": "Boston was one victory from reclaiming the trophy when it traveled to Los Angeles for Game 6.",
+          "text": "The Spurs had lost their first NBA Finals series the prior year.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
-            "quote": "The Lakers returned to Los Angeles with a 3–2 deficit in the series"
+            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+            "quote": "marking the first time the Spurs lost in the NBA Finals"
           }
         },
         {
-          "text": "Kobe Bryant was Finals MVP for a second consecutive year as the Lakers repeated as champions.",
+          "text": "Gregg Popovich led the team as both coach and president.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
-            "quote": "Kobe Bryant was named the Most Valuable Player of the Finals for the second consecutive year"
-          }
-        }
-      ],
-      "meta": {
-        "format": "reference",
-        "family": "titles",
-        "era": "cross-era",
-        "subjects": [
-          "Phil Jackson",
-          "Los Angeles Lakers"
-        ],
-        "supports": [
-          "nba-celtics-eight-straight"
-        ]
-      }
-    },
-    {
-      "id": "nba-bulls97-wins",
-      "sport": "NBA",
-      "prompt": "Three earlier champions' win totals are charted. How many games did the 1996–97 Bulls win, a year after going 72–10?",
-      "context": "Chicago Bulls · 1996–97 · 82 games",
-      "answer": 69,
-      "unit": {
-        "singular": "win",
-        "plural": "wins"
-      },
-      "min": 50,
-      "max": 82,
-      "step": 1,
-      "note": "The league's best record; injuries and a last-game Pippen miss ended their chase of 70.",
-      "source": {
-        "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1997_NBA_Finals",
-        "quote": "the Bulls settled for a league-best 69–13 record"
-      },
-      "verified": {
-        "on": "2026-11-16",
-        "by": "Stat Window editorial"
-      },
-      "difficulty": "medium",
-      "funFacts": [
-        {
-          "text": "Chicago began the season with an undefeated opening stretch, looking ready to repeat its previous dominance.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1997_NBA_Finals",
-            "quote": "They began the season 12–0"
-          }
-        },
-        {
-          "text": "Late-season injuries and a last-game missed shot by Scottie Pippen stopped the Bulls' record chase.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1997_NBA_Finals",
-            "quote": "Scottie Pippen's failed attempt at a game-winning three-pointer"
-          }
-        },
-        {
-          "text": "Utah's first Finals appearance came with a bold mountain-themed rebrand of its uniforms and logo.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1997_NBA_Finals",
-            "quote": "a bold, gradient \"Purple Mountain\" motif"
+            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+            "quote": "Head coach | Gregg Popovich"
           }
         }
       ],
       "chart": {
-        "title": "Champions' wins, 1983 to 1997",
+        "title": "Champions' wins, 2004 to 2019",
         "unit": "wins",
         "points": [
           {
-            "label": "Sixers '83",
-            "value": 65
+            "label": "Pistons '04",
+            "value": 54
           },
           {
-            "label": "Lakers '87",
-            "value": 65
+            "label": "Celtics '08",
+            "value": 66
           },
           {
-            "label": "Pistons '89",
-            "value": 63
+            "label": "Heat '13",
+            "value": 66
           },
           {
-            "label": "Bulls '97",
+            "label": "Spurs '14",
             "value": null
+          },
+          {
+            "label": "Raptors '19",
+            "value": 58
           }
         ]
       },
@@ -146,13 +87,95 @@
         "family": "wins-season",
         "era": "cross-era",
         "subjects": [
-          "Chicago Bulls"
+          "San Antonio Spurs"
         ],
         "supports": [
-          "nba-sixers83-wins",
-          "nba-lakers87-wins",
-          "nba-pistons89-wins"
+          "nba-detroit04-regular-wins",
+          "nba-celtics08-wins",
+          "nba-heat13-wins",
+          "nba-raptors19-regular-wins"
         ]
+      },
+      "story": {
+        "kind": "significance",
+        "text": "Kawhi Leonard was named MVP of that Finals rematch.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+          "quote": "San Antonio's Kawhi Leonard was named the Finals Most Valuable Player (FMVP)."
+        }
+      }
+    },
+    {
+      "id": "nba-barry80-threes",
+      "sport": "NBA",
+      "prompt": "Stephen Curry made a record 13 threes in a 2016 game. Rick Barry set the original record in February 1980. How many did he make?",
+      "context": "Houston Rockets vs Utah Jazz · 1979–80",
+      "answer": 8,
+      "unit": {
+        "singular": "three-pointer",
+        "plural": "three-pointers"
+      },
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "note": "In the shot's debut season; in that year's Finals, Julius Erving made the only three of the series.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+        "quote": "Barry would later set the original 3-point record at 8 in a single game on February 9, 1980 against the Utah Jazz."
+      },
+      "verified": {
+        "on": "2026-11-16",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "In his final season, Barry made one of the NBA’s first three-pointers, in the same game as the very first.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+            "quote": "Rick Barry of the Houston Rockets, in his final season, also made one in the same game"
+          }
+        },
+        {
+          "text": "Julius Erving made the only three of the entire 1980 NBA Finals, showing how rare the shot still was.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+            "quote": "In the 1980 NBA Finals, Julius Erving made the only three of the series"
+          }
+        },
+        {
+          "text": "In one 1980 Finals game, neither team even attempted a three-pointer.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+            "quote": "in Game 4, neither team attempted a single shot beyond the arc"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "threes-game",
+        "era": "cross-era",
+        "subjects": [
+          "Rick Barry",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-curry16-13-threes"
+        ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Boston's Chris Ford is credited with the NBA's first three-pointer, in October 1979.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+          "quote": "Chris Ford of the Boston Celtics is credited with making the first three-point shot in NBA history on October 12, 1979."
+        }
       }
     },
     {
@@ -219,23 +242,23 @@
       }
     },
     {
-      "id": "nba-allen13-g6-seconds",
+      "id": "nba-west08-season-ppg",
       "sport": "NBA",
-      "prompt": "How many seconds were left when Ray Allen hit his game-tying corner three in Game 6 of the 2013 Finals?",
-      "context": "2013 NBA Finals · Game 6 · vs San Antonio",
-      "answer": 5.2,
+      "prompt": "Other forwards' scoring seasons are charted. What did David West average as Chris Paul's frontcourt partner on the 2007–08 Hornets?",
+      "context": "New Orleans · regular-season offense",
+      "answer": 20.6,
       "unit": {
-        "singular": "second",
-        "plural": "seconds"
+        "singular": "point per game",
+        "plural": "points per game"
       },
-      "min": 0,
-      "max": 15,
+      "min": 9,
+      "max": 43,
       "step": 0.1,
-      "note": "The shot forced overtime; Miami won Game 6 and then the title in Game 7.",
+      "note": "20.6 with 8.9 rebounds, earning his first All-Star selection.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2013_NBA_Finals",
-        "quote": "made a three-point basket from the right corner with 5.2 left to tie the game"
+        "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+        "quote": "David West | 76 | 76 | 37.8 | .482 | .240 | .850 | 8.9 | 2.3 | .82 | 1.30 | 20.6"
       },
       "verified": {
         "on": "2026-11-16",
@@ -244,59 +267,94 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "A shoeless Mike Miller hit an important three after his footwear came loose in the fourth quarter.",
+          "text": "West grabbed 8.9 rebounds per game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2013_NBA_Finals",
-            "quote": "Miller's shoe came loose but he did not have time to put it back on"
+            "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+            "quote": "David West | 76 | 76 | 37.8 | .482 | .240 | .850 | 8.9"
           }
         },
         {
-          "text": "LeBron lost his trademark headband during a dunk and played out the frantic finish without it.",
+          "text": "He made eighty-five percent of his foul shots.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2013_NBA_Finals",
-            "quote": "the signature accessory James lost on a dunk with just under nine minutes left"
+            "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+            "quote": "David West | 76 | 76 | 37.8 | .482 | .240 | .850"
           }
         },
         {
-          "text": "Game 6 eventually won the ESPY Award for Best Game, cementing its place in Finals folklore.",
+          "text": "West scored thirty in the first second-round victory over San Antonio.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2013_NBA_Finals",
-            "quote": "Game 6 of the 2013 NBA Finals received the 2013 ESPY award for Best Game"
+            "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+            "quote": "May 3 San Antonio 101–82 West (30)"
           }
         }
       ],
+      "chart": {
+        "title": "Forwards' regular-season scoring averages",
+        "unit": "points per game",
+        "points": [
+          {
+            "label": "Baylor '62",
+            "value": 38.3
+          },
+          {
+            "label": "Robinson '20",
+            "value": 13.5
+          },
+          {
+            "label": "Webber '02",
+            "value": 24.5
+          },
+          {
+            "label": "West '08",
+            "value": null
+          }
+        ]
+      },
       "meta": {
-        "format": "recall",
-        "family": "time",
-        "era": "2010s",
+        "format": "missing-point",
+        "family": "scoring-average",
+        "era": "cross-era",
         "subjects": [
-          "Ray Allen",
-          "Miami Heat"
+          "David West",
+          "New Orleans Pelicans"
         ],
-        "supports": []
+        "supports": [
+          "nba-baylor62-season-ppg-v52a",
+          "nba-robinson20-season-ppg",
+          "nba-webber02-season-ppg"
+        ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "New Orleans' season ended in a Game 7 against the defending champion Spurs.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_New_Orleans_Hornets_season",
+          "quote": "On May 19 the Hornets season ended after they were eliminated in game 7 by the defending champions San Antonio Spurs"
+        }
       }
     },
     {
-      "id": "nba-shai25-finals-g7-12-assists",
+      "id": "nba-durant21-nets-bucks-g5-49",
       "sport": "NBA",
-      "prompt": "The chart shows three other Finals playmaking nights. How many assists did Shai Gilgeous-Alexander record in 2025 Finals Game 7?",
-      "context": "Shai Gilgeous-Alexander · Thunder vs Pacers · Game 7",
-      "answer": 12,
+      "prompt": "With the 2021 East semifinal tied 2–2, Kevin Durant led Brooklyn's comeback win over Milwaukee. How many did he score?",
+      "context": "Brooklyn Nets vs Milwaukee Bucks · East semifinals · Game 5",
+      "answer": 49,
       "unit": {
-        "singular": "assist",
-        "plural": "assists"
+        "singular": "point",
+        "plural": "points"
       },
-      "min": 0,
-      "max": 35,
+      "min": 10,
+      "max": 120,
       "step": 1,
-      "note": "With 29 points, capping an MVP season with a Finals MVP.",
+      "note": "Plus 17 rebounds and 10 assists in a 114–108 win that put Brooklyn up 3–2.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2025_NBA_Finals",
-        "quote": "Asts: Shai Gilgeous-Alexander 12"
+        "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+        "quote": "Pts: Kevin Durant 49"
       },
       "verified": {
         "on": "2026-11-16",
@@ -305,65 +363,48 @@
       "difficulty": "expert",
       "funFacts": [
         {
-          "text": "Shai scored 29 points in the Game 7 victory.",
+          "text": "Durant also hauled in 17 rebounds.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2025_NBA_Finals",
-            "quote": "Pts: Shai Gilgeous-Alexander 29"
+            "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+            "quote": "Rebs: Kevin Durant 17"
           }
         },
         {
-          "text": "The Thunder prevailed in seven games.",
+          "text": "The Nets came back to win the game 114–108.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2025_NBA_Finals",
-            "quote": "Oklahoma City wins NBA Finals, 4–3"
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "leading the Nets to a 114–108 comeback victory"
           }
         },
         {
-          "text": "Chet Holmgren recorded five blocks in the decider.",
+          "text": "Brooklyn moved ahead in the series.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2025_NBA_Finals",
-            "quote": "most blocks (5) in a Game 7"
+            "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+            "quote": "Brooklyn leads series, 3–2"
           }
         }
       ],
-      "chart": {
-        "title": "Assists in a Finals game",
-        "unit": "assists",
-        "points": [
-          {
-            "label": "Magic '84",
-            "value": 21
-          },
-          {
-            "label": "Diaw '14",
-            "value": 9
-          },
-          {
-            "label": "Tatum '22",
-            "value": 13
-          },
-          {
-            "label": "Shai '25",
-            "value": null
-          }
-        ]
-      },
       "meta": {
-        "format": "missing-point",
-        "family": "assists-game",
-        "era": "cross-era",
+        "format": "recall",
+        "family": "points-game",
+        "era": "2020s",
         "subjects": [
-          "Shai Gilgeous-Alexander",
-          "Oklahoma City Thunder"
+          "Kevin Durant",
+          "Brooklyn Nets"
         ],
-        "supports": [
-          "nba-magic84-assists",
-          "nba-diaw14-heat-g4-assists",
-          "nba-tatum22-debut-ast"
-        ]
+        "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "He became the first player with 45 points, 15 rebounds and 10 assists in a playoff game.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_playoffs",
+          "quote": "Kevin Durant became the first player in NBA history with 45 points, 15 rebounds, and 10 assists in a single playoff game."
+        }
       }
     }
   ]

@@ -109,6 +109,11 @@
 .results-fold > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 4px; }
 .results-fold__body { display: grid; gap: var(--space-4); padding: var(--space-1) 0 var(--space-5); min-width: 0; }
 .results-fold__body .performance { border-block: 0; padding-block: 0; }
+.competition-invite__note { margin: 0; color: var(--ink-soft); max-width: 55ch; }
+.competition-invite__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.competition-invite__actions .btn { min-height: 44px; }
+.competition-invite__status { color: var(--ink-soft); font-size: .9375rem; }
+.competition-invite__fallback { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
   .results-fold[open] .results-fold__body { animation: fold-in var(--motion-short) var(--ease-out); }
 }

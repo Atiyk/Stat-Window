@@ -8,7 +8,7 @@ import { formatOf, isPlayerFormat } from '../content/formats';
 import type { Question } from '../content/schema';
 import type { EligibleRecord } from './history';
 import type { RoundRecord } from './game';
-import { potentialPoints } from './scoring';
+import { potentialPoints, scoringRuleForDay, type ScoringRule } from './scoring';
 import { playerStats, type PlayerStats } from './summary';
 
 /** Fewest attempts in one category or risk band before the report states a conclusion about it. */
@@ -35,7 +35,12 @@ export const RISK_BANDS: readonly { id: RiskBand; label: string; min: number; ma
   { id: 'balanced', label: 'Balanced', min: 30, max: 69, widthNote: 'window covers about 16% to 45% of the scale' },
   { id: 'high', label: 'High potential', min: 70, max: 100, widthNote: 'window covers about 16% or less of the scale' },
 ];
-export const riskBandOf = (potential: number): RiskBand => RISK_BANDS.find((b) => potential <= b.max)!.id;
+// Preserve roughly the same physical widths with the new potential rewards.
+const LOGARITHMIC_RISK_BANDS = RISK_BANDS.map((band, i) => ({
+  ...band, min: [0, 68, 89][i]!, max: [67, 88, 100][i]!,
+}));
+export const riskBandsFor = (scoring: ScoringRule) => scoring === 'logarithmic' ? LOGARITHMIC_RISK_BANDS : RISK_BANDS;
+export const riskBandOf = (potential: number, scoring: ScoringRule = 'quadratic'): RiskBand => riskBandsFor(scoring).find((b) => potential <= b.max)!.id;
 
 export function outcomeOf(r: RoundRecord): Outcome {
   if (r.timedOut) return 'timeout';
@@ -79,7 +84,7 @@ export function attemptsOf(records: readonly EligibleRecord[]): Attempt[] {
     let potential: number | null = null;
     if (outcome !== 'timeout') {
       try {
-        potential = potentialPoints(q, { lo: r.lo, hi: r.hi });
+        potential = potentialPoints(q, { lo: r.lo, hi: r.hi }, scoringRuleForDay(rec.day));
       } catch {
         potential = null;
       }
@@ -175,6 +180,7 @@ const avg = (ns: readonly number[]) => ns.reduce((a, b) => a + b, 0) / ns.length
 /** Last PERIOD_GAMES completed games against the PERIOD_GAMES before them; null below 2 × PERIOD_GAMES. */
 export function comparePeriods(records: readonly EligibleRecord[]): Comparison | null {
   if (records.length < PERIOD_GAMES * 2) return null;
+  if (scoringRuleForDay(records.at(-PERIOD_GAMES * 2)!.day) !== scoringRuleForDay(records.at(-1)!.day)) return null;
   const period = (recs: readonly EligibleRecord[]): Period => {
     const pots = attemptsOf(recs).flatMap((a) => (a.potential === null ? [] : [a.potential]));
     return { games: recs.length, average: avg(recs.map((r) => r.total)), potential: pots.length ? avg(pots) : null };
@@ -187,6 +193,8 @@ export function comparePeriods(records: readonly EligibleRecord[]): Comparison |
 
 export type Report = {
   readonly games: number;
+  readonly comparableGames: number;
+  readonly scoring: ScoringRule;
   readonly stats: PlayerStats;
   readonly overall: Tally;
   readonly catchRate: number | null;
@@ -248,11 +256,13 @@ function profileOf(records: readonly EligibleRecord[], overall: Tally, bands: re
 const n = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
 export function buildReport(records: readonly EligibleRecord[], today: string): Report {
-  const attempts = attemptsOf(records);
-  const overall = tally(attempts);
+  const scoring = scoringRuleForDay(records.at(-1)?.day ?? today);
+  const comparable = records.filter((r) => scoringRuleForDay(r.day) === scoring);
+  const attempts = attemptsOf(comparable);
+  const overall = tally(comparable.length === records.length ? attempts : attemptsOf(records));
   const stats = playerStats(Object.fromEntries(records.map((r) => [r.day, { results: r.rounds, advanced: 5 }])), today);
-  const bands = RISK_BANDS.map((b): BandStats => {
-    const inBand = attempts.filter((a) => a.potential !== null && riskBandOf(a.potential) === b.id);
+  const bands = riskBandsFor(scoring).map((b): BandStats => {
+    const inBand = attempts.filter((a) => a.potential !== null && riskBandOf(a.potential, scoring) === b.id);
     const t = tally(inBand);
     return {
       ...t,
@@ -262,7 +272,7 @@ export function buildReport(records: readonly EligibleRecord[], today: string): 
       sufficient: t.attempts >= MIN_CATEGORY_ATTEMPTS,
     };
   });
-  const comparison = comparePeriods(records);
+  const comparison = comparePeriods(comparable);
   const dims: Record<Dimension, CategoryRow[]> = {
     format: categoryRows(attempts, 'format'),
     era: categoryRows(attempts, 'era'),
@@ -296,6 +306,8 @@ export function buildReport(records: readonly EligibleRecord[], today: string): 
 
   return {
     games: records.length,
+    comparableGames: comparable.length,
+    scoring,
     stats,
     overall,
     catchRate: overall.attempts ? catches(overall) / overall.attempts : null,
@@ -306,7 +318,7 @@ export function buildReport(records: readonly EligibleRecord[], today: string): 
     dims,
     series: records.map((r) => ({ day: r.day, total: r.total })),
     observations,
-    profile: profileOf(records, overall, bands, dims.family, comparison),
+    profile: profileOf(comparable, overall, bands, dims.family, comparison),
     formats: {
       current: dims.format.filter((r) => isPlayerFormat(r.key)),
       earlier: dims.format.filter((r) => !isPlayerFormat(r.key)),

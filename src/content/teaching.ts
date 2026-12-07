@@ -1,6 +1,6 @@
 import { isPlayerFormat, PLAYER_FORMATS, type PlayerFormat } from './formats';
 import type { Question } from './schema';
-import { potentialPoints, rangeSteps, toSteps, type RoundScore, type Window } from '../engine/scoring';
+import { potentialPoints, rangeSteps, toSteps, type RoundScore, type ScoringRule, type Window } from '../engine/scoring';
 import { formatValue, unitFor } from '../lib/format';
 
 /**
@@ -226,7 +226,7 @@ export type WindowFeedback = { kind: 'hit' | 'zero' | 'miss'; headline: string; 
  * Why a window scored, missed, or caught the answer for zero, in plain words, using
  * the real scoring formula. Shared by the first-play walkthrough and the guide.
  */
-export function explainWindow(q: Pick<Question, 'min' | 'max' | 'step' | 'answer' | 'unit'>, w: Window, score: RoundScore): WindowFeedback {
+export function explainWindow(q: Pick<Question, 'min' | 'max' | 'step' | 'answer' | 'unit'>, w: Window, score: RoundScore, scoring?: ScoringRule): WindowFeedback {
   const v = (n: number) => `${formatValue(n, q.step)} ${unitFor(n, q.unit)}`;
   // A ranking's unit names a position ("2 on the list"); a distance between positions is in places.
   const positional = /^on the /.test(q.unit.plural);
@@ -252,7 +252,7 @@ export function explainWindow(q: Pick<Question, 'min' | 'max' | 'step' | 'answer
     };
   }
   const half = Math.max(1, Math.floor(width / 2));
-  const tighter = half < width ? potentialPoints(q, { lo: q.min, hi: Number((q.min + half * q.step).toFixed(6)) }) : null;
+  const tighter = half < width ? potentialPoints(q, { lo: q.min, hi: Number((q.min + half * q.step).toFixed(6)) }, scoring) : null;
   return {
     kind: 'hit',
     headline: `Inside: +${score.points}.`,

@@ -110,16 +110,18 @@ describe('activation funnel and capacity', () => {
   it('reads the home, warm-up, question-link and return-start rows', () => {
     const counts = parseCounts([
       '/e/s1/home/view/new,40', '/e/s1/home/play/new,16', '/e/s1/home/view/return,30', '/e/s1/home/play/return,27',
-      '/e/s1/warmup/home/start,20', '/e/s1/warmup/home/complete,18', '/e/s1/warmup/home/play,9',
+      '/e/s1/warmup/home/open,36', '/e/s1/warmup/home/skip,15', '/e/s1/warmup/home/start,20', '/e/s1/warmup/home/complete,18', '/e/s1/warmup/home/play,9',
       '/e/s1/return-start/daily/first,22', '/e/s1/return-start/daily/gap-1,12', '/e/s1/return-start/daily/gap-2-6,6',
       '/e/s1/referral/x/landing,31', '/e/s1/referral/x/complete,5',
     ].join('\n'));
     const rows = readout(counts, 10, 's1');
     const get = (m: string) => rows.find((r) => r.metric === m)!;
     expect(get('home (new browsers): Play pressed per home view, either button')).toMatchObject({ numerator: 25, denominator: 40, rate: '62.5%' });
-    expect(get('home (new browsers): hero Play per home view')).toMatchObject({ numerator: 16, denominator: 40, rate: '40.0%' });
+    expect(get('home (new browsers): direct Play per home view')).toMatchObject({ numerator: 16, denominator: 40, rate: '40.0%' });
     expect(get('home: official starts per home view (any entry)')).toMatchObject({ numerator: 40, denominator: 70 });
     expect(get('home warm-up: Play pressed per reveal')).toMatchObject({ numerator: 9, denominator: 18 });
+    expect(get('home warm-up: tried per introduction shown')).toMatchObject({ numerator: 20, denominator: 36 });
+    expect(get('home warm-up: skipped per introduction shown')).toMatchObject({ numerator: 15, denominator: 36 });
     expect(get('official starts by a browser that finished one before')).toMatchObject({ numerator: 18, denominator: 40 });
     expect(get('referral x: finishes per landing')).toMatchObject({ numerator: 5, denominator: 31 });
   });
@@ -257,11 +259,11 @@ describe('retention cohorts from dated daily exports', () => {
 
 describe('capacity model (exact per-game event counts from the code)', () => {
   it('counts a new player through the home: 9 unsampled, 16 sampled, plus 2 per share', () => {
-    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: false })).toBe(9);
-    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: true })).toBe(16);
-    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: true, shares: 1 })).toBe(18);
+    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: false })).toBe(11);
+    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: true })).toBe(18);
+    expect(eventsPerGame({ player: 'new', entry: 'home', sampled: true, shares: 1 })).toBe(20);
     expect(eventsPerGame({ player: 'return', entry: 'home', sampled: true })).toBe(16);
-    expect(eventsPerGame({ player: 'new', entry: 'warmup', sampled: false })).toBe(11);
+    expect(eventsPerGame({ player: 'new', entry: 'warmup', sampled: false })).toBe(12);
   });
   it('matches the e2e queue of a campaign-tagged question link (20 unsampled, 27 sampled)', () => {
     const p = { player: 'new', entry: 'question', referral: true, campaign: true } as const;

@@ -4,6 +4,7 @@
  * per finished game; it holds nothing a recipient should not see.
  */
 import { MAX_TOTAL, formatAnswerTime } from '../engine/summary';
+import { scoringRuleForDay } from '../engine/scoring';
 import { challengeUrl, SHARE_METHOD_PARAM, type ShareLinkMethod } from '../engine/challenge';
 import { CANONICAL_ORIGIN } from '../lib/site';
 import { shareCopy } from './copy';
@@ -69,7 +70,7 @@ export function buildShareModel(input: {
     headline: copy.headline,
     closer: copy.closer,
     signature: signature(input.rounds),
-    archetype: archetypeOf(total, input.rounds.length),
+    archetype: archetypeOf(total, input.rounds.length, scoringRuleForDay(input.day)),
     top: input.top ?? null,
   };
 }

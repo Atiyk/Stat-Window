@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-heat13-streak",
+      "id": "nba-suns84-season-wins",
       "sport": "NBA",
-      "prompt": "The chart shows three other famous regular-season winning streaks. How long was the Miami Heat's 2012–13 streak?",
-      "context": "Miami Heat · 2012–13 regular season",
-      "answer": 27,
+      "prompt": "The chart shows wins for three other teams that made deep playoff runs. How many did the 1983–84 Suns win before reaching the West finals?",
+      "context": "Phoenix · sixth seed · surprise West finalists",
+      "answer": 41,
       "unit": {
-        "singular": "game",
-        "plural": "games"
+        "singular": "win",
+        "plural": "wins"
       },
-      "min": 2,
-      "max": 38,
+      "min": 19,
+      "max": 75,
       "step": 1,
-      "note": "27 straight, from Super Bowl Sunday until Chicago ended it in late March.",
+      "note": "A .500 team that upset Portland and Utah to reach the West finals.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
-        "quote": "the Heat embarked on a 27-game winning streak"
+        "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
+        "quote": "Record | 41–41 (.500)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,63 +32,63 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "The winning run began with a Super Bowl Sunday victory over Toronto and eventually became a franchise record.",
+          "text": "Larry Nance won the first NBA Slam Dunk Contest that season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
-            "quote": "The Heat defeated the Toronto Raptors on Super Bowl Sunday to start what would become the longest winning streak"
+            "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
+            "quote": "Larry Nance competed in the inaugural NBA Slam Dunk Contest"
           }
         },
         {
-          "text": "Miami rallied from a huge third-quarter deficit in Cleveland during the run, then won the game.",
+          "text": "Phoenix played at Arizona Veterans Memorial Coliseum.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
-            "quote": "The Heat overcame a league high 27-point third-quarter deficit to defeat the Cleveland Cavaliers"
+            "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
+            "quote": "Arena | Arizona Veterans Memorial Coliseum"
           }
         },
         {
-          "text": "Chicago finally stopped Miami's historic run in late March, although the Heat would still secure the top East seed.",
+          "text": "Walter Davis earned another Western Conference All-Star selection.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
-            "quote": "The Heat fall 101–97 to the Chicago Bulls, ending their winning streak"
+            "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
+            "quote": "Walter Davis was selected as a reserve for the Western Conference"
           }
         }
       ],
       "chart": {
-        "title": "Famous regular-season win streaks",
-        "unit": "games",
+        "title": "Modest records, deep runs ('20, '21 shortened)",
+        "unit": "wins",
         "points": [
           {
-            "label": "Bucks '71",
-            "value": 20
+            "label": "Warriors '75",
+            "value": 48
           },
           {
-            "label": "Rockets '08",
-            "value": 22
-          },
-          {
-            "label": "Heat '13",
+            "label": "Suns '84",
             "value": null
           },
           {
-            "label": "Spurs '14",
-            "value": 19
+            "label": "Heat '20",
+            "value": 44
+          },
+          {
+            "label": "Bucks '21",
+            "value": 46
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "win-streak",
+        "family": "wins-season",
         "era": "cross-era",
         "subjects": [
-          "Miami Heat"
+          "Phoenix Suns"
         ],
         "supports": [
-          "nba-bucks71-streak",
-          "nba-rockets08-streak",
-          "nba-spurs14-streak"
+          "nba-warriors75-season-wins",
+          "nba-heat20-regular-wins",
+          "nba-bucks21-regular-wins"
         ]
       }
     },

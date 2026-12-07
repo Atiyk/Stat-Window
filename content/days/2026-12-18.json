@@ -1,29 +1,29 @@
 {
   "date": "2026-12-18",
   "theme": {
-    "title": "Stars and Surprises",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "title": "Championship Runs",
+    "subtitle": "The road to an NBA title",
+    "recap": "The best teams built their case for a championship long before the trophy presentation."
   },
   "questions": [
     {
-      "id": "nba-giannis21-g6",
+      "id": "nba-jackson10-titles",
       "sport": "NBA",
-      "prompt": "The chart shows points by three stars in a title-clinching Finals game. How many did Giannis Antetokounmpo score to clinch the 2021 title?",
-      "context": "2021 NBA Finals · Game 6 · vs Phoenix",
-      "answer": 50,
+      "prompt": "Boston won 8 straight titles in the 1960s. After the Lakers' 2010 title, how many had coach Phil Jackson won in total?",
+      "context": "Bulls and Lakers · through 2010",
+      "answer": 11,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "title",
+        "plural": "titles"
       },
-      "min": 15,
-      "max": 65,
+      "min": 6,
+      "max": 19,
       "step": 1,
-      "note": "With 14 rebounds and five blocks, to end Milwaukee's 50-year title drought.",
+      "note": "Six with Chicago and five with the Lakers; this one was also his first Finals Game 7 as a coach.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
-        "quote": "Giannis Antetokounmpo scored a playoff career-high 50 points and added 14 rebounds and five blocks"
+        "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
+        "quote": "Lakers head coach Phil Jackson earned his 11th NBA championship title"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,74 +32,41 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Giannis reached the championship series after hyperextending his left knee against Atlanta in the East finals.",
+          "text": "That championship was Phil Jackson's first Finals Game 7 as a head coach despite his long title-winning career.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
-            "quote": "Antetokounmpo went down in game four with a hyperextension to his left knee"
+            "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
+            "quote": "as well as head coach Phil Jackson’s first-ever Finals Game 7"
           }
         },
         {
-          "text": "Milwaukee rallied from losing the first two Finals games in Phoenix to claim its long-awaited title.",
+          "text": "Boston was one victory from reclaiming the trophy when it traveled to Los Angeles for Game 6.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
-            "quote": "the Bucks won the next four games"
+            "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
+            "quote": "The Lakers returned to Los Angeles with a 3–2 deficit in the series"
           }
         },
         {
-          "text": "Jrue Holiday's arrival from New Orleans had bolstered the Bucks' defense before the championship run.",
+          "text": "Kobe Bryant was Finals MVP for a second consecutive year as the Lakers repeated as champions.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
-            "quote": "the Bucks acquired guard Jrue Holiday, a highly respected defensive player"
+            "url": "https://en.wikipedia.org/wiki/2010_NBA_Finals",
+            "quote": "Kobe Bryant was named the Most Valuable Player of the Finals for the second consecutive year"
           }
         }
       ],
-      "chart": {
-        "title": "Points in a title-clinching Finals game",
-        "unit": "points",
-        "points": [
-          {
-            "label": "Magic '80",
-            "value": 42
-          },
-          {
-            "label": "LeBron '13",
-            "value": 37
-          },
-          {
-            "label": "Green '16",
-            "value": 32
-          },
-          {
-            "label": "Giannis '21",
-            "value": null
-          }
-        ]
-      },
       "meta": {
-        "format": "missing-point",
-        "family": "points-game",
+        "format": "reference",
+        "family": "titles",
         "era": "cross-era",
         "subjects": [
-          "Giannis Antetokounmpo",
-          "Milwaukee Bucks"
+          "Phil Jackson",
+          "Los Angeles Lakers"
         ],
         "supports": [
-          "nba-magic80-g6-points",
-          "nba-lebron13-g7",
-          "nba-green16-g7"
+          "nba-celtics-eight-straight"
         ]
-      },
-      "story": {
-        "kind": "context",
-        "text": "In Game 4 he had blocked Deandre Ayton's potential game-tying alley-oop with 1:14 left.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
-          "quote": "Antetokounmpo blocked a potential game-tying alley-oop by Ayton with 1:14 left"
-        }
       }
     },
     {
@@ -174,23 +141,23 @@
       }
     },
     {
-      "id": "nba-butler20-regular-apg",
+      "id": "nba-bucks21-nets-g3-points",
       "sport": "NBA",
-      "prompt": "The chart shows three other contenders' lead playmakers. What did Jimmy Butler average in his first Heat season?",
-      "context": "Miami · 2019–20 regular season",
-      "answer": 6,
+      "prompt": "The chart shows three low-scoring playoff team totals. How many points did Milwaukee score in its must-win 2021 Game 3 against Brooklyn?",
+      "context": "2021 East semifinals · Milwaukee at home",
+      "answer": 86,
       "unit": {
-        "singular": "assist per game",
-        "plural": "assists per game"
+        "singular": "point",
+        "plural": "points"
       },
-      "min": 2,
-      "max": 16,
-      "step": 0.1,
-      "note": "6.0 a game alongside 19.9 points, with 103 steals in 58 games.",
+      "min": 48,
+      "max": 148,
+      "step": 1,
+      "note": "86–83, with Khris Middleton scoring 35; Milwaukee won the series in seven and then the title.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-        "quote": "Jimmy Butler | SF | 58 | 58 | 1,959 | 386 | 350 | 103 | 32 | 1,157 | 33.8 | 6.7 | 6.0"
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+        "quote": "June 10 Brooklyn W 86–83 Khris Middleton (35)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -199,166 +166,166 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Butler collected 103 steals in just fifty-eight appearances.",
+          "text": "Khris Middleton scored 35 to lead Milwaukee in that defensive battle.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-            "quote": "Jimmy Butler | SF | 58 | 58 | 1,959 | 386 | 350 | 103"
+            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+            "quote": "June 10 Brooklyn W 86–83 Khris Middleton (35)"
           }
         },
         {
-          "text": "He averaged 19.9 points while also organizing Miami's offense.",
+          "text": "Brooklyn managed just 83 points, despite winning both previous games.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-            "quote": "Jimmy Butler | SF | 58 | 58 | 1,959 | 386 | 350 | 103 | 32 | 1,157 | 33.8 | 6.7 | 6.0 | 1.8 | .6 | 19.9"
+            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+            "quote": "June 10 Brooklyn W 86–83"
           }
         },
         {
-          "text": "Butler started all fifty-eight regular-season games he played.",
+          "text": "The Bucks later won the series in an overtime Game 7 on the road.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-            "quote": "Jimmy Butler | SF | 58 | 58"
+            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+            "quote": "June 19 @ Brooklyn W 115–111 (OT)"
           }
         }
       ],
       "chart": {
-        "title": "Assists per game: lead playmakers",
-        "unit": "assists per game",
+        "title": "Points in low-scoring playoff games",
+        "unit": "points",
         "points": [
           {
-            "label": "Jackson '98",
-            "value": 8.7
+            "label": "Jazz '98",
+            "value": 54
           },
           {
-            "label": "Bibby '02",
-            "value": 5
+            "label": "Lakers '04",
+            "value": 68
           },
           {
-            "label": "Türkoğlu '09",
-            "value": 4.9
+            "label": "Raptors '19",
+            "value": 92
           },
           {
-            "label": "Butler '20",
+            "label": "Bucks '21",
             "value": null
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "assists-average",
+        "family": "points-team-game",
         "era": "cross-era",
         "subjects": [
-          "Jimmy Butler",
-          "Miami Heat"
+          "Milwaukee Bucks"
         ],
         "supports": [
-          "nba-jackson98-regular-apg",
-          "nba-bibby02-regular-apg",
-          "nba-turkoglu09-regular-apg"
+          "nba-jazz98-g3-54",
+          "nba-lakers04-g3-68",
+          "nba-raptors19-sixers-g7-points"
         ]
       },
       "story": {
         "kind": "context",
-        "text": "He and Bam Adebayo were both picked for the All-Star Game that season.",
+        "text": "Milwaukee had lost the first two games of the series before this win.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
-          "quote": "Jimmy Butler and Bam Adebayo were both selected into 2020 NBA All-Star Game."
+          "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+          "quote": "after beginning the series in a 0–2 deficit"
         }
       }
     },
     {
-      "id": "nba-giannis19-regular-rpg",
+      "id": "nba-heat13-turnaround-v5",
       "sport": "NBA",
-      "prompt": "Dwight Howard led the NBA with 13.8 rebounds a game in 2008–09. What did Giannis Antetokounmpo average in 2018–19, his first MVP season?",
-      "context": "Giannis · Milwaukee Bucks · first MVP campaign",
-      "answer": 12.5,
+      "prompt": "How many more regular-season games did the 2012–13 Heat win than the 2007–08 Heat?",
+      "context": "Miami Heat · five seasons apart",
+      "answer": 51,
       "unit": {
-        "singular": "rebound per game",
-        "plural": "rebounds per game"
+        "singular": "win",
+        "plural": "wins"
       },
-      "min": 6,
-      "max": 21,
-      "step": 0.1,
-      "note": "To go with 27.7 points and 5.9 assists, as Milwaukee finished with the East's best record.",
+      "min": 15,
+      "max": 75,
+      "step": 1,
+      "note": "From 15–67 to 66–16. LeBron, Wade and Bosh turned the worst team in the league into a juggernaut.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
-        "quote": "Giannis Antetokounmpo | 72 | 72 | 32.8 | .578 | .256 | .729 | 12.5 | 5.9 | 1.3 | 1.5 | 27.7"
+        "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+        "quote": "They finished the season with a record of 66–16, going 37–4 at home and 29–12 on the road",
+        "derivation": "Heat 2012–13 66 wins − Heat 2007–08 15 wins = 51."
       },
       "verified": {
-        "on": "2026-11-16",
+        "on": "2026-11-26",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Giannis scored 27.7 points and dished out 5.9 assists per game that season.",
+          "text": "The 2012–13 Heat were nearly unbeatable at home, losing only four times there all season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
-            "quote": "12.5 | 5.9 | 1.3 | 1.5 | 27.7"
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+            "quote": "They finished the season with a record of 66–16, going 37–4 at home and 29–12 on the road"
           }
         },
         {
-          "text": "He won his first NBA MVP award after Milwaukee led the Eastern Conference.",
+          "text": "Erik Spoelstra replaced Pat Riley as Miami's head coach, with Riley staying on as team president.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
-            "quote": "Giannis Antetokounmpo was named league MVP after this season"
+            "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Miami_Heat_season",
+            "quote": "He did, however, remain as team president and was replaced as head coach by Erik Spoelstra"
           }
         },
         {
-          "text": "Giannis and Khris Middleton represented Milwaukee in the All-Star Game.",
+          "text": "Alonzo Mourning suffered a season-ending, possibly career-ending knee injury during the 2007–08 season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
-            "quote": "he and Khris Middleton were voted to play in the 2019 NBA All-Star Game"
+            "url": "https://en.wikipedia.org/wiki/2007%E2%80%9308_Miami_Heat_season",
+            "quote": "Alonzo had suffered a season-ending and a possibly career-ending knee injury"
           }
         }
       ],
       "meta": {
-        "format": "reference",
-        "family": "rebounds-average",
+        "format": "recall",
+        "family": "wins-change",
         "era": "cross-era",
         "subjects": [
-          "Giannis Antetokounmpo",
-          "Milwaukee Bucks"
+          "Miami Heat"
         ],
         "supports": [
-          "nba-howard09-regular-rpg"
+          "nba-heat13-wins",
+          "nba-heat08-wins"
         ]
       },
       "story": {
         "kind": "context",
-        "text": "Milwaukee then lost the conference finals to Toronto in six games, despite winning the first two.",
+        "text": "LeBron James won his fourth MVP award that season, and Miami then beat San Antonio in a seven-game Finals.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
-          "quote": "where they faced the Toronto Raptors and lost to the eventual NBA Champion in six games, despite taking the first two."
+          "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+          "quote": "James won his fourth NBA Most Valuable Player Award at the end of the season"
         }
       }
     },
     {
-      "id": "nba-jokic25-61-point-triple-double",
+      "id": "nba-shaq00-finals-g2-24-boards",
       "sport": "NBA",
-      "prompt": "In his historic 2025 triple-double against Minnesota, how many points did Nikola Jokić score despite Denver losing?",
-      "context": "Nikola Jokić · Nuggets vs Timberwolves · April 2025",
-      "answer": 61,
+      "prompt": "The chart shows rebounds in other championship-round games. How many boards did Shaq grab, with Kobe hobbled, in Game 2 of the 2000 Finals?",
+      "context": "Shaquille O'Neal · Lakers vs Pacers · 2000 Finals",
+      "answer": 24,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "rebound",
+        "plural": "rebounds"
       },
-      "min": 15,
-      "max": 135,
+      "min": 5,
+      "max": 65,
       "step": 1,
-      "note": "The highest-scoring triple-double in NBA history, in a 140–139 double-overtime loss.",
+      "note": "With 40 points, as Indiana kept sending him to the line.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
-        "quote": "61 points, 10 rebounds and 10 assists"
+        "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+        "quote": "Shaq led both teams with 40 points and 24 rebounds"
       },
       "verified": {
         "on": "2026-11-16",
@@ -367,47 +334,73 @@
       "difficulty": "expert",
       "funFacts": [
         {
-          "text": "Denver lost the double-overtime thriller.",
+          "text": "Kobe scored just two points in that game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
-            "quote": "140–139 double overtime loss"
+            "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+            "quote": "only 2 points in game 2"
           }
         },
         {
-          "text": "It was an extraordinarily high-scoring triple-double.",
+          "text": "Shaq faced the hack-a-Shaq tactic repeatedly.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
-            "quote": "highest-scoring triple-double in NBA history"
+            "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+            "quote": "Shaq shot 39 free throws"
           }
         },
         {
-          "text": "Harden and Luka had previously recorded 60-point triple-doubles.",
+          "text": "Los Angeles prevailed to take the series advantage.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
-            "quote": "after James Harden (2018) and Luka Dončić (2022)"
+            "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+            "quote": "111–104 Lakers victory"
           }
         }
       ],
+      "chart": {
+        "title": "Rebounds in a title-round game",
+        "unit": "rebounds",
+        "points": [
+          {
+            "label": "Unseld '75",
+            "value": 20
+          },
+          {
+            "label": "Shaq '00",
+            "value": null
+          },
+          {
+            "label": "Jokić '23",
+            "value": 21
+          },
+          {
+            "label": "Giannis '24",
+            "value": 19
+          }
+        ]
+      },
       "meta": {
-        "format": "recall",
-        "family": "points-game",
-        "era": "2020s",
+        "format": "missing-point",
+        "family": "rebounds-game",
+        "era": "cross-era",
         "subjects": [
-          "Nikola Jokić",
-          "Denver Nuggets"
+          "Shaquille O'Neal",
+          "Los Angeles Lakers"
         ],
-        "supports": []
+        "supports": [
+          "nba-unseld75-finals-g2-rebounds",
+          "nba-jokic23-finals-g3-rebounds",
+          "nba-giannis24-cup-final-rebounds-v5"
+        ]
       },
       "story": {
-        "kind": "record",
-        "text": "That season he became only the third player in NBA history to average a triple-double.",
+        "kind": "context",
+        "text": "It was Indiana's first appearance in the NBA Finals.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
-          "quote": "He is only the third player in NBA history to average a triple-double in a season"
+          "url": "https://en.wikipedia.org/wiki/2000_NBA_Finals",
+          "quote": "This marked Indiana's first NBA Finals appearance."
         }
       }
     }

@@ -43,7 +43,7 @@ test.describe('release accessibility and viewport smoke', () => {
   test('warm-up grips can be reached at 320px, and its Play focuses the timed question at the top', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.setFixedTime(DAY1);
+    await page.clock.setFixedTime(NBA_FIRST);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: /Golden State Warriors/ })).toBeVisible();
     const low = lowBracket(page);

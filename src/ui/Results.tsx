@@ -4,7 +4,8 @@ import { raceHighlight, raceOutcome } from '../engine/friend-race';
 import { finalRecap } from '../engine/final-shot';
 import { courtRunCheckpoints } from '../engine/court-run';
 import { buildShotChart } from '../engine/shot-chart';
-import { msUntilNextPuzzle } from '../engine/daily';
+import { addDays, msUntilNextPuzzle, puzzleDay } from '../engine/daily';
+import { scoringRuleForDay } from '../engine/scoring';
 import { REMIND_COPY, followsPuzzleClock, googleCalendarUrl, icsPath, nextReminder, reminderHour, reminderTime } from '../engine/remind';
 import { totalPoints, type Mode, type PracticeTiming, type RoundRecord } from '../engine/game';
 import { MAX_TOTAL, answerTimeMs, gameTip, postgameHighlight, type OfficialHighlight, type PlayerStats } from '../engine/summary';
@@ -12,6 +13,8 @@ import { toughestQuestion } from '../engine/percentile';
 import { crowdThreshold, questionCrowdFor } from '../lib/scores';
 import { formatCountdown, formatDay, formatValue, plural } from '../lib/format';
 import { isMixedSportDay } from '../content/cutover';
+import { inventoryDays } from '../content/inventory';
+import { dailyTheme, tomorrowTheme } from '../content/themes';
 import { track, type AnalyticsCohort, type PlayMode, type ShareMethod } from '../lib/track';
 import { CANONICAL_ORIGIN } from '../lib/site';
 import { useNow } from './hooks';
@@ -24,12 +27,14 @@ import { InstallPrompt } from './InstallPrompt';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
 import { buildShareModel, resultTextOf, shareLink, statLine, xIntentUrl } from '../share/model';
 import { shareRounds } from '../share/outcome';
+import { dailyInvite } from '../share/community';
 import { shownTop } from '../share/performance';
 import { distributionView } from '../engine/distribution';
 import { PERCENTILE_MIN_SAMPLE } from '../engine/percentile';
 import { WindowLog } from './WindowLog';
 import { PerformanceLegend, SignatureRow } from './Performance';
 import { copyText } from './clipboard';
+import { CopyInvite } from './CopyInvite';
 import { inAppChannel } from '../lib/referral';
 import './results-v2.css';
 import { downloadBlob, renderSharePng, useShareAssets } from './use-share-assets';
@@ -106,6 +111,9 @@ export function friendLine(total: number, vs: number, time: number | null, vsTim
 
 export function Results({ slate, label, screenLabel = label, eligible, onPrivacy, mode, playMode, analyticsCohort, untimedPractice = false, isToday, vs, vsTime, vsRounds = null, results, stats, officialHighlight, animateScorecard = false, archive, onPractice, onBackToToday, onShared, survivalCta = null, weekly = null, onWeekly, onScouting, firstWeek = null, weeklyAfterFirstWeek = null, continuation = null, rivalry }: Props) {
   const total = totalPoints(results);
+  const scoredGames = stats.scoredGames ?? stats.played;
+  const scoring = scoringRuleForDay(slate.date);
+  const theme = dailyTheme(slate.date);
   const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [practiceTiming, setPracticeTiming] = useState<PracticeTiming>('timed');
   const [pending, setPending] = useState<'copy' | 'share' | 'card' | 'story' | 'link' | null>(null);
@@ -140,14 +148,14 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
     day: slate.date,
     label,
     dateLabel: formatDay(slate.date),
-    rounds: shareRounds(results, slate.questions),
+    rounds: shareRounds(results, slate.questions, scoring),
     timeMs: answerMs,
     untimed: untimedPractice,
     // A practice replay, or a challenge run that isn't the player's own daily: the copied text says Practice.
     practice,
     context: cardContext,
     top,
-  }), [slate, label, results, answerMs, untimedPractice, practice, cardContext, top]);
+  }), [slate, label, results, scoring, answerMs, untimedPractice, practice, cardContext, top]);
   // Each way out carries the same challenge link, tagged with how it was shared (challenge.ts).
   const link = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'link'), [model]);
   const xLink = useMemo(() => shareLink(CANONICAL_ORIGIN, model, 'x'), [model]);
@@ -438,6 +446,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   };
 
   const nextAt = new Date(now.getTime() + msUntilNextPuzzle(now));
+  const nextScheduled = inventoryDays.includes(addDays(puzzleDay(now), 1));
   const local = localTimeOf(nextAt);
 
   const race = vs !== null && vsRounds && vsRounds.length === results.length;
@@ -445,7 +454,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   // A personal best or a streak milestone is news; otherwise the headline already says it.
   const beatBest = officialHighlight && officialHighlight.lastBest !== null && total > officialHighlight.lastBest;
   // With only one earlier game, beating it is not yet a "personal best": say what it is.
-  const verdict = beatBest && stats.played <= 2
+  const verdict = beatBest && scoredGames <= 2
     ? `${total - officialHighlight.lastBest!} ${total - officialHighlight.lastBest! === 1 ? 'point' : 'points'} better than your last game.`
     : officialHighlight && (beatBest || officialHighlight.milestone)
       ? postgameHighlight(results, officialHighlight)
@@ -454,7 +463,7 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   // V7: what the final question did to its objective (engine/final-shot.ts), only when no other verdict is shown.
   // Against a friend the race (or the total-only outcome) is the payoff line, never the tier gap (P-03).
   const finalLine = verdict || untimedPractice || vs !== null || (mode === 'daily' && vs === null && !officialHighlight) ? null
-    : finalRecap({ results, friend: vs !== null ? { total: vs, ms: vsTime } : null, best: officialHighlight?.lastBest ?? null, priorGames: stats.played - 1, practice: mode !== 'daily', ms: answerMs });
+    : finalRecap({ results, friend: vs !== null ? { total: vs, ms: vsTime } : null, best: officialHighlight?.lastBest ?? null, priorGames: Math.max(0, scoredGames - 1), practice: mode !== 'daily', ms: answerMs, scoring });
 
   const archetype = model.archetype;
   const head = (
@@ -463,8 +472,8 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         <span className="results-final">Final</span>
         <span aria-hidden="true"> · </span>
         {practice
-          ? `${practiceLabel} · ${screenLabel} · ${formatDay(slate.date)} · not counted in your stats`
-          : `${screenLabel} · ${formatDay(slate.date)}`}
+          ? `${practiceLabel} · ${screenLabel} · ${theme ?? formatDay(slate.date)} · not counted in your stats`
+          : `${screenLabel} · ${theme ?? formatDay(slate.date)}`}
       </p>
       <h1 className="results-title results-total" ref={headingRef} tabIndex={-1}>
         <span className="results-scoreline">
@@ -608,9 +617,9 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         <div><dt>Best</dt><dd className="tabular">{stats.best}</dd></div>
         <div><dt>Days in a row</dt><dd className="tabular">{stats.streak}</dd></div>
       </dl>
-      {stats.played > 0 && (
+      {scoredGames > 0 && (
         <section className="dist" aria-labelledby="dist-title" data-arrive={animateScorecard || undefined}>
-          <h2 id="dist-title" className="dist-title">Your days</h2>
+          <h2 id="dist-title" className="dist-title">{scoredGames === stats.played ? 'Your days' : `Score history · ${plural(scoredGames, 'game')}`}</h2>
           <p className="dist-sub">
             Longest run: <span className="tabular">{stats.longest}</span> {stats.longest === 1 ? 'day' : 'days'} in a row. Kept in this browser.
           </p>
@@ -724,16 +733,18 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
   // A low score leads with the lesson: the same line, moved above the share block.
   const tipFirst = tip !== null && total < 150;
   // Today's official game: a visible reason and time to come back, with the reminder one tap away.
-  const returnLine = !practice && playMode === 'daily' && isToday;
+  const returnLine = !practice && eligible && isToday;
+  const nextTheme = returnLine ? tomorrowTheme(slate.date) : undefined;
+  const sameScoringTomorrow = scoringRuleForDay(addDays(slate.date, 1)) === scoring;
   // Not only a streak: the best score when today fell short of it, and never "Beat 0".
-  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.${stats.best > total ? ` Your best is ${stats.best}.` : ''}`
-    : stats.played <= 1 || total <= 0 ? 'Come back for five new questions.' : `Beat ${total} tomorrow.`;
+  const goal = stats.streak >= 2 ? `Keep your ${stats.streak}-day streak going.${sameScoringTomorrow && stats.best > total ? ` Your best is ${stats.best}.` : ''}`
+    : scoredGames <= 1 || total <= 0 || !sameScoringTomorrow ? (nextTheme ? '' : 'Come back for five new questions.') : `Beat ${total} tomorrow.`;
   const nextFold = useRef<HTMLDetailsElement>(null);
   const openReminders = () => {
     const d = nextFold.current;
     if (!d) return;
     d.open = true;
-    d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    d.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     d.querySelector('summary')?.focus({ preventScroll: true });
   };
 
@@ -764,17 +775,18 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
         {cta}
         {secondary}
       </div>
-      <WindowLog questions={slate.questions} results={results} arrive={animateScorecard} />
+      <WindowLog questions={slate.questions} results={results} arrive={animateScorecard} scoring={scoring} />
       {tip && !tipFirst && <p className="results-tip">{tip}</p>}
-      {returnLine && (
+      {returnLine && (nextScheduled ? (
         <p className="results-next">
-          Tomorrow’s game opens at {local ? `${local} your time` : '12:00 AM Eastern'}, in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
+          {nextTheme && <strong className="results-next__theme">Tomorrow’s five · {nextTheme}</strong>}
+          {nextTheme ? 'Opens at' : 'Tomorrow’s game opens at'} {local ? `${local} your time` : '12:00 AM Eastern'}, in <span className="tabular">{formatCountdown(msUntilNextPuzzle(now))}</span>. {goal}{' '}
           <button type="button" className="btn-link" onClick={openReminders}>Get a reminder</button>
         </p>
-      )}
+      ) : <p className="results-next">Check back for the next game.</p>)}
       {returnLine && firstWeek}
       {continuation}
-      <PerformanceLegend />
+      <PerformanceLegend scoring={scoring} />
       <div className="results-folds">
         {fold('Your answers', <>
           <p id="question-report-note" className="question-report-note">Reports open an email with the game date, question number and public question ID.</p>
@@ -782,9 +794,13 @@ export function Results({ slate, label, screenLabel = label, eligible, onPrivacy
           {court}
           <PerformanceRecap attempts={attempts} checkpoints={checkpoints} total={total} />
         </>)}
+        {returnLine && fold('Play with friends', <>
+          <p className="competition-invite__note">Post your scores in the chat after playing.</p>
+          <CopyInvite label="Copy group invite" text={dailyInvite({ day: slate.date, label: screenLabel, theme }).text} />
+        </>)}
         {!practice && fold('Your stats', <>{returnLine && weeklyAfterFirstWeek ? weeklyAfterFirstWeek : weekly}{statsBlock}</>)}
         {archive.length > 0 && fold('Practice a past game', archiveBlock)}
-        {fold('Next puzzle and reminders', nextBlock, undefined, nextFold)}
+        {nextScheduled && fold('Next puzzle and reminders', nextBlock, undefined, nextFold)}
       </div>
       {links}
       <p className="privacy-foot"><a href="/contact.html#feedback">Give feedback</a></p>

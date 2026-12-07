@@ -6,18 +6,27 @@
  *   npm run -s social -- show <slug> [--campaign <id>] [--json]
  *   npm run -s social -- links <slug> [--channel <channel>] [--campaign <id> | --placement <id>]
  *   npm run -s social -- export --json [--out <file>] [--campaign <id>] [--cards <dir>]
+ *   npm run -s social -- themes [--json]
+ *   npm run -s social -- community daily|weekly|question [slug] [--channel <channel>] [--campaign <id>] [--json]
  *   npm run -s social -- cards --out <dir> [--slug <slug>]
  *
  * `-s` keeps npm's banner off stdout, so `--json` output parses.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PROMO_HELD, PROMO_QUESTIONS, promoHeld, type PromoQuestion } from '../../src/content/promo.ts';
 import { puzzleDay } from '../../src/engine/daily.ts';
+import { challengeUrl } from '../../src/engine/challenge.ts';
+import { LAUNCH_DAY } from '../../src/engine/launch-config.ts';
+import { publicNumber } from '../../src/engine/season.ts';
+import { dailyTheme, publicThemeEntries } from '../../src/content/themes.ts';
 
 /** Questions that may be posted today (held ones print an upcoming answer; promo.ts PROMO_HELD). */
 const promotable = () => PROMO_QUESTIONS.filter((p) => !promoHeld(p.slug, puzzleDay(new Date())));
 import { CAMPAIGNS } from '../../src/lib/campaigns.ts';
+import { REFERRAL_CHANNELS, type ReferralChannel } from '../../src/lib/referral.ts';
+import { CANONICAL_ORIGIN } from '../../src/lib/site.ts';
+import { dailyInvite, weeklyInvite } from '../../src/share/community.ts';
 import { questionCardModel } from '../../src/share/question-card.ts';
 import { checkSubject, type CheckDay } from './spoiler-check.ts';
 import { campaignLink, isPlacement, parseArgs, PLACEMENTS, placementLink, type PlacementId, SOCIAL_CHANNELS, studioEntry, studioExport, type StudioEntry } from './studio.ts';
@@ -36,6 +45,9 @@ const HELP = `Social Content Studio: links, previews and metadata for question l
   links <slug> --placement id            one link for a fixed placement (sets channel and campaign)
   export --json [--out file] [--campaign id] [--cards dir]
                                          everything, as JSON (stdout unless --out); --cards also renders previews
+  themes [--json]                        confirmed daily theme titles and safe posting copy
+  community daily|weekly|question [slug] [--channel c] [--campaign id] [--json]
+                                         copy and an attributed link for your group, newsletter or creator challenge
   cards --out dir [--slug slug]          render 1200x630 preview PNGs, one per question
 
 Channels: ${SOCIAL_CHANNELS.join(', ')} (any fixed referral channel is accepted by links).
@@ -44,6 +56,12 @@ Campaign ids: lowercase words and hyphens; ids not in src/lib/campaigns.ts count
 Run it as \`npm run -s social -- …\`: without -s, npm prints a banner on stdout and --json no longer parses.`;
 
 const DAYS_DIR = new URL('../../content/days/', import.meta.url);
+const SEASON = { launchDay: LAUNCH_DAY };
+const DEFAULT_COMMUNITY_CAMPAIGN: Partial<Record<ReferralChannel, string>> = {
+  groupchat: 'groupchat-1',
+  creator: 'creator-1',
+  email: 'newsletter-1',
+};
 /** Official day files (read only for the spoiler gate; nothing from them is printed). */
 const loadDays = (): CheckDay[] => readdirSync(DAYS_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
   .map((f) => JSON.parse(readFileSync(new URL(f, DAYS_DIR), 'utf8')) as CheckDay);
@@ -109,6 +127,44 @@ async function main(argv: readonly string[]): Promise<void> {
     if (channel !== undefined && channel !== PLACEMENTS[placement]) throw new Error(`--placement ${placement} posts on channel "${PLACEMENTS[placement]}", not "${channel}": drop --channel.`);
   }
   switch (command) {
+    case 'themes': {
+      const today = puzzleDay(new Date());
+      const rows = publicThemeEntries().map(({ day, theme }) => {
+        const { display, number } = publicNumber(day, SEASON, today);
+        return { day, number, theme, url: challengeUrl(CANONICAL_ORIGIN, day), hook: `Stat Window ${display} · ${theme}` };
+      });
+      if (flags.json) console.log(JSON.stringify(rows, null, 2));
+      else for (const { day, hook, url } of rows) console.log(`${day}  ${hook}  ${url}`);
+      return;
+    }
+    case 'community': {
+      const [kind, slug] = positional;
+      if (kind !== 'daily' && kind !== 'weekly' && kind !== 'question') {
+        throw new Error('community needs daily, weekly or question <slug>');
+      }
+      if (flags.channel === true) throw new Error('--channel needs a channel name');
+      const channelName = placement ? PLACEMENTS[placement as PlacementId] : str(flags.channel) ?? (kind === 'question' ? 'creator' : 'groupchat');
+      const channel = REFERRAL_CHANNELS.find((c) => c === channelName);
+      if (!channel) throw new Error(`Unknown channel "${channelName}". Use one of: ${REFERRAL_CHANNELS.join(', ')}.`);
+      const tag = placement ?? campaign ?? DEFAULT_COMMUNITY_CAMPAIGN[channel];
+      if (tag && !CAMPAIGNS.some(({ id }) => id === tag)) throw new Error(`Unknown campaign "${tag}". Choose an id in src/lib/campaigns.ts.`);
+      const audience = { channel, campaign: tag };
+      const today = puzzleDay(new Date());
+      let invite;
+      if (kind === 'weekly') {
+        invite = weeklyInvite(audience);
+      } else if (kind === 'daily') {
+        if (!existsSync(new URL(`${today}.json`, DAYS_DIR))) throw new Error(`No daily game is scheduled for ${today} Eastern.`);
+        invite = dailyInvite({ day: today, label: publicNumber(today, SEASON, today).display, theme: dailyTheme(today) }, audience);
+      } else {
+        const promo = find(slug);
+        if (promoHeld(promo.slug, today)) throw new Error(`${promo.slug} is held from promotion until ${PROMO_HELD[promo.slug]}.`);
+        const { url } = campaignLink(promo.slug, audience, CAMPAIGNS);
+        invite = { url, text: `One NBA question from Stat Window. Play it and share your score.\n${url}` };
+      }
+      console.log(flags.json ? JSON.stringify(invite, null, 2) : invite.text);
+      return;
+    }
     case 'check': {
       const text = positional.join(' ').trim();
       if (!text) throw new Error('check needs a subject or text, e.g. check "Kobe 81"');

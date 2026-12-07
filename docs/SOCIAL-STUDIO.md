@@ -29,6 +29,24 @@ Always pass `-s` (`--silent`). Without it npm prints a `> stat-window@1.0.0 soci
 - `export --json` writes everything as one JSON document (format below) to stdout (run it with `npm run -s`), or to a file with `--out <file>`. `--cards <dir>` also renders the preview PNGs and records each file's path.
 - `cards --out <dir>` renders each question's 1200×630 preview card. This is the same image crawlers get from `/q/<slug>/card.png`. Add `--slug <slug>` to render one.
 
+## Run a group competition
+
+```sh
+npm run -s social -- community daily --channel groupchat --campaign discord-1
+npm run -s social -- community weekly --channel email --campaign newsletter-1
+npm run -s social -- community question warriors-2016-wins --campaign creator-1
+npm run -s social -- themes --json
+```
+
+- **Daily.** Copy the invitation from the official results screen or generate it with Studio. The link names the game, pins its Eastern date and carries a campaign tag. Ask participants to play that day and paste their results in the chat.
+- **Weekly.** Copy the recurring invite from the current Weekly Scoreboard. Reuse the link each week. Players use their existing `Share this week` action after Sunday's game to post dates, totals and participation. Compare scores for matching dates. The record sums finished official games and rolls over Monday at midnight Eastern. A late practice replay lets someone try a missed puzzle for fun. An official game started on time may still finish after midnight.
+- **Creator.** Generate an attributed daily or standalone question link. The question command honors promo holds. Use the existing question or daily result to share a real score and prompt a rematch.
+- **Themes.** The JSON export lists confirmed dates, public game numbers, editorial titles, date-pinned links and posting copy. Future links are playable from their Eastern release date. Keep questions and answers out of advance posts.
+
+The commands print ready-to-copy text with tagged URLs. Add `--json` for structured output. `community` accepts existing allow-listed campaign IDs and uses the existing referral and campaign counts through arrival, start and finish. Shared results and rematches continue to use their own events. Circulation and posted scores are coordinated by the group.
+
+A synchronized private leaderboard would require identity, membership and invitation authorization, a score verification model for the client-side shot clock, abuse limits, data deletion and capacity review. The group workflow uses local game history and the existing share formats, with scores self-reported in the chat.
+
 ## Links and attribution
 
 - The canonical link is `https://www.statwindow.app/q/<slug>`.

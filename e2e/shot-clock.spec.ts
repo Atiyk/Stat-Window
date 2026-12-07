@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { DAY1, homePlay, lowBracket, playWarmUp, startDailyIfNeeded, warmUp } from './helpers';
+import { DAY1, NBA_FIRST, homePlay, lowBracket, playWarmUp, startDailyIfNeeded, warmUp } from './helpers';
 
 // Date.now must advance with the timers. setFixedTime freezes Date.now and would
 // incorrectly make a real wall-clock countdown appear stuck at 24 seconds.
@@ -127,7 +127,7 @@ test('a completed question clears its shot deadline, so fresh challenges can rep
 });
 
 test('the home warm-up is untimed, not scored and needs an explicit Play', async ({ page }) => {
-  await page.clock.install({ time: DAY1 });
+  await page.clock.install({ time: NBA_FIRST });
   await page.goto('/');
   const w = warmUp(page);
   await expect(w.getByRole('heading', { name: /^How many regular-season games did the 2015/ })).toBeVisible();
@@ -141,13 +141,15 @@ test('the home warm-up is untimed, not scored and needs an explicit Play', async
   await w.getByRole('button', { name: /^Low end: / }).click();
   await w.getByRole('textbox', { name: /^Low end, between/ }).fill('30');
   await page.keyboard.press('Enter');
+  await expect(w.locator('.worth')).toHaveText('Worth 50 if it’s inside.');
   await w.getByRole('button', { name: 'Lock it in' }).click();
   await expect(w.locator('.reveal-answer')).toContainText('73');
+  await expect(w.locator('.outcome-points')).toHaveText('+50');
   await expect(w.locator('.ruler[data-state="hit"]')).toBeVisible();
   await expect(w.locator('.story')).toContainText('The Warriors finished 73–9');
   await expect(w.locator('.story a')).toHaveCount(0);
   const unsaved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') || '{}'));
-  expect(unsaved.runs?.['2026-11-15']?.results ?? []).toHaveLength(0);
+  expect(Object.keys(unsaved.runs ?? {})).toHaveLength(0);
   await page.clock.runFor(30_000);
   await expect(page.getByRole('timer')).toHaveCount(0);
   await w.getByRole('button', { name: 'Play today’s game' }).click();
@@ -199,7 +201,8 @@ test('playing and abandoning the warm-up does not start the clock or a scored ru
   expect(before.deadline).toBeNull();
   expect(Object.keys(before.sent).some((key) => key.startsWith('start:'))).toBe(false);
   await page.reload();
-  await expect(warmUp(page)).toBeVisible();
+  await expect(warmUp(page)).toHaveCount(0);
+  await expect(page.getByRole('timer')).toHaveCount(0);
   await homePlay(page).click();
   await expect(page.locator('.question')).toBeVisible();
   const after = await read();
@@ -209,31 +212,31 @@ test('playing and abandoning the warm-up does not start the clock or a scored ru
 
 
 test('the warm-up allows a miss and a retry without starting any daily shot clock', async ({ page }) => {
-  await page.clock.install({ time: DAY1 });
+  await page.clock.install({ time: NBA_FIRST });
   await page.goto('/');
   const w = warmUp(page);
   const clockKey = 'stat-window:shot:v1:nba-gsw-2016-wins';
-  await expect(w.getByRole('button', { name: 'Drag a bracket first' })).toBeDisabled();
+  await expect(w.getByRole('button', { name: 'Lock it in' })).toBeDisabled();
   await w.getByRole('slider', { name: 'High end of your window' }).focus();
   await page.keyboard.press('Home'); // moves the high bracket near the minimum, missing 73
   await w.getByRole('button', { name: 'Lock it in' }).click();
   await expect(w.locator('.outcome-word')).toContainText('Outside.');
   await expect(w.locator('.reveal-answer')).toContainText('73');
-  await expect(w.locator('.warm-up__next')).toContainText('That one got away.');
+  await expect(w.locator('.outcome-detail')).toHaveText('0 points');
   expect(await page.evaluate((k) => sessionStorage.getItem(k), clockKey)).toBeNull();
   await w.getByRole('button', { name: 'Try another window' }).click();
   await expect(w.locator('.reveal-answer')).toHaveCount(0);
-  await expect(w.getByRole('button', { name: 'Drag a bracket first' })).toBeDisabled();
+  await expect(w.getByRole('button', { name: 'Lock it in' })).toBeDisabled();
   expect(await page.evaluate((k) => sessionStorage.getItem(k), clockKey)).toBeNull();
 });
 
 
 test('reduced-motion warm-up preserves focus and layout across five device widths', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.clock.install({ time: DAY1 });
+  await page.clock.install({ time: NBA_FIRST });
   await page.goto('/');
   const w = warmUp(page);
-  const headline = w.getByRole('heading', { level: 2 });
+  const headline = w.getByRole('heading', { level: 1 });
   await expect(headline).toBeVisible();
   // On the home the warm-up never takes focus from the page on arrival.
   await expect(headline).not.toBeFocused();
@@ -252,7 +255,7 @@ test('reduced-motion warm-up preserves focus and layout across five device width
     score: JSON.parse(localStorage.getItem('stat-window:v1') || '{}'),
     deadline: sessionStorage.getItem('stat-window:shot:v1:nba-gsw-2016-wins'),
   }));
-  expect(before.score.runs?.['2026-11-15']?.results ?? []).toHaveLength(0);
+  expect(Object.keys(before.score.runs ?? {})).toHaveLength(0);
   expect(before.deadline).toBeNull();
   await w.getByRole('button', { name: 'Play today’s game' }).click();
   await expect(page.locator('.round:not(.teaching-play) .question')).toBeVisible();

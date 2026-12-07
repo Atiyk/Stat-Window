@@ -1,7 +1,7 @@
 import type { Slate } from '../content/schema';
 import { HOOP, type CourtPoint } from './court';
 import { ROUNDS, type RoundRecord } from './game';
-import { MAX_POINTS_PER_ROUND, potentialPoints } from './scoring';
+import { MAX_POINTS_PER_ROUND, potentialPoints, scoringRuleForDay } from './scoring';
 
 export const SHOT_OUTCOME_LABELS = {
   made: 'Scored',
@@ -48,7 +48,7 @@ function savedPotential(slate: Slate, record: RoundRecord, index: number): numbe
   if (!Number.isFinite(record.lo) || !Number.isFinite(record.hi)) return null;
   if (record.lo < question.min || record.hi > question.max) return null;
   try {
-    return potentialPoints(question, record);
+    return potentialPoints(question, record, scoringRuleForDay(slate.date));
   } catch (error) {
     if (error instanceof RangeError) return null;
     throw error;

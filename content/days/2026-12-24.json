@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-sixers01-regular-wins",
+      "id": "nba-hawks15-regular-wins",
       "sport": "NBA",
-      "prompt": "How many regular-season games did Allen Iverson's 2000–01 76ers win?",
-      "context": "Philadelphia 76ers · 2000–01 · 82 games",
-      "answer": 56,
+      "prompt": "How many regular-season games did the 2014–15 Hawks win?",
+      "context": "Atlanta · surprise top seed · 2014–15",
+      "answer": 60,
       "unit": {
         "singular": "win",
         "plural": "wins"
       },
-      "min": 37,
-      "max": 80,
+      "min": 26,
+      "max": 82,
       "step": 1,
-      "note": "Larry Brown won Coach of the Year and Iverson led Philadelphia to the Finals.",
+      "note": "A franchise record, and Atlanta then reached its first conference finals of the two-conference era.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
-        "quote": "The 76ers finished in first place in the Atlantic Division with a 56–26 record"
+        "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+        "quote": "60–22 record for a franchise high in wins"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,38 +32,47 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Philadelphia traded Theo Ratliff, Toni Kukoč and Nazr Mohammed to Atlanta for center Dikembe Mutombo during the season.",
+          "text": "Atlanta's division crown was its first since it competed in the Central Division in 1994.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
-            "quote": "the team traded Theo Ratliff, Toni Kukoč, and Nazr Mohammed to the Atlanta Hawks in exchange for All-Star center Dikembe Mutombo"
+            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+            "quote": "first for the Hawks since winning the Central Division in 1994"
           }
         },
         {
-          "text": "Larry Brown was named NBA Coach of the Year as Philadelphia improved by seven wins over the previous season.",
+          "text": "It was the first Southeast Division title won by a team outside Florida.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
-            "quote": "Head coach Larry Brown was named the NBA Coach of the Year, after leading the 76ers to a seven-game improvement"
+            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+            "quote": "division title was not won by a team from the state of Florida"
           }
         },
         {
-          "text": "The Sixers changed the look of their white home and black road uniforms that season, including the lettering and collar design.",
+          "text": "The Hawks reached the Eastern finals for the first time in the league's two-conference era.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
-            "quote": "the 76ers slightly updated their white home uniforms and black road uniforms"
+            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+            "quote": "their first-ever Conference finals since the NBA was split into two conferences"
           }
         }
       ],
       "meta": {
         "format": "recall",
         "family": "wins-season",
-        "era": "2000s",
+        "era": "2010s",
         "subjects": [
-          "Philadelphia 76ers"
+          "Atlanta Hawks"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "Their best season ended in the conference finals, swept in four games by Cleveland.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
+          "quote": "but their season ended with a four-game sweep against the Cleveland Cavaliers."
+        }
       }
     },
     {

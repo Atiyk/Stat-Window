@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-jordan98-g6",
+      "id": "nba-heat13-streak",
       "sport": "NBA",
-      "prompt": "The chart shows three other star Finals nights. How many points did Michael Jordan score in 1998 Finals Game 6, the night of his last shot?",
-      "context": "1998 NBA Finals · Game 6 · at Utah",
-      "answer": 45,
+      "prompt": "The chart shows three other famous regular-season winning streaks. How long was the Miami Heat's 2012–13 streak?",
+      "context": "Miami Heat · 2012–13 regular season",
+      "answer": 27,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "game",
+        "plural": "games"
       },
-      "min": 30,
-      "max": 80,
+      "min": 2,
+      "max": 38,
       "step": 1,
-      "note": "Capped by a steal from Karl Malone and the winner over Bryon Russell, with Pippen hobbled.",
+      "note": "27 straight, from Super Bowl Sunday until Chicago ended it in late March.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1997%E2%80%9398_Chicago_Bulls_season",
-        "quote": "Jordan scored 45 points, and hit a memorable game-winning shot over Jazz forward Bryon Russell"
+        "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+        "quote": "the Heat embarked on a 27-game winning streak"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,64 +32,63 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Scottie Pippen aggravated his back injury on the opening dunk of the title clincher.",
+          "text": "The winning run began with a Super Bowl Sunday victory over Toronto and eventually became a franchise record.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
-            "quote": "aggravated his injury when he dunked the opening basket of the game"
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+            "quote": "The Heat defeated the Toronto Raptors on Super Bowl Sunday to start what would become the longest winning streak"
           }
         },
         {
-          "text": "Karl Malone led Utah with 31 points but could not prevent Chicago's final title.",
+          "text": "Miami rallied from a huge third-quarter deficit in Cleveland during the run, then won the game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
-            "quote": "Pts: Karl Malone 31"
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+            "quote": "The Heat overcame a league high 27-point third-quarter deficit to defeat the Cleveland Cavaliers"
           }
         },
         {
-          "text": "Jordan stripped the ball from Malone before setting up his winning jumper over Bryon Russell.",
+          "text": "Chicago finally stopped Miami's historic run in late March, although the Heat would still secure the top East seed.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1998_NBA_Finals",
-            "quote": "When John Stockton passed the ball to Karl Malone, Jordan stole the ball away"
+            "url": "https://en.wikipedia.org/wiki/2012%E2%80%9313_Miami_Heat_season",
+            "quote": "The Heat fall 101–97 to the Chicago Bulls, ending their winning streak"
           }
         }
       ],
       "chart": {
-        "title": "Star nights in the NBA Finals",
-        "unit": "points",
+        "title": "Famous regular-season win streaks",
+        "unit": "games",
         "points": [
           {
-            "label": "Jordan '93",
-            "value": 55
+            "label": "Bucks '71",
+            "value": 20
           },
           {
-            "label": "Jordan '98",
+            "label": "Rockets '08",
+            "value": 22
+          },
+          {
+            "label": "Heat '13",
             "value": null
           },
           {
-            "label": "Iverson '01",
-            "value": 48
-          },
-          {
-            "label": "Wade '06",
-            "value": 42
+            "label": "Spurs '14",
+            "value": 19
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "points-game",
+        "family": "win-streak",
         "era": "cross-era",
         "subjects": [
-          "Michael Jordan",
-          "Chicago Bulls"
+          "Miami Heat"
         ],
         "supports": [
-          "nba-jordan93-g4-55",
-          "nba-iverson01-g1",
-          "nba-wade06-g3"
+          "nba-bucks71-streak",
+          "nba-rockets08-streak",
+          "nba-spurs14-streak"
         ]
       }
     },
@@ -180,23 +179,23 @@
       }
     },
     {
-      "id": "nba-bobcats12-losing-streak",
+      "id": "nba-kobe16-final-game",
       "sport": "NBA",
-      "prompt": "The 2023–24 Spurs lost 18 straight. The 2011–12 Bobcats' losing streak carried into the next season: how many games long was it?",
-      "context": "Charlotte Bobcats · 2011–12",
-      "answer": 23,
+      "prompt": "Kobe Bryant scored 81 in a January 2006 game. How many did he score in his final NBA game, at age 37?",
+      "context": "Lakers vs Utah Jazz · April 13, 2016",
+      "answer": 60,
       "unit": {
-        "singular": "game",
-        "plural": "games"
+        "singular": "point",
+        "plural": "points"
       },
-      "min": 10,
-      "max": 46,
+      "min": 20,
+      "max": 80,
       "step": 1,
-      "note": "Their last win came on March 17, 2012, and the skid ran on into the next season.",
+      "note": "60, and at 37 years, 234 days he became the oldest player ever to score 60 in a game.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
-        "quote": "embarking on a 23-game losing streak that lasted until the start of the following season."
+        "url": "https://en.wikipedia.org/wiki/List_of_National_Basketball_Association_single-game_scoring_leaders",
+        "quote": "the oldest is Bryant (60 points; 37 years and 234 days)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -205,60 +204,70 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Charlotte's last victory before the drought came against Toronto in mid-March.",
+          "text": "The Lakers later retired both of Kobe's jersey numbers, an unprecedented honor for one NBA player.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
-            "quote": "On March 17, 2012, the Bobcats had their final win of the season against the Toronto Raptors"
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "making him the only NBA player to have multiple numbers retired by one franchise"
           }
         },
         {
-          "text": "The season ended with a 104–84 defeat against the New York Knicks.",
+          "text": "Kobe had entered the league straight from high school and won a slam dunk contest while still a teenager.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
-            "quote": "losing 104–84 to the New York Knicks in their final regular season game"
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "won the 1997 Slam Dunk Contest, the youngest dunk champion at age 18"
           }
         },
         {
-          "text": "Bismack Biyombo led Charlotte in rebounds, while D. J. Augustin led in assists.",
+          "text": "His final seasons were repeatedly interrupted by injuries after the end of his championship years.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
-            "quote": "Bismack Biyombo led in rebounds per game (5.8), and point guard D. J. Augustin"
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "His remaining playing career was hampered by injuries and reduced playing time"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "losing-streak",
+        "family": "points-game",
         "era": "cross-era",
         "subjects": [
-          "Charlotte Hornets"
+          "Kobe Bryant",
+          "Los Angeles Lakers"
         ],
         "supports": [
-          "nba-spurs24-losing-streak"
+          "nba-kobe-81"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "He needed a career-high 50 shots to get there.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+          "quote": "Bryant scored an NBA season-high 60 points on a career-high 50 shots"
+        }
       }
     },
     {
-      "id": "nba-avery99-finals-apg",
+      "id": "nba-giannis19-regular-rpg",
       "sport": "NBA",
-      "prompt": "Jamal Murray averaged 10.0 assists for Denver in the 2023 Finals. How many per game did Avery Johnson average in the 1999 Finals?",
-      "context": "Spurs vs Knicks · championship series",
-      "answer": 7.2,
+      "prompt": "Dwight Howard led the NBA with 13.8 rebounds a game in 2008–09. What did Giannis Antetokounmpo average in 2018–19, his first MVP season?",
+      "context": "Giannis · Milwaukee Bucks · first MVP campaign",
+      "answer": 12.5,
       "unit": {
-        "singular": "assist per game",
-        "plural": "assists per game"
+        "singular": "rebound per game",
+        "plural": "rebounds per game"
       },
-      "min": 2,
-      "max": 17,
+      "min": 6,
+      "max": 21,
       "step": 0.1,
-      "note": "He ran the Twin Towers offense and hit the series-winning shot in Game 5.",
+      "note": "To go with 27.7 points and 5.9 assists, as Milwaukee finished with the East's best record.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
-        "quote": "Avery Johnson | 5 | 5 | 39.2 | .500 | .000 | .600 | 2.6 | 7.2 | 0.6 | 0.0 | 9.2"
+        "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+        "quote": "Giannis Antetokounmpo | 72 | 72 | 32.8 | .578 | .256 | .729 | 12.5 | 5.9 | 1.3 | 1.5 | 27.7"
       },
       "verified": {
         "on": "2026-11-16",
@@ -267,41 +276,50 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Johnson delivered the series-winning shot in Game 5 as the Spurs won their first title.",
+          "text": "Giannis scored 27.7 points and dished out 5.9 assists per game that season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
-            "quote": "Avery Johnson hit the game-winner"
+            "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+            "quote": "12.5 | 5.9 | 1.3 | 1.5 | 27.7"
           }
         },
         {
-          "text": "Johnson led San Antonio with nine assists in the deciding game.",
+          "text": "He won his first NBA MVP award after Milwaukee led the Eastern Conference.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
-            "quote": "Asts: Avery Johnson 9"
+            "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+            "quote": "Giannis Antetokounmpo was named league MVP after this season"
           }
         },
         {
-          "text": "Johnson scored 9.2 points per game while handling the Spurs' offense during the Finals.",
+          "text": "Giannis and Khris Middleton represented Milwaukee in the All-Star Game.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1999_NBA_Finals",
-            "quote": "Avery Johnson | 5 | 5 | 39.2 | .500 | .000 | .600 | 2.6 | 7.2 | 0.6 | 0.0 | 9.2"
+            "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+            "quote": "he and Khris Middleton were voted to play in the 2019 NBA All-Star Game"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "assists-average",
+        "family": "rebounds-average",
         "era": "cross-era",
         "subjects": [
-          "Avery Johnson",
-          "San Antonio Spurs"
+          "Giannis Antetokounmpo",
+          "Milwaukee Bucks"
         ],
         "supports": [
-          "nba-murray23-finals-apg"
+          "nba-howard09-regular-rpg"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "Milwaukee then lost the conference finals to Toronto in six games, despite winning the first two.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2018%E2%80%9319_Milwaukee_Bucks_season",
+          "quote": "where they faced the Toronto Raptors and lost to the eventual NBA Champion in six games, despite taking the first two."
+        }
       }
     },
     {

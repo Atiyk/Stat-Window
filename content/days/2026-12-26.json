@@ -127,23 +127,23 @@
       }
     },
     {
-      "id": "nba-bucks71-streak",
+      "id": "nba-gus79-finals-g4-points",
       "sport": "NBA",
-      "prompt": "The chart shows winning streaks by two other champions. How long was the 1970–71 Bucks' winning streak, the NBA's longest at that time?",
-      "context": "Milwaukee Bucks · 1970–71",
-      "answer": 20,
+      "prompt": "The chart shows big Finals scoring nights from 1969 to 1980. How many did Seattle's Gus Williams score in overtime Game 4 in 1979?",
+      "context": "SuperSonics vs Bullets · 1979 Finals",
+      "answer": 36,
       "unit": {
-        "singular": "game",
-        "plural": "games"
+        "singular": "point",
+        "plural": "points"
       },
-      "min": 2,
-      "max": 30,
+      "min": 10,
+      "max": 82,
       "step": 1,
-      "note": "A league record until the Lakers broke it the very next season.",
+      "note": "Seattle won 114–112 to move within one win of its only NBA title.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
-        "quote": "This season included a 20-game winning streak, the NBA's longest at the time, and still ranked fifth all-time"
+        "url": "https://en.wikipedia.org/wiki/1978%E2%80%9379_Seattle_SuperSonics_season",
+        "quote": "May 29 Washington W 114–112 (OT) Gus Williams (36)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -152,58 +152,59 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Larry Costello was Milwaukee's head coach during the championship run.",
+          "text": "The game needed overtime before Seattle escaped with a win.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
-            "quote": "Head coach  | Larry Costello"
+            "url": "https://en.wikipedia.org/wiki/1978%E2%80%9379_Seattle_SuperSonics_season",
+            "quote": "May 29 Washington W 114–112 (OT)"
           }
         },
         {
-          "text": "The Bucks dispatched the Lakers in five games to win the Western Conference finals.",
+          "text": "John Johnson dished out 13 assists in the same Game 4.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
-            "quote": "the team dispatched the Lakers in 5 games"
+            "url": "https://en.wikipedia.org/wiki/1978%E2%80%9379_Seattle_SuperSonics_season",
+            "quote": "May 29 Washington W 114–112 (OT) Gus Williams (36) Jack Sikma (17) John Johnson (13)"
           }
         },
         {
-          "text": "Milwaukee became the first franchise from the Midwest Division to claim an NBA championship.",
+          "text": "The victory put Seattle one win away from the championship.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
-            "quote": "The Bucks became the first team from the Midwest Division to win the NBA title"
+            "url": "https://en.wikipedia.org/wiki/1978%E2%80%9379_Seattle_SuperSonics_season",
+            "quote": "May 29 Washington W 114–112 (OT)"
           }
         }
       ],
       "chart": {
-        "title": "Title teams' winning streaks",
-        "unit": "games",
+        "title": "Big Finals scoring nights, 1969–80",
+        "unit": "points",
         "points": [
           {
-            "label": "Bucks '71",
+            "label": "West '69",
+            "value": 53
+          },
+          {
+            "label": "Williams '79",
             "value": null
           },
           {
-            "label": "Rockets '94",
-            "value": 15
-          },
-          {
-            "label": "Bulls '96",
-            "value": 18
+            "label": "Magic '80",
+            "value": 42
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "win-streak",
+        "family": "points-game",
         "era": "cross-era",
         "subjects": [
-          "Milwaukee Bucks"
+          "Gus Williams",
+          "Oklahoma City Thunder"
         ],
         "supports": [
-          "nba-rockets94-start",
-          "nba-bulls96-18-streak"
+          "nba-west69-g1",
+          "nba-magic80-g6-points"
         ]
       }
     },

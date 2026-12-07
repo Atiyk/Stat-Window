@@ -1,6 +1,6 @@
 import type { Question, Slate } from '../content/schema';
 import { normalizeWindow, type RoundRecord } from './game';
-import { scoreWindow } from './scoring';
+import { scoreWindow, scoringRuleForDay } from './scoring';
 import type { SavedRun } from './storage';
 
 type Meta = NonNullable<Question['meta']>;
@@ -40,7 +40,7 @@ export function testRun(slate: Slate, picks: readonly Pick[] = Array(5).fill([63
       return { questionId: question.id, lo: question.min, hi: question.max, hit: false, points: 0, missBy: 0, timedOut: true };
     }
     const window = normalizeWindow(question, { lo: pick[0], hi: pick[1] });
-    return { questionId: question.id, ...window, ...scoreWindow(question, window) };
+    return { questionId: question.id, ...window, ...scoreWindow(question, window, scoringRuleForDay(slate.date)) };
   });
   return { results, advanced: 5 };
 }

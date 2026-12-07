@@ -30,6 +30,7 @@ for (const when of [NBA_FIRST, NBA_MIDDLE, NBA_LAST]) {
     await expect(page.locator('.results-head')).not.toContainText(slate.theme.title);
     await expect(page.locator('.theme-recap')).toHaveCount(0);
     await expect(page.locator('.recap-row')).toHaveCount(5);
+    if (when === NBA_LAST) await expect(page.locator('.results-next')).toHaveText('Check back for the next game.');
     expect(errors).toEqual([]);
   });
 }
@@ -38,7 +39,8 @@ test('a save from before the NBA cutover still loads, and its day still plays th
   await openAt(page, DAY1);
   await lockAndSettle(page);
   await next(page);
-  // Later, the first NBA day opens fresh and the launch-day run is kept.
+  // Leave the active clock before moving the browser to the later day.
+  await page.goto('about:blank');
   await openAt(page, NBA_FIRST);
   await expect(page.locator('.round-meta')).toHaveText(/^Question\s1 of\s5/);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stat-window:v1') ?? '{}'));

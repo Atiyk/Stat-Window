@@ -1,5 +1,5 @@
 import type { Question, Slate } from '../content/schema';
-import { fromSteps, rangeSteps, scoreWindow, toSteps, type Scale, type Window } from './scoring';
+import { fromSteps, rangeSteps, scoreWindow, scoringRuleForDay, toSteps, type Scale, type ScoringRule, type Window } from './scoring';
 import type { SavedGuess } from './storage';
 
 export type Mode = 'daily' | 'practice';
@@ -48,6 +48,11 @@ export type GameAction =
   | { type: 'hydrate'; state: GameState };
 
 export const ROUNDS = 5;
+
+/** Daily slates and their replays share the slate's rule; Survival uses single-question synthetic slates. */
+export function gameScoring(state: Pick<GameState, 'slate'>): ScoringRule {
+  return state.slate.questions.length === ROUNDS ? scoringRuleForDay(state.slate.date) : 'quadratic';
+}
 
 export function fullWindow(scale: Scale): Window {
   return { lo: scale.min, hi: scale.max };
@@ -144,7 +149,7 @@ export function gameReducer(s: GameState, a: GameAction): GameState {
       // A shot-clock violation is a zero-point turnover, even if the user was
       // halfway through setting a window. Full range also independently scores 0.
       const window = expired ? fullWindow(q) : s.window;
-      const score = expired ? { hit: false, points: 0, missBy: 0 } : scoreWindow(q, window);
+      const score = expired ? { hit: false, points: 0, missBy: 0 } : scoreWindow(q, window, gameScoring(s));
       const record: RoundRecord = {
         questionId: q.id, lo: window.lo, hi: window.hi, ...score,
         ...(typeof a.elapsedMs === 'number' ? { elapsedMs: Math.max(0, Math.min(24_000, Math.round(a.elapsedMs))) } : {}),

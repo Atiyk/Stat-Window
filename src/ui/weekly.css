@@ -75,6 +75,8 @@
 @keyframes week-bar-in { from { transform: scaleY(0.6); opacity: 0.4; } }
 
 .weekly__share { display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.weekly__competition.results-fold { border-top: 1px solid var(--line); border-bottom: 0; }
+.weekly__competition .results-fold__body { padding-bottom: 0; }
 .weekly__share-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .weekly__share-actions .btn:active:not([aria-disabled='true']) { transform: scale(0.97); }
 .weekly__share-actions .btn[aria-busy='true'] { opacity: 0.65; cursor: progress; }

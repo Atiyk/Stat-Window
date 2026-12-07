@@ -721,123 +721,134 @@
   {
    "day": "2026-12-14",
    "slot": 2,
-   "id": "nba-spurs90-improvement",
+   "id": "nba-dumars89-17-straight",
    "verdict": "reframed",
    "format": "reference",
-   "note": "Kidd's 26-win Nets turnaround is a like-for-like franchise transformation, so it materially scales how big a jump a rookie centre could drive; reveal adds before-and-after records.",
-   "batch": "v52-A",
-   "editor": "editor-A"
+   "note": "V8 re-sequencing from 2026-12-23 Q2. McGrady's late scoring burst sets a scale for consecutive points. The prompt stays focused on the scoring run because the credited source reports the closing clock window and NBA retellings give different durations. The approved fact, difficulty and scale are unchanged.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-A"
   },
   {
    "day": "2026-12-14",
    "slot": 3,
-   "id": "nba-kerr16-games-missed",
-   "verdict": "reframed",
+   "id": "nba-avery99-finals-apg",
+   "verdict": "retained",
    "format": "reference",
-   "note": "The 24-0 start is a floor (Kerr missed all of it), which materially helps the estimate; the reveal now adds Walton's record.",
-   "batch": "v52-A",
-   "editor": "editor-A"
+   "note": "V8 re-sequencing from 2026-12-25 Q4. Approved fact, presentation, difficulty and scale are unchanged. Mark Jackson's regular-season average was a different context. Jamal Murray's 10.0 in the 2023 Finals is the comparable: a title team's point guard in the Finals, so the player judges Avery's playmaking against it.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-A"
   },
   {
    "day": "2026-12-14",
    "slot": 4,
-   "id": "nba-west08-season-ppg",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "The old chart paired a star with a role player. The bars are now forwards' scoring seasons (Baylor, Robinson, Webber, ordered by name), from role player to all-time great, to place Paul's frontcourt partner.; prompt polish",
-   "batch": "v52-A",
-   "editor": "editor-A"
-  },
-  {
-   "day": "2026-12-14",
-   "slot": 5,
-   "id": "nba-jordan92-finals-shrug-first-half-35",
+   "id": "nba-allen13-g6-seconds",
    "verdict": "retained",
    "format": "recall",
-   "note": "A memorable finale: the shrug is NBA lore, half-game scoring is estimable, and the reveal explains the threes behind it.",
-   "batch": "v52-A",
-   "editor": "editor-A"
+   "note": "V8 re-sequencing from 2026-12-22 Q4. Approved fact, presentation, difficulty and scale are unchanged. The single recall of the day, and a good one: everyone remembers 'a few seconds', and the decimal rewards memory. Reveal improved.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-A"
+  },
+  {
+   "day": "2026-12-14",
+   "slot": 5,
+   "id": "nba-shai25-finals-g7-12-assists",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-22 Q5. Approved fact, presentation, difficulty and scale are unchanged. The chart's Finals playmaking nights were out of season order; read chronologically, they now run from Magic's record 21 to Shai's clincher. critic: dropped the Butler '20 bar because Butler's 13 is the printed reference on 12-23 Q5 the next day.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-A"
   },
   {
    "day": "2026-12-15",
    "slot": 1,
-   "id": "nba-hawks15-regular-wins",
-   "verdict": "reframed",
+   "id": "nba-miller95-8-points",
+   "verdict": "retained",
    "format": "recall",
-   "note": "Strong, accessible opener on a surprise top seed; only the reveal restated the answer, so it now adds the franchise-record and conference-finals context.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2027-01-16 Q1. Approved fact, presentation, difficulty and scale are unchanged. Iconic, bounded by the clock: a perfect opener. The reveal now tells the sequence rather than repeating 'eight'.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-15",
    "slot": 2,
-   "id": "nba-kobe09-finals-ppg",
-   "verdict": "reframed",
+   "id": "nba-spurs14-streak",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "The old chart mixed six Finals averages without a thread. Now every bar is a Finals MVP (Dumars to Jaylen Brown), so the chart tells what an MVP-level Finals scorer looks like across eras and Kobe's 2009 sits among peers.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-16 Q2. Approved fact, presentation, difficulty and scale are unchanged. V7 leak fix (critic E-09): the note's 'perfect 16–0 March' printed the answer to 2027-01-06 Q1 nba-spurs14-march-wins (16). Note rewritten without the month split; answer, scale and format unchanged.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-15",
    "slot": 3,
-   "id": "nba-bucks21-nets-g3-points",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "Toronto's 92 alone was an arbitrary single anchor within 7% of the answer. A chart of four famously low-scoring playoff nights (Utah's 54 to Toronto's 92) shows how far playoff defense can drag a score, so Milwaukee's must-win grind is a judgment about playoff pace. critic: reveal shortened under 140 chars.; remediation: chart near-collision fix: Hornets '08 (82, within 5%) dropped",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-bobcats12-losing-streak",
+   "verdict": "retained",
+   "format": "reference",
+   "note": "V8 re-sequencing from 2026-12-25 Q3. Approved fact, presentation, difficulty and scale are unchanged. A good reference: the Spurs' 18 is a comparable modern franchise-record skid and frames how long an infamous streak runs. The reveal now explains the streak.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-15",
    "slot": 4,
-   "id": "nba-warriors16-splash-share-v5",
-   "verdict": "reframed",
-   "format": "reference",
-   "note": "The bare share asked for two numbers at once. Printing the team's record 1,077 threes gives the denominator, so the player reasons from Curry's record season and Klay's volume to a share; the reference is the half of the ratio fans can't be expected to know.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-bucks71-streak",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-26 Q3. Approved fact, presentation, difficulty and scale are unchanged. The Rockets' 22 was a lone anchor. A chart of champions' winning streaks (1994 Rockets, 1996 Bulls, 2014 Spurs) tells the story of how title teams build runs and places the young Bucks among them.; remediation: chart near-collision fix: Spurs '14 (19, within 5%) dropped",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-15",
    "slot": 5,
-   "id": "nba-lebron11-finals-g4-eight",
-   "verdict": "reframed",
+   "id": "nba-lebron07-final-twentyfive",
+   "verdict": "retained",
    "format": "recall",
-   "note": "A memorable finale with a strong hook; the reveal restated the answer with an empty adjective, so it now gives the shooting line and the series consequence.",
-   "batch": "v52-B",
-   "editor": "editor-B"
-  },
-  {
-   "day": "2026-12-16",
-   "slot": 1,
-   "id": "nba-heat20-regular-wins",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "A bare win total from a shortened season is hard to place. The chart puts Miami beside four other East finalists (58 to 66 wins), which tells the real story: the 2020 Heat reached the Finals from a far more modest regular season.",
-   "batch": "v52-B",
-   "editor": "editor-B"
-  },
-  {
-   "day": "2026-12-16",
-   "slot": 2,
-   "id": "nba-spurs14-streak",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "V7 leak fix (critic E-09): the note's 'perfect 16–0 March' printed the answer to 2027-01-06 Q1 nba-spurs14-march-wins (16). Note rewritten without the month split; answer, scale and format unchanged.",
-   "batch": "v7-fix-editorial-notes",
-   "editor": "Stat Window editorial (V7 fix-editorial; critic E-09 and the strengthened leak gate)",
+   "note": "V8 re-sequencing from 2027-01-03 Q5. Approved fact, presentation, difficulty and scale are unchanged. A genuinely memorable finale with an estimable answer; the reveal already gives the double-overtime context and LeBron's age.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
    "supersedes": "v52-B"
   },
   {
    "day": "2026-12-16",
-   "slot": 3,
-   "id": "nba-kobe16-final-game",
-   "verdict": "reframed",
+   "slot": 1,
+   "id": "nba-nash05-regular-apg",
+   "verdict": "retained",
    "format": "reference",
-   "note": "The 81 is the right reference: Kobe's own peak gives the ceiling, and the estimate is how much a 37-year-old in his final game still had. The reveal now adds the shot volume and the age record instead of repeating the number. critic: dropped unsourced '50 shots'.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2027-01-09 Q1. Approved fact, presentation, difficulty and scale are unchanged. Stockton's record 14.5 is the right ceiling for an elite point guard's assist season. Reveal now adds the turnaround it produced.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 2,
+   "id": "nba-frazier70-g7-ast",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2027-01-01 Q2. Approved fact, presentation, difficulty and scale are unchanged. The chart is a lineage of great Finals playmaking nights, from Magic's record 21 to modern stars; the player decides how close Clyde's Game 7 came to the record. Bars now chronological.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v7-fix-editorial-notes"
+  },
+  {
+   "day": "2026-12-16",
+   "slot": 3,
+   "id": "nba-butler20-regular-apg",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-18 Q3. Approved fact, presentation, difficulty and scale are unchanged. Lowry is a point guard, so his 8.7 said little about a forward. Hedo Türkoğlu's 4.9 as Orlando's point forward is the comparable role, so the player judges how much more Butler created as Miami's primary playmaking forward. critic: charted (Jackson, Bibby, Türkoğlu) so 12-18 stays 2/2/1 after the Pistons change; the bars trace who ran contenders' offenses.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-16",
@@ -853,22 +864,24 @@
   {
    "day": "2026-12-16",
    "slot": 5,
-   "id": "nba-durant21-nets-bucks-g5-49",
-   "verdict": "reframed",
+   "id": "nba-jokic25-61-point-triple-double",
+   "verdict": "retained",
    "format": "recall",
-   "note": "The Butler 'Benchmark' was an arbitrary same-opponent comparison. This is the day's single recall: Durant's 49-17-10 is famous enough to estimate directly, and the reveal now explains the stakes rather than listing the stat line. critic: removed '48 minutes', Kyrie-out and Harden-limping claims (not on the 2021 playoffs or Durant pages); comeback and 114–108 now sourced from Kevin Durant article.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-18 Q5. Approved fact, presentation, difficulty and scale are unchanged. A recent, memorable finale that works as plain recall. The reveal now gives the record context rather than adjectives.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-17",
    "slot": 1,
-   "id": "nba-jokic-draft-pick",
-   "verdict": "reframed",
-   "format": "recall",
-   "note": "A great opener: the lowest-drafted Finals MVP is a well-known storyline, so newcomers can bracket the second round. The reveal now gives what the pick led to rather than restating it.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-jordan98-g6",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-25 Q1. Approved fact, presentation, difficulty and scale are unchanged. An iconic opener; the chart of other star Finals nights (Jordan's 55, Iverson's 48, Wade's 42) gives a newcomer an easy frame for Jordan's last-shot game.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-17",
@@ -884,43 +897,46 @@
   {
    "day": "2026-12-17",
    "slot": 3,
-   "id": "nba-celtics02-19-threes",
-   "verdict": "reframed",
-   "format": "reference",
-   "note": "Orlando's 23, then the regular-season record, is a meaningful ceiling: a playoff record should sit somewhat below it, so the player reasons from the reference rather than guessing. The reveal now explains why the game mattered.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-bird85-opener-steals",
+   "verdict": "retained",
+   "format": "recall",
+   "note": "V8 re-sequencing from 2026-12-21 Q4. Approved fact, presentation, difficulty and scale are unchanged. A real surprise (Bird was never thought of as a ball hawk), so it rewards bold estimation. The reveal now gives the full line and the result.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-17",
    "slot": 4,
-   "id": "nba-rockets18-27-misses",
-   "verdict": "reframed",
-   "format": "recall",
-   "note": "Curry's 13 missed threes measured a different thing (one player's misses in a game, not a team's consecutive misses), so it misled more than it helped. The streak is memorable on its own and works best as plain recall.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-stockton91-28",
+   "verdict": "retained",
+   "format": "reference",
+   "note": "V8 re-sequencing from 2027-01-03 Q4. Approved fact, presentation, difficulty and scale are unchanged. Skiles's 30 sat within 7% of the answer and nearly gave it away; Magic's Finals-record 21 is a comparable all-time passer's peak that leaves a real estimate.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-17",
    "slot": 5,
-   "id": "nba-shaq00-finals-g2-24-boards",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "V6 spoiler fix: the reveal printed Shaq's 39 free-throw attempts in the same game, the 2027-01-06 Q3 answer. Reveal reworded; question and answer unchanged.",
-   "batch": "v6-leaks",
-   "editor": "e-editorial (V6)",
-   "supersedes": "v52-B"
+   "id": "nba-jordan92-finals-shrug-first-half-35",
+   "verdict": "retained",
+   "format": "recall",
+   "note": "V8 re-sequencing from 2026-12-14 Q5. Approved fact, presentation, difficulty and scale are unchanged. A memorable finale: the shrug is NBA lore, half-game scoring is estimable, and the reveal explains the threes behind it.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v6-leaks"
   },
   {
    "day": "2026-12-18",
    "slot": 1,
-   "id": "nba-giannis21-g6",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "As a bare recall the 50 was a coin flip around round numbers. The chart shows other title-clinching Finals nights (Magic's 42, LeBron's 37, Draymond's 32), which tells the story of how rare a 50-point clincher is.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-jackson10-titles",
+   "verdict": "retained",
+   "format": "reference",
+   "note": "V8 re-sequencing from 2026-12-22 Q1. Approved fact, presentation, difficulty and scale are unchanged. Boston's eight straight is the dynasty benchmark everyone knows, so it tells the player how many titles counts as historic; the reveal now adds context.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-18",
@@ -935,64 +951,68 @@
   {
    "day": "2026-12-18",
    "slot": 3,
-   "id": "nba-butler20-regular-apg",
-   "verdict": "reframed",
+   "id": "nba-bucks21-nets-g3-points",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "Lowry is a point guard, so his 8.7 said little about a forward. Hedo Türkoğlu's 4.9 as Orlando's point forward is the comparable role, so the player judges how much more Butler created as Miami's primary playmaking forward. critic: charted (Jackson, Bibby, Türkoğlu) so 12-18 stays 2/2/1 after the Pistons change; the bars trace who ran contenders' offenses.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-15 Q3. Approved fact, presentation, difficulty and scale are unchanged. Toronto's 92 alone was an arbitrary single anchor within 7% of the answer. A chart of four famously low-scoring playoff nights (Utah's 54 to Toronto's 92) shows how far playoff defense can drag a score, so Milwaukee's must-win grind is a judgment about playoff pace. critic: reveal shortened under 140 chars.; remediation: chart near-collision fix: Hornets '08 (82, within 5%) dropped",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-18",
    "slot": 4,
-   "id": "nba-giannis19-regular-rpg",
-   "verdict": "reframed",
-   "format": "reference",
-   "note": "Howard's league-leading 13.8 is a sound ceiling: the best rebounding center of his era frames how close a wing-sized MVP could get. The reveal now gives the full MVP line instead of filler.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-heat13-turnaround-v5",
+   "verdict": "retained",
+   "format": "recall",
+   "note": "V8 re-sequencing from 2026-12-20 Q3. Approved fact, presentation, difficulty and scale are unchanged. The 15-to-66 swing is a genuine computed question (taxonomy v2: a difference is still recall). The reveal now names the two totals and the turning point.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-18",
    "slot": 5,
-   "id": "nba-jokic25-61-point-triple-double",
-   "verdict": "reframed",
-   "format": "recall",
-   "note": "A recent, memorable finale that works as plain recall. The reveal now gives the record context rather than adjectives.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-shaq00-finals-g2-24-boards",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-17 Q5. Approved fact, presentation, difficulty and scale are unchanged. V6 spoiler fix: the reveal printed Shaq's 39 free-throw attempts in the same game, the 2027-01-06 Q3 answer. Reveal reworded; question and answer unchanged.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-19",
    "slot": 1,
-   "id": "nba-nuggets23-regular-wins",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "A bare win total, now placed against other West No. 1 seeds from 1979 to 2002. The chart tells the story: Denver earned the top seed with fewer wins than the classic West leaders, then won the title anyway.; remediation: chart near-collision fix: Sonics '79 (52, within 2%) swapped for Mavs '07 (67)",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-sixers01-regular-wins",
+   "verdict": "retained",
+   "format": "recall",
+   "note": "V8 re-sequencing from 2026-12-24 Q1. Approved fact, presentation, difficulty and scale are unchanged. Accessible opener on a famous Iverson season; the reveal now adds why the season mattered.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-19",
    "slot": 2,
-   "id": "nba-jordan91-straight-makes",
-   "verdict": "reframed",
-   "format": "reference",
-   "note": "Chris Paul's 14-for-14 is a real comparable (a perfect playoff shooting night) and shows what a long run of makes looks like, though it sits close to the answer. The reveal now gives the context of the streak.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-kobe09-finals-ppg",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-15 Q2. Approved fact, presentation, difficulty and scale are unchanged. The old chart mixed six Finals averages without a thread. Now every bar is a Finals MVP (Dumars to Jaylen Brown), so the chart tells what an MVP-level Finals scorer looks like across eras and Kobe's 2009 sits among peers.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-19",
    "slot": 3,
-   "id": "nba-rasheed01-technicals",
-   "replaced": "nba-floyd87-51",
-   "verdict": "replaced",
-   "format": "recall",
-   "note": "V6 spoiler fix: an 11-20 Q1 fun fact prints Sleepy Floyd's 51 in that very game. Replaced by a recall/hard surprise from another team and decade: Rasheed Wallace's single-season technical-foul record. Floyd's fact returns to the reserve (embargoed to 12-20), not quarantine, because the bird85-hawks-sixty chart shows it as a bar.",
-   "batch": "v6-leaks",
-   "editor": "e-editorial (V6)",
-   "supersedes": "v52-D"
+   "id": "nba-celtics02-19-threes",
+   "verdict": "retained",
+   "format": "reference",
+   "note": "V8 re-sequencing from 2026-12-17 Q3. Approved fact, presentation, difficulty and scale are unchanged. Orlando's 23, then the regular-season record, is a meaningful ceiling: a playoff record should sit somewhat below it, so the player reasons from the reference rather than guessing. The reveal now explains why the game mattered.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v6-leaks"
   },
   {
    "day": "2026-12-19",
@@ -1018,42 +1038,46 @@
   {
    "day": "2026-12-20",
    "slot": 1,
-   "id": "nba-spurs14-season-wins",
-   "verdict": "reframed",
+   "id": "nba-giannis21-g6",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "The 1986 Celtics' 67 was a distant one-off anchor. A chart of league-best records from 2011 to 2014 (Bulls, Heat, Spurs) puts the Spurs in their own era, between the Heat they beat and the Bulls before them.; remediation: chart near-collision fix: Bulls '11 (62, equal) and Heat-only frame replaced by champions Pistons '04, Celtics '08, Heat '13, Raptors '19",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-18 Q1. Approved fact, presentation, difficulty and scale are unchanged. As a bare recall the 50 was a coin flip around round numbers. The chart shows other title-clinching Finals nights (Magic's 42, LeBron's 37, Draymond's 32), which tells the story of how rare a 50-point clincher is.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-20",
    "slot": 2,
-   "id": "nba-barry80-threes",
-   "verdict": "reframed",
+   "id": "nba-jordan91-straight-makes",
+   "verdict": "retained",
    "format": "reference",
-   "note": "Curry's 13 is a sound modern ceiling: knowing how rare the three was in 1980 the player reasons how far below today's record the first one sat. The reveal now adds why it was so low.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-19 Q2. Approved fact, presentation, difficulty and scale are unchanged. Chris Paul's 14-for-14 is a real comparable (a perfect playoff shooting night) and shows what a long run of makes looks like, though it sits close to the answer. The reveal now gives the context of the streak.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-20",
    "slot": 3,
-   "id": "nba-heat13-turnaround-v5",
-   "verdict": "reframed",
-   "format": "recall",
-   "note": "The 15-to-66 swing is a genuine computed question (taxonomy v2: a difference is still recall). The reveal now names the two totals and the turning point.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-mavs06-g4-q4",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-30 Q4. Approved fact, presentation, difficulty and scale are unchanged. A three-bar chart of contenders whose offense froze for a whole quarter on a big stage (1987 Finals, 2024 Cup final) shows how low a quarter can go, so the player can judge how far below them Dallas sank.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-20",
    "slot": 4,
-   "id": "nba-gus79-finals-g4-points",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "Bare recall of a 1979 box score had estimability 2. A chart of big Finals scoring nights from the same era (West's 53, Barry's 36, Magic's 42) makes it an estimate about what a hot guard could do in that era's Finals.; remediation: chart near-collision fix: Barry '75 (36, equal) dropped",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-rockets18-27-misses",
+   "verdict": "retained",
+   "format": "recall",
+   "note": "V8 re-sequencing from 2026-12-17 Q4. Approved fact, presentation, difficulty and scale are unchanged. Curry's 13 missed threes measured a different thing (one player's misses in a game, not a team's consecutive misses), so it misled more than it helped. The streak is memorable on its own and works best as plain recall.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-20",
@@ -1068,12 +1092,13 @@
   {
    "day": "2026-12-21",
    "slot": 1,
-   "id": "nba-bucks21-regular-wins",
-   "verdict": "reframed",
+   "id": "nba-nuggets23-regular-wins",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "The chart already tells a story (recent champions' win totals) and the shortened season is the twist; only the reveal restated the answer.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-19 Q1. Approved fact, presentation, difficulty and scale are unchanged. A bare win total, now placed against other West No. 1 seeds from 1979 to 2002. The chart tells the story: Denver earned the top seed with fewer wins than the classic West leaders, then won the title anyway.; remediation: chart near-collision fix: Sonics '79 (52, within 2%) swapped for Mavs '07 (67)",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-21",
@@ -1098,12 +1123,13 @@
   {
    "day": "2026-12-21",
    "slot": 4,
-   "id": "nba-bird85-opener-steals",
-   "verdict": "reframed",
+   "id": "nba-rasheed01-technicals",
+   "verdict": "retained",
    "format": "recall",
-   "note": "A real surprise (Bird was never thought of as a ball hawk), so it rewards bold estimation. The reveal now gives the full line and the result.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-19 Q3. Approved fact, presentation, difficulty and scale are unchanged. V6 spoiler fix: an 11-20 Q1 fun fact prints Sleepy Floyd's 51 in that very game. Replaced by a recall/hard surprise from another team and decade: Rasheed Wallace's single-season technical-foul record. Floyd's fact returns to the reserve (embargoed to 12-20), not quarantine, because the bird85-hawks-sixty chart shows it as a bar.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-21",
@@ -1118,22 +1144,24 @@
   {
    "day": "2026-12-22",
    "slot": 1,
-   "id": "nba-jackson10-titles",
-   "verdict": "reframed",
-   "format": "reference",
-   "note": "Boston's eight straight is the dynasty benchmark everyone knows, so it tells the player how many titles counts as historic; the reveal now adds context.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-spurs14-season-wins",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-20 Q1. Approved fact, presentation, difficulty and scale are unchanged. The 1986 Celtics' 67 was a distant one-off anchor. A chart of league-best records from 2011 to 2014 (Bulls, Heat, Spurs) puts the Spurs in their own era, between the Heat they beat and the Bulls before them.; remediation: chart near-collision fix: Bulls '11 (62, equal) and Heat-only frame replaced by champions Pistons '04, Celtics '08, Heat '13, Raptors '19",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-22",
    "slot": 2,
-   "id": "nba-bulls97-wins",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "As plain recall the 72 in the prompt made the answer predictable. A chart of elite seasons (1986 Celtics, 2007 Mavs, 2013 Heat) asks whether the post-72 Bulls still belonged among the best records ever.; remediation: chart near-collision fix: Celtics '86, Mavs '07, Heat '13 (66-67, within 5%) replaced by champions Sixers '83, Lakers '87, Pistons '89",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-barry80-threes",
+   "verdict": "retained",
+   "format": "reference",
+   "note": "V8 re-sequencing from 2026-12-20 Q2. Approved fact, presentation, difficulty and scale are unchanged. Curry's 13 is a sound modern ceiling: knowing how rare the three was in 1980 the player reasons how far below today's record the first one sat. The reveal now adds why it was so low.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-22",
@@ -1148,42 +1176,46 @@
   {
    "day": "2026-12-22",
    "slot": 4,
-   "id": "nba-allen13-g6-seconds",
-   "verdict": "reframed",
-   "format": "recall",
-   "note": "The single recall of the day, and a good one: everyone remembers 'a few seconds', and the decimal rewards memory. Reveal improved.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-west08-season-ppg",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-14 Q4. Approved fact, presentation, difficulty and scale are unchanged. The old chart paired a star with a role player. The bars are now forwards' scoring seasons (Baylor, Robinson, Webber, ordered by name), from role player to all-time great, to place Paul's frontcourt partner.; prompt polish",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-22",
    "slot": 5,
-   "id": "nba-shai25-finals-g7-12-assists",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "The chart's Finals playmaking nights were out of season order; read chronologically, they now run from Magic's record 21 to Shai's clincher. critic: dropped the Butler '20 bar because Butler's 13 is the printed reference on 12-23 Q5 the next day.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "id": "nba-durant21-nets-bucks-g5-49",
+   "verdict": "retained",
+   "format": "recall",
+   "note": "V8 re-sequencing from 2026-12-16 Q5. Approved fact, presentation, difficulty and scale are unchanged. The Butler 'Benchmark' was an arbitrary same-opponent comparison. This is the day's single recall: Durant's 49-17-10 is famous enough to estimate directly, and the reveal now explains the stakes rather than listing the stat line. critic: removed '48 minutes', Kyrie-out and Harden-limping claims (not on the 2021 playoffs or Durant pages); comeback and 114–108 now sourced from Kevin Durant article.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-23",
    "slot": 1,
-   "id": "nba-suns84-season-wins",
-   "verdict": "reframed",
+   "id": "nba-bucks21-regular-wins",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "A bare .500 record is hard to place. The chart shows other modest regular seasons that became deep playoff runs (1975 Warriors, 2020 Heat, 2021 Bucks), which is exactly Phoenix's 1984 story.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-21 Q1. Approved fact, presentation, difficulty and scale are unchanged. The chart already tells a story (recent champions' win totals) and the shortened season is the twist; only the reveal restated the answer.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-23",
    "slot": 2,
-   "id": "nba-dumars89-17-straight",
-   "verdict": "reframed",
+   "id": "nba-spurs90-improvement",
+   "verdict": "retained",
    "format": "reference",
-   "note": "McGrady's 13 in 35 seconds is the most famous individual scoring burst, so it gives scale for a one-man run; Dumars's quieter streak is measured against it. Reveal now gives context.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-14 Q2. Approved fact, presentation, difficulty and scale are unchanged. Kidd's 26-win Nets turnaround is a like-for-like franchise transformation, so it materially scales how big a jump a rookie centre could drive; reveal adds before-and-after records.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-23",
@@ -1218,12 +1250,13 @@
   {
    "day": "2026-12-24",
    "slot": 1,
-   "id": "nba-sixers01-regular-wins",
-   "verdict": "reframed",
+   "id": "nba-hawks15-regular-wins",
+   "verdict": "retained",
    "format": "recall",
-   "note": "Accessible opener on a famous Iverson season; the reveal now adds why the season mattered.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-15 Q1. Approved fact, presentation, difficulty and scale are unchanged. Strong, accessible opener on a surprise top seed; only the reveal restated the answer, so it now adds the franchise-record and conference-finals context.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-24",
@@ -1269,12 +1302,13 @@
   {
    "day": "2026-12-25",
    "slot": 1,
-   "id": "nba-jordan98-g6",
-   "verdict": "reframed",
+   "id": "nba-heat13-streak",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "An iconic opener; the chart of other star Finals nights (Jordan's 55, Iverson's 48, Wade's 42) gives a newcomer an easy frame for Jordan's last-shot game.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2027-01-02 Q1. Approved fact, presentation, difficulty and scale are unchanged. Three famous streaks of 19 to 22 games give an easy scale, and the opener becomes a judgment on how far past them Miami went.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-25",
@@ -1289,22 +1323,24 @@
   {
    "day": "2026-12-25",
    "slot": 3,
-   "id": "nba-bobcats12-losing-streak",
-   "verdict": "reframed",
+   "id": "nba-kobe16-final-game",
+   "verdict": "retained",
    "format": "reference",
-   "note": "A good reference: the Spurs' 18 is a comparable modern franchise-record skid and frames how long an infamous streak runs. The reveal now explains the streak.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-16 Q3. Approved fact, presentation, difficulty and scale are unchanged. The 81 is the right reference: Kobe's own peak gives the ceiling, and the estimate is how much a 37-year-old in his final game still had. The reveal now adds the shot volume and the age record instead of repeating the number. critic: dropped unsourced '50 shots'.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-25",
    "slot": 4,
-   "id": "nba-avery99-finals-apg",
-   "verdict": "reframed",
+   "id": "nba-giannis19-regular-rpg",
+   "verdict": "retained",
    "format": "reference",
-   "note": "Mark Jackson's regular-season average was a different context. Jamal Murray's 10.0 in the 2023 Finals is the comparable: a title team's point guard in the Finals, so the player judges Avery's playmaking against it.",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-18 Q4. Approved fact, presentation, difficulty and scale are unchanged. Howard's league-leading 13.8 is a sound ceiling: the best rebounding center of his era frames how close a wing-sized MVP could get. The reveal now gives the full MVP line instead of filler.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-25",
@@ -1339,12 +1375,13 @@
   {
    "day": "2026-12-26",
    "slot": 3,
-   "id": "nba-bucks71-streak",
-   "verdict": "reframed",
+   "id": "nba-gus79-finals-g4-points",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "The Rockets' 22 was a lone anchor. A chart of champions' winning streaks (1994 Rockets, 1996 Bulls, 2014 Spurs) tells the story of how title teams build runs and places the young Bucks among them.; remediation: chart near-collision fix: Spurs '14 (19, within 5%) dropped",
-   "batch": "v52-B",
-   "editor": "editor-B"
+   "note": "V8 re-sequencing from 2026-12-20 Q4. Approved fact, presentation, difficulty and scale are unchanged. Bare recall of a 1979 box score had estimability 2. A chart of big Finals scoring nights from the same era (West's 53, Barry's 36, Magic's 42) makes it an estimate about what a hot guard could do in that era's Finals.; remediation: chart near-collision fix: Barry '75 (36, equal) dropped",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-B"
   },
   {
    "day": "2026-12-26",
@@ -1524,12 +1561,13 @@
   {
    "day": "2026-12-30",
    "slot": 1,
-   "id": "nba-suns05-season-win-gain",
-   "verdict": "reframed",
-   "format": "reference",
-   "note": "Both jumps were sparked by an elite point guard arriving (Kidd in New Jersey, Nash in Phoenix), so the Nets' 26 is a true like-for-like turnaround that the player scales up or down.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "id": "nba-heat20-regular-wins",
+   "verdict": "retained",
+   "format": "missing-point",
+   "note": "V8 re-sequencing from 2026-12-16 Q1. Approved fact, presentation, difficulty and scale are unchanged. A bare win total from a shortened season is hard to place. The chart puts Miami beside four other East finalists (58 to 66 wins), which tells the real story: the 2020 Heat reached the Finals from a far more modest regular season.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2026-12-30",
@@ -1554,12 +1592,13 @@
   {
    "day": "2026-12-30",
    "slot": 4,
-   "id": "nba-mavs06-g4-q4",
-   "verdict": "reframed",
-   "format": "missing-point",
-   "note": "A three-bar chart of contenders whose offense froze for a whole quarter on a big stage (1987 Finals, 2024 Cup final) shows how low a quarter can go, so the player can judge how far below them Dallas sank.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "id": "nba-kerr16-games-missed",
+   "verdict": "retained",
+   "format": "reference",
+   "note": "V8 re-sequencing from 2026-12-14 Q3. Approved fact, presentation, difficulty and scale are unchanged. The 24-0 start is a floor (Kerr missed all of it), which materially helps the estimate; the reveal now adds Walton's record.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2026-12-30",
@@ -1634,12 +1673,13 @@
   {
    "day": "2027-01-01",
    "slot": 2,
-   "id": "nba-frazier70-g7-ast",
-   "verdict": "reframed",
+   "id": "nba-bulls97-wins",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "The chart is a lineage of great Finals playmaking nights, from Magic's record 21 to modern stars; the player decides how close Clyde's Game 7 came to the record. Bars now chronological.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V8 re-sequencing from 2026-12-22 Q2. Approved fact, presentation, difficulty and scale are unchanged. As plain recall the 72 in the prompt made the answer predictable. A chart of elite seasons (1986 Celtics, 2007 Mavs, 2013 Heat) asks whether the post-72 Bulls still belonged among the best records ever.; remediation: chart near-collision fix: Celtics '86, Mavs '07, Heat '13 (66-67, within 5%) replaced by champions Sixers '83, Lakers '87, Pistons '89",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-01",
@@ -1674,12 +1714,13 @@
   {
    "day": "2027-01-02",
    "slot": 1,
-   "id": "nba-heat13-streak",
-   "verdict": "reframed",
+   "id": "nba-suns84-season-wins",
+   "verdict": "retained",
    "format": "missing-point",
-   "note": "Three famous streaks of 19 to 22 games give an easy scale, and the opener becomes a judgment on how far past them Miami went.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V8 re-sequencing from 2026-12-23 Q1. Approved fact, presentation, difficulty and scale are unchanged. A bare .500 record is hard to place. The chart shows other modest regular seasons that became deep playoff runs (1975 Warriors, 2020 Heat, 2021 Bucks), which is exactly Phoenix's 1984 story.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-02",
@@ -1755,22 +1796,24 @@
   {
    "day": "2027-01-03",
    "slot": 4,
-   "id": "nba-stockton91-28",
-   "verdict": "reframed",
+   "id": "nba-warriors16-splash-share-v5",
+   "verdict": "retained",
    "format": "reference",
-   "note": "Skiles's 30 sat within 7% of the answer and nearly gave it away; Magic's Finals-record 21 is a comparable all-time passer's peak that leaves a real estimate.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V8 re-sequencing from 2026-12-15 Q4. Approved fact, presentation, difficulty and scale are unchanged. The bare share asked for two numbers at once. Printing the team's record 1,077 threes gives the denominator, so the player reasons from Curry's record season and Klay's volume to a share; the reference is the half of the ratio fans can't be expected to know.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-03",
    "slot": 5,
-   "id": "nba-lebron07-final-twentyfive",
+   "id": "nba-lebron11-finals-g4-eight",
    "verdict": "retained",
    "format": "recall",
-   "note": "A genuinely memorable finale with an estimable answer; the reveal already gives the double-overtime context and LeBron's age.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V8 re-sequencing from 2026-12-15 Q5. Approved fact, presentation, difficulty and scale are unchanged. A memorable finale with a strong hook; the reveal restated the answer with an empty adjective, so it now gives the shooting line and the series consequence.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-04",
@@ -2027,12 +2070,13 @@
   {
    "day": "2027-01-09",
    "slot": 1,
-   "id": "nba-nash05-regular-apg",
-   "verdict": "reframed",
+   "id": "nba-suns05-season-win-gain",
+   "verdict": "retained",
    "format": "reference",
-   "note": "Stockton's record 14.5 is the right ceiling for an elite point guard's assist season. Reveal now adds the turnaround it produced.",
-   "batch": "v52-C",
-   "editor": "editor-C"
+   "note": "V8 re-sequencing from 2026-12-30 Q1. Approved fact, presentation, difficulty and scale are unchanged. Both jumps were sparked by an elite point guard arriving (Kidd in New Jersey, Nash in Phoenix), so the Nets' 26 is a true like-for-like turnaround that the player scales up or down.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-C"
   },
   {
    "day": "2027-01-09",
@@ -2381,12 +2425,13 @@
   {
    "day": "2027-01-16",
    "slot": 1,
-   "id": "nba-miller95-8-points",
-   "verdict": "reframed",
+   "id": "nba-jokic-draft-pick",
+   "verdict": "retained",
    "format": "recall",
-   "note": "Iconic, bounded by the clock: a perfect opener. The reveal now tells the sequence rather than repeating 'eight'.",
-   "batch": "v52-D",
-   "editor": "editor-D"
+   "note": "V8 re-sequencing from 2026-12-17 Q1. Approved fact, presentation, difficulty and scale are unchanged. A great opener: the lowest-drafted Finals MVP is a well-known storyline, so newcomers can bracket the second round. The reveal now gives what the pick led to rather than restating it.",
+   "batch": "v8-theme-sequencing",
+   "editor": "Codex editorial",
+   "supersedes": "v52-D"
   },
   {
    "day": "2027-01-16",

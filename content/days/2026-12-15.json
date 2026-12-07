@@ -1,29 +1,29 @@
 {
   "date": "2026-12-15",
   "theme": {
-    "title": "Five on the Floor",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "title": "Runs and Streaks",
+    "subtitle": "When nobody could stop the run",
+    "recap": "From a team catching fire across weeks to a player taking over late, the hot hand shows up in more than one way."
   },
   "questions": [
     {
-      "id": "nba-hawks15-regular-wins",
+      "id": "nba-miller95-8-points",
       "sport": "NBA",
-      "prompt": "How many regular-season games did the 2014–15 Hawks win?",
-      "context": "Atlanta · surprise top seed · 2014–15",
-      "answer": 60,
+      "prompt": "Against the Knicks in 1995, Reggie Miller scored how many points in 8.9 seconds?",
+      "context": "1995 East semifinals · Game 1 · at New York",
+      "answer": 8,
       "unit": {
-        "singular": "win",
-        "plural": "wins"
+        "singular": "point",
+        "plural": "points"
       },
-      "min": 26,
-      "max": 82,
+      "min": 0,
+      "max": 12,
       "step": 1,
-      "note": "A franchise record, and Atlanta then reached its first conference finals of the two-conference era.",
+      "note": "Eight: two threes around a steal of Anthony Mason's inbound pass, then free throws after John Starks missed two.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-        "quote": "60–22 record for a franchise high in wins"
+        "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+        "quote": "scored eight unanswered points in 8.9 seconds in Game 1"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,67 +32,59 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Atlanta's division crown was its first since it competed in the Central Division in 1994.",
+          "text": "The comeback featured a stolen inbounds pass from Anthony Mason between Miller's dramatic jumpers.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-            "quote": "first for the Hawks since winning the Central Division in 1994"
+            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+            "quote": "stole the inbound pass from Anthony Mason"
           }
         },
         {
-          "text": "It was the first Southeast Division title won by a team outside Florida.",
+          "text": "John Starks missed both free throws on New York's next possession, leaving the door open for Indiana.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-            "quote": "division title was not won by a team from the state of Florida"
+            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+            "quote": "Starks missed both free throws"
           }
         },
         {
-          "text": "The Hawks reached the Eastern finals for the first time in the league's two-conference era.",
+          "text": "Patrick Ewing grabbed the offensive rebound but his putback bounced off the back rim.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-            "quote": "their first-ever Conference finals since the NBA was split into two conferences"
+            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+            "quote": "his shot was just a bit long and hit the back rim"
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "wins-season",
-        "era": "2010s",
+        "family": "points-run",
+        "era": "1990s",
         "subjects": [
-          "Atlanta Hawks"
+          "Reggie Miller",
+          "Indiana Pacers"
         ],
         "supports": []
-      },
-      "story": {
-        "kind": "context",
-        "text": "Their best season ended in the conference finals, swept in four games by Cleveland.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2014%E2%80%9315_Atlanta_Hawks_season",
-          "quote": "but their season ended with a four-game sweep against the Cleveland Cavaliers."
-        }
       }
     },
     {
-      "id": "nba-kobe09-finals-ppg",
+      "id": "nba-spurs14-streak",
       "sport": "NBA",
-      "prompt": "The chart shows four other Finals MVPs' scoring averages in their Finals. What did Kobe Bryant average against Orlando in 2009?",
-      "context": "2009 NBA Finals · five games vs Orlando",
-      "answer": 32.4,
+      "prompt": "The chart shows three famous winning streaks. How long was the 2013–14 Spurs' longest winning streak?",
+      "context": "San Antonio Spurs · 2013–14 regular season",
+      "answer": 19,
       "unit": {
-        "singular": "point per game",
-        "plural": "points per game"
+        "singular": "game",
+        "plural": "games"
       },
-      "min": 15,
-      "max": 45,
-      "step": 0.1,
-      "note": "His first Finals MVP, a year after Olympic gold in Beijing.",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "note": "It ran from late February into early April, a run that ended with San Antonio back in the Finals.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
-        "quote": "Bryant averaged 32.4 points, 5.6 rebounds, and 7.4 assists per game during the series"
+        "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+        "quote": "Emboldened by a 19-game winning streak from late February to early April, including an unbeaten month in March (16–0)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -101,99 +93,93 @@
       "difficulty": "medium",
       "funFacts": [
         {
-          "text": "Kobe had won Olympic gold in Beijing the previous summer.",
+          "text": "San Antonio's title was revenge for a heartbreaking Finals loss to Miami the previous season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
-            "quote": "the previous summer, winning a gold medal at the 2008 Summer Olympics in Beijing"
+            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+            "quote": "The Spurs avenged their 2013 NBA Finals loss and became NBA champions"
           }
         },
         {
-          "text": "Pau Gasol became the first Spaniard to win an NBA championship.",
+          "text": "The team's run included an undefeated March, a remarkable display of consistency across a packed schedule.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
-            "quote": "Pau Gasol became the first Spaniard"
+            "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+            "quote": "including an unbeaten month in March (16–0)"
           }
         },
         {
-          "text": "Kobe received the Bill Russell NBA Finals MVP Trophy.",
+          "text": "Dallas nearly ruined the championship march, taking the Spurs to the limit in the opening playoff round.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
-            "quote": "presented Kobe Bryant with the Bill Russell NBA Finals MVP Trophy"
+            "url": "https://en.wikipedia.org/wiki/2014_NBA_Finals",
+            "quote": "the Mavericks in the regular season for 2 consecutive years. San Antonio won 4–3"
           }
         }
       ],
       "chart": {
-        "title": "Finals MVPs' scoring averages",
-        "unit": "points per game",
+        "title": "Famous winning streaks, in games",
+        "unit": "games",
         "points": [
           {
-            "label": "Dumars '89",
-            "value": 27.3
+            "label": "Bulls '96",
+            "value": 18
           },
           {
-            "label": "Jordan '93",
-            "value": 41
+            "label": "Rockets '08",
+            "value": 22
           },
           {
-            "label": "Shaq '00",
-            "value": 38
-          },
-          {
-            "label": "Kobe '09",
+            "label": "Spurs '14",
             "value": null
           },
           {
-            "label": "Brown '24",
-            "value": 20.8
+            "label": "Warriors '16",
+            "value": 24
           }
         ]
       },
       "meta": {
         "format": "missing-point",
-        "family": "scoring-average",
+        "family": "win-streak",
         "era": "cross-era",
         "subjects": [
-          "Kobe Bryant",
-          "Los Angeles Lakers"
+          "San Antonio Spurs"
         ],
         "supports": [
-          "nba-dumars89-finals-ppg",
-          "nba-jordan93-finals-ppg",
-          "nba-shaq00-finals-ppg",
-          "nba-brown24-finals-ppg"
+          "nba-bulls96-18-streak",
+          "nba-rockets08-streak",
+          "nba-gsw16-start"
         ]
       },
       "story": {
-        "kind": "significance",
-        "text": "It was his first championship without Shaquille O'Neal.",
+        "kind": "record",
+        "text": "They opened the season with an NBA-record ten international players on the roster.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
-          "quote": "winning his first championship and succeeding in the playoffs without the presence of former Lakers center Shaquille O'Neal"
+          "url": "https://en.wikipedia.org/wiki/2013%E2%80%9314_San_Antonio_Spurs_season",
+          "quote": "They also entered the season with an NBA-record ten international players."
         }
       }
     },
     {
-      "id": "nba-bucks21-nets-g3-points",
+      "id": "nba-bobcats12-losing-streak",
       "sport": "NBA",
-      "prompt": "The chart shows three low-scoring playoff team totals. How many points did Milwaukee score in its must-win 2021 Game 3 against Brooklyn?",
-      "context": "2021 East semifinals · Milwaukee at home",
-      "answer": 86,
+      "prompt": "The 2023–24 Spurs lost 18 straight. The 2011–12 Bobcats' losing streak carried into the next season: how many games long was it?",
+      "context": "Charlotte Bobcats · 2011–12",
+      "answer": 23,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "game",
+        "plural": "games"
       },
-      "min": 48,
-      "max": 148,
+      "min": 10,
+      "max": 46,
       "step": 1,
-      "note": "86–83, with Khris Middleton scoring 35; Milwaukee won the series in seven and then the title.",
+      "note": "Their last win came on March 17, 2012, and the skid ran on into the next season.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-        "quote": "June 10 Brooklyn W 86–83 Khris Middleton (35)"
+        "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
+        "quote": "embarking on a 23-game losing streak that lasted until the start of the following season."
       },
       "verified": {
         "on": "2026-11-16",
@@ -202,157 +188,141 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Khris Middleton scored 35 to lead Milwaukee in that defensive battle.",
+          "text": "Charlotte's last victory before the drought came against Toronto in mid-March.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-            "quote": "June 10 Brooklyn W 86–83 Khris Middleton (35)"
+            "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
+            "quote": "On March 17, 2012, the Bobcats had their final win of the season against the Toronto Raptors"
           }
         },
         {
-          "text": "Brooklyn managed just 83 points, despite winning both previous games.",
+          "text": "The season ended with a 104–84 defeat against the New York Knicks.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-            "quote": "June 10 Brooklyn W 86–83"
+            "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
+            "quote": "losing 104–84 to the New York Knicks in their final regular season game"
           }
         },
         {
-          "text": "The Bucks later won the series in an overtime Game 7 on the road.",
+          "text": "Bismack Biyombo led Charlotte in rebounds, while D. J. Augustin led in assists.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-            "quote": "June 19 @ Brooklyn W 115–111 (OT)"
-          }
-        }
-      ],
-      "chart": {
-        "title": "Points in low-scoring playoff games",
-        "unit": "points",
-        "points": [
-          {
-            "label": "Jazz '98",
-            "value": 54
-          },
-          {
-            "label": "Lakers '04",
-            "value": 68
-          },
-          {
-            "label": "Raptors '19",
-            "value": 92
-          },
-          {
-            "label": "Bucks '21",
-            "value": null
-          }
-        ]
-      },
-      "meta": {
-        "format": "missing-point",
-        "family": "points-team-game",
-        "era": "cross-era",
-        "subjects": [
-          "Milwaukee Bucks"
-        ],
-        "supports": [
-          "nba-jazz98-g3-54",
-          "nba-lakers04-g3-68",
-          "nba-raptors19-sixers-g7-points"
-        ]
-      },
-      "story": {
-        "kind": "context",
-        "text": "Milwaukee had lost the first two games of the series before this win.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-          "quote": "after beginning the series in a 0–2 deficit"
-        }
-      }
-    },
-    {
-      "id": "nba-warriors16-splash-share-v5",
-      "sport": "NBA",
-      "prompt": "The 2015–16 Warriors made a record 1,077 threes. What share came from Stephen Curry and Klay Thompson? Nearest whole percent.",
-      "context": "Golden State · 2015–16 · Curry and Thompson's threes ÷ team threes",
-      "answer": 63,
-      "unit": {
-        "singular": "percent",
-        "plural": "percent"
-      },
-      "min": 25,
-      "max": 90,
-      "step": 1,
-      "note": "678 of them, breaking the duo's own record of 525 from a year earlier.",
-      "source": {
-        "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
-        "quote": "a record they broke the following season with 525 and again in the 2015–16 season with 678",
-        "derivation": "Curry and Thompson 678 ÷ Warriors 1,077 × 100 = 62.95, rounded to 63%."
-      },
-      "verified": {
-        "on": "2026-11-26",
-        "by": "Stat Window editorial"
-      },
-      "difficulty": "hard",
-      "funFacts": [
-        {
-          "text": "A season earlier, in 2014–15, Curry and Thompson had combined for 525 threes.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
-            "quote": "the two combined to make 525 threes"
-          }
-        },
-        {
-          "text": "Golden State also led the league in scoring, three-point percentage and assists that season.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "led the league in scoring (114.9 points), field goal percentage (.487), three-point percentage (.416), assists (28.9)"
-          }
-        },
-        {
-          "text": "Golden State became the first team to reach 1,000 threes in a season during a 136–111 win.",
-          "source": {
-            "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
-            "quote": "first team in NBA history to score 1,000 three-pointers in a single season during their 136–111 win against"
+            "url": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Charlotte_Bobcats_season",
+            "quote": "Bismack Biyombo led in rebounds per game (5.8), and point guard D. J. Augustin"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "threes-season",
-        "era": "2010s",
+        "family": "losing-streak",
+        "era": "cross-era",
         "subjects": [
-          "Golden State Warriors"
+          "Charlotte Hornets"
         ],
         "supports": [
-          "nba-gsw16-threes",
-          "nba-splash16-duo-threes-678"
+          "nba-spurs24-losing-streak"
         ]
       }
     },
     {
-      "id": "nba-lebron11-finals-g4-eight",
+      "id": "nba-bucks71-streak",
       "sport": "NBA",
-      "prompt": "During LeBron's infamous low-scoring Game 4 of the 2011 Finals against Dirk's Mavericks, how many points did he score?",
-      "context": "LeBron James · Heat at Mavericks · 2011 Finals",
-      "answer": 8,
+      "prompt": "The chart shows winning streaks by two other champions. How long was the 1970–71 Bucks' winning streak, the NBA's longest at that time?",
+      "context": "Milwaukee Bucks · 1970–71",
+      "answer": 20,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "note": "A league record until the Lakers broke it the very next season.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+        "quote": "This season included a 20-game winning streak, the NBA's longest at the time, and still ranked fifth all-time"
+      },
+      "verified": {
+        "on": "2026-11-16",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Larry Costello was Milwaukee's head coach during the championship run.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+            "quote": "Head coach  | Larry Costello"
+          }
+        },
+        {
+          "text": "The Bucks dispatched the Lakers in five games to win the Western Conference finals.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+            "quote": "the team dispatched the Lakers in 5 games"
+          }
+        },
+        {
+          "text": "Milwaukee became the first franchise from the Midwest Division to claim an NBA championship.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Milwaukee_Bucks_season",
+            "quote": "The Bucks became the first team from the Midwest Division to win the NBA title"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Title teams' winning streaks",
+        "unit": "games",
+        "points": [
+          {
+            "label": "Bucks '71",
+            "value": null
+          },
+          {
+            "label": "Rockets '94",
+            "value": 15
+          },
+          {
+            "label": "Bulls '96",
+            "value": 18
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "win-streak",
+        "era": "cross-era",
+        "subjects": [
+          "Milwaukee Bucks"
+        ],
+        "supports": [
+          "nba-rockets94-start",
+          "nba-bulls96-18-streak"
+        ]
+      }
+    },
+    {
+      "id": "nba-lebron07-final-twentyfive",
+      "sport": "NBA",
+      "prompt": "Against Detroit in the 2007 East finals, how many straight Cavaliers points did young LeBron score to win Game 5?",
+      "context": "LeBron James · Cavaliers at Pistons · 2007 East finals",
+      "answer": 25,
       "unit": {
         "singular": "point",
         "plural": "points"
       },
       "min": 0,
-      "max": 40,
+      "max": 80,
       "step": 1,
-      "note": "On 3-of-11 shooting. Dallas won 86–83 to tie the series, then took the next two for the title.",
+      "note": "25 straight to close double overtime. At age 22, LeBron almost single-handedly won Game 5.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
-        "quote": "LeBron James scored just 8 total points in Game 4"
+        "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
+        "quote": "James scored the Cavaliers' final 25 points, including all 18 points in overtime"
       },
       "verified": {
         "on": "2026-11-16",
@@ -361,48 +331,39 @@
       "difficulty": "expert",
       "funFacts": [
         {
-          "text": "LeBron shot three of 11 from the field.",
+          "text": "The game went into double overtime.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
-            "quote": "on 3-11 (27.2%) shooting"
+            "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
+            "quote": "In a match that went into double overtime"
           }
         },
         {
-          "text": "He contributed nine rebounds and seven assists.",
+          "text": "James finished with a playoff career-high 48 points.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
-            "quote": "9 rebounds and 7 assists"
+            "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
+            "quote": "LeBron James' playoff career-high 48-point performance"
           }
         },
         {
-          "text": "Dallas won the game to tie the series.",
+          "text": "His late layup came with 2.2 seconds left in the second overtime.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
-            "quote": "preserving Dallas' 86–83 win"
+            "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
+            "quote": "made a driving layup with 2.2 seconds left in the second OT"
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "points-game",
-        "era": "2010s",
+        "family": "points-run",
+        "era": "2000s",
         "subjects": [
           "LeBron James",
-          "Miami Heat"
+          "Cleveland Cavaliers"
         ],
         "supports": []
-      },
-      "story": {
-        "kind": "context",
-        "text": "Dirk Nowitzki had been questionable for that game with a flu.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
-          "quote": "Nowitzki was questionable for the game with a flu."
-        }
       }
     }
   ]

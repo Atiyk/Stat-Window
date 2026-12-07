@@ -1,4 +1,4 @@
-# Scoring specification (v1)
+# Stat Window scoring
 
 Implemented in `src/engine/scoring.ts`, tested in `src/engine/scoring.test.ts`.
 
@@ -18,35 +18,33 @@ Let `W = (hi − lo) / step`, the width in steps.
 
 ```
 fraction = (R − W) / (R − 1)        # 1 for a one-step window, 0 for the full scale
-points   = round(100 × fraction²)   # on a hit
-points   = 0                        # on a miss
+quadratic   = round(100 × fraction²)
+logarithmic = round(100 × log(1 + 2 × fraction) / log(3))
 ```
 
-- One step wide and correct: **100**. Full scale: **0** (it can't miss, so it earns nothing).
-- Worked examples on a 100-step scale: a tenth of the scale is worth 83, a fifth 65, half 26.
-- The curve is the same fraction of *each question's* scale, so a "points" question and a "career yards" question are equally fair.
-- Squaring the fraction makes wide, safe windows nearly worthless and rewards real conviction, which is where the tension comes from.
+- A correct one-step window earns **100**. Wider logarithmic windows are capped at 99 after rounding. A full-scale window, a miss and a timeout each earn **0**. On a synthetic one-step scale the full-scale rule takes precedence. Published scales have at least five steps.
+- On a 100-step scale, a correct one-tenth window earns 83 under quadratic scoring and 94 under logarithmic scoring. A correct half-scale window earns 26 and 64 respectively.
+- Both curves use width in integer steps, so the units do not change how precision is rewarded. Inclusive endpoints make the fewest-step scales disproportionately easy to catch by chance.
 - `missBy` (shown on a miss) is the distance from the nearest edge of the window to the answer.
 
-## Exploit checks (all covered by tests)
+## Scoring checks
 - Full-range windows always hit and always score 0.
 - Points never increase as a window widens (monotonic).
 - Inverted, zero-width, or out-of-scale windows are rejected by the engine; the UI can't produce them.
 - A locked round is saved before the reveal; reloading never re-rolls it, and a second tab can't overwrite it (first lock wins).
 
 ## Daily total
-Five rounds, 100 each, **500 maximum**. The copied result shows the total and one tier mark per round
-(🔥 90+ · 🎯 75–89 · 👌 40–74 · 🏀 0–39 on a catch · 🧱 miss or shot clock; docs/RESULTS-V2.md). It never includes answers.
+Five rounds, 100 each, **500 maximum**. The copied result shows the total and one tier mark per round. The thresholds preserve roughly the same window widths under each rule. See `src/share/performance.ts` and `docs/V8-SCORING.md`.
 
 ## Day boundary
-The official day is the **America/New_York calendar date**. Puzzle No. 1 is 2026-11-15. A new puzzle opens at 12:00 AM Eastern for everyone (05:00 UTC in winter, 04:00 UTC in summer).
+The official day is the **America/New_York calendar date**. Official Game 1 was November 28, 2026. A new puzzle opens at 12:00 AM Eastern for everyone (05:00 UTC in winter, 04:00 UTC in summer).
 (`src/engine/daily.ts`.) A tab left open across midnight moves to the new puzzle; a run in progress keeps its own date key, so its saved rounds are never lost.
 
 ## Versioning
-Saved data lives under the `stat-window:v1` key and is validated on read. If the scoring rule ever changes, bump the key (v2) and keep v1 results displayable as they were scored; never re-score history.
+Saved data remains under the `stat-window:v1` key. `src/engine/scoring-config.ts` commits the first eligible Monday, December 14, 2026. Dailies, their replays and their personalized challenges use the rule implied by the original slate date. The new untimed homepage example uses logarithmic scoring. Standalone promotional question links and Survival keep quadratic scoring. The score API chooses its rule from the published date and verifies the supplied windows. See `docs/V8-SCORING.md` for the activation and rollback procedure.
 
 
 ## 24-second answer clock (daily and practice; not Survival)
-A new 24-second clock starts for each answer. On a new player's first question, the clock is armed only after the first bracket/typed-number move so the inline tutorial can be read without penalty. On subsequent rounds the clock begins when the question is displayed. The clock uses a browser-local wall-clock deadline and continues while the tab is hidden. Refreshing the same tab does not restart it (the start is kept in sessionStorage). If the 24 seconds expire while the tab is hidden, it is recorded as a timeout as soon as that page resumes. At 0 seconds the round locks as a **shot-clock violation: 0 points**, stores the result, and proceeds through the normal reveal. Timeout is represented by a full-range window in server verification (which also scores 0) and `timedOut` on the browser record. The scorer itself remains unchanged.
+A new 24-second clock starts for each timed answer. The homepage practice question is untimed. The official clock uses a browser-local wall-clock deadline and continues while the tab is hidden. Refreshing the same tab does not restart it (the start is kept in sessionStorage). If the clock expires while the tab is hidden, the page records a timeout on resume. A timeout stores a full-range window for server verification and `timedOut` on the browser record, then proceeds to the normal reveal for zero points.
 
 The displayed 'answer time' is the sum of five active decision intervals in milliseconds. Reveals and time spent reading facts are not included. Score first, lower answer time only breaks **ties** in a friendly challenge. Time is local-only, not sent to the percentile API. Older saved runs have no timing fields and are honestly shown as 'Not timed'. Competitive scores and URL times are unverified, as before.

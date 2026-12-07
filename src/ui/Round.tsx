@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type Dispatch, type ReactNode } from 'react';
-import { canLock, currentQuestion, ROUNDS, totalPoints, type GameAction, type GameState, type PracticeTiming } from '../engine/game';
+import { canLock, currentQuestion, gameScoring, ROUNDS, totalPoints, type GameAction, type GameState, type PracticeTiming } from '../engine/game';
 import { finalObjective, finalPayoff, priorOfficialGames, verifiedDailyRounds, type FinalContext } from '../engine/final-shot';
 import { createSaveStore } from '../engine/storage';
 import { seasonConfigFrom } from '../engine/season';
@@ -17,6 +17,7 @@ import { usePrefersReducedMotion } from './hooks';
 import { browserFunFactSeed, pickFunFact } from './fun-facts';
 import { pickReactions } from './reactions';
 import { contextLabel } from '../content/category';
+import { dailyTheme } from '../content/themes';
 import { COURT_TRAVEL_DELAY_MS, courtTravelMs, LiveCourtRun } from './CourtRun';
 import { courtPosition } from '../engine/court-run';
 import { courtRunMarkers } from '../engine/court-run';
@@ -114,6 +115,8 @@ const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
 export function Round({ state, dispatch, label, challenge = null, onFirstTouch, timing = 'timed', courtRun = false, previousBest = null, priorGames, friend, survival, race = null, onGuide, coach = false }: Props) {
   const q = currentQuestion(state);
+  const theme = survival === undefined ? dailyTheme(state.slate.date) : undefined;
+  const scoring = gameScoring(state);
   const reduced = usePrefersReducedMotion();
   const last = state.results[state.round];
   const resolved = state.phase === 'resolved' && last;
@@ -221,7 +224,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [interactive, timed, state.round, q.id]);
 
-  const worth = potentialPoints(q, state.window);
+  const worth = potentialPoints(q, state.window, scoring);
 
   useEffect(() => {
     if (!timed || !interactive) return;
@@ -370,7 +373,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
     : resolved.points === 0 ? 'Inside, but too wide to score.' : 'Inside.');
   const pointsLabel = resolved && `${resolved.points} ${resolved.points === 1 ? 'point' : 'points'}`;
   // The round's tier (share/performance.ts): the same mark the results, Window Log and copied result use.
-  const tier = resolved && !survival ? questionTier(shareRounds([resolved], [q])[0]!) : null;
+  const tier = resolved && !survival ? questionTier(shareRounds([resolved], [q], scoring)[0]!) : null;
   const announcement = resolved
     ? `The answer is ${formatValue(q.answer, q.step)} ${unitFor(q.answer, q.unit)}. ${resultLabel}${missDistance ? ` Missed by ${missDistance}.` : ''} ${pointsLabel}.${tier ? ` ${tier.name}.` : ''}`
     : !interactive ? last?.timedOut ? 'Time’s up.' : 'Window locked.' : '';
@@ -397,6 +400,7 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
       best: verifiedBest,
       priorGames: counted,
       practice: state.mode !== 'daily',
+      scoring,
     }
     : null;
   const objective = finalCtx ? finalObjective(finalCtx) : null;
@@ -545,10 +549,11 @@ export function Round({ state, dispatch, label, challenge = null, onFirstTouch, 
             )}
           </p>
         )}
-        <h1 className="question" data-long={q.prompt.length > 96 ? (q.chart ? "chart" : "text") : undefined} ref={headingRef} tabIndex={-1} aria-describedby={targetText ? 'round-record-target' : undefined}>
+        <h1 className="question" data-long={q.prompt.length > 96 ? (q.chart ? "chart" : "text") : undefined} ref={headingRef} tabIndex={-1}
+          aria-describedby={[theme && 'round-theme', targetText && 'round-record-target'].filter(Boolean).join(' ') || undefined}>
           {q.prompt}
         </h1>
-        <FormatCue key={q.id} question={q} context={contextLabel(q)} live={interactive} onGuide={onGuide} />
+        <FormatCue key={q.id} question={q} context={theme ?? contextLabel(q)} contextId={theme ? 'round-theme' : undefined} live={interactive} onGuide={onGuide} />
         {q.chart && (
           <QuestionChart
             question={q}

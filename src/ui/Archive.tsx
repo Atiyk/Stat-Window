@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { isMixedSportDay } from '../content/cutover';
 import { inventoryDays, loadSlate } from '../content/inventory';
 import { PROMO_QUESTIONS, promoHeld } from '../content/promo';
+import { dailyTheme } from '../content/themes';
 import {
   archiveEntries,
   archiveStatus,
@@ -20,7 +21,7 @@ import { archiveStarted, localStore, type ArchiveSource } from './ArchiveNext';
 import { PracticeTimingChoice } from './PracticeTimingChoice';
 import './archive.css';
 
-/** Rows shown at once. Labels come from each shown day's own slate file, so only these load. */
+/** Un-themed rows use the subjects from their own slate, loaded only when visible. */
 export const ARCHIVE_PAGE = 10;
 
 const FILTERS: readonly { id: ArchiveFilter; label: string }[] = [
@@ -60,7 +61,7 @@ export function Archive({ today, config, source, onBack, onPlay }: {
 
   const visible = filterEntries(entries, filter).slice(0, shown);
   const total = filterEntries(entries, filter).length;
-  const wanted = visible.map((e) => e.day).filter((d) => !(d in labels)).join(',');
+  const wanted = visible.map((e) => e.day).filter((d) => !dailyTheme(d) && !(d in labels)).join(',');
   useEffect(() => {
     if (!wanted) return;
     let live = true;
@@ -109,7 +110,7 @@ export function Archive({ today, config, source, onBack, onPlay }: {
         <ul className="archive-rows" id={listId} aria-label={`${FILTERS.find((f) => f.id === filter)!.label} past games`}>
           {visible.map((e) => {
             const action = rowAction(e, timing);
-            const label = labels[e.day];
+            const label = dailyTheme(e.day) ?? labels[e.day];
             return (
               <li key={e.day}>
                 <button type="button" className="archive-row" data-played={e.played || undefined}

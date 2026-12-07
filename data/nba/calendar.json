@@ -463,101 +463,101 @@
   {
    "date": "2026-12-14",
    "theme": {
-    "id": "houstons-high-volume-years",
-    "kind": "mixed",
-    "title": "Around the League",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-nba-finals",
+    "kind": "story",
+    "title": "NBA Finals",
+    "subtitle": "The biggest stage in basketball",
+    "recap": "Big runs, Finals creators and late-clock moments tell different stories on the championship stage."
    },
    "questions": [
     "nba-lebron13-g7",
-    "nba-spurs90-improvement",
-    "nba-kerr16-games-missed",
-    "nba-west08-season-ppg",
-    "nba-jordan92-finals-shrug-first-half-35"
+    "nba-dumars89-17-straight",
+    "nba-avery99-finals-apg",
+    "nba-allen13-g6-seconds",
+    "nba-shai25-finals-g7-12-assists"
    ]
   },
   {
    "date": "2026-12-15",
    "theme": {
-    "id": "birds-best-celtics",
-    "kind": "mixed",
-    "title": "Five on the Floor",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-runs-and-streaks",
+    "kind": "story",
+    "title": "Runs and Streaks",
+    "subtitle": "When nobody could stop the run",
+    "recap": "From a team catching fire across weeks to a player taking over late, the hot hand shows up in more than one way."
    },
    "questions": [
-    "nba-hawks15-regular-wins",
-    "nba-kobe09-finals-ppg",
-    "nba-bucks21-nets-g3-points",
-    "nba-warriors16-splash-share-v5",
-    "nba-lebron11-finals-g4-eight"
+    "nba-miller95-8-points",
+    "nba-spurs14-streak",
+    "nba-bobcats12-losing-streak",
+    "nba-bucks71-streak",
+    "nba-lebron07-final-twentyfive"
    ]
   },
   {
    "date": "2026-12-16",
    "theme": {
-    "id": "warriors-vs-cavaliers",
-    "kind": "mixed",
-    "title": "Past Meets Present",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-all-around-stars",
+    "kind": "story",
+    "title": "Do-It-All Stars",
+    "subtitle": "The whole box score",
+    "recap": "Playmakers and rebounders drive these games, and a triple-double can carry a remarkable scoring night with it."
    },
    "questions": [
-    "nba-heat20-regular-wins",
-    "nba-spurs14-streak",
-    "nba-kobe16-final-game",
+    "nba-nash05-regular-apg",
+    "nba-frazier70-g7-ast",
+    "nba-butler20-regular-apg",
     "nba-wilt60-55-rebounds-v52b",
-    "nba-durant21-nets-bucks-g5-49"
+    "nba-jokic25-61-point-triple-double"
    ]
   },
   {
    "date": "2026-12-17",
    "theme": {
-    "id": "philadelphias-juggernauts",
-    "kind": "mixed",
-    "title": "Beyond the Box Score",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-jordan-era",
+    "kind": "era",
+    "title": "The Jordan Era",
+    "subtitle": "Basketball from the mid-eighties through the nineties",
+    "recap": "The league around Michael Jordan had high-scoring stars, Finals fixtures and spectacular playoff moments."
    },
    "questions": [
-    "nba-jokic-draft-pick",
+    "nba-jordan98-g6",
     "nba-celtics85-memorial-day-margin-v52b",
-    "nba-celtics02-19-threes",
-    "nba-rockets18-27-misses",
-    "nba-shaq00-finals-g2-24-boards"
+    "nba-bird85-opener-steals",
+    "nba-stockton91-28",
+    "nba-jordan92-finals-shrug-first-half-35"
    ]
   },
   {
    "date": "2026-12-18",
    "theme": {
-    "id": "miller-time",
-    "kind": "mixed",
-    "title": "Stars and Surprises",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-championship-runs",
+    "kind": "story",
+    "title": "Championship Runs",
+    "subtitle": "The road to an NBA title",
+    "recap": "The best teams built their case for a championship long before the trophy presentation."
    },
    "questions": [
-    "nba-giannis21-g6",
+    "nba-jackson10-titles",
     "nba-pistons89-wins",
-    "nba-butler20-regular-apg",
-    "nba-giannis19-regular-rpg",
-    "nba-jokic25-61-point-triple-double"
+    "nba-bucks21-nets-g3-points",
+    "nba-heat13-turnaround-v5",
+    "nba-shaq00-finals-g2-24-boards"
    ]
   },
   {
    "date": "2026-12-19",
    "theme": {
-    "id": "lakers-lore",
-    "kind": "mixed",
-    "title": "From Tip to Buzzer",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-post-jordan-era",
+    "kind": "era",
+    "title": "The 2000s",
+    "subtitle": "The NBA in the decade after the Bulls dynasty",
+    "recap": "Kobe Bryant, Allen Iverson and Vince Carter headline a look at the decade that followed the Bulls dynasty."
    },
    "questions": [
-    "nba-nuggets23-regular-wins",
-    "nba-jordan91-straight-makes",
-    "nba-rasheed01-technicals",
+    "nba-sixers01-regular-wins",
+    "nba-kobe09-finals-ppg",
+    "nba-celtics02-19-threes",
     "nba-sixers01-opening-streak",
     "nba-vince01-sixers-first-half-eight-threes"
    ]
@@ -565,17 +565,17 @@
   {
    "date": "2026-12-20",
    "theme": {
-    "id": "crowds-ratings-and-parades",
-    "kind": "mixed",
-    "title": "The Numbers Game",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "id": "v8-playoff-turning-points",
+    "kind": "story",
+    "title": "Playoff Turning Points",
+    "subtitle": "The games that swung a series",
+    "recap": "A statement blowout, an unexpected breakout or a late run can send a playoff series in a radically different direction."
    },
    "questions": [
-    "nba-spurs14-season-wins",
-    "nba-barry80-threes",
-    "nba-heat13-turnaround-v5",
-    "nba-gus79-finals-g4-points",
+    "nba-giannis21-g6",
+    "nba-jordan91-straight-makes",
+    "nba-mavs06-g4-q4",
+    "nba-rockets18-27-misses",
     "nba-kyrie16-finals-g7-shot-53-sec"
    ]
   },
@@ -589,10 +589,10 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-bucks21-regular-wins",
+    "nba-nuggets23-regular-wins",
     "nba-spurs99-final36-wins",
     "nba-suns21-g1-ft",
-    "nba-bird85-opener-steals",
+    "nba-rasheed01-technicals",
     "nba-wemby24-10-blocks-blazers"
    ]
   },
@@ -606,11 +606,11 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-jackson10-titles",
-    "nba-bulls97-wins",
+    "nba-spurs14-season-wins",
+    "nba-barry80-threes",
     "nba-duncan14-season-rpg",
-    "nba-allen13-g6-seconds",
-    "nba-shai25-finals-g7-12-assists"
+    "nba-west08-season-ppg",
+    "nba-durant21-nets-bucks-g5-49"
    ]
   },
   {
@@ -623,8 +623,8 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-suns84-season-wins",
-    "nba-dumars89-17-straight",
+    "nba-bucks21-regular-wins",
+    "nba-spurs90-improvement",
     "nba-robinson99-finals-rpg",
     "nba-bulls96-road-wins",
     "nba-jokic-murray23-finals-g3-20-assists"
@@ -640,7 +640,7 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-sixers01-regular-wins",
+    "nba-hawks15-regular-wins",
     "nba-wilt62-halftime-points-v52b",
     "nba-bulls96-home-streak",
     "nba-duncan03-g6-blocks",
@@ -657,10 +657,10 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-jordan98-g6",
+    "nba-heat13-streak",
     "nba-lakers72-wins",
-    "nba-bobcats12-losing-streak",
-    "nba-avery99-finals-apg",
+    "nba-kobe16-final-game",
+    "nba-giannis19-regular-rpg",
     "nba-melo14-knicks-msg-62"
    ]
   },
@@ -676,7 +676,7 @@
    "questions": [
     "nba-sonics94-regular-wins",
     "nba-sixers67-start-losses",
-    "nba-bucks71-streak",
+    "nba-gus79-finals-g4-points",
     "nba-kenon76-steals-record",
     "nba-ja22-warriors-game2-47"
    ]
@@ -742,10 +742,10 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-suns05-season-win-gain",
+    "nba-heat20-regular-wins",
     "nba-elmore73-half",
     "nba-james09-season-apg",
-    "nba-mavs06-g4-q4",
+    "nba-kerr16-games-missed",
     "nba-curry21-blazers-62"
    ]
   },
@@ -777,7 +777,7 @@
    },
    "questions": [
     "nba-westbrook17-td",
-    "nba-frazier70-g7-ast",
+    "nba-bulls97-wins",
     "nba-kobe09-finals-apg-v5",
     "nba-billups04-finals-ppg",
     "nba-rose18-emotional-fifty"
@@ -793,7 +793,7 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-heat13-streak",
+    "nba-suns84-season-wins",
     "nba-curry18-g2-threes",
     "nba-kemp94-rpg",
     "nba-lebron09-g1-scoring-share-v5",
@@ -813,8 +813,8 @@
     "nba-lakers72-streak",
     "nba-booker17-70",
     "nba-rodman92-34",
-    "nba-stockton91-28",
-    "nba-lebron07-final-twentyfive"
+    "nba-warriors16-splash-share-v5",
+    "nba-lebron11-finals-g4-eight"
    ]
   },
   {
@@ -912,7 +912,7 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-nash05-regular-apg",
+    "nba-suns05-season-win-gain",
     "nba-celtics07-losing-streak",
     "nba-miller98-season-ppg",
     "nba-siakam19-g1",
@@ -1031,7 +1031,7 @@
     "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
    },
    "questions": [
-    "nba-miller95-8-points",
+    "nba-jokic-draft-pick",
     "nba-pistons50-19-18",
     "nba-payton94-apg",
     "nba-mowilliams09-season-ppg",

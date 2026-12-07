@@ -81,9 +81,12 @@ test.describe('in a non-Eastern time zone', () => {
   });
 });
 
-test('in UTC the visible next-game line names the Eastern opening time', async ({ page }) => {
-  await results(page, day(2), { [day(1)]: run(day(1), 3), [day(2)]: run(day(2), 3) });
-  await expect(page.locator('.results-next')).toContainText(/^Tomorrow’s game opens at 12:00 AM Eastern, in \d+h \d\dm \d\ds\./);
+test.describe('in UTC', () => {
+  test.use({ timezoneId: 'UTC' });
+  test('the visible next-game line names the Eastern opening time', async ({ page }) => {
+    await results(page, day(2), { [day(1)]: run(day(1), 3), [day(2)]: run(day(2), 3) });
+    await expect(page.locator('.results-next')).toContainText(/^Tomorrow’s game opens at 12:00 AM Eastern, in \d+h \d\dm \d\ds\./);
+  });
 });
 
 const above = (page: Page, a: string, b: string) => page.evaluate(([x, y]) =>

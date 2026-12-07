@@ -1,5 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+/** The canonical slate date decides the rule, independent of play date or mode. */
+function scoringRuleForDay(day) {
+	return day >= "2026-12-14" ? "logarithmic" : "quadratic";
+}
 /** Number of decimals implied by a step (0.01 -> 2). */
 function stepDecimals(step) {
 	const s = String(step);
@@ -14,6 +18,7 @@ function rangeSteps(scale) {
 	return toSteps(scale, scale.max);
 }
 function assertLegalWindow(scale, w) {
+	if (!Number.isFinite(w.lo) || !Number.isFinite(w.hi)) throw new RangeError("Window bounds must be finite");
 	const lo = toSteps(scale, w.lo);
 	const hi = toSteps(scale, w.hi);
 	if (lo < 0 || hi > rangeSteps(scale)) throw new RangeError("Window is outside the scale");
@@ -24,14 +29,19 @@ function isHit(q, w) {
 	const a = Math.round(q.answer * f);
 	return Math.round(w.lo * f) <= a && a <= Math.round(w.hi * f);
 }
-function potentialPoints(scale, w) {
+function potentialPoints(scale, w, scoring = "quadratic") {
 	assertLegalWindow(scale, w);
 	const range = rangeSteps(scale);
-	const fraction = (range - (toSteps(scale, w.hi) - toSteps(scale, w.lo))) / (range - 1);
-	return Math.round(100 * fraction * fraction);
+	const width = toSteps(scale, w.hi) - toSteps(scale, w.lo);
+	if (range === 1) return 0;
+	const fraction = (range - width) / (range - 1);
+	if (scoring === "quadratic") return Math.round(100 * fraction * fraction);
+	if (width === 1) return 100;
+	const reward = Math.log1p(2 * fraction) / Math.log1p(2);
+	return Math.min(99, Math.round(100 * reward));
 }
-function scoreWindow(q, w) {
-	const points = potentialPoints(q, w);
+function scoreWindow(q, w, scoring = "quadratic") {
+	const points = potentialPoints(q, w, scoring);
 	if (isHit(q, w)) return {
 		hit: true,
 		points,
@@ -358,6 +368,7 @@ async function readBody(req) {
 */
 function verifyRun(slate, rounds) {
 	if (!Array.isArray(rounds) || rounds.length !== 5 || slate.questions.length !== 5) return null;
+	const scoring = scoringRuleForDay(slate.date);
 	const ids = /* @__PURE__ */ new Set();
 	const outcomes = [];
 	let total = 0;
@@ -374,7 +385,7 @@ function verifyRun(slate, rounds) {
 		const hi = toSteps(q, w.hi);
 		const onGrid = (v, steps) => Math.abs(q.min + steps * q.step - v) <= q.step * 1e-6;
 		if (!onGrid(w.lo, lo) || !onGrid(w.hi, hi) || lo < 0 || hi > rangeSteps(q) || hi - lo < 1) return null;
-		const scored = scoreWindow(q, w);
+		const scored = scoreWindow(q, w, scoring);
 		total += scored.points;
 		outcomes.push(lo === 0 && hi === rangeSteps(q) ? "t" : !scored.hit ? "m" : scored.points === 0 ? "z" : scored.points);
 	}

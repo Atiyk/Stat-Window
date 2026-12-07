@@ -1,5 +1,6 @@
 import { addDays, puzzleNumber } from './daily';
 import type { RoundRecord } from './game';
+import { scoringRuleForDay } from './scoring';
 import type { SavedRun } from './storage';
 
 export const MAX_TOTAL = 500;
@@ -57,6 +58,8 @@ export function postgameHighlight(results: readonly RoundRecord[], official?: Of
 
 export type PlayerStats = {
   played: number;
+  /** Number of completed games included in the score summaries, when scoped to a comparable day. */
+  scoredGames?: number;
   average: number;
   best: number;
   streak: number;
@@ -67,9 +70,11 @@ export type PlayerStats = {
 
 const isComplete = (r: SavedRun | undefined) => (r?.results.length ?? 0) >= 5;
 
-export function playerStats(runs: Readonly<Record<string, SavedRun>>, today: string): PlayerStats {
+export function playerStats(runs: Readonly<Record<string, SavedRun>>, today: string, comparableDay?: string): PlayerStats {
   const done = Object.entries(runs).filter(([, r]) => isComplete(r)).sort(([a], [b]) => a.localeCompare(b));
-  const totals = done.map(([, r]) => r.results.reduce((s, x) => s + x.points, 0));
+  const scoring = comparableDay === undefined ? null : scoringRuleForDay(comparableDay);
+  const totals = done.filter(([day]) => scoring === null || scoringRuleForDay(day) === scoring)
+    .map(([, r]) => r.results.reduce((s, x) => s + x.points, 0));
   let longest = 0;
   let run = 0;
   let prev: string | undefined;
@@ -86,6 +91,7 @@ export function playerStats(runs: Readonly<Record<string, SavedRun>>, today: str
   }
   return {
     played: done.length,
+    ...(comparableDay === undefined ? {} : { scoredGames: totals.length }),
     average: totals.length ? Math.round(totals.reduce((a, b) => a + b, 0) / totals.length) : 0,
     best: totals.length ? Math.max(...totals) : 0,
     streak,

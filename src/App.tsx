@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { isMixedSportDay } from './content/cutover';
 import { inventoryDays, loadSlate } from './content/inventory';
+import { dailyTheme } from './content/themes';
 import type { Slate } from './content/schema';
 import { linkMethodOf, parseChallenge } from './engine/challenge';
 import { correctCount, decodeRounds } from './share/outcome';
@@ -9,6 +10,7 @@ import './ui/share.css';
 import { addDays, puzzleDay, puzzleNumber } from './engine/daily';
 import { verifiedDailyRounds, verifiedPreviousBest } from './engine/final-shot';
 import { LAUNCH_DAY } from './engine/launch-config';
+import { scoringRuleForDay } from './engine/scoring';
 import { currentSeason, inSeason, isRetiredDay, playableDays, publicNumber, seasonConfigFrom, seasonOf, type SeasonConfig } from './engine/season';
 import { isQa } from './lib/scores';
 import { currentQuestion, gameReducer, initGame, ROUNDS, totalPoints, type GameAction, type GameState, type Mode, type PracticeTiming, type RoundRecord } from './engine/game';
@@ -217,6 +219,7 @@ export function App() {
   const activeWindowRef = useRef(false);
   const [missing, setMissing] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [homeIntroVisible, setHomeIntroVisible] = useState(false);
   // Where the How to play guide opens, and whether a timed question's clock is live under it.
   const [guideView, setGuideView] = useState<GuideView>('list');
   const [clockLive, setClockLive] = useState(false);
@@ -378,18 +381,19 @@ export function App() {
   }, [openAddress]);
 
   const deferredRollover = useRef(false);
-  // A tab from before a deploy may have the old launch day in its bundle.
+  // A tab from before a deploy may have old season or scoring dates in its bundle.
   const moveToNewDay = useCallback(async (day: string) => {
     setToday(day);
     deferredRollover.current = false;
     try {
       const res = await fetch('/launch.json', { cache: 'no-store', signal: AbortSignal.timeout(5_000) });
       if (res.ok) {
-        const deployed = ((await res.json()) as { launchDay?: unknown }).launchDay;
-        if ((deployed === null || typeof deployed === 'string') && deployed !== LAUNCH_DAY) {
-          window.history.replaceState(null, '', withoutGameLink(window.location));
-          if (reloadForNewVersion()) return;
-        }
+        const { launchDay, scoringDay } = (await res.json()) as { launchDay?: unknown; scoringDay?: unknown };
+        const launchChanged = (launchDay === null || typeof launchDay === 'string') && launchDay !== LAUNCH_DAY;
+        const scoringChanged = (scoringDay === null || typeof scoringDay === 'string')
+          && (typeof scoringDay === 'string' && day >= scoringDay) !== (scoringRuleForDay(day) === 'logarithmic');
+        if (launchChanged) window.history.replaceState(null, '', withoutGameLink(window.location));
+        if ((launchChanged || scoringChanged) && reloadForNewVersion()) return;
       }
     } catch {
       // The offline path still opens the new puzzle from the current bundle.
@@ -438,6 +442,7 @@ export function App() {
 
   // A question link's Skip: today's home, whose own Play is the deliberate start of the clock.
   const skipFromWarmUp = () => {
+    if (!settings.introSeen) updateSettings({ introSeen: true });
     window.history.replaceState(null, '', withoutParams(window.location, ['q', CLAIM_PARAM, 'm']));
     window.scrollTo({ top: 0, behavior: 'instant' });
     void open(puzzleDay(new Date())).finally(() => setPromo(null));
@@ -558,6 +563,7 @@ export function App() {
             showHint={!settings.introSeen}
             onFirstTouch={() => undefined}
             onTutorialDone={() => !settings.introSeen && updateSettings({ introSeen: true })}
+            onHomeIntroVisible={setHomeIntroVisible}
             onWindowActive={() => { activeWindowRef.current = true; }}
             onRunComplete={() => { activeWindowRef.current = false; }}
             archive={archive}
@@ -584,7 +590,9 @@ export function App() {
         </p>
       )}
 
-      <Help open={helpOpen} view={guideView} clockLive={clockLive && view === 'daily'} onClose={() => setHelpOpen(false)} onPrivacy={() => { setHelpOpen(false); setPrivacyOpen(true); }} />
+      <Help open={helpOpen} view={guideView} clockLive={clockLive && view === 'daily'}
+        scoring={view === 'survival' || promo ? 'quadratic' : homeIntroVisible ? 'logarithmic' : scoringRuleForDay(session?.day ?? today)}
+        onClose={() => setHelpOpen(false)} onPrivacy={() => { setHelpOpen(false); setPrivacyOpen(true); }} />
       <PrivacyDialog open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </div>
   );
@@ -614,7 +622,10 @@ function PreviousDailyScore({ today, store }: { today: string; store: SaveStore 
   }, [store, today, yesterday]);
 
   return previous?.day === yesterday ? (
-    <p className="ready-previous">Yesterday: <strong className="tabular">{previous.score} / {MAX_TOTAL}</strong>. Beat it today.</p>
+    <p className="ready-previous">
+      Yesterday: <strong className="tabular">{previous.score} / {MAX_TOTAL}</strong>.
+      {scoringRuleForDay(yesterday) === scoringRuleForDay(today) && ' Beat it today.'}
+    </p>
   ) : null;
 }
 
@@ -625,6 +636,7 @@ function Game(props: {
   showHint: boolean;
   onFirstTouch: () => void;
   onTutorialDone: () => void;
+  onHomeIntroVisible: (visible: boolean) => void;
   onWindowActive: () => void;
   onRunComplete: () => void;
   archive: readonly string[];
@@ -747,6 +759,7 @@ function Game(props: {
   const guess = state.phase === 'adjusting' ? state.window : undefined;
   const questionId = currentQuestion(state).id;
   useLayoutEffect(() => {
+    if (!started && state.results.length === 0 && !guess) return;
     const saved = store.saveRun(session.day, {
       results: state.results,
       advanced,
@@ -756,7 +769,7 @@ function Game(props: {
       try { window.sessionStorage.removeItem(startKey); } catch { /* storage blocked */ }
     }
     if ((daily || untimedPractice) && hasConflictingLock(saved, state.results)) adoptSave(saved);
-  }, [store, session.day, session.kind, state.results, advanced, guess, questionId, daily, untimedPractice, startKey, adoptSave]);
+  }, [started, store, session.day, session.kind, state.results, advanced, guess, questionId, daily, untimedPractice, startKey, adoptSave]);
 
   const pub = publicNumber(session.day, SEASON, today);
   useEffect(() => {
@@ -837,7 +850,7 @@ function Game(props: {
   if (state.phase === 'complete') {
     // Only the current season's runs count, so beta history never inflates an official launch.
     const history = inSeason(store.load().runs, season, SEASON);
-    const stats = playerStats(history, today);
+    const stats = playerStats(history, today, session.day);
     const officialHighlight = freshCompletion && comparesPersonalBest;
     const milestone = officialHighlight
       ? streakMilestone(playerStats(history, session.day).streak)
@@ -907,6 +920,10 @@ function Game(props: {
           store={store}
           today={today}
           config={SEASON}
+          questions={session.slate.questions}
+          introSeen={!props.showHint}
+          onIntroComplete={props.onTutorialDone}
+          onIntroVisible={props.onHomeIntroVisible}
           onStart={props.showHint ? finishTutorial : start}
           previous={<PreviousDailyScore today={today} store={store} />}
           streak={playerStats(inSeason(store.load().runs, season, SEASON), today).streak}
@@ -923,7 +940,9 @@ function Game(props: {
     // challenge (with the date and the score to beat, before any clock starts), or practice.
     const isToday = session.day === today;
     // The score to beat, drawn as the same ledger the sender shared (from the link alone; unverified).
-    const friendRounds = session.viaLink && session.vsRounds ? decodeRounds(session.vsRounds, session.vsGrades) : null;
+    const friendRounds = session.viaLink && session.vsRounds
+      ? decodeRounds(session.vsRounds, session.vsGrades, scoringRuleForDay(session.day))
+      : null;
     const friendStats = friendRounds ? [correctCount(friendRounds) !== null ? `${correctCount(friendRounds)}/5\u00a0correct` : null, session.vsTime !== null ? formatAnswerTime(session.vsTime) : null].filter(Boolean).join(' · ') : '';
     const friendCard = friendRounds && !untimedPractice ? (
       <div className="challenge-card">
@@ -932,14 +951,16 @@ function Game(props: {
       </div>
     ) : null;
     // Name a game the way the home, header and archive rows do: by its number (and date when past).
-    const gameName = isToday ? pub.display : `${pub.display} · ${formatDay(session.day)}`;
+    const theme = dailyTheme(session.day);
+    const themedGame = theme ? `${pub.display} · ${theme}` : pub.display;
+    const gameName = isToday ? themedGame : `${themedGame} · ${formatDay(session.day)}`;
     const gate = untimedPractice
       ? { context: 'Untimed practice', title: 'Ready for five?', body: 'Only daily games count toward your stats.', cta: 'Start practice' }
       : session.viaLink
         ? {
-          context: `Challenge · ${pub.display} · ${formatDay(session.day)}`,
+          context: `Challenge · ${themedGame} · ${formatDay(session.day)}`,
           title: session.vs !== null && session.vs > 0 ? `Beat ${session.vs}/${MAX_TOTAL}` : 'A friend challenged you',
-          body: `The same five NBA questions your friend played, 24 seconds each. ${daily ? 'This counts as today’s daily.' : `${isToday ? 'Practice' : `An earlier game (${formatDay(session.day)})`}: it won’t change your streak or stats.`}`,
+          body: `${session.vs === null ? 'Five NBA questions, 24 seconds each.' : 'The same five NBA questions your friend played, 24 seconds each.'} ${daily ? 'This counts as today’s daily.' : `${isToday ? 'Practice' : `An earlier game (${formatDay(session.day)})`}: it won’t change your streak or stats.`}`,
           cta: 'Start the challenge',
         }
         : daily
@@ -957,7 +978,7 @@ function Game(props: {
     );
   }
 
-  // Difficulty and daily theme metadata stay internal; every round displays its own category.
+  // Round uses the confirmed daily theme as its question context when available.
   const where = untimedPractice ? 'Untimed practice · ' : daily || session.viaLink ? '' : 'Practice · ';
   const label = state.round === ROUNDS - 1
     ? `Final\u00a0window · ${ROUNDS}\u00a0of\u00a0${ROUNDS}`

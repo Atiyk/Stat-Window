@@ -3,18 +3,20 @@ import react from '@vitejs/plugin-react';
 import { scoresApi } from './server/dev-plugin.ts';
 import { activationIssue, assertLaunchEnv, LAUNCH_DAY, NOVEMBER_LAUNCH_ADVANCE } from './src/engine/launch-config.ts';
 import { puzzleDay } from './src/engine/daily.ts';
+import { LOGARITHMIC_SCORING_DAY, scoringDeploymentIssue } from './src/engine/scoring-config.ts';
 
 // The launch day is committed; a leftover dashboard variable that disagrees fails the deploy.
 assertLaunchEnv(process.env);
 
-/** The launch day production serves now, from its /launch.json; undefined when unreadable. */
-async function deployedLaunchDay(): Promise<string | null | undefined> {
+/** The rollout dates production serves, from its /launch.json; undefined when unreadable. */
+async function deployedLaunchManifest(): Promise<{ launchDay: string | null; scoringDay: string | null } | undefined> {
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'stat-window.vercel.app';
   try {
     const res = await fetch(`https://${host}/launch.json`, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
     if (!res.ok) return undefined;
-    const v = ((await res.json()) as { launchDay?: unknown }).launchDay;
-    return v === null || typeof v === 'string' ? v : undefined;
+    const { launchDay, scoringDay = null } = (await res.json()) as { launchDay?: unknown; scoringDay?: unknown };
+    if ((launchDay !== null && typeof launchDay !== 'string') || (scoringDay !== null && typeof scoringDay !== 'string')) return undefined;
+    return { launchDay, scoringDay };
   } catch {
     return undefined;
   }
@@ -27,7 +29,19 @@ async function deployedLaunchDay(): Promise<string | null | undefined> {
 const launchManifest = (): Plugin => ({
   name: 'stat-window-launch-manifest',
   generateBundle() {
-    this.emitFile({ type: 'asset', fileName: 'launch.json', source: JSON.stringify({ launchDay: LAUNCH_DAY }) });
+    this.emitFile({ type: 'asset', fileName: 'launch.json', source: JSON.stringify({ launchDay: LAUNCH_DAY, scoringDay: LOGARITHMIC_SCORING_DAY }) });
+  },
+});
+
+/** Change affected lazy chunk filenames so pre-cutover bundles trigger their existing reload fallback. */
+const scoringChunkIdentity = (): Plugin => ({
+  name: 'stat-window-scoring-chunk-identity',
+  enforce: 'pre',
+  apply: 'build',
+  transform(source, id) {
+    const day = /\/content\/days\/(\d{4}-\d{2}-\d{2})\.json$/.exec(id)?.[1];
+    if (!day || LOGARITHMIC_SCORING_DAY === null || day < LOGARITHMIC_SCORING_DAY) return;
+    return JSON.stringify({ ...JSON.parse(source), _scoringDay: LOGARITHMIC_SCORING_DAY });
   },
 });
 
@@ -37,18 +51,22 @@ export default defineConfig(async ({ command }) => {
   // never ship the launch preview switch.
   if (command === 'build' && process.env.VERCEL_ENV === 'production') {
     if (process.env.VITE_LAUNCH_PREVIEW) throw new Error('VITE_LAUNCH_PREVIEW is set in a production build; the launch preview is for non-production builds only.');
-    const mustCheckProduction = LAUNCH_DAY !== null
+    const checkLaunch = LAUNCH_DAY !== null
       && (LAUNCH_DAY === NOVEMBER_LAUNCH_ADVANCE.to || LAUNCH_DAY <= puzzleDay(new Date()));
     if (process.env.LAUNCH_GUARD_ACK) console.warn(`LAUNCH_GUARD_ACK=${process.env.LAUNCH_GUARD_ACK} is set: delete it from the Vercel environment after this one deploy (docs/LAUNCH.md).`);
-    if (mustCheckProduction) {
-      const deployed = await deployedLaunchDay();
+    if (checkLaunch || LOGARITHMIC_SCORING_DAY !== null) {
+      const deployed = await deployedLaunchManifest();
       const now = new Date();
-      const issue = activationIssue({ launchDay: LAUNCH_DAY, deployed, today: puzzleDay(now), now: now.getTime(), ack: process.env.LAUNCH_GUARD_ACK });
+      const today = puzzleDay(now);
+      const launchIssue = checkLaunch
+        ? activationIssue({ launchDay: LAUNCH_DAY, deployed: deployed?.launchDay, today, now: now.getTime(), ack: process.env.LAUNCH_GUARD_ACK })
+        : null;
+      const issue = launchIssue ?? scoringDeploymentIssue(LOGARITHMIC_SCORING_DAY, deployed?.scoringDay, today);
       if (issue) throw new Error(issue);
     }
   }
   return {
-    plugins: [react(), scoresApi(), launchManifest()],
+    plugins: [react(), scoresApi(), launchManifest(), scoringChunkIdentity()],
     build: { target: 'es2022', sourcemap: false },
   };
 });

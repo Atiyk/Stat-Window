@@ -21,6 +21,7 @@ import { VARIETY_FROM } from '../src/content/formats.ts';
 import { addDays, puzzleDay } from '../src/engine/daily.ts';
 import { isIsoDay } from '../src/engine/season.ts';
 import { NOVEMBER_LAUNCH_ADVANCE } from '../src/engine/launch-config.ts';
+import { LOGARITHMIC_SCORING_DAY, scoringScheduleIssue } from '../src/engine/scoring-config.ts';
 
 export const MIN_OFFICIAL_DAYS = 28;
 /**
@@ -30,6 +31,13 @@ export const MIN_OFFICIAL_DAYS = 28;
  */
 export const MIN_LEAD_DAYS = 2;
 const CONFIG = 'src/engine/launch-config.ts';
+const SCORE_CONFIG = 'src/engine/scoring-config.ts';
+
+/** Before V8 this file is absent. After V8 its declaration is the reviewed source of truth. */
+export function parseScoringConfig(text: string): string | null | undefined {
+  const m = /export const LOGARITHMIC_SCORING_DAY\s*(?::[^=]+)?=\s*(null|'([^']*)'|"([^"]*)")\s*;/.exec(text);
+  return m?.[1] === 'null' ? null : m?.[2] ?? m?.[3];
+}
 
 /** Reads `export const SEASON_ROLLBACK_FROM = 'YYYY-MM-DD' | null` (absent counts as null). */
 export function parseRollbackFrom(text: string): string | null {
@@ -85,11 +93,23 @@ function main() {
   const rollbackFrom = parseRollbackFrom(headText);
   const days = readdirSync(join(import.meta.dirname, '..', 'content', 'days')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, 10));
   const issues = seasonChangeIssues({ base, head, today, days, now: now.getTime(), rollback: base !== null && head === null && rollbackFrom === base });
+  let baseScoring = '';
+  try { baseScoring = execFileSync('git', ['show', `${baseRef}:${SCORE_CONFIG}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { /* before V8: quadratic only */ }
+  const baseScoringDay = baseScoring ? parseScoringConfig(baseScoring) : null;
+  if (baseScoringDay === undefined) issues.push(`Cannot determine the base's scoring date from ${SCORE_CONFIG}.`);
+  else {
+    const scoringIssue = scoringScheduleIssue(baseScoringDay, LOGARITHMIC_SCORING_DAY, today);
+    if (scoringIssue) issues.push(scoringIssue);
+    if (LOGARITHMIC_SCORING_DAY && !days.includes(LOGARITHMIC_SCORING_DAY)) issues.push('The scoring cutover must have a scheduled daily slate.');
+  }
   if (issues.length) {
     console.error(`season-check: ${issues.join('\n  ')}`);
     process.exit(1);
   }
   console.log(head === base ? `season-check: LAUNCH_DAY unchanged (${String(head)}).` : `season-check: LAUNCH_DAY ${String(base)} -> ${String(head)} accepted (today ${today} Eastern).`);
+  console.log(LOGARITHMIC_SCORING_DAY === baseScoringDay
+    ? `season-check: Scoring cutover unchanged (${String(LOGARITHMIC_SCORING_DAY)}).`
+    : `season-check: Scoring cutover ${String(LOGARITHMIC_SCORING_DAY)} accepted (today ${today} Eastern).`);
 }
 
 if (process.argv[1]?.endsWith('season-check.ts')) main();

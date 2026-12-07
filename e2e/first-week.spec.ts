@@ -90,7 +90,7 @@ test('day seven carries the handover note', async ({ page }) => {
 test('practice never starts a first week', async ({ page }) => {
   await open(page, at3pm(day(2)), {}, { [day(1)]: run(day(1), 3) });
   await expect(page.locator('.home-play')).toBeVisible();
-  await expect(page.locator('.home .warm-up')).toBeVisible();
+  await expect(page.locator('.home .warm-up')).toHaveCount(0);
   await expect(strip(page)).toHaveCount(0);
 });
 

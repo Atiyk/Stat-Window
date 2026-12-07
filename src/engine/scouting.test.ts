@@ -39,9 +39,9 @@ describe('outcomes', () => {
 
 describe('risk bands', () => {
   it('uses the potential-points boundaries at 30 and 70', () => {
-    expect([0, 29].map(riskBandOf)).toEqual(['conservative', 'conservative']);
-    expect([30, 69].map(riskBandOf)).toEqual(['balanced', 'balanced']);
-    expect([70, 100].map(riskBandOf)).toEqual(['high', 'high']);
+    expect([0, 29].map((p) => riskBandOf(p))).toEqual(['conservative', 'conservative']);
+    expect([30, 69].map((p) => riskBandOf(p))).toEqual(['balanced', 'balanced']);
+    expect([70, 100].map((p) => riskBandOf(p))).toEqual(['high', 'high']);
     expect(RISK_BANDS.map((b) => [b.min, b.max])).toEqual([[0, 29], [30, 69], [70, 100]]);
   });
 

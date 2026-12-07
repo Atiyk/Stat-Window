@@ -4,7 +4,9 @@ import { currentSeason, type SeasonConfig } from '../engine/season';
 import type { SaveStore } from '../engine/storage';
 import { track, type ShareMethod } from '../lib/track';
 import { CANONICAL_URL } from '../lib/site';
+import { weeklyInvite } from '../share/community';
 import { useOfficialHistory } from './use-history';
+import { CopyInvite } from './CopyInvite';
 import { weeklyCardBlob, type CardFormat } from './share-card';
 import './results-polish.css';
 import './weekly.css';
@@ -101,7 +103,14 @@ export function Weekly({ store, today, config, onBack }: { store: SaveStore; tod
           </nav>
         )}
       </header>
-      {!week || !history ? <p className="loading" aria-live="polite">Loading your week…</p> : <WeekBody key={week.start} week={week} unavailable={history.unavailable.filter((d) => d >= week.start && d <= week.end).length} />}
+      {!week || !history ? <p className="loading" aria-live="polite">Loading your week…</p> : (
+        <WeekBody
+          key={week.start}
+          week={week}
+          current={index === 0}
+          unavailable={history.unavailable.filter((d) => d >= week.start && d <= week.end).length}
+        />
+      )}
     </article>
   );
 }
@@ -130,7 +139,7 @@ function WeekRecord({ week }: { week: Week }) {
   );
 }
 
-function WeekBody({ week, unavailable }: { week: Week; unavailable: number }) {
+function WeekBody({ week, unavailable, current }: { week: Week; unavailable: number; current: boolean }) {
   const maxLabel = week.seasonDays === 7 ? `of ${WEEK_MAX.toLocaleString('en-US')}` : `of ${week.maxPossible.toLocaleString('en-US')} possible`;
   const games = `${week.completed} of ${week.seasonDays}`;
   return (
@@ -150,6 +159,15 @@ function WeekBody({ week, unavailable }: { week: Week; unavailable: number }) {
       <WeekRecord week={week} />
       {week.completed === 0 && <p className="weekly__note">No completed daily games {week.status === 'current' ? 'this week yet' : 'that week'}.</p>}
       {unavailable > 0 && <p className="weekly__note">{unavailable} saved {unavailable === 1 ? 'game' : 'games'} couldn’t be verified.</p>}
+      {current && (
+        <details className="results-fold weekly__competition">
+          <summary>Play with friends</summary>
+          <div className="results-fold__body">
+            <p className="competition-invite__note">Play each day. Post your scorecard after Sunday’s game and compare scores from the same dates.</p>
+            <CopyInvite label="Copy weekly invite" text={weeklyInvite().text} />
+          </div>
+        </details>
+      )}
       {week.completed > 0 && <WeekShare week={week} />}
     </>
   );

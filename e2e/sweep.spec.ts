@@ -104,10 +104,12 @@ test.describe('BUG-03: a window worth 0 is honest before and after the lock', ()
     });
   }
 
-  test('Help explains that a nearly whole ruler also scores 0', async ({ page }) => {
+  test('Help explains that a correct window can be too wide to score', async ({ page }) => {
     await openAt(page, NOV21);
     await page.getByRole('button', { name: 'How to play' }).click();
-    await expect(page.getByRole('dialog', { name: 'How to play' })).toContainText(/nearly the whole ruler.*scores? 0/i);
+    const help = page.getByRole('dialog', { name: 'How to play' });
+    await expect(help).toContainText('A window can be too wide to score.');
+    await expect(help.locator('.window-demo figcaption')).toContainText('The wide window earns 16 points and the tight one earns 79');
   });
 });
 

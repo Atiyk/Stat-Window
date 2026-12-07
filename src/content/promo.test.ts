@@ -162,33 +162,34 @@ describe('upcoming answers', () => {
   /**
    * Same number, different fact: reviewed by hand on 2026-12-05 (Growth V2 critic fixes). A new
    * clash fails until someone checks it and either holds the promo or adds it here with a reason.
+   * IDs keep each review limited to its specific question when an upcoming slate moves.
    */
   const COINCIDENCES: Readonly<Record<string, string>> = {
-    'warriors-2016-wins@2027-01-02': '73–9 record vs Curry threes in a 2018 game',
-    'warriors-2016-wins@2027-01-10': 'season label 2015–16 vs Curry All-Star threes',
-    'warriors-2016-team-threes@2027-01-10': 'season label 2015–16 vs Curry All-Star threes',
-    'dirk-perfect-free-throws@2027-01-21': 'Dirk 24 of 24 vs Wilt 1966–67 scoring',
-    'celtics-2024-wins@2027-01-09': '64–18 record vs 2007 Celtics losing streak',
-    'celtics-2024-wins@2027-01-04': '2023–24 season label vs 2008 Finals comeback',
-    'celtics-2024-wins@2027-01-06': 'chart range 60 to 65 wins vs Bird’s 60 points',
-    'elgin-baylor-scoring-record@2027-01-20': 'date November 15 vs Lakers playoff wins',
-    'elgin-baylor-scoring-record@2027-01-27': 'season label 1960–61 vs Shaq’s 61 points',
-    'celtics-title-streak@2026-12-21': 'eight titles vs Bird’s steals in a 1985 opener',
-    'ray-allen-2010-finals-threes@2026-12-21': 'Allen’s eight threes vs Bird’s steals',
-    'jazz-record-comeback@2026-12-23': '20 seconds left vs Jokić assists',
-    'lakers-blazers-2000-game-7@2027-01-08': '71–55 score vs Kobe’s second half in 2006',
-    'lakers-blazers-2000-game-7@2027-01-25': '71–55 score vs Lillard’s 71 points',
-    'lillard-thunder-buzzer-beater@2026-12-13': 'Lillard’s 50 in 2019 vs Westbrook’s 50 in 2017',
-    'lillard-thunder-buzzer-beater@2027-01-18': 'Lillard’s 50 vs the 1977–78 Blazers’ start',
-    'wade-2006-free-throws@2026-12-06': 'Wade’s 43 vs Luka’s 43 in 2020',
-    'celtics-2008-clincher@2027-01-14': '26 points apiece vs 26 playoff games',
-    'jokic-murray-finals-game-3@2027-01-20': '10 assists vs Jokić’s playoff triple-double count',
-    'wade-2006-free-throws@2026-12-08': 'Wade’s 21 free throws vs Dirk’s 21 seasons in Dallas',
-    'luka-knicks-triple-double@2026-12-08': 'Luka’s 21 rebounds vs Dirk’s 21 seasons in Dallas',
+    'warriors-2016-wins@nba-curry18-g2-threes': '73–9 record vs Curry threes in a 2018 game',
+    'warriors-2016-wins@nba-curry22-allstar-sixteen-threes': 'season label 2015–16 vs Curry All-Star threes',
+    'warriors-2016-team-threes@nba-curry22-allstar-sixteen-threes': 'season label 2015–16 vs Curry All-Star threes',
+    'dirk-perfect-free-throws@nba-wilt67-ppg-v5': 'Dirk 24 of 24 vs Wilt 1966–67 scoring',
+    'celtics-2024-wins@nba-celtics07-losing-streak': '64–18 record vs 2007 Celtics losing streak',
+    'celtics-2024-wins@nba-celtics08-finals-g4-comeback-24': '2023–24 season label vs 2008 Finals comeback',
+    'celtics-2024-wins@nba-bird85-hawks-sixty': 'chart range 60 to 65 wins vs Bird’s 60 points',
+    'elgin-baylor-scoring-record@nba-lakers01-shaq-kobe-fifteen-playoff-wins': 'date November 15 vs Lakers playoff wins',
+    'elgin-baylor-scoring-record@nba-shaq00-birthday-clippers-sixtyone': 'season label 1960–61 vs Shaq’s 61 points',
+    'celtics-title-streak@nba-bird85-opener-steals': 'eight titles vs Bird’s steals in a 1985 opener',
+    'ray-allen-2010-finals-threes@nba-bird85-opener-steals': 'Allen’s eight threes vs Bird’s steals',
+    'jazz-record-comeback@nba-jokic-murray23-finals-g3-20-assists': '20 seconds left vs Jokić assists',
+    'lakers-blazers-2000-game-7@nba-kobe06-second-half-55': '71–55 score vs Kobe’s second half in 2006',
+    'lakers-blazers-2000-game-7@nba-lillard23-seventy-one': '71–55 score vs Lillard’s 71 points',
+    'lillard-thunder-buzzer-beater@nba-westbrook17-50-nuggets-winner': 'Lillard’s 50 in 2019 vs Westbrook’s 50 in 2017',
+    'lillard-thunder-buzzer-beater@nba-blazers78-start': 'Lillard’s 50 vs the 1977–78 Blazers’ start',
+    'wade-2006-free-throws@nba-luka20-clippers-buzzer-43': 'Wade’s 43 vs Luka’s 43 in 2020',
+    'celtics-2008-clincher@nba-celtics08-playoff-games': '26 points apiece vs 26 playoff games',
+    'jokic-murray-finals-game-3@nba-jokic23-playoff-triple-doubles': '10 assists vs Jokić’s playoff triple-double count',
+    'wade-2006-free-throws@nba-dirk-dallas-21-seasons': 'Wade’s 21 free throws vs Dirk’s 21 seasons in Dallas',
+    'luka-knicks-triple-double@nba-dirk-dallas-21-seasons': 'Luka’s 21 rebounds vs Dirk’s 21 seasons in Dallas',
   };
 
   it('every promo that prints an upcoming answer is held from promotion until after that day', () => {
-    for (const c of clashes.filter((x) => !COINCIDENCES[`${x.slug}@${x.day}`])) {
+    for (const c of clashes.filter((x) => !COINCIDENCES[`${x.slug}@${x.id}`])) {
       const until = PROMO_HELD[c.slug];
       expect(until, `${c.slug} prints ${c.answer}, the ${c.day} answer (${c.id})`).toBeDefined();
       expect(until! > c.day, `${c.slug} hold must outlast ${c.day}`).toBe(true);

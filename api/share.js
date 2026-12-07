@@ -188,6 +188,21 @@ function drawSymbol(ctx, x, y, size, colors) {
 	ctx.fill();
 	ctx.restore();
 }
+/** The canonical slate date decides the rule, independent of play date or mode. */
+function scoringRuleForDay(day) {
+	return day >= "2026-12-14" ? "logarithmic" : "quadratic";
+}
+/** Number of decimals implied by a step (0.01 -> 2). */
+function stepDecimals(step) {
+	const s = String(step);
+	const dot = s.indexOf(".");
+	return dot === -1 ? 0 : s.length - dot - 1;
+}
+/** Precision corresponding to a rounded reward, for spoiler-free diagrams and tier marks. */
+function precisionFromPoints(points, scoring = "quadratic") {
+	const share = Math.max(0, Math.min(100, points)) / 100;
+	return scoring === "quadratic" ? Math.sqrt(share) : Math.expm1(share * Math.log1p(2)) / 2;
+}
 // src/engine/summary.ts
 function formatAnswerTime(ms) {
 	const seconds = Math.ceil(ms / 1e3);
@@ -278,21 +293,34 @@ var SHARE_LINK_METHODS = [
 	"x",
 	"link"
 ];
-// src/engine/scoring.ts
-/** Number of decimals implied by a step (0.01 -> 2). */
-function stepDecimals(step) {
-	const s = String(step);
-	const dot = s.indexOf(".");
-	return dot === -1 ? 0 : s.length - dot - 1;
-}
 // src/share/outcome.ts
+/**
+* The spoiler-free shape of a finished game, shared by the results screen, the share
+* images (browser and server) and the challenge link.
+*
+* Each round is reduced to what a stranger may see:
+* - `points`: the round score (already public in every share since launch).
+* - `kind`: whether the answer landed inside the window, just outside it, well outside, or the clock ran out.
+* - `tight`: how tight the window was, as the 0-100 points it was worth (`potentialPoints`).
+*   For a hit this equals `points`; for a miss it is the confidence the player showed.
+*
+* Never the answer, the window's position, its bounds or the question. A window's
+* tightness says how sure the player was, not where the answer is: the same 20%-wide
+* window could have sat anywhere on a scale the recipient has never seen.
+*/
+function withScoring(rounds, scoring) {
+	return scoring === "quadratic" ? rounds : rounds.map((r) => ({
+		...r,
+		scoring
+	}));
+}
 var GRADES = /^[HT0-9a-j]{5}$/;
 /**
 * Rebuilds the rounds from a link's `r` (five scores, already validated) and optional `g`.
 * A `g` that is malformed or contradicts the scores is dropped: the rounds fall back to scores only.
 */
-function decodeRounds(points, grades) {
-	const fallback = () => points.map((p) => p > 0 ? {
+function decodeRounds(points, grades, scoring = "quadratic") {
+	const fallback = () => withScoring(points.map((p) => p > 0 ? {
 		points: p,
 		kind: "hit",
 		tight: p
@@ -300,7 +328,7 @@ function decodeRounds(points, grades) {
 		points: 0,
 		kind: "unknown",
 		tight: null
-	});
+	}), scoring);
 	if (points.length !== 5) return fallback();
 	if (grades === null || !GRADES.test(grades)) return fallback();
 	const out = [];
@@ -332,16 +360,14 @@ function decodeRounds(points, grades) {
 			tight: Number(c) * 10 + 5
 		});
 	}
-	return out;
+	return withScoring(out, scoring);
 }
 var correctCount = (rounds) => rounds.some((r) => r.kind === "unknown") ? null : rounds.filter((r) => r.kind === "hit").length;
 /**
-* Window width as a share of the scale, from its tightness: the inverse of the scoring curve
-* (points = 100 * fraction^2, fraction = 1 - width share, near enough for a drawing).
+* Approximate window width from its rounded reward. Half a step and rounding noise are immaterial at drawing scale.
 */
-function widthShare(tight) {
-	const fraction = Math.sqrt(Math.max(0, Math.min(100, tight)) / 100);
-	return Math.max(.006, 1 - fraction);
+function widthShare(tight, scoring) {
+	return Math.max(.006, 1 - precisionFromPoints(tight, scoring));
 }
 /** FNV-1a, 32-bit. Stable across browsers and Node. */
 function seedOf(text) {
@@ -540,12 +566,40 @@ var TIERS = [
 		max: 100
 	}
 ];
+var LOGARITHMIC_TIERS = [
+	TIERS[0],
+	{
+		...TIERS[1],
+		meaning: "Caught it with a wide window (0–73 points)",
+		min: 0,
+		max: 73
+	},
+	{
+		...TIERS[2],
+		meaning: "Caught it with a solid window (74–90 points)",
+		min: 74,
+		max: 90
+	},
+	{
+		...TIERS[3],
+		meaning: "Caught it with a tight window (91–96 points)",
+		min: 91,
+		max: 96
+	},
+	{
+		...TIERS[4],
+		meaning: "Caught it with a near-perfect window (97–100 points)",
+		min: 97,
+		max: 100
+	}
+];
+var tiersFor = (scoring) => scoring === "logarithmic" ? LOGARITHMIC_TIERS : TIERS;
 var BY_ID = new Map(TIERS.map((t) => [t.id, t]));
 var tierById = (id) => BY_ID.get(id);
 /** The tier for a catch worth `precision` points (an integer 0-100), or null when that is not a valid value. */
-function catchTier(precision) {
+function catchTier(precision, scoring) {
 	if (!Number.isInteger(precision) || precision < 0 || precision > 100) return null;
-	return TIERS.find((t) => t.min !== null && t.max !== null && precision >= t.min && precision <= t.max) ?? null;
+	return tiersFor(scoring).find((t) => t.min !== null && t.max !== null && precision >= t.min && precision <= t.max) ?? null;
 }
 /**
 * One question's tier. Deterministic: the same round always gets the same tier.
@@ -553,8 +607,8 @@ function catchTier(precision) {
 */
 function questionTier(r) {
 	if (r.kind === "miss" || r.kind === "near" || r.kind === "timeout") return tierById("brick");
-	if (r.kind === "hit") return catchTier(r.tight ?? r.points);
-	return r.points > 0 ? catchTier(r.points) : null;
+	if (r.kind === "hit") return catchTier(r.tight ?? r.points, r.scoring);
+	return r.points > 0 ? catchTier(r.points, r.scoring) : null;
 }
 /** The question-by-question emoji sequence, in play order, one mark per completed question. */
 function signature(rounds) {
@@ -605,6 +659,18 @@ var ARCHETYPES = [
 		from: 425
 	}
 ];
+var LOGARITHMIC_ARCHETYPES = [
+	0,
+	150,
+	250,
+	325,
+	400,
+	475
+].map((from, i) => ({
+	...ARCHETYPES[i],
+	from
+}));
+var archetypesFor = (scoring) => scoring === "logarithmic" ? LOGARITHMIC_ARCHETYPES : ARCHETYPES;
 /** Points available per question (scoring.ts MAX_POINTS_PER_ROUND; a test keeps them equal). */
 var PER_QUESTION = 100;
 var STANDARD_QUESTIONS = 5;
@@ -612,12 +678,13 @@ var STANDARD_QUESTIONS = 5;
 * The archetype for a game's total. A game with another number of questions is scaled to
 * the five-question bounds (never padded or truncated). Returns null for an impossible total.
 */
-function archetypeOf(total, questions = STANDARD_QUESTIONS) {
+function archetypeOf(total, questions = STANDARD_QUESTIONS, scoring) {
 	if (!Number.isInteger(questions) || questions < 1) return null;
 	if (!Number.isInteger(total) || total < 0 || total > questions * PER_QUESTION) return null;
 	const scaled = total * STANDARD_QUESTIONS / questions;
-	let found = ARCHETYPES[0];
-	for (const a of ARCHETYPES) if (scaled >= a.from) found = a;
+	const archetypes = archetypesFor(scoring);
+	let found = archetypes[0];
+	for (const a of archetypes) if (scaled >= a.from) found = a;
 	return found;
 }
 // src/share/model.ts
@@ -650,7 +717,7 @@ function buildShareModel(input) {
 		headline: copy.headline,
 		closer: copy.closer,
 		signature: signature(input.rounds),
-		archetype: archetypeOf(total, input.rounds.length),
+		archetype: archetypeOf(total, input.rounds.length, scoringRuleForDay(input.day)),
 		top: input.top ?? null
 	};
 }
@@ -811,7 +878,7 @@ function drawRangeRow(ctx, r, index, x, cy, width, h, family) {
 		ctx.textAlign = "center";
 		ctx.fillText(text, mid, cy + 1);
 	} else if (r.tight !== null || r.kind === "hit") {
-		const w = Math.max(Math.max(4, h * .1), trackW * widthShare(r.tight ?? r.points));
+		const w = Math.max(Math.max(4, h * .1), trackW * widthShare(r.tight ?? r.points, r.scoring));
 		const left = mid - w / 2;
 		const radius = Math.min(h * .22, w / 2);
 		const lw = Math.max(3, h * .08);
@@ -4523,7 +4590,7 @@ async function parseShare(search, deps) {
 			day,
 			label: pub.label,
 			dateLabel: formatDay(day),
-			rounds: decodeRounds(link.rounds, g !== null && g.length === 5 ? g : null),
+			rounds: decodeRounds(link.rounds, g !== null && g.length === 5 ? g : null, scoringRuleForDay(day)),
 			timeMs: link.vsTime
 		});
 	}

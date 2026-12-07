@@ -24,7 +24,7 @@ export function RangeLedger({ rounds, arrive = false, compact = false, owner = '
   return (
     <ol className="range-ledger" data-compact={compact || undefined} data-arrive={arrive || undefined} aria-label="Question by question">
       {rounds.map((r, i) => {
-        const width = r.kind === 'timeout' || (r.tight === null && r.kind !== 'hit') ? null : widthShare(r.tight ?? r.points);
+        const width = r.kind === 'timeout' || (r.tight === null && r.kind !== 'hit') ? null : widthShare(r.tight ?? r.points, r.scoring);
         return (
           <li key={i} className="range-row" data-kind={r.kind} data-zero={r.kind === 'hit' && r.points === 0 ? '' : undefined} style={arrive ? { animationDelay: `${i * 40}ms` } : undefined}>
             <span className="sr-only">{roundSummary(r, i, owner)}</span>

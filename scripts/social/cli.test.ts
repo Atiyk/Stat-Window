@@ -11,6 +11,37 @@ const social = (...args: string[]) => spawnSync(process.execPath,
   { cwd: root, encoding: 'utf8', timeout: 60_000 });
 
 describe('social CLI stdout', () => {
+  it('community weekly prints a reusable invitation tagged for its audience', () => {
+    const r = social('community', 'weekly', '--channel', 'email', '--json');
+    expect(r.status, r.stderr).toBe(0);
+    const data = JSON.parse(r.stdout) as { url: string; text: string };
+    expect(data.url).toBe('https://www.statwindow.app/?utm_source=email&utm_campaign=newsletter-1');
+    expect(data.text).toContain('share your Weekly Scoreboard');
+    expect(data.text.endsWith(data.url)).toBe(true);
+  }, 60_000);
+
+  it('community question gives creators a playable link without printing the prompt or answer', () => {
+    const r = social('community', 'question', 'warriors-2016-wins', '--json');
+    expect(r.status, r.stderr).toBe(0);
+    const data = JSON.parse(r.stdout) as { url: string; text: string };
+    expect(data.url).toBe('https://www.statwindow.app/q/warriors-2016-wins?utm_source=creator&utm_campaign=creator-1');
+    expect(data.text).toContain('Play it and share your score');
+    expect(data.text).not.toMatch(/73|How many|2015–16/);
+  }, 60_000);
+
+  it('themes exports only public metadata and a dated link for each confirmed day', () => {
+    const r = social('themes', '--json');
+    expect(r.status, r.stderr).toBe(0);
+    const rows = JSON.parse(r.stdout) as { day: string; number: number; theme: string; url: string; hook: string }[];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(Object.keys(row)).toEqual(['day', 'number', 'theme', 'url', 'hook']);
+      expect(row.number).toBeGreaterThan(0);
+      expect(new URL(row.url).searchParams.get('day')).toBe(row.day);
+      expect(row.hook).toContain(row.theme);
+    }
+  }, 60_000);
+
   it('export --json prints one valid JSON document with per-question placement links', () => {
     const r = social('export', '--json');
     expect(r.status).toBe(0);

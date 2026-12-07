@@ -4,6 +4,7 @@ import { NBA_CUTOVER } from '../content/cutover';
 import type { PlayerFormat } from '../content/formats';
 import { CORE_INTRO, FORMAT_GUIDE, GUIDE_FORMATS, type TeachingExample } from '../content/teaching';
 import { formatDay } from '../lib/format';
+import type { ScoringRule } from '../engine/scoring';
 import { TeachingPlay } from './TeachingPlay';
 import { WindowDemo } from './WindowDemo';
 import './teaching.css';
@@ -18,7 +19,7 @@ export type GuideView = 'list' | 'intro' | PlayerFormat;
  * player's choice, never forced) but says the clock is running and holds the worked
  * examples until the round resolves.
  */
-export function Help({ open, onClose, onPrivacy, view: requested = 'list', clockLive = false }: {
+export function Help({ open, onClose, onPrivacy, view: requested = 'list', clockLive = false, scoring = 'quadratic' }: {
   open: boolean;
   onClose: () => void;
   onPrivacy?: () => void;
@@ -26,6 +27,7 @@ export function Help({ open, onClose, onPrivacy, view: requested = 'list', clock
   view?: GuideView;
   /** A timed question is on screen with its clock running. */
   clockLive?: boolean;
+  scoring?: ScoringRule;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<GuideView>(requested);
@@ -89,6 +91,7 @@ export function Help({ open, onClose, onPrivacy, view: requested = 'list', clock
             <TeachingPlay
               key={`${view}:${run}`}
               example={example}
+              scoring={scoring}
               className="onboarding-play guide-play"
               label={`${label} example`}
               titleAs="h3"
@@ -122,10 +125,10 @@ export function Help({ open, onClose, onPrivacy, view: requested = 'list', clock
             <p>
               Bracket your estimate and lock it before the 24-second shot clock runs out. Play five NBA questions each day.
             </p>
-            <WindowDemo className="help-demo" />
+            <WindowDemo className="help-demo" scoring={scoring} />
             <p>
-              <strong>Tighter pays more,</strong> up to 100 points a question and 500 a day. A window covering nearly the whole
-              ruler scores 0 even when it catches the answer, and so does a miss or a timeout. Both edges count as inside. The
+              <strong>Tighter pays more,</strong> up to 100 points a question and 500 a day. A window can be too wide to score.
+              A miss or a timeout earns 0. Both edges count as inside. The
               clock keeps running if you switch tabs or reload.
             </p>
 

@@ -140,7 +140,7 @@ function drawRangeRow(ctx: Ctx, r: ShareRound, index: number, x: number, cy: num
     ctx.fillText(text, mid, cy + 1);
   } else if (r.tight !== null || r.kind === 'hit') {
     // True width, down to a one-tick needle: 84 and 100 must look different.
-    const w = Math.max(Math.max(4, h * 0.1), trackW * widthShare(r.tight ?? r.points));
+    const w = Math.max(Math.max(4, h * 0.1), trackW * widthShare(r.tight ?? r.points, r.scoring));
     const left = mid - w / 2;
     const radius = Math.min(h * 0.22, w / 2);
     const lw = Math.max(3, h * 0.08);

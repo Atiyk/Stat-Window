@@ -1,7 +1,7 @@
 import { contextFromEnv, type ApiContext, type ServerSlate } from './api.ts';
 import { fileSlates } from './slates.ts';
 import { memoryStore } from './store.ts';
-import { scoreWindow } from '../src/engine/scoring.ts';
+import { scoreWindow, scoringRuleForDay } from '../src/engine/scoring.ts';
 
 export const DAY = '2026-11-18';
 export const NOON = new Date(`${DAY}T12:00:00Z`);
@@ -31,7 +31,7 @@ export function windowFor(q: ServerSlate['questions'][number], width: number, hi
 export async function roundsFor(day: string, width: number | number[], hit: boolean | boolean[] = true) {
   const slate = (await fileSlates()(day))!;
   const rounds = slate.questions.map((q, i) => windowFor(q, Array.isArray(width) ? width[i]! : width, Array.isArray(hit) ? hit[i]! : hit));
-  const total = slate.questions.reduce((s, q, i) => s + scoreWindow(q, rounds[i]!).points, 0);
+  const total = slate.questions.reduce((s, q, i) => s + scoreWindow(q, rounds[i]!, scoringRuleForDay(slate.date)).points, 0);
   return { rounds, total, slate };
 }
 

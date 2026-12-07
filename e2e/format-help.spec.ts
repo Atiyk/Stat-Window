@@ -71,22 +71,20 @@ async function playExample(page: Page) {
 }
 
 test.describe('first use', () => {
-  test('a new visitor sees the offer, one Play, the terms and a real question to try', async ({ page }) => {
+  test('a new visitor sees a real question first with a clearly timed route to the daily', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
     await page.goto('/');
     const home = page.locator('.home');
-    await expect(home.getByRole('heading', { level: 1 })).toHaveText('Five NBA questions. 500 points on the line.');
-    await expect(home.locator('.home-eyebrow')).toHaveText('Daily NBA trivia · Game 12');
-    await expect(home).toContainText('If the answer is inside, the tighter your range, the more you score.');
-    await expect(home.getByText('A miss scores zero.', { exact: false })).toHaveCount(0);
-    await expect(home.getByRole('button', { name: 'Play today’s game' })).toHaveCount(1);
-    await expect(home.locator('.home-terms')).toHaveText('Free · No account · 24 seconds a question · New game every day');
+    await expect(home.getByRole('heading', { level: 1 })).toHaveText(/2015–16 Golden State Warriors/);
+    await expect(home.locator('.home-eyebrow')).toHaveText('Game 12 · 24 seconds per question');
+    await expect(home.getByRole('button', { name: 'Skip to today’s game' })).toHaveCount(1);
     const warm = home.locator('.warm-up');
-    await expect(warm.getByRole('heading', { level: 2 })).toHaveText(/2015–16 Golden State Warriors/);
-    await expect(warm).toContainText('Warm-up · No timer · Doesn’t count');
-    await expect(warm.locator('.onboarding-coach')).toHaveText('Drag a bracket or tap a number.');
+    await expect(warm).toContainText('Warm-up · No timer');
+    await expect(warm.locator('.onboarding-coach')).toHaveText('Drag or type to bracket the answer.');
     await expect(page.locator('.onboarding-play')).toHaveCount(0);
     await expect(page.getByRole('timer')).toHaveCount(0);
+    await page.getByRole('button', { name: 'How to play', exact: true }).first().click();
+    await expect(guide(page).locator('.window-demo__row[data-row="wide"] .window-demo__points')).toHaveText('+54');
   });
 
   test('a saved sound preference never opens audio and does not block play', async ({ page }) => {
@@ -177,7 +175,7 @@ test.describe('first use', () => {
   test('Play on the home starts the daily in one tap and retires the walkthrough', async ({ page }) => {
     await page.clock.install({ time: BETA_DAY });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Play today’s game' }).click();
+    await page.getByRole('button', { name: 'Skip to today’s game' }).click();
     await expect(page.locator('.round:not(.onboarding-play) .question')).toBeVisible();
     expect(JSON.parse((await snapshot(page)).local[SAVE_KEY]!).settings.introSeen).toBe(true);
   });

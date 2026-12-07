@@ -101,7 +101,8 @@ Report small numbers as counts with an interval, not as rates: 7 of 10 is "somew
 | `/e/tutorial/{start,skip,complete}` | the first-play tutorial was shown (per page load) / skipped before its lock / played through to its Play button (V5.2) | tutorial start and completion |
 | `/e/home/view/{new,return}` | the pregame home for today's unstarted official daily was rendered, once per browser and puzzle day. `new` = this browser has not finished an official daily this season | **eligible home exposure**: the activation denominator. Unlike the raw `/` page view it excludes results revisits, practice, challenge links and question links, and QA browsers land under `/e/qa/` |
 | `/e/home/play/{new,return}` | the home's "Play today's game" was pressed, once per browser and day | Play intent per exposure |
-| `/e/warmup/{home,link}/{start,complete,play}` | the untimed warm-up (home page, or a `/q/<slug>` question link): first bracket move / answer revealed / its "Play today's game" pressed. Once per browser, place, question and day | does the warm-up teach and convert? |
+| `/e/warmup/{home,link}/{start,complete,play}` | first range change, answer revealed and “Play today’s game” pressed in the untimed question. Each count is once per browser, surface, question and day. | intro engagement and official-play intent |
+| `/e/warmup/home/{open,skip}` | the homepage showed the playable intro or the player pressed “Skip to today’s game.” Skip also counts the established `home/play` path. | exposure and bypass for the V8 intro |
 | `/e/warmup/link/{open,invalid,skip}` | a question link opened a published question / an unknown, malformed or retired slug (sent to today's game) / "Skip to today's game" pressed before answering (it opens today's home, so the home funnel follows) | question-link arrivals and broken links |
 | `/e/results/{mode}` | a results screen was rendered for a finished run, once per run | results reached. Not the same moment as `complete/*`: a completion can be followed by a closed tab, and a finished day can be reopened |
 | `/e/return-start/daily/{first,gap-1,gap-2-6,gap-7plus}` | an official daily for today started (once per browser and day), by days since this browser last finished an official daily | first official start vs next-day start vs return after missing days |
@@ -119,15 +120,16 @@ Capacity model (Vercel Hobby: 50,000 events a month per team, shared by every pr
 
 | One finished official daily | Unsampled | Sampled (rate 1) |
 |---|---|---|
-| New or returning browser, Play on the home: `/`, `visit/new` (or `visit/return` on the day's first open), `home/view`, `home/play`, `start`, `return-start`, `complete`, `streak`, `results` | 9 | 16 (+ `sample/start`, `first-touch`, five `lock`) |
-| New browser through the home warm-up (`warmup/home/{start,complete,play}` replaces `home/play`) | 11 | 18 |
+| Browser that already saw the intro, Play on the home: `/`, `visit/new` (or `visit/return` on the day's first open), `home/view`, `home/play`, `start`, `return-start`, `complete`, `streak`, `results` | 9 | 16 (+ `sample/start`, `first-touch`, five `lock`) |
+| First-time browser bypasses the home warm-up (`warmup/home/{open,skip}` in addition to the direct Play path) | 11 | 18 |
+| First-time browser plays through the home warm-up (`warmup/home/{open,start,complete,play}` replaces `home/play`) | 12 | 19 |
 | New browser through a `/q/<slug>` link (`warmup/link/{open,start,complete,play}` + `q/<slug>/{open,complete,start}`, no home view). The `/q` hop always sets `utm_source`, so add the referral +3 below (17 / 24) | 14 | 21 |
 | Add for a tagged referral (`referral/<channel>/{landing,start,complete}`) | +3 | +3 |
 | Add for a tagged campaign (`campaign/<id>/{landing,start,complete}`) | +3 | +3 |
 | Add per share (`tap-share` + outcome) | +2 | +2 |
 | Worst case: tagged question link with referral and campaign, one share | 22 | 29 |
 
-Other loads: a new browser that leaves the home without playing sends 3 (`/`, `visit/new`, `home/view`); a later page load the same day sends 1 (`/`).
+Other loads: a first-time browser that leaves without touching the warm-up sends 4 (`/`, `visit/new`, `home/view`, `warmup/home/open`). A later load of the same screen that day sends 1 (`/`).
 
 Monthly headroom at 50,000, with nothing else on the team: about 5,500 finished games unsampled (185 a day), 3,100 at rate 1 through the home (105 a day), 4,650 at rate 0.25 (155 a day), and 1,700 in the worst case above (57 a day). A launch post that brings 1,000 visitors in a day, a third of whom finish one tagged game, uses roughly 333 × 27 + 667 × 6 ≈ 13,000 events: a quarter of the month in one day.
 
@@ -145,7 +147,7 @@ Divide sampled counts by the rate when comparing periods, and note the date of a
 | Metric | From | Early hypothesis to test |
 | --- | --- | --- |
 | Activation (new browsers) | (`home/play/new` + `warmup/home/play`) ÷ `home/view/new`, and `return-start/daily/first` ÷ `home/view/new`. The warm-up shows only to new browsers, and its Play starts the daily without a `home/play` | move toward 40–45% |
-| Warm-up value | `warmup/home/start` ÷ `home/view/new`; `warmup/home/play` ÷ `warmup/home/complete` | a meaningful share try it; a majority of reveals press Play |
+| Warm-up value | `warmup/home/start` ÷ `warmup/home/open`, `warmup/home/complete` ÷ `warmup/home/start`, and `warmup/home/play` ÷ `warmup/home/complete` | how many browsers try it, see the answer and press Play. Use a post-V8 export window for exposure ratios because V7 sent starts before the homepage exposure event existed. |
 | Question-link conversion | `warmup/link/play` ÷ `warmup/link/open`; skips (`warmup/link/skip`) then show up as home views and Plays | any start is a signal at today's volume |
 | Next-day official start | `return-start/daily/gap-1` per day, next to the previous day's completions | rising |
 | First-screen understanding | `sample/first-touch/daily` ÷ `sample/start/daily` | > 90% |

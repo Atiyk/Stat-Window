@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-suns05-season-win-gain",
+      "id": "nba-heat20-regular-wins",
       "sport": "NBA",
-      "prompt": "Jason Kidd's arrival lifted the 2001–02 Nets by 26 wins. By how many wins did Steve Nash's return improve the 2004–05 Suns?",
-      "context": "Phoenix Suns · 2004–05 vs 2003–04",
-      "answer": 33,
+      "prompt": "The chart shows regular-season wins for four other East finalists. How many did the 2019–20 Heat win before their Bubble run to the Finals?",
+      "context": "Miami · Jimmy Butler's first season · 73 games before the Bubble",
+      "answer": 44,
       "unit": {
-        "singular": "additional win",
-        "plural": "additional wins"
+        "singular": "win",
+        "plural": "wins"
       },
-      "min": 15,
-      "max": 55,
+      "min": 22,
+      "max": 80,
       "step": 1,
-      "note": "33: from 29 wins to 62, the third-biggest one-year jump in NBA history at the time.",
+      "note": "44–29, a fifth seed's record; Miami then knocked out top-seeded Milwaukee on the way to the Finals.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-        "quote": "The 33-win improvement over the 2003–04 campaign constituted the third-best year-to-year jump in NBA history."
+        "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+        "quote": "Record | 44–29 (.603)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,40 +32,78 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Phoenix brought Steve Nash back from Dallas on a major free-agent contract.",
+          "text": "This was Miami's first complete season without retired Dwyane Wade.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-            "quote": "the Suns re-acquired All-Star guard Steve Nash from the Dallas Mavericks"
+            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+            "quote": "It was the first time since 2016-17 that Dwyane Wade was not on the Miami Heat roster"
           }
         },
         {
-          "text": "Mike D'Antoni's attack prioritized quick ball movement, pick-and-rolls and frequent three-pointers.",
+          "text": "Jimmy Butler was in his first season with Miami.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-            "quote": "emphasized rapid ball movement, pick-and-rolls, and high-volume three-point shooting"
+            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+            "quote": "It was the first season for Jimmy Butler on the Heat"
           }
         },
         {
-          "text": "A white memorial patch on the Suns' jerseys honored former coach and broadcaster Cotton Fitzsimmons.",
+          "text": "Miami was among twenty-two teams invited to the NBA bubble.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-            "quote": "wearing a white patch on their jerseys for the entire season"
+            "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+            "quote": "the Heat were one of 22 teams invited to the NBA Bubble"
           }
         }
       ],
+      "chart": {
+        "title": "East finalists' regular-season wins",
+        "unit": "wins",
+        "points": [
+          {
+            "label": "Celtics '08",
+            "value": 66
+          },
+          {
+            "label": "Hawks '15",
+            "value": 60
+          },
+          {
+            "label": "Raptors '19",
+            "value": 58
+          },
+          {
+            "label": "Heat '20",
+            "value": null
+          },
+          {
+            "label": "Celtics '24",
+            "value": 64
+          }
+        ]
+      },
       "meta": {
-        "format": "reference",
-        "family": "wins-change",
-        "era": "2000s",
+        "format": "missing-point",
+        "family": "wins-season",
+        "era": "cross-era",
         "subjects": [
-          "Phoenix Suns"
+          "Miami Heat"
         ],
         "supports": [
-          "nba-nets02-improvement"
+          "nba-celtics08-wins",
+          "nba-hawks15-regular-wins",
+          "nba-raptors19-regular-wins",
+          "nba-celtics24-wins"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "When the season resumed, Miami was one of 22 teams invited to the NBA Bubble.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2019%E2%80%9320_Miami_Heat_season",
+          "quote": "On June 4, the Heat were one of 22 teams invited to the NBA Bubble."
+        }
       }
     },
     {
@@ -224,23 +262,23 @@
       }
     },
     {
-      "id": "nba-mavs06-g4-q4",
+      "id": "nba-kerr16-games-missed",
       "sport": "NBA",
-      "prompt": "The chart shows two other teams' frozen quarters on a big stage. How many fourth-quarter points did Dallas score in 2006 Finals Game 4?",
-      "context": "2006 NBA Finals · Game 4 · at Miami",
-      "answer": 7,
+      "prompt": "Golden State opened 2015–16 with 24 straight wins. Coach Steve Kerr, out with a back injury, missed how many games to start?",
+      "context": "Golden State Warriors · 2015–16 regular season",
+      "answer": 43,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "game",
+        "plural": "games"
       },
-      "min": 0,
-      "max": 26,
+      "min": 25,
+      "max": 75,
       "step": 1,
-      "note": "Seven. Miami won 98–74 to even the series 2–2, then won the next two games for the title.",
+      "note": "43 games; Luke Walton went 39–4 as interim coach, with the wins credited to Kerr.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2006_NBA_Finals",
-        "quote": "Miami held Dallas to just seven points in the fourth quarter"
+        "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+        "quote": "Steve Kerr missed the first 43 regular season games because of a back injury."
       },
       "verified": {
         "on": "2026-11-16",
@@ -249,59 +287,50 @@
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Miami's defense held Dallas to an unusually low final-quarter total in a blowout that tied the series.",
+          "text": "Assistant Luke Walton steered Golden State to a remarkable start while Steve Kerr recovered.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2006_NBA_Finals",
-            "quote": "The Mavericks' fourth quarter was the lowest ever by any team during the NBA Finals."
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "Assistant coach Luke Walton served as interim head coach during Kerr's absence and he led the Warriors to a 39–4 start"
           }
         },
         {
-          "text": "Jerry Stackhouse was suspended for the next game after a flagrant foul in this contest.",
+          "text": "Golden State opened the season with 24 consecutive wins.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2006_NBA_Finals",
-            "quote": "Jerry Stackhouse committed a flagrant foul that resulted in his suspension for Game 5."
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "best start to a season (24–0)"
           }
         },
         {
-          "text": "Shaquille O'Neal grabbed 13 rebounds in that Miami victory.",
+          "text": "Stephen Curry and Klay Thompson combined to average 52.2 points per game that regular season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2006_NBA_Finals",
-            "quote": "Rebs: Shaquille O'Neal 13"
+            "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+            "quote": "combining to average 52.2 points per game"
           }
         }
       ],
-      "chart": {
-        "title": "Offenses that stalled for a quarter",
-        "unit": "points",
-        "points": [
-          {
-            "label": "Celtics '87",
-            "value": 12
-          },
-          {
-            "label": "Mavs '06",
-            "value": null
-          },
-          {
-            "label": "Thunder '24",
-            "value": 14
-          }
-        ]
-      },
       "meta": {
-        "format": "missing-point",
-        "family": "points-period",
-        "era": "cross-era",
+        "format": "reference",
+        "family": "games-missed",
+        "era": "2010s",
         "subjects": [
-          "Dallas Mavericks"
+          "Steve Kerr",
+          "Golden State Warriors"
         ],
         "supports": [
-          "nba-celtics87-g6-q3",
-          "nba-bucks24-cup-quarter"
+          "nba-gsw16-start"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "That June, Cleveland beat them to become the first team to overturn a 3–1 deficit in the Finals.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+          "quote": "the first team in NBA history to come back from a 3–1 series deficit"
+        }
       }
     },
     {

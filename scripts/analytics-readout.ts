@@ -154,15 +154,20 @@ export function readout(raw: Counts, min = 30, cohort: Cohort = 'beta'): Row[] {
   // pregame home for today's official daily, a cleaner denominator than raw page loads.
   const viewsNew = sum(counts, '/e/home/view/new');
   const viewsReturn = sum(counts, '/e/home/view/return');
-  // The headline activation rate: either Play on the new-browser home (the hero's, or the warm-up's
+  // The headline activation rate: either Play on the new-browser home (directly, or from the warm-up
   // after its reveal, which starts the daily without a home/play).
   const playsNew = sum(counts, '/e/home/play/new') + sum(counts, '/e/warmup/home/play');
   rows.push(row('home (new browsers): Play pressed per home view, either button', '(home/play/new + warmup/home/play) ÷ home/view/new', playsNew, viewsNew, true));
-  rows.push(row('home (new browsers): hero Play per home view', 'home/play/new ÷ home/view/new', sum(counts, '/e/home/play/new'), viewsNew, true));
+  rows.push(row('home (new browsers): direct Play per home view', 'home/play/new ÷ home/view/new', sum(counts, '/e/home/play/new'), viewsNew, true));
   rows.push(row('home (returning): Play pressed per home view', 'home/play/return ÷ home/view/return', sum(counts, '/e/home/play/return'), viewsReturn, true));
   rows.push(row('home: official starts per home view (any entry)', 'return-start/daily/* ÷ home/view/*', sum(counts, '/e/return-start/daily'), viewsNew + viewsReturn));
   const wuStart = sum(counts, '/e/warmup/home/start');
   const wuDone = sum(counts, '/e/warmup/home/complete');
+  const wuOpen = sum(counts, '/e/warmup/home/open');
+  if (wuOpen > 0) {
+    rows.push(row('home warm-up: tried per introduction shown', 'warmup/home/start ÷ warmup/home/open', wuStart, wuOpen, true));
+    rows.push(row('home warm-up: skipped per introduction shown', 'warmup/home/skip ÷ warmup/home/open', sum(counts, '/e/warmup/home/skip'), wuOpen, true));
+  }
   rows.push(row('home warm-up: tried per new-browser home view', 'warmup/home/start ÷ home/view/new', wuStart, viewsNew, true));
   rows.push(row('home warm-up: answer revealed per try', 'warmup/home/complete ÷ warmup/home/start', wuDone, wuStart, true));
   rows.push(row('home warm-up: Play pressed per reveal', 'warmup/home/play ÷ warmup/home/complete', sum(counts, '/e/warmup/home/play'), wuDone, true));
@@ -333,7 +338,7 @@ export function sampledEvents(text: string): number {
 }
 
 /**
- * Exact analytics events for one finished official daily, from the code (src/lib/track.ts, App.tsx,
+ * Typical analytics events for one finished official daily, from the code (src/lib/track.ts, App.tsx,
  * Home.tsx, WarmUp.tsx) and pinned by e2e/analytics.spec.ts. Entry: `home` = Play on the home;
  * `warmup` = the home warm-up's Play; `question` = a /q/<slug> link's Play.
  */
@@ -348,8 +353,8 @@ export type GameProfile = {
 export function eventsPerGame(p: GameProfile): number {
   let n = 1; // the real `/` page view
   n += 1; // visit/new, or visit/return on the browser's first open of a new puzzle day
-  n += p.entry === 'home' ? 2 // home/view + home/play
-    : p.entry === 'warmup' ? 4 // home/view + warmup/home/{start,complete,play}
+  n += p.entry === 'home' ? (p.player === 'new' ? 4 : 2) // home/view + home/play; first visit also opens and skips the intro
+    : p.entry === 'warmup' ? 5 // home/view + warmup/home/{open,start,complete,play}
       : 7; // warmup/link/{open,start,complete,play} + q/<slug>/{open,complete,start}
   n += 5; // start/daily, return-start/daily/*, complete/daily/*, streak/daily/*, results/daily
   if (p.sampled) n += 7; // sample/start, sample/first-touch, five sample/lock

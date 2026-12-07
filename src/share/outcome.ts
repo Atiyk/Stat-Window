@@ -12,7 +12,7 @@
  * tightness says how sure the player was, not where the answer is: the same 20%-wide
  * window could have sat anywhere on a scale the recipient has never seen.
  */
-import { potentialPoints } from '../engine/scoring';
+import { potentialPoints, precisionFromPoints, type ScoringRule } from '../engine/scoring';
 import type { RoundRecord } from '../engine/game';
 
 export type RoundKind = 'hit' | 'near' | 'miss' | 'timeout' | 'unknown';
@@ -22,6 +22,8 @@ export type ShareRound = {
   readonly kind: RoundKind;
   /** 0-100: what the window was worth. null when unknown (older links). */
   readonly tight: number | null;
+  /** Kept on the in-memory model; a link can infer this from its existing day. */
+  readonly scoring?: ScoringRule;
 };
 
 /** A miss within this share of the whole scale counts as "just outside". */
@@ -30,14 +32,14 @@ export const NEAR_MISS_SHARE = 0.05;
 type ScaleLike = { readonly min: number; readonly max: number; readonly step: number };
 
 /** Reduces a finished run to its shareable shape. `questions` supplies only the scale. */
-export function shareRounds(results: readonly RoundRecord[], questions: readonly ScaleLike[]): ShareRound[] {
-  return results.map((r, i) => {
+export function shareRounds(results: readonly RoundRecord[], questions: readonly ScaleLike[], scoring: ScoringRule = 'quadratic'): ShareRound[] {
+  const rounds = results.map((r, i): ShareRound => {
     const q = questions[i];
     if (r.timedOut) return { points: 0, kind: 'timeout', tight: 0 };
     let tight: number | null = r.hit ? r.points : null;
     if (!r.hit && q) {
       try {
-        tight = potentialPoints(q, { lo: r.lo, hi: r.hi });
+        tight = potentialPoints(q, { lo: r.lo, hi: r.hi }, scoring);
       } catch {
         tight = null;
       }
@@ -47,6 +49,11 @@ export function shareRounds(results: readonly RoundRecord[], questions: readonly
     const near = span > 0 && r.missBy > 0 && r.missBy / span <= NEAR_MISS_SHARE;
     return { points: 0, kind: near ? 'near' : 'miss', tight };
   });
+  return withScoring(rounds, scoring);
+}
+
+function withScoring(rounds: ShareRound[], scoring: ScoringRule): ShareRound[] {
+  return scoring === 'quadratic' ? rounds : rounds.map((r) => ({ ...r, scoring }));
 }
 
 /*
@@ -73,8 +80,8 @@ export function encodeGrades(rounds: readonly ShareRound[]): string | null {
  * Rebuilds the rounds from a link's `r` (five scores, already validated) and optional `g`.
  * A `g` that is malformed or contradicts the scores is dropped: the rounds fall back to scores only.
  */
-export function decodeRounds(points: readonly number[], grades: string | null): ShareRound[] {
-  const fallback = (): ShareRound[] => points.map((p) => (p > 0 ? { points: p, kind: 'hit', tight: p } : { points: 0, kind: 'unknown', tight: null }));
+export function decodeRounds(points: readonly number[], grades: string | null, scoring: ScoringRule = 'quadratic'): ShareRound[] {
+  const fallback = (): ShareRound[] => withScoring(points.map((p) => (p > 0 ? { points: p, kind: 'hit', tight: p } : { points: 0, kind: 'unknown', tight: null })), scoring);
   if (points.length !== 5) return fallback();
   if (grades === null || !GRADES.test(grades)) return fallback();
   const out: ShareRound[] = [];
@@ -90,17 +97,15 @@ export function decodeRounds(points: readonly number[], grades: string | null): 
     else if (c >= 'a' && c <= 'j') out.push({ points: 0, kind: 'near', tight: (c.charCodeAt(0) - 97) * 10 + 5 });
     else out.push({ points: 0, kind: 'miss', tight: Number(c) * 10 + 5 });
   }
-  return out;
+  return withScoring(out, scoring);
 }
 
 export const correctCount = (rounds: readonly ShareRound[]): number | null =>
   rounds.some((r) => r.kind === 'unknown') ? null : rounds.filter((r) => r.kind === 'hit').length;
 
 /**
- * Window width as a share of the scale, from its tightness: the inverse of the scoring curve
- * (points = 100 * fraction^2, fraction = 1 - width share, near enough for a drawing).
+ * Approximate window width from its rounded reward. Half a step and rounding noise are immaterial at drawing scale.
  */
-export function widthShare(tight: number): number {
-  const fraction = Math.sqrt(Math.max(0, Math.min(100, tight)) / 100);
-  return Math.max(0.006, 1 - fraction);
+export function widthShare(tight: number, scoring?: ScoringRule): number {
+  return Math.max(0.006, 1 - precisionFromPoints(tight, scoring));
 }

@@ -126,7 +126,7 @@ describe('archetypes', () => {
   });
 
   it('describe their ranges for the legend', () => {
-    expect(ARCHETYPES.map(archetypeRange)).toEqual(['0–99', '100–199', '200–274', '275–349', '350–424', '425–500']);
+    expect(ARCHETYPES.map((archetype) => archetypeRange(archetype))).toEqual(['0–99', '100–199', '200–274', '275–349', '350–424', '425–500']);
   });
 
   it('use the same per-question maximum as the scorer', () => {

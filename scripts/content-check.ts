@@ -9,6 +9,7 @@ import { checkInventory, checkLock, parseSlate, runwayDays, type ContentLock, ty
 import { puzzleDay } from '../src/engine/daily.ts';
 import { buildSlates, loadNbaData, serializeSlate, validateNba } from './nba/model.ts';
 import { DAYS_DIR } from './nba/publish.ts';
+import { syncPublicThemes } from './nba/public-themes.ts';
 
 const dir = join(import.meta.dirname, '..', 'content', 'days');
 const todayArg = process.argv.indexOf('--today');
@@ -38,6 +39,11 @@ const warnings = [...report.warnings, ...locked.warnings];
 const nba = loadNbaData();
 const nbaReport = validateNba(nba);
 errors.push(...nbaReport.errors.map((e) => `data/nba: ${e}`));
+try {
+  syncPublicThemes(nba, true);
+} catch (error) {
+  errors.push(error instanceof Error ? error.message : String(error));
+}
 for (const s of buildSlates(nba)) {
   let current = '';
   try {

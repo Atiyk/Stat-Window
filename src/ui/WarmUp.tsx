@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { TeachingExample } from '../content/teaching';
 import type { RoundScore } from '../engine/scoring';
 import { questionChallengeUrl, type QuestionClaim } from '../engine/question-challenge';
@@ -10,32 +10,33 @@ import {
   CLAIM_NOTE, claimInvite, claimTier, comparisonLine, questionPrompt, questionResultText, questionResultTier, xQuestionIntent,
 } from '../share/question-result';
 import { copyText } from './clipboard';
+import { dataUrlOf } from './data-url';
 import { downloadQuestionCard, preloadQuestionCard, renderQuestionResultCard } from './question-card-loader';
 import { TeachingPlay } from './TeachingPlay';
 import './warm-up.css';
 
 /**
- * One untimed question before the official five: the home page's warm-up and the standalone
- * question links (`/q/<slug>`). It is TeachingPlay (real Readout, Ruler, scoring and reveal) with
- * no store: nothing here touches a daily, practice or Survival save, a streak, a best or a
- * percentile, and no shot clock is mounted. After the reveal, today's official game stays the
- * one primary step (`playLabel`).
+ * One untimed question before the official five. The first-play home and standalone links
+ * use the same TeachingPlay controls and keep scores, streaks and timers separate.
  *
  * Question links (V7, docs/V7-SPRINT.md 4.2) also offer one way to challenge someone with this
  * question and score (`/q/<slug>?s=<score>&m=<method>`), and a link that arrives with a claimed
  * score shows it before the question and the real difference after the reveal. The claim is
  * unverified, labelled so, and never stored.
  */
-export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headingId, slug, claim = null, shareable = false }: {
+export function WarmUp({ example, where, today, todayGame, playLabel, onPlay, onSkip, onComplete, slug, claim = null, shareable = false }: {
   example: TeachingExample;
   where: 'home' | 'link';
   today: string;
+  /** The daily game name, with its theme when one is confirmed. */
+  todayGame?: string;
   /** "Play today's game", or "See today's result" once today's five is done. */
   playLabel: string;
   onPlay: () => void;
-  /** Question links only: leave without answering, to today's home (its Play is the start). */
+  /** Bypass the question. Home starts today's game, a question link opens today's home. */
   onSkip?: (() => void) | undefined;
-  headingId?: string;
+  /** Home uses completion to remember that this browser has seen the introduction. */
+  onComplete?: () => void;
   /** Question links: the allow-listed slug this question was opened from. */
   slug?: string | undefined;
   /** Question links: a friend's claimed score from the link (unverified), or null. */
@@ -52,19 +53,20 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
     if (vs) trackOnce(`promo:vs-open:${vs.slug}:${today}`, today, { name: 'promo', slug: vs.slug, step: 'vs-open' });
   }, [vs?.slug, vs?.score !== undefined, today]); // eslint-disable-line react-hooks/exhaustive-deps
   const [last, setLast] = useState<RoundScore | null>(null);
+  const timerInfoId = useId();
   const onProgress = useCallback((step: 'move' | 'lock' | 'resolved', score: RoundScore | null) => {
     if (step === 'move') once('start');
     if (step === 'resolved') {
       setLast(score);
       once('complete');
+      onComplete?.();
       if (vs) trackOnce(`promo:vs-complete:${vs.slug}:${today}`, today, { name: 'promo', slug: vs.slug, step: 'vs-complete' });
     }
-  }, [once, vs?.slug, today]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [onComplete, once, vs?.slug, today]); // eslint-disable-line react-hooks/exhaustive-deps
   const play = () => { once('play'); onPlay(); };
-  // A question link is someone else's post: a visitor who came for the game, not this question,
-  // must not have to answer it first. The home page already has its own Play above the warm-up.
   const skip = () => { once('skip'); (onSkip ?? onPlay)(); };
   const link = where === 'link';
+  const dailyInfo = `${todayGame ?? 'Today’s game'} · 24 seconds per question`;
   const share = useQuestionShare(link && shareable && slug ? slug : null, example, last, today, vs?.score ?? null);
   const tier = last ? questionResultTier({ hit: last.hit, points: last.points }) : null;
   const claimed = vs ? claimTier(vs.score) : null;
@@ -75,16 +77,18 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
         example={example}
         className={`warm-up warm-up--${where}`}
         label={where === 'home' ? 'Warm-up question' : 'One-question warm-up'}
-        titleAs={where === 'home' ? 'h2' : 'h1'}
-        titleId={headingId}
+        titleClassName={link ? '' : 'onboarding-practice-title'}
         focusTitle={where === 'link'}
+        scoring={link ? undefined : 'logarithmic'}
+        briefReveal={!link}
+        showContext={link}
         coach
         onProgress={onProgress}
         status={(phase) => (
           <>
             <p className="context warm-up__status">
               {where === 'home' ? (
-                <><span className="warm-up__kind">Warm-up</span><span aria-hidden="true"> · </span>No timer · Doesn’t count</>
+                <><span className="warm-up__kind">Warm-up</span><span aria-hidden="true"> · </span>No timer</>
               ) : (
                 // A cold arrival from a post may not know the site: say what it is, then the terms.
                 <><span className="warm-up__kind">Stat Window</span><span aria-hidden="true"> · </span>One NBA question · No timer</>
@@ -109,21 +113,27 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
             )}
           </div>
         ) : null}
-        afterStory={link ? null : <p className="warm-up__next">{nextLine(last)}</p>}
         actions={({ phase, moved, lock, replay }) => (
           phase === 'ready' ? (
             <>
               <button type="button" className="btn btn-primary" disabled={!moved} onClick={lock}>
-                {moved ? 'Lock it in' : 'Drag a bracket first'}
+                {moved || !link ? 'Lock it in' : 'Drag a bracket first'}
               </button>
-              {where === 'link' && (
+              {link ? (
                 <button type="button" className="btn btn-quiet warm-up__skip" onClick={skip}>Skip to today’s game</button>
+              ) : (
+                <div className="warm-up__official">
+                  <button type="button" className="btn btn-quiet warm-up__skip home-play" aria-describedby={timerInfoId} onClick={skip}>Skip to today’s game</button>
+                  <p className="home-eyebrow" id={timerInfoId}>{dailyInfo}</p>
+                </div>
               )}
             </>
           ) : phase === 'resolved' ? (
             <>
-              <p className="warm-up__today">Today’s game: five new NBA questions, 24 seconds each.</p>
-              <button type="button" className="btn btn-primary" onClick={play}>{playLabel}</button>
+              <p className="warm-up__today" id={timerInfoId}>{link
+                ? 'Today’s game: five new NBA questions, 24 seconds each.'
+                : dailyInfo}</p>
+              <button type="button" className="btn btn-primary" aria-describedby={link ? undefined : timerInfoId} onClick={play}>{playLabel}</button>
               {share ? (
                 <>
                   <button type="button" className="btn btn-quiet warm-up__challenge" aria-disabled={share.busy || undefined} onClick={share.challenge}>
@@ -170,14 +180,6 @@ export function WarmUp({ example, where, today, playLabel, onPlay, onSkip, headi
   );
 }
 
-/** One plain line from the real outcome; no claims about the player beyond this one window. */
-export function nextLine(score: RoundScore | null): string {
-  if (!score) return '';
-  if (!score.hit) return 'That one got away.';
-  if (score.points === 0) return 'You caught it. Tighter windows score.';
-  return score.points >= 50 ? 'Good read.' : 'On the board.';
-}
-
 const IN_APP_SAVE = 'If nothing saved, open Stat Window in your browser and try again.';
 
 /**
@@ -222,14 +224,15 @@ function useQuestionShare(slug: string | null, example: TeachingExample, score: 
     if (!slug || !model) return;
     if (!wide) { preloadQuestionCard(); return; }
     let live = true;
-    let url: string | null = null;
-    void renderQuestionResultCard(q, model).then((made) => {
+    void renderQuestionResultCard(q, model).then(async (made) => {
       if (!live) return;
       if (!made) { reportImageFailure(); return; }
-      url = URL.createObjectURL(made.blob);
-      setCard({ url, blob: made.blob, alt: made.alt });
-    });
-    return () => { live = false; if (url) URL.revokeObjectURL(url); };
+      const url = await dataUrlOf(made.blob);
+      if (!live) return;
+      if (url) setCard({ url, blob: made.blob, alt: made.alt });
+      else reportImageFailure();
+    }).catch(() => { if (live) reportImageFailure(); });
+    return () => { live = false; };
   }, [slug, model, wide]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!slug || !outcome) return null;

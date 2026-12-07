@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-bucks21-regular-wins",
+      "id": "nba-nuggets23-regular-wins",
       "sport": "NBA",
-      "prompt": "The chart shows regular-season wins for four other recent champions. How many did the 2020–21 Bucks win in the shortened 72-game season?",
-      "context": "Milwaukee · pandemic-shortened NBA season",
-      "answer": 46,
+      "prompt": "The chart shows wins for four other West No. 1 seeds. How many regular-season games did the 2022–23 Nuggets win?",
+      "context": "Denver Nuggets · 2022–23 · 82 games",
+      "answer": 53,
       "unit": {
         "singular": "win",
         "plural": "wins"
       },
-      "min": 20,
-      "max": 80,
+      "min": 37,
+      "max": 78,
       "step": 1,
-      "note": "A third seed's record. Milwaukee then won its first title in 50 years.",
+      "note": "Denver's first No. 1 seed ever, and the start of its first title run.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-        "quote": "The Bucks finished the season with a 46–26 record"
+        "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+        "quote": "Record | 53–29 (.646)"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,53 +32,53 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Milwaukee opened the playoffs by sweeping sixth-seeded Miami.",
+          "text": "Denver clinched the Western Conference's top seed for the first time in franchise history in early April.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-            "quote": "The Bucks began their playoff run by sweeping the sixth-seeded Miami Heat"
+            "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+            "quote": "On April 5, 2023, the Nuggets clinched the top seed in the Western Conference for the first time in franchise history."
           }
         },
         {
-          "text": "Jrue Holiday arrived from New Orleans before the season.",
+          "text": "The Nuggets swept the Lakers in the Western Conference Finals to make their first NBA Finals.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-            "quote": "Jrue Holiday (from New Orleans)"
+            "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+            "quote": "The Nuggets made the Finals for the first time in history by sweeping the 7th seeded Los Angeles Lakers"
           }
         },
         {
-          "text": "Milwaukee clinched the Central Division for a record tenth time with a win over Chicago.",
+          "text": "The title ended a 47-season wait in the NBA; Denver had also never won a championship in its ABA years.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
-            "quote": "the Bucks clinched the Central Division for a record 10th time with a win over the Chicago Bulls"
+            "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+            "quote": "The 2022–23 Denver Nuggets season was the 47th season for the franchise"
           }
         }
       ],
       "chart": {
-        "title": "Regular-season wins",
+        "title": "West No. 1 seeds' regular-season wins",
         "unit": "wins",
         "points": [
           {
-            "label": "SAS 2013–14",
+            "label": "Lakers '87",
+            "value": 65
+          },
+          {
+            "label": "Suns '93",
             "value": 62
           },
           {
-            "label": "TOR 2018–19",
-            "value": 58
+            "label": "Kings '02",
+            "value": 61
           },
           {
-            "label": "MIL 2020–21",
+            "label": "Mavs '07",
+            "value": 67
+          },
+          {
+            "label": "Nuggets '23",
             "value": null
-          },
-          {
-            "label": "DEN 2022–23",
-            "value": 53
-          },
-          {
-            "label": "BOS 2023–24",
-            "value": 64
           }
         ]
       },
@@ -87,22 +87,22 @@
         "family": "wins-season",
         "era": "cross-era",
         "subjects": [
-          "Milwaukee Bucks"
+          "Denver Nuggets"
         ],
         "supports": [
-          "nba-spurs14-season-wins",
-          "nba-raptors19-regular-wins",
-          "nba-nuggets23-regular-wins",
-          "nba-celtics24-wins"
+          "nba-lakers87-wins",
+          "nba-suns93-regular-wins",
+          "nba-kings02-regular-wins",
+          "nba-mavs07-wins"
         ]
       },
       "story": {
-        "kind": "record",
-        "text": "In the Finals they became the fifth team to win the title after losing the first two games.",
+        "kind": "context",
+        "text": "In the playoffs Denver swept the seventh-seeded Lakers in the conference finals.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
-          "quote": "becoming the fifth team in NBA history to win the championship after losing the first two games"
+          "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
+          "quote": "by sweeping the 7th seeded Los Angeles Lakers in the Conference Finals"
         }
       }
     },
@@ -247,72 +247,72 @@
       }
     },
     {
-      "id": "nba-bird85-opener-steals",
+      "id": "nba-rasheed01-technicals",
       "sport": "NBA",
-      "prompt": "In the 1985–86 opener, Larry Bird posted a triple-double. How many steals did he add?",
-      "context": "Celtics at New Jersey Nets · October 25, 1985",
-      "answer": 8,
+      "prompt": "Rasheed Wallace holds the NBA record for technical fouls in a season. How many did he pick up for Portland in 2000–01?",
+      "context": "Rasheed Wallace · Portland Trail Blazers · 2000–01",
+      "answer": 41,
       "unit": {
-        "singular": "steal",
-        "plural": "steals"
+        "singular": "technical foul",
+        "plural": "technical fouls"
       },
-      "min": 0,
-      "max": 12,
+      "min": 10,
+      "max": 60,
       "step": 1,
-      "note": "Part of a near quadruple-double: 21 points, 12 rebounds, 10 assists, in an overtime loss.",
+      "note": "41, in 80 games: roughly one every other night.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
-        "quote": "recorded 21 points, 12 rebounds, 10 assists and 8 steals for the Celtics"
+        "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+        "quote": "In the 2000–01 season, Wallace received 41 technical fouls over 80 games."
       },
       "verified": {
-        "on": "2026-11-16",
+        "on": "2026-12-05",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Bird's near quadruple-double happened in an overtime defeat against New Jersey, not a Celtics victory.",
+          "text": "He popularized the phrase \"Ball don't lie\".",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
-            "quote": "They started their 1985–86 season campaign with a 109-113 OT loss to the New Jersey Nets"
+            "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+            "quote": "Wallace popularized the phrase \"Ball don't lie\","
           }
         },
         {
-          "text": "Bird also logged a triple-double in points, rebounds and assists during that opening-night thriller.",
+          "text": "He won his only title in 2004, after a midseason move to Detroit.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
-            "quote": "Bird, who recorded 21 points, 12 rebounds, 10 assists and 8 steals"
+            "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+            "quote": "With the Pistons, Wallace won the NBA championship in 2004"
           }
         },
         {
-          "text": "Boston's four headliners—Bird, McHale, Parish and Johnson—all reached twenty points in a win over Milwaukee.",
+          "text": "That Detroit team beat the heavily favored Lakers in five games.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
-            "quote": "Bird, McHale, Parish and Johnson, all scoring at least 20 points"
+            "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+            "quote": "Wallace helped the Pistons win an unexpected NBA title, beating the heavily favored Lakers four games to one."
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "steals-game",
-        "era": "1980s",
+        "family": "technical-fouls",
+        "era": "2000s",
         "subjects": [
-          "Larry Bird",
-          "Boston Celtics"
+          "Rasheed Wallace",
+          "Portland Trail Blazers"
         ],
         "supports": []
       },
       "story": {
         "kind": "record",
-        "text": "That team went 40–1 at home, 37–1 of it at Boston Garden.",
+        "text": "He also holds the NBA record for career ejections, with 29.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/1985%E2%80%9386_Boston_Celtics_season",
-          "quote": "including a 40–1 record at home (37–1 at the Boston Garden, 3–0 at the Hartford Civic Center)."
+          "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
+          "quote": "and he holds the NBA record for most career ejections with 29"
         }
       }
     },

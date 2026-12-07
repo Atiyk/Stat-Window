@@ -1013,8 +1013,19 @@ export function promoHeld(slug: string, today: string): boolean {
   return until !== undefined && today < until;
 }
 
-/** The home page's warm-up question. */
+/** The first-play home's preferred question. */
 export const HOME_WARMUP: TeachingExample = PROMO_QUESTIONS[0]!.example;
+
+/** The beta reused the Warriors prompt on its first day. Keep the demo outside today's five. */
+export function homeIntroFor(questions: readonly Question[], today: string): TeachingExample | null {
+  for (const slug of ['warriors-2016-wins', 'kobe-record-threes']) {
+    const p = promoBySlug(slug);
+    if (!p || promoHeld(slug, today)) continue;
+    const demo = p.example.question;
+    if (!questions.some((q) => q.id === demo.id || q.prompt === demo.prompt)) return p.example;
+  }
+  return null;
+}
 
 /** The only slug shape a question link may carry (lowercase words and hyphens, at most 60 characters). */
 export const PROMO_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+){0,7}$/;

@@ -6,6 +6,7 @@ import { DAY, NOON, player, post, roundsFor, testContext } from './fixtures.ts';
 import { LAUNCH_DAY } from '../src/engine/launch-config.ts';
 import { currentSeason, seasonConfigFrom } from '../src/engine/season.ts';
 import { addDays, puzzleStartUtcMs } from '../src/engine/daily.ts';
+import { LOGARITHMIC_SCORING_DAY, scoreWindow } from '../src/engine/scoring.ts';
 
 const submit = async (ctx: Parameters<typeof handle>[1], body: Record<string, unknown>, headers: Record<string, string> = {}) => {
   const res = await handle(post(body, headers), ctx);
@@ -37,6 +38,18 @@ describe('server-side re-scoring', () => {
 });
 
 describe('POST /api/scores', () => {
+  it('scores the opening day by its own rule and still accepts yesterday during the rollover grace period', async () => {
+    const cutover = LOGARITHMIC_SCORING_DAY!;
+    const yesterday = addDays(cutover, -1);
+    const { ctx } = testContext({ launchDay: LAUNCH_DAY }, { t: puzzleStartUtcMs(cutover) + 60_000 });
+    const current = await roundsFor(cutover, [5, 8, 10, 5, 5]);
+    const old = await roundsFor(yesterday, [5, 8, 10, 5, 5]);
+    const staleTotal = current.slate.questions.reduce((sum, q, i) => sum + scoreWindow(q, current.rounds[i]!).points, 0);
+    expect(current.total).toBeGreaterThan(staleTotal);
+    expect(await submit(ctx, { day: cutover, player: player(1), rounds: current.rounds, total: staleTotal })).toMatchObject({ code: 422 });
+    expect(await submit(ctx, { day: cutover, player: player(1), rounds: current.rounds, total: current.total })).toMatchObject({ body: { score: current.total, n: 1, ready: false } });
+    expect(await submit(ctx, { day: yesterday, player: player(2), rounds: old.rounds, total: old.total })).toMatchObject({ body: { score: old.total, n: 1, ready: false } });
+  });
   it('stores one first completion, and a refresh or second tab gets the first score back', async () => {
     const { ctx } = testContext();
     const a = await roundsFor(DAY, 2);

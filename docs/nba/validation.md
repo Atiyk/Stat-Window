@@ -14,7 +14,7 @@ All gates pass: 0 errors.
 | Scheduled questions | 360 |
 | Reserve questions | 98 |
 | Days | 72 (2026-11-17 to 2027-01-27) |
-| Themed days (not "mixed") | 6 |
+| Themed days (not "mixed") | 13 |
 | Stat families | 82 |
 | Franchises | 30 |
 | Players | 123 |
@@ -40,7 +40,7 @@ All gates pass: 0 errors.
 | daily_slate_questions | 360 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `37f63889aecc697e192311f27252c437a9ddf1d3f112c6e6ed903f705e25530a`.
+Canonical dump sha256 (status as of 2026-11-16): `e53e715aeaab0382bda1eb4a99fb629dae2225bc351fa365ba6b5056ee3e18c5`.
 
 ## Difficulty
 
@@ -55,8 +55,8 @@ Mean editorial ratings by slot (interest / recognizability / estimability / surp
 
 - Slot 1 (easy): 4.53 / 4.40 / 3.58 / 4.33
 - Slot 2 (medium): 3.89 / 3.64 / 3.35 / 4.54
-- Slot 3 (hard): 3.86 / 3.42 / 2.86 / 4.75
-- Slot 4 (hard): 3.89 / 3.40 / 2.93 / 4.74
+- Slot 3 (hard): 3.85 / 3.38 / 2.86 / 4.78
+- Slot 4 (hard): 3.90 / 3.44 / 2.93 / 4.71
 - Slot 5 (expert): 4.79 / 4.63 / 3.71 / 4.96
 
 ## Range fairness
@@ -86,19 +86,19 @@ Every answer sits strictly inside its scale and at least 8% away from either end
 | 2026-11-17 to 2026-11-23 | 25 | 7 | BOS (7) |
 | 2026-11-24 to 2026-11-30 | 21 | 8 | DEN (4) |
 | 2026-12-01 to 2026-12-07 | 21 | 7 | LAL (4) |
-| 2026-12-08 to 2026-12-14 | 17 | 8 | GSW (9) |
-| 2026-12-15 to 2026-12-21 | 21 | 7 | MIA (4) |
-| 2026-12-22 to 2026-12-28 | 18 | 7 | SAS (6) |
-| 2026-12-29 to 2027-01-04 | 19 | 8 | CLE (5) |
+| 2026-12-08 to 2026-12-14 | 18 | 8 | GSW (8) |
+| 2026-12-15 to 2026-12-21 | 23 | 7 | BOS (3) |
+| 2026-12-22 to 2026-12-28 | 14 | 7 | SAS (7) |
+| 2026-12-29 to 2027-01-04 | 17 | 7 | GSW (6) |
 | 2027-01-05 to 2027-01-11 | 22 | 7 | LAL (5) |
-| 2027-01-12 to 2027-01-18 | 21 | 8 | CLE (4) |
+| 2027-01-12 to 2027-01-18 | 20 | 8 | CLE (4) |
 | 2027-01-19 to 2027-01-25 | 20 | 6 | LAL (4) |
 
 Every rolling 7-day window is also checked: at least 6 families, at least 3 eras, at most 10 questions about one franchise, and no two days in a row led by the same franchise. Each day has at most 2 questions from one family and at most 1 simple scoring average.
 
 ## Novelty
 
-106 players and 30 franchises appear. 16 of 72 days introduce no new player or franchise.
+106 players and 30 franchises appear. 13 of 72 days introduce no new player or franchise.
 
 ## Eras
 

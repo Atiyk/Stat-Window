@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Story } from './Story';
 import { normalizeWindow } from '../engine/game';
-import { potentialPoints, scoreWindow, type RoundScore, type Window } from '../engine/scoring';
+import { potentialPoints, scoreWindow, type RoundScore, type ScoringRule, type Window } from '../engine/scoring';
 import { contextLabel } from '../content/category';
 import { explainWindow, type TeachingExample } from '../content/teaching';
 import { formatValue, unitFor } from '../lib/format';
@@ -36,6 +36,9 @@ export function TeachingPlay({
   focusTitle = true,
   coach = false,
   courtRun = false,
+  scoring,
+  briefReveal = false,
+  showContext = true,
   status,
   payoff,
   storyLead,
@@ -54,6 +57,11 @@ export function TeachingPlay({
   coach?: boolean;
   /** Show the Live Court Run strip: points move the ball toward the hoop. */
   courtRun?: boolean;
+  scoring?: ScoringRule | undefined;
+  /** Keep the reveal to the outcome and the basketball fact on the first-play home. */
+  briefReveal?: boolean;
+  /** Omit metadata that repeats the question and adds no context for the estimate. */
+  showContext?: boolean;
   /** The top row above the prompt; a function receives the phase. */
   status?: ReactNode | ((phase: TeachingPhase) => ReactNode);
   /**
@@ -87,10 +95,12 @@ export function TeachingPlay({
   const reducedMotion = usePrefersReducedMotion();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const answerRef = useRef<HTMLElement>(null);
+  const replaying = useRef(false);
 
   useLayoutEffect(() => {
     const title = titleRef.current;
-    if (!focusTitle || score || !title) return;
+    if ((!focusTitle && !replaying.current) || score || !title) return;
+    replaying.current = false;
     // Position the question after the replay has replaced the answer and action bar.
     title.focus({ preventScroll: true });
     title.scrollIntoView({ block: 'nearest' });
@@ -120,36 +130,39 @@ export function TeachingPlay({
 
   const editable = score === null;
   const moved = window.lo > q.min || window.hi < q.max;
-  const worth = potentialPoints(q, window);
+  const worth = potentialPoints(q, window, scoring);
   const phase: TeachingPhase = landed ? 'resolved' : editable ? 'ready' : 'revealing';
   const reveal: RulerReveal | null = score
     ? { progress, hit: score.hit, from: q.answer - q.min > q.max - q.answer ? q.min : q.max, zero: score.hit && score.points === 0, missBy: score.missBy }
     : null;
-  const feedback = score && landed ? explainWindow(q, window, score) : null;
+  const feedback = score && landed ? explainWindow(q, window, score, scoring) : null;
   const outcome = score?.hit ? (score.points === 0 ? 'Inside, but too wide to score.' : 'Inside.') : 'Outside.';
   const answerText = `${formatValue(q.answer, q.step)} ${unitFor(q.answer, q.unit)}`;
   const announcement = !score ? '' : landed ? `Answer: ${answerText}. ${outcome} ${score.points} points.` : 'Window locked.';
   const change = (next: Window, moving?: 'lo' | 'hi') => {
     if (!editable) return;
+    const normalized = normalizeWindow(q, next, moving);
+    if (normalized.lo === window.lo && normalized.hi === window.hi) return;
     if (!moved) onProgressRef.current?.('move', null);
-    setWindow(normalizeWindow(q, next, moving));
+    setWindow(normalized);
   };
   const lock = () => {
     if (editable && moved) {
       onProgressRef.current?.('lock', null);
       setProgress(0);
       setLanded(false);
-      setScore(scoreWindow(q, window));
+      setScore(scoreWindow(q, window, scoring));
     }
   };
   const replay = () => {
+    replaying.current = true;
     setScore(null);
     setLanded(false);
     setProgress(0);
     setWindow({ lo: q.min, hi: q.max });
   };
   const coachLine = !coach || !editable ? null : !moved
-    ? 'Drag a bracket or tap a number.'
+    ? briefReveal ? 'Drag or type to bracket the answer.' : 'Drag a bracket or tap a number.'
     : 'Tighter hits earn more. Edges count.';
 
   const verdictLine = (
@@ -165,7 +178,9 @@ export function TeachingPlay({
       ) : (
         <p className="outcome outcome-miss">
           <span className="outcome-word"><span className="outcome-glyph" aria-hidden="true">✕</span>{outcome}</span>
-          <span className="outcome-detail">Missed by {formatValue(score.missBy, q.step)} {unitFor(score.missBy, q.unit)}.</span>
+          <span className="outcome-detail">{briefReveal
+            ? '0 points'
+            : `Missed by ${formatValue(score.missBy, q.step)} ${unitFor(score.missBy, q.unit)}.`}</span>
         </p>
       ) : score ? (
         <p className="worth worth-locked">Window locked. Revealing the answer…</p>
@@ -185,7 +200,7 @@ export function TeachingPlay({
         <header className="question-block">
           {typeof status === 'function' ? status(phase) : status}
           <Title className={titleClassName} id={titleId} ref={titleRef} tabIndex={-1}>{q.prompt}</Title>
-          <p className="context">{contextLabel(q)}</p>
+          {showContext && <p className="context">{contextLabel(q)}</p>}
           {q.chart && (
             <QuestionChart question={q} window={window} reveal={reveal ? (landed ? 1 : reveal.progress) : null} />
           )}
@@ -224,8 +239,8 @@ export function TeachingPlay({
             {storyLead}
             <p className="story-note">{q.note}</p>
             {q.story && <Story story={q.story} question={q} />}
-            <p className="teaching-why"><strong>{feedback.headline}</strong> {feedback.detail}</p>
-            {example.why !== q.note && <p className="teaching-why">{example.why}</p>}
+            {!briefReveal && <p className="teaching-why"><strong>{feedback.headline}</strong> {feedback.detail}</p>}
+            {!briefReveal && example.why !== q.note && <p className="teaching-why">{example.why}</p>}
             {afterStory}
           </section>
         )}

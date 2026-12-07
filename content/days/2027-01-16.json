@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-miller95-8-points",
+      "id": "nba-jokic-draft-pick",
       "sport": "NBA",
-      "prompt": "Against the Knicks in 1995, Reggie Miller scored how many points in 8.9 seconds?",
-      "context": "1995 East semifinals · Game 1 · at New York",
-      "answer": 8,
+      "prompt": "In 2023 Nikola Jokić became the lowest draft pick ever to win Finals MVP. What overall pick was he in the 2014 draft?",
+      "context": "2014 NBA draft · Denver Nuggets",
+      "answer": 41,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "overall pick",
+        "plural": "overall pick"
       },
-      "min": 0,
-      "max": 12,
+      "min": 15,
+      "max": 80,
       "step": 1,
-      "note": "Eight: two threes around a steal of Anthony Mason's inbound pass, then free throws after John Starks missed two.",
+      "note": "Denver's 41st pick led the franchise to its first championship after 47 NBA seasons.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
-        "quote": "scored eight unanswered points in 8.9 seconds in Game 1"
+        "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+        "quote": "He became the lowest-selected player to ever win Finals MVP, being the 41st pick of the 2014 NBA draft"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,39 +32,48 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "The comeback featured a stolen inbounds pass from Anthony Mason between Miller's dramatic jumpers.",
+          "text": "Denver's championship was its first in nearly half a century as an NBA franchise.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
-            "quote": "stole the inbound pass from Anthony Mason"
+            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+            "quote": "winning their first championship in franchise history after 47 seasons in the NBA"
           }
         },
         {
-          "text": "John Starks missed both free throws on New York's next possession, leaving the door open for Indiana.",
+          "text": "The Nuggets became just the second club from the old ABA to win an NBA championship.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
-            "quote": "Starks missed both free throws"
+            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+            "quote": "They became the second former American Basketball Association (ABA) team to win an NBA title"
           }
         },
         {
-          "text": "Patrick Ewing grabbed the offensive rebound but his putback bounced off the back rim.",
+          "text": "Denver reached its first NBA Finals by sweeping the Lakers in the West finals.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
-            "quote": "his shot was just a bit long and hit the back rim"
+            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+            "quote": "The Nuggets defeated the Lakers in four games, marking their first sweep of an opponent"
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "points-run",
-        "era": "1990s",
+        "family": "draft-pick",
+        "era": "2010s",
         "subjects": [
-          "Reggie Miller",
-          "Indiana Pacers"
+          "Nikola Jokić",
+          "Denver Nuggets"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "record",
+        "text": "He joined Jason Kidd as the only players with a triple-double in their Finals debut.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+          "quote": "joining Jason Kidd of the then- New Jersey Nets as the only NBA players with a triple-double in their finals debuts."
+        }
       }
     },
     {

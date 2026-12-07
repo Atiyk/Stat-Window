@@ -1,6 +1,6 @@
 import { HALF_COURT_CENTER, HOOP, FREE_THROW_X, COURT, type CourtPoint } from './court';
-import { currentQuestion, ROUNDS, totalPoints, type GameState, type RoundRecord } from './game';
-import { potentialPoints } from './scoring';
+import { currentQuestion, gameScoring, ROUNDS, totalPoints, type GameState, type RoundRecord } from './game';
+import { potentialPoints, type ScoringRule } from './scoring';
 import { MAX_TOTAL } from './summary';
 
 export type { CourtPoint };
@@ -40,20 +40,21 @@ export function courtRunMarkers(state: Pick<GameState, 'phase' | 'round' | 'resu
   }
   const earned = totalPoints(results.slice(0, round));
   const question = currentQuestion(state as GameState);
+  const scoring = gameScoring(state);
   let worth = 0;
   if (phase === 'ready' || phase === 'adjusting') {
-    worth = safePotential(question, state.window);
+    worth = safePotential(question, state.window, scoring);
   } else {
     const submitted = results[round];
     worth = submitted && !submitted.timedOut && submitted.questionId === question.id
-      ? safePotential(question, submitted) : 0;
+      ? safePotential(question, submitted, scoring) : 0;
   }
   return { earned, potential: worth > 0 ? Math.min(MAX_TOTAL, earned + worth) : null };
 }
 
-function safePotential(question: ReturnType<typeof currentQuestion>, window: { lo: number; hi: number }): number {
+function safePotential(question: ReturnType<typeof currentQuestion>, window: { lo: number; hi: number }, scoring: ScoringRule): number {
   try {
-    return potentialPoints(question, window);
+    return potentialPoints(question, window, scoring);
   } catch (error) {
     if (error instanceof RangeError) return 0;
     throw error;

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { potentialPoints } from '../engine/scoring';
+import { potentialPoints, type ScoringRule } from '../engine/scoring';
 import './window-demo.css';
 
 /** An illustrative 0–100 scale, scored by the game's own formula, so the two numbers are honest. */
@@ -16,8 +16,8 @@ const ROWS = [
  * not a question, so it gives nothing away. The tight row's brackets close in once on
  * arrival (transform only; reduced motion shows the final frame).
  */
-export function WindowDemo({ className = '' }: { className?: string }) {
-  const rows = ROWS.map((r) => ({ ...r, points: potentialPoints(SCALE, r) }));
+export function WindowDemo({ className = '', scoring }: { className?: string; scoring?: ScoringRule | undefined }) {
+  const rows = ROWS.map((r) => ({ ...r, points: potentialPoints(SCALE, r, scoring) }));
   const [wide, tight] = rows;
   return (
     <figure className={`window-demo ${className}`}>

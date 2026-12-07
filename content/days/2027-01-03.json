@@ -243,86 +243,87 @@
       }
     },
     {
-      "id": "nba-stockton91-28",
+      "id": "nba-warriors16-splash-share-v5",
       "sport": "NBA",
-      "prompt": "Magic Johnson set the Finals record with 21 assists in 1984. How many did John Stockton have in his career-high game on January 15, 1991?",
-      "context": "Utah Jazz vs San Antonio Spurs · 1990–91",
-      "answer": 28,
+      "prompt": "The 2015–16 Warriors made a record 1,077 threes. What share came from Stephen Curry and Klay Thompson? Nearest whole percent.",
+      "context": "Golden State · 2015–16 · Curry and Thompson's threes ÷ team threes",
+      "answer": 63,
       "unit": {
-        "singular": "assist",
-        "plural": "assists"
+        "singular": "percent",
+        "plural": "percent"
       },
-      "min": 16,
-      "max": 48,
+      "min": 25,
+      "max": 90,
       "step": 1,
-      "note": "28, with 20 points against San Antonio, weeks after Scott Skiles set the record of 30.",
+      "note": "678 of them, breaking the duo's own record of 525 from a year earlier.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/John_Stockton",
-        "quote": "On January 15, 1991, Stockton scored 20 points and dished out a career-high and franchise-record 28 assists"
+        "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+        "quote": "a record they broke the following season with 525 and again in the 2015–16 season with 678",
+        "derivation": "Curry and Thompson 678 ÷ Warriors 1,077 × 100 = 62.95, rounded to 63%."
       },
       "verified": {
-        "on": "2026-11-16",
+        "on": "2026-11-26",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "Stockton also scored 20 points in the same home win against San Antonio.",
+          "text": "A season earlier, in 2014–15, Curry and Thompson had combined for 525 threes.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/John_Stockton",
-            "quote": "Stockton scored 20 points and dished out a career-high"
+            "url": "https://en.wikipedia.org/wiki/Klay_Thompson",
+            "quote": "the two combined to make 525 threes"
           }
         },
         {
-          "text": "Utah won that game 124–102 at home against the Spurs.",
+          "text": "Golden State also led the league in scoring, three-point percentage and assists that season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/John_Stockton",
-            "quote": "in a 124–102 home win against the San Antonio Spurs"
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "led the league in scoring (114.9 points), field goal percentage (.487), three-point percentage (.416), assists (28.9)"
           }
         },
         {
-          "text": "In 1995, Stockton passed Magic Johnson to become the league's all-time assists leader.",
+          "text": "Golden State became the first team to reach 1,000 threes in a season during a 136–111 win.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/John_Stockton",
-            "quote": "he passed Magic Johnson (who had 9,921 assists) as the NBA's all-time leader in assists"
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Golden_State_Warriors_season",
+            "quote": "first team in NBA history to score 1,000 three-pointers in a single season during their 136–111 win against"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "assists-game",
-        "era": "cross-era",
+        "family": "threes-season",
+        "era": "2010s",
         "subjects": [
-          "John Stockton",
-          "Utah Jazz"
+          "Golden State Warriors"
         ],
         "supports": [
-          "nba-magic84-assists"
+          "nba-gsw16-threes",
+          "nba-splash16-duo-threes-678"
         ]
       }
     },
     {
-      "id": "nba-lebron07-final-twentyfive",
+      "id": "nba-lebron11-finals-g4-eight",
       "sport": "NBA",
-      "prompt": "Against Detroit in the 2007 East finals, how many straight Cavaliers points did young LeBron score to win Game 5?",
-      "context": "LeBron James · Cavaliers at Pistons · 2007 East finals",
-      "answer": 25,
+      "prompt": "During LeBron's infamous low-scoring Game 4 of the 2011 Finals against Dirk's Mavericks, how many points did he score?",
+      "context": "LeBron James · Heat at Mavericks · 2011 Finals",
+      "answer": 8,
       "unit": {
         "singular": "point",
         "plural": "points"
       },
       "min": 0,
-      "max": 80,
+      "max": 40,
       "step": 1,
-      "note": "25 straight to close double overtime. At age 22, LeBron almost single-handedly won Game 5.",
+      "note": "On 3-of-11 shooting. Dallas won 86–83 to tie the series, then took the next two for the title.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
-        "quote": "James scored the Cavaliers' final 25 points, including all 18 points in overtime"
+        "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+        "quote": "LeBron James scored just 8 total points in Game 4"
       },
       "verified": {
         "on": "2026-11-16",
@@ -331,39 +332,48 @@
       "difficulty": "expert",
       "funFacts": [
         {
-          "text": "The game went into double overtime.",
+          "text": "LeBron shot three of 11 from the field.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
-            "quote": "In a match that went into double overtime"
+            "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+            "quote": "on 3-11 (27.2%) shooting"
           }
         },
         {
-          "text": "James finished with a playoff career-high 48 points.",
+          "text": "He contributed nine rebounds and seven assists.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
-            "quote": "LeBron James' playoff career-high 48-point performance"
+            "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+            "quote": "9 rebounds and 7 assists"
           }
         },
         {
-          "text": "His late layup came with 2.2 seconds left in the second overtime.",
+          "text": "Dallas won the game to tie the series.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2007_NBA_playoffs",
-            "quote": "made a driving layup with 2.2 seconds left in the second OT"
+            "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+            "quote": "preserving Dallas' 86–83 win"
           }
         }
       ],
       "meta": {
         "format": "recall",
-        "family": "points-run",
-        "era": "2000s",
+        "family": "points-game",
+        "era": "2010s",
         "subjects": [
           "LeBron James",
-          "Cleveland Cavaliers"
+          "Miami Heat"
         ],
         "supports": []
+      },
+      "story": {
+        "kind": "context",
+        "text": "Dirk Nowitzki had been questionable for that game with a flu.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+          "quote": "Nowitzki was questionable for the game with a flu."
+        }
       }
     }
   ]

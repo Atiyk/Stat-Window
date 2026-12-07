@@ -1,5 +1,6 @@
 import type { Question } from '../content/schema';
 import type { RoundRecord } from '../engine/game';
+import type { ScoringRule } from '../engine/scoring';
 import { shareRounds } from '../share/outcome';
 import { questionTier, UNKNOWN_MARK } from '../share/performance';
 
@@ -22,8 +23,8 @@ export function windowLogRow(q: Pick<Question, 'min' | 'max'>, r: RoundRecord, i
  * and the points it earned. Only on the player's own results screen, after every reveal; the
  * share text and images never carry a position or a number from it.
  */
-export function WindowLog({ questions, results, arrive = false }: { questions: readonly Question[]; results: readonly RoundRecord[]; arrive?: boolean }) {
-  const rounds = shareRounds(results, questions);
+export function WindowLog({ questions, results, scoring, arrive = false }: { questions: readonly Question[]; results: readonly RoundRecord[]; scoring?: ScoringRule; arrive?: boolean }) {
+  const rounds = shareRounds(results, questions, scoring);
   return (
     <section className="window-log" aria-labelledby="window-log-title">
       <h2 id="window-log-title" className="window-log__title">Window Log</h2>

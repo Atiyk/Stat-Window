@@ -6,7 +6,7 @@
  */
 import { addDays, EPOCH_DAY } from './daily';
 import type { OfficialHistory } from './history';
-import { MAX_POINTS_PER_ROUND } from './scoring';
+import { MAX_POINTS_PER_ROUND, scoringRuleForDay } from './scoring';
 import type { SeasonConfig, SeasonId } from './season';
 import { archetypeOf } from '../share/performance';
 
@@ -119,7 +119,9 @@ export function firstWeekView(week: Week, today: string): FirstWeekView {
   const elapsed = week.days.filter((d) => d.kind === 'completed' || d.kind === 'unplayed' || d.kind === 'unavailable').length;
   const n = week.completed;
   const played = n === elapsed ? `${n} ${n === 1 ? 'game' : 'games'}` : `${n} of ${elapsed} days`;
-  const scores = n === 1 ? `${week.total} ${week.total === 1 ? 'point' : 'points'}` : n > 1 ? `best ${week.best!.points} · average ${week.average}` : null;
+  const rules = new Set(week.days.filter((d) => d.kind === 'completed').map((d) => scoringRuleForDay(d.day)));
+  const scores = n === 1 ? `${week.total} ${week.total === 1 ? 'point' : 'points'}`
+    : n > 1 && rules.size === 1 ? `best ${week.best!.points} · average ${week.average}` : null;
   return { dayOf, last: dayOf === WEEK_DAYS, summary: scores ? `${played} · ${scores}` : played };
 }
 
@@ -159,8 +161,8 @@ const SHARE_STATE: Record<Exclude<DayState['kind'], 'completed'>, string> = {
  * exact dates, the count behind the total, and an invitation. Participation is
  * stated so two friends with different counts are never compared as equals.
  */
-const dayMark = (points: number) => {
-  const a = archetypeOf(points);
+const dayMark = (day: string, points: number) => {
+  const a = archetypeOf(points, 5, scoringRuleForDay(day));
   return a ? ` ${a.emoji}` : '';
 };
 
@@ -169,7 +171,7 @@ export function weeklyShareText(week: Week, url: string): string {
     'Stat Window weekly scorecard',
     weekRange(week),
     // A played day carries its game archetype's mark (share/performance.ts), the daily results' language.
-    ...week.days.map((d) => `${weekdayShort(d.day)} ${d.kind === 'completed' ? `${d.points}${dayMark(d.points)}` : SHARE_STATE[d.kind]}`),
+    ...week.days.map((d) => `${weekdayShort(d.day)} ${d.kind === 'completed' ? `${d.points}${dayMark(d.day, d.points)}` : SHARE_STATE[d.kind]}`),
     `Total ${week.total.toLocaleString('en-US')} · ${week.completed} of ${week.seasonDays} ${week.seasonDays === 1 ? 'game' : 'games'} played`,
     'Same daily five for everyone. Play along:',
     url,

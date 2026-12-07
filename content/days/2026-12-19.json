@@ -1,29 +1,29 @@
 {
   "date": "2026-12-19",
   "theme": {
-    "title": "From Tip to Buzzer",
-    "subtitle": "Teams, stars and stories from across basketball",
-    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+    "title": "The 2000s",
+    "subtitle": "The NBA in the decade after the Bulls dynasty",
+    "recap": "Kobe Bryant, Allen Iverson and Vince Carter headline a look at the decade that followed the Bulls dynasty."
   },
   "questions": [
     {
-      "id": "nba-nuggets23-regular-wins",
+      "id": "nba-sixers01-regular-wins",
       "sport": "NBA",
-      "prompt": "The chart shows wins for four other West No. 1 seeds. How many regular-season games did the 2022–23 Nuggets win?",
-      "context": "Denver Nuggets · 2022–23 · 82 games",
-      "answer": 53,
+      "prompt": "How many regular-season games did Allen Iverson's 2000–01 76ers win?",
+      "context": "Philadelphia 76ers · 2000–01 · 82 games",
+      "answer": 56,
       "unit": {
         "singular": "win",
         "plural": "wins"
       },
       "min": 37,
-      "max": 78,
+      "max": 80,
       "step": 1,
-      "note": "Denver's first No. 1 seed ever, and the start of its first title run.",
+      "note": "Larry Brown won Coach of the Year and Iverson led Philadelphia to the Finals.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
-        "quote": "Record | 53–29 (.646)"
+        "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+        "quote": "The 76ers finished in first place in the Atlantic Division with a 56–26 record"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,98 +32,58 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Denver clinched the Western Conference's top seed for the first time in franchise history in early April.",
+          "text": "Philadelphia traded Theo Ratliff, Toni Kukoč and Nazr Mohammed to Atlanta for center Dikembe Mutombo during the season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
-            "quote": "On April 5, 2023, the Nuggets clinched the top seed in the Western Conference for the first time in franchise history."
+            "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+            "quote": "the team traded Theo Ratliff, Toni Kukoč, and Nazr Mohammed to the Atlanta Hawks in exchange for All-Star center Dikembe Mutombo"
           }
         },
         {
-          "text": "The Nuggets swept the Lakers in the Western Conference Finals to make their first NBA Finals.",
+          "text": "Larry Brown was named NBA Coach of the Year as Philadelphia improved by seven wins over the previous season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
-            "quote": "The Nuggets made the Finals for the first time in history by sweeping the 7th seeded Los Angeles Lakers"
+            "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+            "quote": "Head coach Larry Brown was named the NBA Coach of the Year, after leading the 76ers to a seven-game improvement"
           }
         },
         {
-          "text": "The title ended a 47-season wait in the NBA; Denver had also never won a championship in its ABA years.",
+          "text": "The Sixers changed the look of their white home and black road uniforms that season, including the lettering and collar design.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
-            "quote": "The 2022–23 Denver Nuggets season was the 47th season for the franchise"
+            "url": "https://en.wikipedia.org/wiki/2000%E2%80%9301_Philadelphia_76ers_season",
+            "quote": "the 76ers slightly updated their white home uniforms and black road uniforms"
           }
         }
       ],
-      "chart": {
-        "title": "West No. 1 seeds' regular-season wins",
-        "unit": "wins",
-        "points": [
-          {
-            "label": "Lakers '87",
-            "value": 65
-          },
-          {
-            "label": "Suns '93",
-            "value": 62
-          },
-          {
-            "label": "Kings '02",
-            "value": 61
-          },
-          {
-            "label": "Mavs '07",
-            "value": 67
-          },
-          {
-            "label": "Nuggets '23",
-            "value": null
-          }
-        ]
-      },
       "meta": {
-        "format": "missing-point",
+        "format": "recall",
         "family": "wins-season",
-        "era": "cross-era",
+        "era": "2000s",
         "subjects": [
-          "Denver Nuggets"
+          "Philadelphia 76ers"
         ],
-        "supports": [
-          "nba-lakers87-wins",
-          "nba-suns93-regular-wins",
-          "nba-kings02-regular-wins",
-          "nba-mavs07-wins"
-        ]
-      },
-      "story": {
-        "kind": "context",
-        "text": "In the playoffs Denver swept the seventh-seeded Lakers in the conference finals.",
-        "source": {
-          "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Denver_Nuggets_season",
-          "quote": "by sweeping the 7th seeded Los Angeles Lakers in the Conference Finals"
-        }
+        "supports": []
       }
     },
     {
-      "id": "nba-jordan91-straight-makes",
+      "id": "nba-kobe09-finals-ppg",
       "sport": "NBA",
-      "prompt": "Chris Paul went 14 for 14 from the field in a 2022 playoff game. In Game 2 of the 1991 Finals, Jordan made how many shots in a row?",
-      "context": "1991 NBA Finals · Game 2 · vs Lakers",
-      "answer": 13,
+      "prompt": "The chart shows four other Finals MVPs' scoring averages in their Finals. What did Kobe Bryant average against Orlando in 2009?",
+      "context": "2009 NBA Finals · five games vs Orlando",
+      "answer": 32.4,
       "unit": {
-        "singular": "shot",
-        "plural": "shots"
+        "singular": "point per game",
+        "plural": "points per game"
       },
-      "min": 0,
-      "max": 20,
-      "step": 1,
-      "note": "Including the famous mid-air hand switch, as Chicago evened the series and never lost again.",
+      "min": 15,
+      "max": 45,
+      "step": 0.1,
+      "note": "His first Finals MVP, a year after Olympic gold in Beijing.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
-        "quote": "Jordan would hit his next 13 shots in compensation"
+        "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
+        "quote": "Bryant averaged 32.4 points, 5.6 rebounds, and 7.4 assists per game during the series"
       },
       "verified": {
         "on": "2026-11-16",
@@ -132,119 +92,149 @@
       "difficulty": "medium",
       "funFacts": [
         {
-          "text": "Putting Scottie Pippen on Magic Johnson was the key defensive switch.",
+          "text": "Kobe had won Olympic gold in Beijing the previous summer.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
-            "quote": "The biggest decision of the game was putting Scottie Pippen on Magic Johnson"
+            "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
+            "quote": "the previous summer, winning a gold medal at the 2008 Summer Olympics in Beijing"
           }
         },
         {
-          "text": "The Lakers had won the opener in Chicago before the Bulls responded in Game 2.",
+          "text": "Pau Gasol became the first Spaniard to win an NBA championship.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
-            "quote": "Game 1  | June 2  | Los Angeles Lakers  | 93–91 (1–0)  | Chicago Bulls"
+            "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
+            "quote": "Pau Gasol became the first Spaniard"
           }
         },
         {
-          "text": "Marv Albert's call from that series became one of his most iconic.",
+          "text": "Kobe received the Bill Russell NBA Finals MVP Trophy.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
-            "quote": "one of Albert's most iconic calls"
+            "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
+            "quote": "presented Kobe Bryant with the Bill Russell NBA Finals MVP Trophy"
           }
         }
       ],
+      "chart": {
+        "title": "Finals MVPs' scoring averages",
+        "unit": "points per game",
+        "points": [
+          {
+            "label": "Dumars '89",
+            "value": 27.3
+          },
+          {
+            "label": "Jordan '93",
+            "value": 41
+          },
+          {
+            "label": "Shaq '00",
+            "value": 38
+          },
+          {
+            "label": "Kobe '09",
+            "value": null
+          },
+          {
+            "label": "Brown '24",
+            "value": 20.8
+          }
+        ]
+      },
       "meta": {
-        "format": "reference",
-        "family": "field-goals",
+        "format": "missing-point",
+        "family": "scoring-average",
         "era": "cross-era",
         "subjects": [
-          "Michael Jordan",
-          "Chicago Bulls"
+          "Kobe Bryant",
+          "Los Angeles Lakers"
         ],
         "supports": [
-          "nba-cp3-2022-perfect-playoff-shots"
+          "nba-dumars89-finals-ppg",
+          "nba-jordan93-finals-ppg",
+          "nba-shaq00-finals-ppg",
+          "nba-brown24-finals-ppg"
         ]
       },
       "story": {
         "kind": "significance",
-        "text": "It was Jordan's first NBA Finals and Magic Johnson's last.",
+        "text": "It was his first championship without Shaquille O'Neal.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/1991_NBA_Finals",
-          "quote": "It was Michael Jordan's first NBA Finals appearance, Magic Johnson's last"
+          "url": "https://en.wikipedia.org/wiki/2009_NBA_Finals",
+          "quote": "winning his first championship and succeeding in the playoffs without the presence of former Lakers center Shaquille O'Neal"
         }
       }
     },
     {
-      "id": "nba-rasheed01-technicals",
+      "id": "nba-celtics02-19-threes",
       "sport": "NBA",
-      "prompt": "Rasheed Wallace holds the NBA record for technical fouls in a season. How many did he pick up for Portland in 2000–01?",
-      "context": "Rasheed Wallace · Portland Trail Blazers · 2000–01",
-      "answer": 41,
+      "prompt": "Orlando's 23 threes in 2009 set the regular-season record. How many did Boston hit to close out Philadelphia in the 2002 playoffs?",
+      "context": "2002 East first round · nine came in the fourth quarter",
+      "answer": 19,
       "unit": {
-        "singular": "technical foul",
-        "plural": "technical fouls"
+        "singular": "three-pointer",
+        "plural": "three-pointers"
       },
       "min": 10,
-      "max": 60,
+      "max": 36,
       "step": 1,
-      "note": "41, in 80 games: roughly one every other night.",
+      "note": "A playoff record, nine of them in a fourth-quarter barrage that ended Allen Iverson's season.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
-        "quote": "In the 2000–01 season, Wallace received 41 technical fouls over 80 games."
+        "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+        "quote": "hitting an NBA playoff record nine of them in the 4th quarter and 19 in the game"
       },
       "verified": {
-        "on": "2026-12-05",
+        "on": "2026-11-16",
         "by": "Stat Window editorial"
       },
       "difficulty": "hard",
       "funFacts": [
         {
-          "text": "He popularized the phrase \"Ball don't lie\".",
+          "text": "Boston's barrage came in a winner-take-all first-round game against Allen Iverson's Philadelphia 76ers.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
-            "quote": "Wallace popularized the phrase \"Ball don't lie\","
+            "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+            "quote": "This set the stage for a Game 5 in Boston to decide the series"
           }
         },
         {
-          "text": "He won his only title in 2004, after a midseason move to Detroit.",
+          "text": "The Celtics' perimeter onslaught ended the Sixers' season and set up a series against Detroit.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
-            "quote": "With the Pistons, Wallace won the NBA championship in 2004"
+            "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+            "quote": "Boston won in a huge blowout, sending them to the conference semifinals to face second-seed Detroit"
           }
         },
         {
-          "text": "That Detroit team beat the heavily favored Lakers in five games.",
+          "text": "The hot shooting was concentrated in the fourth quarter, when Boston's perimeter attack caught fire.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
-            "quote": "Wallace helped the Pistons win an unexpected NBA title, beating the heavily favored Lakers four games to one."
+            "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+            "quote": "hitting an NBA playoff record nine of them in the 4th quarter"
           }
         }
       ],
       "meta": {
-        "format": "recall",
-        "family": "technical-fouls",
+        "format": "reference",
+        "family": "threes-game",
         "era": "2000s",
         "subjects": [
-          "Rasheed Wallace",
-          "Portland Trail Blazers"
+          "Boston Celtics"
         ],
-        "supports": []
+        "supports": [
+          "nba-magic09-kings-threes"
+        ]
       },
       "story": {
-        "kind": "record",
-        "text": "He also holds the NBA record for career ejections, with 29.",
+        "kind": "context",
+        "text": "Later that postseason Boston beat New Jersey after trailing by 21 entering the fourth quarter.",
         "source": {
           "name": "Wikipedia contributors (CC BY-SA 4.0)",
-          "url": "https://en.wikipedia.org/wiki/Rasheed_Wallace",
-          "quote": "and he holds the NBA record for most career ejections with 29"
+          "url": "https://en.wikipedia.org/wiki/2002_NBA_playoffs",
+          "quote": "winning 94–90 after trailing by as much as 21 prior to the fourth quarter"
         }
       }
     },

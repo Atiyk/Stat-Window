@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-nash05-regular-apg",
+      "id": "nba-suns05-season-win-gain",
       "sport": "NBA",
-      "prompt": "John Stockton averaged 14.5 assists a game in 1989–90. What was Steve Nash's average for the 2004–05 Suns?",
-      "context": "Phoenix Suns · 2004–05 regular season",
-      "answer": 11.5,
+      "prompt": "Jason Kidd's arrival lifted the 2001–02 Nets by 26 wins. By how many wins did Steve Nash's return improve the 2004–05 Suns?",
+      "context": "Phoenix Suns · 2004–05 vs 2003–04",
+      "answer": 33,
       "unit": {
-        "singular": "assist per game",
-        "plural": "assists per game"
+        "singular": "additional win",
+        "plural": "additional wins"
       },
-      "min": 6,
-      "max": 22,
-      "step": 0.1,
-      "note": "11.5, leading the league, as Phoenix jumped from 29 wins to 62 and Nash won MVP.",
+      "min": 15,
+      "max": 55,
+      "step": 1,
+      "note": "33: from 29 wins to 62, the third-biggest one-year jump in NBA history at the time.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
         "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-        "quote": "Nash finished the season averaging 11.5 assists per game"
+        "quote": "The 33-win improvement over the 2003–04 campaign constituted the third-best year-to-year jump in NBA history."
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,40 +32,39 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Nash shot 50.2% from the field and 43.1% from three during the regular season.",
+          "text": "Phoenix brought Steve Nash back from Dallas on a major free-agent contract.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
             "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-            "quote": "while making 50.2% of his field goals and 43.1% of his three-pointers"
+            "quote": "the Suns re-acquired All-Star guard Steve Nash from the Dallas Mavericks"
           }
         },
         {
-          "text": "Nash won MVP while Mike D'Antoni took Coach of the Year and Bryan Colangelo Executive of the Year.",
+          "text": "Mike D'Antoni's attack prioritized quick ball movement, pick-and-rolls and frequent three-pointers.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
             "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-            "quote": "He ended up winning the MVP award. D'Antoni was awarded Coach of the Year"
+            "quote": "emphasized rapid ball movement, pick-and-rolls, and high-volume three-point shooting"
           }
         },
         {
-          "text": "Quentin Richardson won the Three-Point Shootout during the same season.",
+          "text": "A white memorial patch on the Suns' jerseys honored former coach and broadcaster Cotton Fitzsimmons.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
             "url": "https://en.wikipedia.org/wiki/2004%E2%80%9305_Phoenix_Suns_season",
-            "quote": "Quentin Richardson won the Three-Point Shootout"
+            "quote": "wearing a white patch on their jerseys for the entire season"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "assists-average",
-        "era": "cross-era",
+        "family": "wins-change",
+        "era": "2000s",
         "subjects": [
-          "Steve Nash",
           "Phoenix Suns"
         ],
         "supports": [
-          "nba-stockton90-apg"
+          "nba-nets02-improvement"
         ]
       }
     },

@@ -7,23 +7,23 @@
   },
   "questions": [
     {
-      "id": "nba-suns84-season-wins",
+      "id": "nba-bucks21-regular-wins",
       "sport": "NBA",
-      "prompt": "The chart shows wins for three other teams that made deep playoff runs. How many did the 1983–84 Suns win before reaching the West finals?",
-      "context": "Phoenix · sixth seed · surprise West finalists",
-      "answer": 41,
+      "prompt": "The chart shows regular-season wins for four other recent champions. How many did the 2020–21 Bucks win in the shortened 72-game season?",
+      "context": "Milwaukee · pandemic-shortened NBA season",
+      "answer": 46,
       "unit": {
         "singular": "win",
         "plural": "wins"
       },
-      "min": 19,
-      "max": 75,
+      "min": 20,
+      "max": 80,
       "step": 1,
-      "note": "A .500 team that upset Portland and Utah to reach the West finals.",
+      "note": "A third seed's record. Milwaukee then won its first title in 50 years.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
-        "quote": "Record | 41–41 (.500)"
+        "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+        "quote": "The Bucks finished the season with a 46–26 record"
       },
       "verified": {
         "on": "2026-11-16",
@@ -32,49 +32,53 @@
       "difficulty": "easy",
       "funFacts": [
         {
-          "text": "Larry Nance won the first NBA Slam Dunk Contest that season.",
+          "text": "Milwaukee opened the playoffs by sweeping sixth-seeded Miami.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
-            "quote": "Larry Nance competed in the inaugural NBA Slam Dunk Contest"
+            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+            "quote": "The Bucks began their playoff run by sweeping the sixth-seeded Miami Heat"
           }
         },
         {
-          "text": "Phoenix played at Arizona Veterans Memorial Coliseum.",
+          "text": "Jrue Holiday arrived from New Orleans before the season.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
-            "quote": "Arena | Arizona Veterans Memorial Coliseum"
+            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+            "quote": "Jrue Holiday (from New Orleans)"
           }
         },
         {
-          "text": "Walter Davis earned another Western Conference All-Star selection.",
+          "text": "Milwaukee clinched the Central Division for a record tenth time with a win over Chicago.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1983%E2%80%9384_Phoenix_Suns_season",
-            "quote": "Walter Davis was selected as a reserve for the Western Conference"
+            "url": "https://en.wikipedia.org/wiki/2020%E2%80%9321_Milwaukee_Bucks_season",
+            "quote": "the Bucks clinched the Central Division for a record 10th time with a win over the Chicago Bulls"
           }
         }
       ],
       "chart": {
-        "title": "Modest records, deep runs ('20, '21 shortened)",
+        "title": "Regular-season wins",
         "unit": "wins",
         "points": [
           {
-            "label": "Warriors '75",
-            "value": 48
+            "label": "SAS 2013–14",
+            "value": 62
           },
           {
-            "label": "Suns '84",
+            "label": "TOR 2018–19",
+            "value": 58
+          },
+          {
+            "label": "MIL 2020–21",
             "value": null
           },
           {
-            "label": "Heat '20",
-            "value": 44
+            "label": "DEN 2022–23",
+            "value": 53
           },
           {
-            "label": "Bucks '21",
-            "value": 46
+            "label": "BOS 2023–24",
+            "value": 64
           }
         ]
       },
@@ -83,33 +87,43 @@
         "family": "wins-season",
         "era": "cross-era",
         "subjects": [
-          "Phoenix Suns"
+          "Milwaukee Bucks"
         ],
         "supports": [
-          "nba-warriors75-season-wins",
-          "nba-heat20-regular-wins",
-          "nba-bucks21-regular-wins"
+          "nba-spurs14-season-wins",
+          "nba-raptors19-regular-wins",
+          "nba-nuggets23-regular-wins",
+          "nba-celtics24-wins"
         ]
+      },
+      "story": {
+        "kind": "record",
+        "text": "In the Finals they became the fifth team to win the title after losing the first two games.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+          "quote": "becoming the fifth team in NBA history to win the championship after losing the first two games"
+        }
       }
     },
     {
-      "id": "nba-dumars89-17-straight",
+      "id": "nba-spurs90-improvement",
       "sport": "NBA",
-      "prompt": "Tracy McGrady once scored 13 points in 35 seconds. In Game 3 of the 1989 Finals, Joe Dumars scored how many points in a row?",
-      "context": "1989 NBA Finals · Game 3 · at Los Angeles",
-      "answer": 17,
+      "prompt": "Jason Kidd's 2001–02 Nets improved by 26 wins. By how many wins did rookie David Robinson's 1989–90 Spurs improve?",
+      "context": "San Antonio Spurs · 1989–90",
+      "answer": 35,
       "unit": {
-        "singular": "point",
-        "plural": "points"
+        "singular": "win",
+        "plural": "wins"
       },
-      "min": 0,
-      "max": 26,
+      "min": 15,
+      "max": 65,
       "step": 1,
-      "note": "On his way to 31 points, with Magic Johnson out injured; Dumars was named Finals MVP.",
+      "note": "35, from 21–61 to 56–26: the largest one-season turnaround in NBA history at the time.",
       "source": {
         "name": "Wikipedia contributors (CC BY-SA 4.0)",
-        "url": "https://en.wikipedia.org/wiki/1989_NBA_Finals",
-        "quote": "Joe Dumars scored 31 points, scoring 17 consecutive points in the third quarter"
+        "url": "https://en.wikipedia.org/wiki/David_Robinson",
+        "quote": "The Spurs leaped to a record of 56–26 for a remarkable 35 game improvement"
       },
       "verified": {
         "on": "2026-11-16",
@@ -118,41 +132,49 @@
       "difficulty": "medium",
       "funFacts": [
         {
-          "text": "Magic Johnson left the third Finals game after only a few minutes because of injury.",
+          "text": "Robinson won Rookie of the Year unanimously after transforming San Antonio's fortunes.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1989_NBA_Finals",
-            "quote": "Magic Johnson missed most of Game 3 due to injury, exiting after five minutes"
+            "url": "https://en.wikipedia.org/wiki/David_Robinson",
+            "quote": "he was unanimously named the NBA Rookie of the Year"
           }
         },
         {
-          "text": "Dennis Rodman hauled in 19 rebounds in the game despite battling back spasms.",
+          "text": "Even as an NBA star, Robinson arrived only after completing his initial Navy service.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1989_NBA_Finals",
-            "quote": "Dennis Rodman, despite having back spasms, had 19 rebounds"
+            "url": "https://en.wikipedia.org/wiki/David_Robinson",
+            "quote": "Robinson was commissioned in the Naval Reserve and was required to serve only an initial active-duty obligation of two years"
           }
         },
         {
-          "text": "The Pistons had swept both Boston and Milwaukee before battling Michael Jordan's Bulls.",
+          "text": "His breakout was immortalized in a Sega game titled David Robinson's Supreme Court.",
           "source": {
             "name": "Wikipedia contributors (CC BY-SA 4.0)",
-            "url": "https://en.wikipedia.org/wiki/1989_NBA_Finals",
-            "quote": "sweeping both the Boston Celtics and the Milwaukee Bucks"
+            "url": "https://en.wikipedia.org/wiki/David_Robinson",
+            "quote": "Sega produced a game featuring him entitled David Robinson's Supreme Court"
           }
         }
       ],
       "meta": {
         "format": "reference",
-        "family": "points-run",
+        "family": "wins-change",
         "era": "cross-era",
         "subjects": [
-          "Joe Dumars",
-          "Detroit Pistons"
+          "San Antonio Spurs"
         ],
         "supports": [
-          "nba-mcgrady04-35-seconds"
+          "nba-nets02-improvement"
         ]
+      },
+      "story": {
+        "kind": "context",
+        "text": "His active-duty service with the Navy delayed his first NBA game until 1989.",
+        "source": {
+          "name": "Wikipedia contributors (CC BY-SA 4.0)",
+          "url": "https://en.wikipedia.org/wiki/David_Robinson",
+          "quote": "but because he had to fulfill his active-duty obligation with the Navy, he would not play his first game until 1989."
+        }
       }
     },
     {

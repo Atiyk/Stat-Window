@@ -95,10 +95,21 @@ export function growthReport(text: string, opts: GrowthOptions = {}) {
   const viewsNew = acquisition.homeViewsNew ?? 0;
   const activation: Line[] = [
     { label: 'Home views (new browsers)', count: viewsNew },
-    { label: 'Play pressed (hero or warm-up), per new-browser home view', count: playsNew, of: viewsNew, rate: r(playsNew, viewsNew) },
+    { label: 'Play pressed (directly or after the introduction), per new-browser home view', count: playsNew, of: viewsNew, rate: r(playsNew, viewsNew) },
     { label: 'Home warm-up tried, per new-browser home view', count: sum(c, '/e/warmup/home/start'), of: viewsNew, rate: r(sum(c, '/e/warmup/home/start'), viewsNew) },
     { label: 'Official daily starts (any entry)', count: sum(c, '/e/start/daily') },
   ];
+  const introViews = sum(c, '/e/warmup/home/open');
+  if (introViews > 0) {
+    const tried = sum(c, '/e/warmup/home/start');
+    const done = sum(c, '/e/warmup/home/complete');
+    const playAfter = sum(c, '/e/warmup/home/play');
+    activation.push(
+      { label: 'Introduction tried, per introduction shown', count: tried, of: introViews, rate: r(tried, introViews) },
+      { label: 'Introduction revealed, per try', count: done, of: tried, rate: r(done, tried) },
+      { label: 'Play pressed after introduction, per reveal', count: playAfter, of: done, rate: r(playAfter, done) },
+    );
+  }
   const modes = (['daily', 'practice', 'challenge'] as const).map((m) => ({ mode: m, starts: sum(c, `/e/start/${m}`), completions: sum(c, `/e/complete/${m}`), rate: r(sum(c, `/e/complete/${m}`), sum(c, `/e/start/${m}`)) }));
 
   // Returning

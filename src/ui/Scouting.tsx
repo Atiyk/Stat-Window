@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { MAX_POINTS_PER_ROUND } from '../engine/scoring';
 import {
-  buildReport, catches, MIN_CATEGORY_ATTEMPTS, MIN_CONSISTENCY_GAMES, PERIOD_GAMES, RISK_BANDS,
+  buildReport, catches, MIN_CATEGORY_ATTEMPTS, MIN_CONSISTENCY_GAMES, PERIOD_GAMES, riskBandsFor,
   type BandStats, type CategoryRow, type Dimension, type Report, type Tally,
 } from '../engine/scouting';
 import type { SeasonConfig } from '../engine/season';
@@ -39,13 +39,13 @@ function OutcomeBar({ t }: { t: Tally }) {
   );
 }
 
-function BandTable({ bands }: { bands: readonly BandStats[] }) {
+function BandTable({ bands, scoring }: { bands: readonly BandStats[]; scoring: Report['scoring'] }) {
   return (
     <table className="scouting-table">
       <caption className="sr-only">Risk bands, from the potential points of the window you saved</caption>
       <thead><tr><th scope="col">Window</th><th scope="col">Attempts</th><th scope="col">Caught</th><th scope="col">Earned / potential</th></tr></thead>
       <tbody>
-        {RISK_BANDS.map((meta) => {
+        {riskBandsFor(scoring).map((meta) => {
           const b = bands.find((x) => x.band === meta.id)!;
           return (
             <tr key={meta.id} data-band={meta.id}>
@@ -142,17 +142,17 @@ function ProfileSheet({ report }: { report: Report }) {
       ? { label: 'Strongest category', value: p.strongest.label, note: `${Math.round(p.strongest.perAttempt)} points per attempt over ${plural(p.strongest.attempts, 'attempt')}` }
       : { label: 'Strongest category', value: 'Not clear yet', note: `needs two statistic categories with ${MIN_CATEGORY_ATTEMPTS}+ attempts and a clear lead`, quiet: true },
     p.risk
-      ? { label: 'Risk profile', value: p.risk.label, note: `${Math.round(p.risk.share * 100)}% of ${plural(p.risk.windows, 'locked window')} (timeouts left out) ${RISK_BANDS.find((b) => b.id === p.risk!.band)!.widthNote.replace(/^window covers/, 'covered')}` }
+      ? { label: 'Risk profile', value: p.risk.label, note: `${Math.round(p.risk.share * 100)}% of ${plural(p.risk.windows, 'locked window')} (timeouts left out) ${riskBandsFor(report.scoring).find((b) => b.id === p.risk!.band)!.widthNote.replace(/^window covers/, 'covered')}` }
       : { label: 'Risk profile', value: 'Not enough windows', note: `needs ${MIN_CATEGORY_ATTEMPTS} saved windows`, quiet: true },
     p.trend
       ? { label: 'Recent trend', value: p.trend.direction === 'same' ? 'About the same' : `${signed(p.trend.direction === 'more' ? p.trend.points : -p.trend.points)} per game`, note: `last ${PERIOD_GAMES} games against the ${PERIOD_GAMES} before them` }
-      : { label: 'Recent trend', value: 'Not yet', note: `after ${plural(PERIOD_GAMES * 2 - games, 'more game')} (${PERIOD_GAMES} recent and ${PERIOD_GAMES} earlier)`, quiet: true },
+      : { label: 'Recent trend', value: 'Not yet', note: `after ${plural(PERIOD_GAMES * 2 - report.comparableGames, 'more game')} (${PERIOD_GAMES} recent and ${PERIOD_GAMES} earlier)`, quiet: true },
     p.best
       ? { label: 'Personal best', value: String(p.best.total), note: formatDay(p.best.day) }
       : { label: 'Personal best', value: '–', note: 'after your first game', quiet: true },
     p.consistency
       ? { label: 'Consistency', value: `${p.consistency.low}–${p.consistency.high}`, note: `the middle half of your ${p.consistency.games} games` }
-      : { label: 'Consistency', value: 'Not yet', note: `after ${plural(MIN_CONSISTENCY_GAMES - games, 'more game')}`, quiet: true },
+      : { label: 'Consistency', value: 'Not yet', note: `after ${plural(MIN_CONSISTENCY_GAMES - report.comparableGames, 'more game')}`, quiet: true },
   ];
   return (
     <dl className="profile scouting__metrics">
@@ -223,7 +223,7 @@ function Body({ report, unavailable, onWeekly }: { report: Report; unavailable: 
           <p className="scouting__note">
             Potential is what a window would score if it caught the answer, from its width on that question’s scale ({MAX_POINTS_PER_ROUND} is the tightest). A narrow window isn’t a measure of confidence. Timeouts have no window and aren’t included.
           </p>
-          <BandTable bands={report.bands} />
+          <BandTable bands={report.bands} scoring={report.scoring} />
           <p className="scouting__note">
             {report.nearMisses > 0 ? `${plural(report.nearMisses, 'near miss', 'near misses')} (missed by under 5% of the scale). ` : ''}
             {report.bands.some((b) => b.attempts > 0 && !b.sufficient) ? `Bands with fewer than ${MIN_CATEGORY_ATTEMPTS} attempts show counts only.` : ''}

@@ -162,10 +162,11 @@ test('a first-time recipient lands on a gate that says a friend challenged them,
   await gate.getByRole('button', { name: 'Start the challenge' }).click();
   await expect(page.locator('.question')).toContainText(BONDS);
 
-  // Without a score the gate still names the friend.
+  // A scoreless invitation carries the same date and format, without a played-score claim.
   await page.goto('/?day=2026-11-15');
   await expect(page.getByRole('heading', { name: 'A friend challenged you' })).toBeVisible();
-  await expect(page.locator('.ready-card')).toContainText('The same five NBA questions your friend played, 24 seconds each. An earlier game (Nov 15): it won’t change your streak or stats.');
+  await expect(page.locator('.ready-card')).toContainText('Five NBA questions, 24 seconds each. An earlier game (Nov 15): it won’t change your streak or stats.');
+  await expect(page.locator('.ready-card')).not.toContainText('your friend played');
 });
 
 test('the friend’s rounds on a challenge gate are read aloud as their windows, not yours', async ({ page }) => {

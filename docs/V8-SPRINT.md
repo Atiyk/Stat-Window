@@ -14,7 +14,7 @@ Baseline `npm run build` passed. The main JS bundle was 460.85 kB uncompressed a
 - [x] Review and confirm a future themed calendar. Surface the current theme and preview only the next confirmed title.
 - [x] Reuse dated daily links, weekly results and campaign tags for group competitions.
 - [ ] Run content publication, source, trivia, spoiler, brand, API, type, browser, analytics, Survival and privacy gates.
-- [ ] Capture before and after screens and review the integrated candidate independently.
+- [x] Capture before and after screens and review the integrated candidate independently.
 - [ ] Open one pull request. Production changes require owner approval.
 
 ## Integration decisions
@@ -53,6 +53,23 @@ The browser comparison uses the V7 production code and the V8 local build. Both 
 | Performance | The local comparison measured 464.33 kB main JS and 144.69 kB gzip versus 460.85 kB and 143.44 kB gzip on V7. A compact public title index leaves the future slate outside the startup download. | Three cold simulated loads per build at 390 × 844, 4× CPU slowdown and 1.6 Mbps down showed median LCP of 2.15 s for V7 and 2.48 s for V8. CLS was 0 and .001. These are lab observations. Field LCP, CLS and INP remain unmeasured. |
 
 Physical iOS/Android, screen-reader hardware and real in-app browser checks remain open. Emulation and automated contrast/semantics checks cover only the tested combinations.
+
+[Independent review](V8-INDEPENDENT-REVIEW.md) passed at **9.38/10** on the production build. The final main chunk was 464.52 kB uncompressed and 144.73 kB gzip. The reviewer confirmed the 320 × 568 reveal's complete Play button, the themed round’s unobstructed ruler, the promo skip, the share previews, and the end-to-end score math. Test and documentation follow-ups do not change the reviewed application code.
+
+## Verification and release gates
+
+| Check | Command and result |
+|---|---|
+| Build and API | `npm run build` and `npm run api:check` passed. The build checked the generated score API, TypeScript and production assets. |
+| Content and spoiler gates | `npm run content:check`, `npm run content:trivia:check -- --require-original`, `npm run nba:db -- --out build/v8-release.sqlite`, `npm run nba:report:check`, `npm run content:publish:check`, `npm run survival:catalog:check`, `npm run brand:check` and `npm run factory:check` passed. The original slates cover 260 questions, and all 370 legacy and official questions have source-backed trivia variants. |
+| Release dates and historical lock | `node --experimental-strip-types scripts/season-check.ts --base origin/main` and `npm run content:lock:base -- --base origin/main` passed. All 22 locked dates through December 6 matched the base. |
+| Unit, privacy and score verification | `REDIS_URL=redis://127.0.0.1:6382 npm test -- --maxWorkers=2 --testTimeout=30000` passed 1,350 tests, with one opt-in share-sample export skipped. Redis 8 ran locally. Two existing 5-second load tests timed out under concurrent test load and passed with the expanded test timeout. |
+| Scoring at the boundary | `npx vitest run src/engine/scoring.test.ts src/engine/scoring-cutover.test.ts server/api.test.ts --maxWorkers=1 --testTimeout=30000` passed 64 tests. Chromium and WebKit matched 26 points for the legacy day and 64 for the new day with an identical half-width catch. |
+| Activation and analytics | `ANALYTICS_E2E=1 npx playwright test e2e/analytics.spec.ts --project=desktop` covered the full 30-case event sequence. The six events and navigation checks affected by the later promo Skip correction were replayed on the final path. No browser events were sent to production. |
+| Survival | `SURVIVAL_E2E=1 npx playwright test e2e/survival.spec.ts --project=desktop --workers=2` passed 19 tests, with one flag-excluded case. |
+| Browser and hosted CI | Run the full Chrome desktop, Chrome mobile and WebKit suite on the candidate. The PR checks track hosted CI. The pre-freeze suite included Chromium renderer crashes under concurrency and was followed by a clean build replay of the affected product journeys. |
+
+Review the single PR from `codex/v8-activation` into `main`. Its normal Git integration creates a review preview. Production approval should precede PR merge. See [Scoring activation and rollback](V8-SCORING.md#activation-and-rollback) for the date check and rollback rules. Before December 14 Eastern, an earlier deploy can be restored if needed. Once scoring activates, retain the dated rule and server bundles in any forward rollback. A rescheduled release needs a new prospective scoring date and review of the unpublished themed block.
 
 ## Playtest protocol after release
 

@@ -1,0 +1,345 @@
+{
+  "date": "2027-02-23",
+  "theme": {
+    "title": "Growing Pains",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-davis16-pistons-59",
+      "sport": "NBA",
+      "prompt": "Anthony Davis was 22 when he set the Pelicans record in Detroit in 2016. How many did he score?",
+      "context": "Pelicans at Pistons · February 21, 2016",
+      "answer": 59,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 110,
+      "step": 1,
+      "note": "He had 20 rebounds as well.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+        "quote": "Davis scored a franchise-record 59 points and pulled down 20 rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "The old team record, 50 by Jamal Mashburn, was exactly thirteen years old to the day.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+            "quote": "50 points by Jamal Mashburn exactly 13 years earlier"
+          }
+        },
+        {
+          "text": "He later had a triple-double with ten blocks.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+            "quote": "a career-high 10 blocks in a 116–99 loss to the Utah Jazz"
+          }
+        },
+        {
+          "text": "Since 1983, only Shaquille O'Neal and Chris Webber had also had 50 points and 20 rebounds.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+            "quote": "Davis joined Shaquille O'Neal and Chris Webber as the only NBA players with"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Career nights for big men",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Hakeem '90",
+            "value": 52
+          },
+          {
+            "label": "Robinson '94",
+            "value": 71
+          },
+          {
+            "label": "Davis '16",
+            "value": null
+          },
+          {
+            "label": "Embiid '24",
+            "value": 70
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Anthony Davis",
+          "New Orleans Pelicans"
+        ],
+        "supports": [
+          "nba-hakeem90-nuggets-52",
+          "nba-robinson94-71",
+          "nba-embiid24-70-spurs"
+        ]
+      }
+    },
+    {
+      "id": "nba-cavs25-start",
+      "sport": "NBA",
+      "prompt": "Golden State opened 2015–16 with 24 straight wins. How many did the 2024–25 Cavaliers win before their first loss?",
+      "context": "Cleveland Cavaliers · October and November 2024",
+      "answer": 15,
+      "unit": {
+        "singular": "win",
+        "plural": "wins"
+      },
+      "min": 3,
+      "max": 42,
+      "step": 1,
+      "note": "Boston ended the run by three points.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+        "quote": "The Cavaliers began their regular season with a 15-game win streak"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "Only three earlier teams had started 15–0.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+            "quote": "it became the 4th time in NBA history a team has started the regular season with a 15–0 record"
+          }
+        },
+        {
+          "text": "They swept Miami in the first round.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+            "quote": "Cleveland swept the Heat in dominant fashion"
+          }
+        },
+        {
+          "text": "Indiana then knocked them out in five games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+            "quote": "who would upset them in five games"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "win-streak",
+        "era": "cross-era",
+        "subjects": [
+          "Cleveland Cavaliers"
+        ],
+        "supports": [
+          "nba-gsw16-start"
+        ]
+      }
+    },
+    {
+      "id": "nba-holiday23-pacers-51",
+      "sport": "NBA",
+      "prompt": "Jrue Holiday is famous for his defense. How many did he score on one hot night against Indiana in March 2023, his career high?",
+      "context": "Bucks at Pacers · March 29, 2023",
+      "answer": 51,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 16,
+      "max": 68,
+      "step": 1,
+      "note": "He needed only 32 minutes.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+        "quote": "he scored a career-high 51 points, along with eight rebounds and eight assists"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He and his brothers Justin and Aaron were the first three brothers on court together.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+            "quote": "became the first trio of brothers to share an NBA court simultaneously"
+          }
+        },
+        {
+          "text": "He took a leave of absence to care for his wife in 2016.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+            "quote": "while on a leave of absence to care for his wife"
+          }
+        },
+        {
+          "text": "He won his first title with Milwaukee in 2021.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+            "quote": "awarding Holiday his first championship"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-game",
+        "era": "2020s",
+        "subjects": [
+          "Jrue Holiday",
+          "Milwaukee Bucks"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-sabonis25-celtics-28-boards",
+      "sport": "NBA",
+      "prompt": "Kevin Love grabbed 31 rebounds in a game in 2010. How many did Domantas Sabonis get in Boston in January 2025, his career high?",
+      "context": "Kings at Celtics · January 10, 2025",
+      "answer": 28,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "note": "He matched it a month later against New Orleans.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+        "quote": "Sabonis logged 23 points and a career-high 28 rebounds in a 114–97 win over the Boston Celtics"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "His father Arvydas is in the Hall of Fame.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+            "quote": "Son of the Hall of Fame player Arvydas Sabonis"
+          }
+        },
+        {
+          "text": "He was born in Portland while his father played for the Blazers.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+            "quote": "was playing for the Portland Trail Blazers"
+          }
+        },
+        {
+          "text": "His mother was the first Miss Lithuania.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+            "quote": "the first Miss Lithuania in 1988"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Domantas Sabonis",
+          "Sacramento Kings"
+        ],
+        "supports": [
+          "nba-love10-knicks-thirty-one-boards"
+        ]
+      }
+    },
+    {
+      "id": "nba-rodman-freshman-height",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman became one of the best rebounders ever at 6 feet 7. How tall was he as a high-school freshman, in inches?",
+      "context": "Dennis Rodman · ninth grade",
+      "answer": 66,
+      "unit": {
+        "singular": "inch",
+        "plural": "inches"
+      },
+      "min": 56,
+      "max": 84,
+      "step": 1,
+      "note": "5 feet 6. He grew most of the rest after high school.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+        "quote": "Measuring only 5 ft 6 in (1.68 m) as a freshman in high school",
+        "derivation": "5 ft 6 in = 5 × 12 + 6 = 66 inches"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He was cleaning an airport at night when he grew.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+            "quote": "an overnight janitor at Dallas Fort Worth International Airport"
+          }
+        },
+        {
+          "text": "He could not make a layup as a boy.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+            "quote": "he was \"unable to hit a layup\""
+          }
+        },
+        {
+          "text": "He failed to make the football team as well.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+            "quote": "he also failed to make the football teams"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "height",
+        "era": "1980s",
+        "subjects": [
+          "Dennis Rodman",
+          "Detroit Pistons"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

@@ -54,6 +54,12 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "batting-average",
+  "label": "Batting average",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "blocks-career",
   "label": "Blocks career",
   "firstSeason": "1973-74",
@@ -114,6 +120,12 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "contract-value",
+  "label": "Contract value",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "defense-streak",
   "label": "Defense streak",
   "firstSeason": null,
@@ -144,6 +156,18 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "dunk-attempts",
+  "label": "Dunk attempts",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "elite-seasons",
+  "label": "Elite seasons",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "field-goals",
   "label": "Field goals",
   "firstSeason": null,
@@ -152,6 +176,24 @@
  {
   "id": "finals-appearances",
   "label": "Finals appearances",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "five-by-fives",
+  "label": "Five by fives",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "foul-out-time",
+  "label": "Foul out time",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "fouls-season",
+  "label": "Fouls season",
   "firstSeason": null,
   "simpleScoringAverage": false
  },
@@ -174,6 +216,12 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "games-played",
+  "label": "Games played",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "games-streak",
   "label": "Games streak",
   "firstSeason": null,
@@ -188,6 +236,18 @@
  {
   "id": "height",
   "label": "Height",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "hours-asleep",
+  "label": "Hours asleep",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "languages",
+  "label": "Languages",
   "firstSeason": null,
   "simpleScoringAverage": false
  },
@@ -306,6 +366,12 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "price",
+  "label": "Price",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "prize-money",
   "label": "Prize money",
   "firstSeason": null,
@@ -350,6 +416,12 @@
  {
   "id": "rules",
   "label": "Rules",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "salary",
+  "label": "Salary",
   "firstSeason": null,
   "simpleScoringAverage": false
  },
@@ -486,6 +558,12 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "triple-double-streak",
+  "label": "Triple double streak",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "triple-doubles-career",
   "label": "Triple doubles career",
   "firstSeason": "1950-51",
@@ -524,6 +602,12 @@
  {
   "id": "wins-by-margin",
   "label": "Wins by margin",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "wins-career",
+  "label": "Wins career",
   "firstSeason": null,
   "simpleScoringAverage": false
  },

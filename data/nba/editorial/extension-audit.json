@@ -700,6 +700,856 @@
    "note": "A record from last spring that casual fans can place.",
    "batch": "feb-2027-a",
    "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-11",
+   "slot": 1,
+   "id": "nba-webb-height-inches",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The smallest great dunker, measured against the smallest player.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-11",
+   "slot": 2,
+   "id": "nba-wilkens-career-wins",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Longevity you can multiply out.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-11",
+   "slot": 3,
+   "id": "nba-miller05-lakers-39",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The old gunslinger had one more.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-11",
+   "slot": 4,
+   "id": "nba-durant14-thirty-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The Slim Reaper month, against the Harden winter.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-11",
+   "slot": 5,
+   "id": "nba-dawkins84-season-fouls",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A joyful menace.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-12",
+   "slot": 1,
+   "id": "nba-dirk98-draft-pick",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two mystery Europeans who became MVPs.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-12",
+   "slot": 2,
+   "id": "nba-sga25-jazz-54",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The night his MVP season took off.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-12",
+   "slot": 3,
+   "id": "nba-tatum21-spurs-comeback-32",
+   "verdict": "added",
+   "format": "recall",
+   "note": "One star dragged them back.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-12",
+   "slot": 4,
+   "id": "nba-wilt68-assist-total",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The scorer who decided to pass.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-12",
+   "slot": 5,
+   "id": "nba-cp3-highschool-61",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The most moving stat line of his life.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-13",
+   "slot": 1,
+   "id": "nba-garnett95-draft-pick",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The pick that changed how teams looked at teenagers.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-13",
+   "slot": 2,
+   "id": "nba-mikan52-royals-61",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The first giant, on the scale he inspired.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-13",
+   "slot": 3,
+   "id": "nba-cousy59-lakers-28-assists",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The Houdini of the Hardwood.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-13",
+   "slot": 4,
+   "id": "nba-wade09-knicks-fourth-24",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Wade at full speed.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-13",
+   "slot": 5,
+   "id": "nba-wells97-foul-out-seconds",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A coach's strangest idea.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-14",
+   "slot": 1,
+   "id": "nba-towns24-hornets-62",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A record night that ended in a loss.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-14",
+   "slot": 2,
+   "id": "nba-gilmore-games-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Durability on a giant.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-14",
+   "slot": 3,
+   "id": "nba-butler20-coffee-price",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The best business idea in the bubble.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-14",
+   "slot": 4,
+   "id": "nba-west66-made-free-throws",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A quiet record from a famous silhouette.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-14",
+   "slot": 5,
+   "id": "nba-hakeem87-sonics-49",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The Dream before the titles.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-15",
+   "slot": 1,
+   "id": "nba-jordan84-draft-pick",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The draft mistake everyone has heard about.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-15",
+   "slot": 2,
+   "id": "nba-pettit58-finals-50",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The game that briefly stopped the Celtics.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-15",
+   "slot": 3,
+   "id": "nba-duncan-first-basketball-age",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The storm that made a Hall of Famer.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-15",
+   "slot": 4,
+   "id": "nba-howard11-hawks-g1-46",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A one-man team, and a loss.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-15",
+   "slot": 5,
+   "id": "nba-drummond16-missed-free-throws",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The night they kept fouling him.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-16",
+   "slot": 1,
+   "id": "nba-lillard12-draft-pick",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Small schools, big careers.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-16",
+   "slot": 2,
+   "id": "nba-magic96-comeback-games",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The comeback people forget, with a neat number.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-16",
+   "slot": 3,
+   "id": "nba-butler22-celtics-g6-47",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Playoff Jimmy, before the night everybody remembers.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-16",
+   "slot": 4,
+   "id": "nba-hill95-allstar-votes",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The next Jordan, by popular vote.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-16",
+   "slot": 5,
+   "id": "nba-wilt-30-20-seasons",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A club with one member.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-17",
+   "slot": 1,
+   "id": "nba-embiid22-jazz-59",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The night that started his MVP season.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-17",
+   "slot": 2,
+   "id": "nba-howard18-nets-30-boards",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A faded superstar with one last superhero night.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-17",
+   "slot": 3,
+   "id": "nba-yao02-lakers-20",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The most famous losing bet in basketball TV.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-17",
+   "slot": 4,
+   "id": "nba-drummond15-pacers-29-boards",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The rebounder of the 2010s against the legends.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-17",
+   "slot": 5,
+   "id": "nba-westbrook19-triple-double-streak",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Mr. Triple-Double at full speed.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-18",
+   "slot": 1,
+   "id": "nba-flagg26-magic-51",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The newest star in the book.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-18",
+   "slot": 2,
+   "id": "nba-pistons24-losing-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A record nobody wants, against the previous famous flop.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-18",
+   "slot": 3,
+   "id": "nba-nash-50-40-90-seasons",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The purest shooter of the Suns era.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-18",
+   "slot": 4,
+   "id": "nba-west62-knicks-63",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The Logo in the wildest scoring season ever.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-18",
+   "slot": 5,
+   "id": "nba-walton-career-games",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The greatest what-if at center.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-19",
+   "slot": 1,
+   "id": "nba-brunson24-spurs-61",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A Garden favourite just short of history.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-19",
+   "slot": 2,
+   "id": "nba-jordan86-games-missed",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The injury before the legend.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-19",
+   "slot": 3,
+   "id": "nba-dirk06-suns-g5-50",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The Dallas giant before the ring.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-19",
+   "slot": 4,
+   "id": "nba-mutombo-languages",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The finger wag, translated.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-19",
+   "slot": 5,
+   "id": "nba-wilt67-straight-makes",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two perfect streaks, one much stranger.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-20",
+   "slot": 1,
+   "id": "nba-kyrie22-magic-60",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A flawless night from the best ball-handler of his era.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-20",
+   "slot": 2,
+   "id": "nba-sixers16-season-wins",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two terrible 76ers teams, 43 years apart.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-20",
+   "slot": 3,
+   "id": "nba-eaton77-mechanic-pay",
+   "verdict": "added",
+   "format": "recall",
+   "note": "From the garage to the record book.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-20",
+   "slot": 4,
+   "id": "nba-barkley94-warriors-56",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The Round Mound of points.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-20",
+   "slot": 5,
+   "id": "nba-nate06-dunk-attempts",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The longest dunk in history.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-21",
+   "slot": 1,
+   "id": "nba-giannis23-pacers-64",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A sixty-point night with no threes at all.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-21",
+   "slot": 2,
+   "id": "nba-kidd-career-triple-doubles",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The triple-double king between Magic and Westbrook.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-21",
+   "slot": 3,
+   "id": "nba-westbrook19-lakers-21-assists",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A triple-double doubled.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-21",
+   "slot": 4,
+   "id": "nba-cp3-steals-titles",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two small guards who owned a statistic.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-21",
+   "slot": 5,
+   "id": "nba-korver03-draft-rights-price",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The best bargain a copier ever bought.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-22",
+   "slot": 1,
+   "id": "nba-isaiah11-draft-pick",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The last pick who became a star.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-22",
+   "slot": 2,
+   "id": "nba-haliburton25-finals-winner",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two season-defining shots, measured in tenths.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-22",
+   "slot": 3,
+   "id": "nba-elmore73-blazers-17-blocks",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The record holder nobody can name.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-22",
+   "slot": 4,
+   "id": "nba-banchero24-pacers-50",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Orlando finds another scorer.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-22",
+   "slot": 5,
+   "id": "nba-moses79-season-oreb",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The Chairman of the Boards, counted.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-23",
+   "slot": 1,
+   "id": "nba-davis16-pistons-59",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The best night of a modern big man, on a big-man scale.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-23",
+   "slot": 2,
+   "id": "nba-cavs25-start",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The best start since the 73-win Warriors.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-23",
+   "slot": 3,
+   "id": "nba-holiday23-pacers-51",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A defender with one volcanic night.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-23",
+   "slot": 4,
+   "id": "nba-sabonis25-celtics-28-boards",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A big night by a famous son.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-23",
+   "slot": 5,
+   "id": "nba-rodman-freshman-height",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The strangest growth spurt in the league.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-24",
+   "slot": 1,
+   "id": "nba-harden16-knicks-53",
+   "verdict": "added",
+   "format": "reference",
+   "note": "One star, one opponent, two huge nights.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-24",
+   "slot": 2,
+   "id": "nba-malone85-draft-pick",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Utah went two for two.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-24",
+   "slot": 3,
+   "id": "nba-jordan94-batting-average",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The greatest athlete meets the curveball.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-24",
+   "slot": 4,
+   "id": "nba-wilt-rebounding-titles",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two rebounding kings from different worlds.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-24",
+   "slot": 5,
+   "id": "nba-isaiah16-heat-fourth-29",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The king of the fourth.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-25",
+   "slot": 1,
+   "id": "nba-butler11-draft-pick",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Four stars and the teams that said no.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-25",
+   "slot": 2,
+   "id": "nba-mcgrady98-sleep-hours",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A human story behind a superstar.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-25",
+   "slot": 3,
+   "id": "nba-kawhi25-pistons-55",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A quiet star makes noise at 34.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-25",
+   "slot": 4,
+   "id": "nba-carter-nba-seasons",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A dunker who simply kept going.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-25",
+   "slot": 5,
+   "id": "nba-bam26-wizards-83",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The night the record book changed.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-26",
+   "slot": 1,
+   "id": "nba-parker01-draft-pick",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The Spurs draft secret, twice.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-26",
+   "slot": 2,
+   "id": "nba-havlicek73-hawks-54",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A Celtics legend on a modern scale.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-26",
+   "slot": 3,
+   "id": "nba-garnett97-contract",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The contract that scared the owners.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-26",
+   "slot": 4,
+   "id": "nba-barry74-blazers-64",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two Warriors, one opponent, 47 years apart.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-26",
+   "slot": 5,
+   "id": "nba-hakeem-five-by-fives",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The rarest box score, by its master.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-27",
+   "slot": 1,
+   "id": "nba-yao-height-inches",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The other end of the height chart.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-27",
+   "slot": 2,
+   "id": "nba-archibald73-ppg",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The best small-guard season most fans have never heard of.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-27",
+   "slot": 3,
+   "id": "nba-mwilliams93-free-throw-streak",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A mystery name with a perfect record.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-27",
+   "slot": 4,
+   "id": "nba-rondo17-nets-assists",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The last great pure passer.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-27",
+   "slot": 5,
+   "id": "nba-lebron25-double-digit-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A streak older than some of his opponents.",
+   "batch": "feb-2027-b",
+   "editor": "Claude Opus 5.6"
   }
  ]
 }

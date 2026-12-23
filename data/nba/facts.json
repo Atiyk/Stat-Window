@@ -37250,5 +37250,6229 @@
     }
    ]
   }
+ },
+ {
+  "id": "nba-webb-height-inches",
+  "family": "height",
+  "scope": "career",
+  "season": "1997-98",
+  "firstSeason": "1985-86",
+  "eventDate": null,
+  "franchise": "ATL",
+  "player": "Spud Webb",
+  "answer": 67,
+  "unit": {
+   "singular": "inch",
+   "plural": "inches"
+  },
+  "claim": "5 feet 7. He won the 1986 dunk contest at that height.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Spud_Webb",
+   "quote": "A 5 ft 7 in (170 cm) point guard",
+   "derivation": "5 ft 7 in = 5 × 12 + 7 = 67 inches",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Muggsy Bogues, the shortest NBA player ever, stood 63 inches. How tall was dunk champion Spud Webb, in inches?",
+   "context": "Spud Webb · listed height",
+   "reveal": "5 feet 7. He won the 1986 dunk contest at that height.",
+   "min": 60,
+   "max": 86,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Bogues is the floor and Webb is famous for being tiny, so the range is narrow.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-bogues-height-inches"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "Detroit drafted him 87th overall and never used him.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Spud_Webb",
+      "quote": "1985: 4th round, 87th overall pick"
+     }
+    },
+    {
+     "text": "Twenty years later, Nate Robinson won a dunk contest by jumping over him.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+      "quote": "he jumped over 1986 champion Spud Webb"
+     }
+    },
+    {
+     "text": "He played for the Rhode Island Gulls before the NBA.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Spud_Webb",
+      "quote": "1985 | Rhode Island Gulls"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wilkens-career-wins",
+  "family": "wins-career",
+  "scope": "career",
+  "season": "2004-05",
+  "firstSeason": "1969-70",
+  "eventDate": null,
+  "franchise": null,
+  "player": "Lenny Wilkens",
+  "answer": 1332,
+  "unit": {
+   "singular": "win",
+   "plural": "wins"
+  },
+  "claim": "Don Nelson and Gregg Popovich have since passed him.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+   "quote": "a record he held when he retired with 1,332 victories",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Lenny Wilkens coached six teams over 32 seasons. How many regular-season games had he won when he retired in 2005, the record then?",
+   "context": "Lenny Wilkens · career as head coach",
+   "reveal": "Don Nelson and Gregg Popovich have since passed him.",
+   "min": 600,
+   "max": 1800,
+   "step": 10,
+   "difficulty": "medium",
+   "difficultyReason": "Thirty-two seasons at 41 wins a year is a good place to start.",
+   "ratings": {
+    "interest": 3,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "funFacts": [
+    {
+     "text": "He coached the 1996 Olympic team to gold.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+      "quote": "the head coach of the Olympic gold medal–winning 1996 U.S. men's basketball team"
+     }
+    },
+    {
+     "text": "No one has coached more games: 2,487.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+      "quote": "at 2,487 regular-season games"
+     }
+    },
+    {
+     "text": "In Seattle he played and coached at the same time.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+      "quote": "serving both roles for the Seattle SuperSonics from 1969 to 1972"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-miller05-lakers-39",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2004-05",
+  "eventDate": "2005-03-18",
+  "franchise": "IND",
+  "player": "Reggie Miller",
+  "answer": 39,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "One point for every year of his age.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+   "quote": "He scored 39 points against the Los Angeles Lakers on March 18 at the age of 39",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Reggie Miller was in his last season and months from turning 40. How many did he score against the Lakers in March 2005?",
+   "context": "Pacers vs Lakers · March 18, 2005",
+   "reveal": "One point for every year of his age.",
+   "min": 10,
+   "max": 86,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "A farewell season suggests a modest number, but this night was special.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big nights near the end of a career",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Jordan '03",
+       "fact": "nba-jordan03-age40-points"
+      },
+      {
+       "label": "Miller '05",
+       "fact": "nba-miller05-lakers-39"
+      },
+      {
+       "label": "Kobe '16",
+       "fact": "nba-kobe16-final-game"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "As a child he wore braces on both legs.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+      "quote": "continuously wearing braces on both legs"
+     }
+    },
+    {
+     "text": "Indiana needed him after the Detroit brawl suspensions.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+      "quote": "Miller averaged nearly 20 points per game for stretches of the season"
+     }
+    },
+    {
+     "text": "He was the 11th pick in 1987.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+      "quote": "in the first round of the 1987 NBA draft with the 11th overall pick"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-durant14-thirty-streak",
+  "family": "scoring-streak",
+  "scope": "regular-season",
+  "season": "2013-14",
+  "eventDate": null,
+  "franchise": "OKC",
+  "player": "Kevin Durant",
+  "answer": 12,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "One of those nights was a 54-point game, his career high at the time.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+   "quote": "scoring 30 or more points in 12 straight games",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "James Harden once scored 30 or more in 32 straight games. How long was Kevin Durant's best run in his 2014 MVP season?",
+   "context": "Oklahoma City Thunder · January 2014",
+   "reveal": "One of those nights was a 54-point game, his career high at the time.",
+   "min": 2,
+   "max": 42,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Harden is the modern extreme; Durant's run was about one month long.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-harden19-30-streak"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He wore 35 in memory of a youth coach.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+      "quote": "in honor of his AAU coach, Charles Craig"
+     }
+    },
+    {
+     "text": "Texas retired his number after one college season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+      "quote": "No. 35 retired by Texas Longhorns"
+     }
+    },
+    {
+     "text": "He grew five inches before his last year of high school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+      "quote": "growing 5 inches (13 cm) before the start of the season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-dawkins84-season-fouls",
+  "family": "fouls-season",
+  "scope": "regular-season",
+  "season": "1983-84",
+  "eventDate": null,
+  "franchise": "BKN",
+  "player": "Darryl Dawkins",
+  "answer": 386,
+  "unit": {
+   "singular": "foul",
+   "plural": "fouls"
+  },
+  "claim": "Nearly five a night. Six and you are out.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+   "quote": "an NBA record for fouls in a season (386) in 1983–84",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Darryl Dawkins broke backboards and rules. How many personal fouls did \"Chocolate Thunder\" commit in 1983–84, the most ever?",
+   "context": "New Jersey Nets · 1983–84 regular season",
+   "reveal": "Nearly five a night. Six and you are out.",
+   "min": 120,
+   "max": 520,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "Six fouls ends your night, so 82 games gives a ceiling of 492.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "Stevie Wonder gave him the nickname.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+      "quote": "Stevie Wonder gave him the nickname Chocolate Thunder"
+     }
+    },
+    {
+     "text": "He claimed to come from the planet Lovetron.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+      "quote": "an alien from the planet Lovetron"
+     }
+    },
+    {
+     "text": "His two broken backboards brought in the breakaway rim.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+      "quote": "which shattered two backboards in 1979, led the NBA to adopt breakaway rims"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-dirk98-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "1997-98",
+  "eventDate": null,
+  "franchise": "DAL",
+  "player": "Dirk Nowitzki",
+  "answer": 9,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "Milwaukee drafted him and immediately traded him to Dallas.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+   "quote": "1998: 1st round, 9th overall pick",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Giannis Antetokounmpo went 15th in 2013. Fifteen years earlier, with which pick was 20-year-old German Dirk Nowitzki taken?",
+   "context": "1998 NBA draft · Dirk Nowitzki",
+   "reveal": "Milwaukee drafted him and immediately traded him to Dallas.",
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Giannis shows how far a mystery European could slide; Dirk slid a little less.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-giannis13-draft-pick"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He became the first European to start an All-Star Game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+      "quote": "the first European player to start in an All-Star Game"
+     }
+    },
+    {
+     "text": "He played his whole NBA career, 21 seasons, for Dallas.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+      "quote": "the only player to ever play for a single NBA franchise for 21 seasons"
+     }
+    },
+    {
+     "text": "He was also the first European MVP.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+      "quote": "the first European player to receive the NBA Most Valuable Player Award"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-sga25-jazz-54",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2024-25",
+  "eventDate": "2025-01-22",
+  "franchise": "OKC",
+  "player": "Shai Gilgeous-Alexander",
+  "answer": 54,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "A week later he scored 52 against Golden State.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+   "quote": "Gilgeous-Alexander recorded a career-high 54 points, eight rebounds, five assists, three steals",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "In 2025, Shai Gilgeous-Alexander was heading for his first MVP. How many did he score against Utah that January, his best night until then?",
+   "context": "Thunder vs Jazz · January 22, 2025",
+   "reveal": "A week later he scored 52 against Golden State.",
+   "min": 30,
+   "max": 95,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "Between the two other MVP nights on the chart.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big nights by MVP guards",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Westbrook '17",
+       "fact": "nba-westbrook17-50-nuggets-winner"
+      },
+      {
+       "label": "Harden '19",
+       "fact": "nba-harden19-msg-61"
+      },
+      {
+       "label": "SGA '25",
+       "fact": "nba-sga25-jazz-54"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He and his cousin Nickeil Alexander-Walker lived together in high school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+      "quote": "having lived together at their high school coach Zach Ferrell's house"
+     }
+    },
+    {
+     "text": "He was the first Canadian to win the scoring title.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+      "quote": "the first Canadian to lead the NBA in scoring"
+     }
+    },
+    {
+     "text": "He was MVP again the next season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+      "quote": "2× NBA Most Valuable Player (2025, 2026)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-tatum21-spurs-comeback-32",
+  "family": "comeback",
+  "scope": "regular-season",
+  "season": "2020-21",
+  "eventDate": "2021-04-30",
+  "franchise": "BOS",
+  "player": "Jayson Tatum",
+  "answer": 32,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "It was the third-biggest comeback in NBA history then.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+   "quote": "Tatum brought the Celtics back from a 32-point deficit against the San Antonio Spurs",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Jayson Tatum scored 60 as Boston came all the way back against San Antonio in 2021. How many points had the Celtics been down?",
+   "context": "Celtics vs Spurs · April 30, 2021",
+   "reveal": "It was the third-biggest comeback in NBA history then.",
+   "min": 4,
+   "max": 46,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "One of the biggest comebacks ever, and the all-time mark is in the mid-thirties.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "His 60 tied Larry Bird for the most by a Celtic.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+      "quote": "tying him with Larry Bird for the highest points total by a Celtics player"
+     }
+    },
+    {
+     "text": "Bradley Beal went to the same high school and inspired him.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+      "quote": "He was inspired by Bradley Beal"
+     }
+    },
+    {
+     "text": "Boston picked him third in 2017.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+      "quote": "with the third overall pick in the 2017 NBA draft"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wilt68-assist-total",
+  "family": "assists-season",
+  "scope": "regular-season",
+  "season": "1967-68",
+  "eventDate": null,
+  "franchise": "PHI",
+  "player": "Wilt Chamberlain",
+  "answer": 702,
+  "unit": {
+   "singular": "assist",
+   "plural": "assists"
+  },
+  "claim": "He beat point guard Lenny Wilkens by 23.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+   "quote": "his total of 702 beating runner-up point guard and future Hall-of-Famer Lenny Wilkens' total by 23",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Oscar Robertson once had 899 assists in a season. How many did Wilt Chamberlain have in 1967–68, when a center led the league?",
+   "context": "Philadelphia 76ers · 1967–68 regular season",
+   "reveal": "He beat point guard Lenny Wilkens by 23.",
+   "min": 300,
+   "max": 1000,
+   "step": 2,
+   "difficulty": "hard",
+   "difficultyReason": "He led the whole league, so think point-guard numbers, just below Robertson's.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-oscar62-assists"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He compared it to Babe Ruth leading the league in bunts.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "Babe Ruth leading the league in sacrifice bunts"
+     }
+    },
+    {
+     "text": "No center had ever led the league in assists before.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "the first center in NBA history to finish the season as the leader in assists"
+     }
+    },
+    {
+     "text": "Philadelphia had the best record for the third year in a row.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "The 76ers had the best record in the league for the third consecutive season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-cp3-highschool-61",
+  "family": "points-game",
+  "scope": "combined",
+  "season": "2002-03",
+  "eventDate": null,
+  "franchise": null,
+  "player": "Chris Paul",
+  "answer": 61,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Then he missed a free throw on purpose and took himself out, six short of the state record.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+   "quote": "scoring 61 points in a game, then intentionally missing the following free throw",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Days after his grandfather was killed, a teenage Chris Paul scored one point for each year of his life. How many?",
+   "context": "West Forsyth High School · senior season",
+   "reveal": "Then he missed a free throw on purpose and took himself out, six short of the state record.",
+   "min": 20,
+   "max": 86,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "Picture a grandfather of a teenager, and remember it had to be a huge game.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He called his grandfather his best friend.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+      "quote": "has described him as his \"best friend.\""
+     }
+    },
+    {
+     "text": "He and his brother spent summers working at his service station.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+      "quote": "working at a service station owned by their grandfather Nathaniel Jones"
+     }
+    },
+    {
+     "text": "He averaged 30.8 points that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+      "quote": "Paul finished the season with averages of 30.8 points"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-garnett95-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "1994-95",
+  "eventDate": null,
+  "franchise": "MIN",
+  "player": "Kevin Garnett",
+  "answer": 5,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "He was the first player drafted straight from high school in 20 years.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+   "quote": "he was selected with the fifth overall pick by the Minnesota Timberwolves",
+   "derivation": "fifth overall pick = 5",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Kobe Bryant went 13th out of high school in 1996. A year earlier, with which pick did Minnesota take high schooler Kevin Garnett?",
+   "context": "1995 NBA draft · Minnesota Timberwolves",
+   "reveal": "He was the first player drafted straight from high school in 20 years.",
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Teams were nervous about a teenager, but he was too good to fall far.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-kobe96-draft-pick"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He is one of five players with both an MVP and a Defensive Player of the Year award.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+      "quote": "he is one of five NBA players to have won both the NBA Most Valuable Player Award and the NBA Defensive Player of the Year Award"
+     }
+    },
+    {
+     "text": "He did not play organized basketball until high school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+      "quote": "he did not play organized basketball until high school"
+     }
+    },
+    {
+     "text": "He played 21 NBA seasons.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+      "quote": "who played 21 seasons in the National Basketball Association"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-mikan52-royals-61",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "1951-52",
+  "eventDate": "1952-01-20",
+  "franchise": "LAL",
+  "player": "George Mikan",
+  "answer": 61,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Two-thirds of the offense, in double overtime.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/George_Mikan",
+   "quote": "he scored a personal-best 61 points in a 91-81 double-overtime victory against the Rochester Royals",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The chart shows big Lakers and Warriors nights from the 1960s. How many of his team's 91 points did George Mikan score one night in 1952?",
+   "context": "Lakers vs Rochester Royals · January 20, 1952",
+   "reveal": "Two-thirds of the offense, in double overtime.",
+   "min": 24,
+   "max": 120,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "The team total is the clue; Mikan was the first true superstar.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "The first great scoring nights",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Mikan '52",
+       "fact": "nba-mikan52-royals-61"
+      },
+      {
+       "label": "Baylor '60",
+       "fact": "nba-baylor60-71"
+      },
+      {
+       "label": "Wilt '62",
+       "fact": "nba-wilt-100"
+      },
+      {
+       "label": "West '69",
+       "fact": "nba-west69-g1"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "The league widened the lane because of him.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/George_Mikan",
+      "quote": "the widening of the foul lane—known as the \"Mikan Rule\""
+     }
+    },
+    {
+     "text": "He wore thick glasses while he played.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/George_Mikan",
+      "quote": "wore thick glasses for his nearsightedness"
+     }
+    },
+    {
+     "text": "He played in the 19–18 game that helped bring in the shot clock.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/George_Mikan",
+      "quote": "the Pistons took a 19–18 lead"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-cousy59-lakers-28-assists",
+  "family": "assists-game",
+  "scope": "regular-season",
+  "season": "1958-59",
+  "eventDate": null,
+  "franchise": "BOS",
+  "player": "Bob Cousy",
+  "answer": 28,
+  "unit": {
+   "singular": "assist",
+   "plural": "assists"
+  },
+  "claim": "Nobody beat it for 19 years.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+   "quote": "setting an NBA record with 28 assists in a game against the Minneapolis Lakers",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Scott Skiles set the assists record with 30 in 1990. How many did Bob Cousy have against the Lakers in 1959, the record at the time?",
+   "context": "Celtics vs Minneapolis Lakers · 1958–59 regular season",
+   "reveal": "Nobody beat it for 19 years.",
+   "min": 6,
+   "max": 60,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Skiles is the ceiling, and few players have ever been near him.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-skiles90-30"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He had 19 of them in one half, a record nobody has broken.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+      "quote": "19 assists in a half which has never been broken"
+     }
+    },
+    {
+     "text": "He became left-handed for a while after breaking his right hand as a boy.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+      "quote": "The injury forced him to play left-handed"
+     }
+    },
+    {
+     "text": "He spoke only French until he went to school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+      "quote": "The younger Cousy spoke French for the first five years of his life"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wade09-knicks-fourth-24",
+  "family": "points-period",
+  "scope": "regular-season",
+  "season": "2008-09",
+  "eventDate": null,
+  "franchise": "MIA",
+  "player": "Dwyane Wade",
+  "answer": 24,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "More than half his night in 12 minutes.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+   "quote": "Wade tied a franchise record, scoring 24 points in the final quarter to secure a 120–115 win over the New York Knicks",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Dwyane Wade scored 46 in a win over the Knicks in 2009. How many of those came in the fourth quarter?",
+   "context": "Heat vs Knicks · 2008–09 regular season, fourth quarter",
+   "reveal": "More than half his night in 12 minutes.",
+   "min": 8,
+   "max": 48,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The game total is the ceiling; a superstar quarter usually lands in the twenties.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Points in one short burst",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Gervin '78",
+       "fact": "nba-gervin78-quarter-33"
+      },
+      {
+       "label": "Isiah '84",
+       "fact": "nba-isiah84-94-seconds"
+      },
+      {
+       "label": "Wade '09",
+       "fact": "nba-wade09-knicks-fourth-24"
+      },
+      {
+       "label": "Curry '16",
+       "fact": "nba-curry16-ot-points"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He scored 40 in the next game, against Cleveland.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+      "quote": "In the next game, he scored 40 points against the Cleveland Cavaliers"
+     }
+    },
+    {
+     "text": "He wore number 3 for the Holy Trinity.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+      "quote": "because it represents the Holy Trinity"
+     }
+    },
+    {
+     "text": "He played football as well as basketball growing up.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+      "quote": "Wade turned to basketball and football"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wells97-foul-out-seconds",
+  "family": "foul-out-time",
+  "scope": "regular-season",
+  "season": "1997-98",
+  "eventDate": "1997-12-29",
+  "franchise": "DAL",
+  "player": "Bubba Wells",
+  "answer": 163,
+  "unit": {
+   "singular": "second",
+   "plural": "seconds"
+  },
+  "claim": "Two minutes and 43 seconds.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+   "quote": "Wells fouled out late in the third quarter after registering his sixth personal foul in a total of 2 minutes and 43 seconds playing time",
+   "derivation": "2 minutes and 43 seconds = 2 × 60 + 43 = 163 seconds",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Dallas told rookie Bubba Wells to foul Dennis Rodman over and over in 1997. How many seconds did he play before fouling out?",
+   "context": "Mavericks vs Bulls · December 1997",
+   "reveal": "Two minutes and 43 seconds.",
+   "min": 31,
+   "max": 511,
+   "step": 2,
+   "difficulty": "expert",
+   "difficultyReason": "Six quick fouls, one after another; count how long each would take.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "The plan failed: Rodman made 9 of 12 free throws.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+      "quote": "Rodman hit 9-of-12 free throws"
+     }
+    },
+    {
+     "text": "The tactic later became famous as Hack-a-Shaq.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+      "quote": "sometimes called Hack-a-Shaq"
+     }
+    },
+    {
+     "text": "He played only 39 NBA games.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+      "quote": "appeared in 39 games during 1997–98 season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-towns24-hornets-62",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2023-24",
+  "eventDate": "2024-01-22",
+  "franchise": "MIN",
+  "player": "Karl-Anthony Towns",
+  "answer": 62,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He had 44 by halftime, and Minnesota lost by three.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+   "quote": "Towns put up a career-high and Timberwolves franchise-record 62 points",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Karl-Anthony Towns caught fire early against Charlotte in January 2024. How many did he score to set the Timberwolves record?",
+   "context": "Timberwolves vs Hornets · January 22, 2024",
+   "reveal": "He had 44 by halftime, and Minnesota lost by three.",
+   "min": 36,
+   "max": 100,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "The record has to beat 50; a team record by a center in a wild game.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big Timberwolves nights",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Garnett '05",
+       "fact": "nba-garnett05-suns-47"
+      },
+      {
+       "label": "Rose '18",
+       "fact": "nba-rose18-emotional-fifty"
+      },
+      {
+       "label": "Towns '24",
+       "fact": "nba-towns24-hornets-62"
+      },
+      {
+       "label": "Edwards '24",
+       "fact": "nba-ant24-nuggets-g1-43"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He broke his own team record of 60.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+      "quote": "then Timberwolves franchise-record 60 points"
+     }
+    },
+    {
+     "text": "His 44 in the first half was a team record too.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+      "quote": "44 points set a record for the most points scored in a half in Timberwolves franchise history"
+     }
+    },
+    {
+     "text": "He made the All-Star team days later.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+      "quote": "he was named to his fourth All-Star Game as a Western Conference reserve"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-gilmore-games-streak",
+  "family": "games-streak",
+  "scope": "career",
+  "season": "1987-88",
+  "firstSeason": "1971-72",
+  "eventDate": null,
+  "franchise": "CHI",
+  "player": "Artis Gilmore",
+  "answer": 670,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "About eight full seasons without missing a game.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+   "quote": "Gilmore once played in 670 consecutive games",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "A.C. Green holds the NBA iron-man record at 1,192 straight games. How many in a row did 7-foot-2 Artis Gilmore once play?",
+   "context": "Artis Gilmore · 1970s and early 1980s",
+   "reveal": "About eight full seasons without missing a game.",
+   "min": 100,
+   "max": 1600,
+   "step": 10,
+   "difficulty": "medium",
+   "difficultyReason": "Green is the ceiling; big men rarely hold up this well.",
+   "ratings": {
+    "interest": 3,
+    "recognizability": 4,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-acgreen-games-streak"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "His nickname was the A-Train.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+      "quote": "Nicknamed \"The A-Train\""
+     }
+    },
+    {
+     "text": "He made two-thirds of his shots in 1980–81.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+      "quote": "including a career-best 67% during the 1980–81 season"
+     }
+    },
+    {
+     "text": "He was Rookie of the Year and MVP in the ABA.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+      "quote": "the ABA Rookie of the Year, and an ABA Most Valuable Player (MVP)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-butler20-coffee-price",
+  "family": "price",
+  "scope": "combined",
+  "season": "2019-20",
+  "eventDate": null,
+  "franchise": "MIA",
+  "player": "Jimmy Butler",
+  "answer": 20,
+  "unit": {
+   "singular": "dollar",
+   "plural": "dollars"
+  },
+  "claim": "He later turned Big Face Coffee into a real brand.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+   "quote": "charging $20 per cup",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Jimmy Butler sold coffee from his hotel room in the 2020 NBA bubble. How much did he charge for a cup, in dollars?",
+   "context": "Big Face Coffee · Orlando bubble, 2020",
+   "reveal": "He later turned Big Face Coffee into a real brand.",
+   "min": 1,
+   "max": 60,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The brand name was Big Face, a nickname for large bills, so forget normal prices.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He made it with a French press.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "using his French press coffee brewer"
+     }
+    },
+    {
+     "text": "He plans to work in coffee after he retires.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "planned to dedicate his time into the coffee roastery business post-retirement"
+     }
+    },
+    {
+     "text": "He has starred in a Luke Bryan video.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "the country song \"Light It Up\" by Luke Bryan"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-west66-made-free-throws",
+  "family": "free-throws",
+  "scope": "regular-season",
+  "season": "1965-66",
+  "eventDate": null,
+  "franchise": "LAL",
+  "player": "Jerry West",
+  "answer": 840,
+  "unit": {
+   "singular": "free throw",
+   "plural": "free throws"
+  },
+  "claim": "More than ten a game.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jerry_West",
+   "quote": "He made an NBA record 840 free throws",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Nobody has made more free throws in a season than Jerry West did in 1965–66. How many did he make?",
+   "context": "Los Angeles Lakers · 1965–66 regular season",
+   "reveal": "More than ten a game.",
+   "min": 300,
+   "max": 1100,
+   "step": 2,
+   "difficulty": "hard",
+   "difficultyReason": "Ten makes a night over an 80-game schedule is a good first estimate.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "He averaged 31.3 points that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jerry_West",
+      "quote": "West averaged a career-best 31.3 points"
+     }
+    },
+    {
+     "text": "He played in nine NBA Finals.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jerry_West",
+      "quote": "Having played in nine NBA Finals"
+     }
+    },
+    {
+     "text": "He once played on with a broken nose in college.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jerry_West",
+      "quote": "He broke his nose during an incident in the game, but he continued to play"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-hakeem87-sonics-49",
+  "family": "points-game",
+  "scope": "playoffs",
+  "season": "1986-87",
+  "eventDate": null,
+  "franchise": "HOU",
+  "player": "Hakeem Olajuwon",
+  "answer": 49,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "It was the best playoff scoring night of his career.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+   "quote": "putting up a playoff career-high 49 points and 25 rebounds in their final game",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Hakeem Olajuwon's career high was 52 points. How many did he score, with 25 rebounds, when Seattle knocked Houston out in 1987?",
+   "context": "1987 playoffs, second round · Rockets vs SuperSonics",
+   "reveal": "It was the best playoff scoring night of his career.",
+   "min": 16,
+   "max": 72,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "The rebounds tell you it was historic, so aim well above a normal star night.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-hakeem90-nuggets-52"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He was the third of eight children.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "He was the third of eight children"
+     }
+    },
+    {
+     "text": "He said the Dream Shake came from a soccer move.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "The Dream Shake was actually one of my soccer moves"
+     }
+    },
+    {
+     "text": "He retired as the career leader in blocks.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "He ended his career as the league's all-time leader in blocks (3,830)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-jordan84-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "1983-84",
+  "eventDate": null,
+  "franchise": "CHI",
+  "player": "Michael Jordan",
+  "answer": 3,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "Hakeem Olajuwon and Sam Bowie went before him.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+   "quote": "1984: 1st round, 3rd overall pick",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Michael Jordan was not the first pick of the 1984 draft. With which overall pick did Chicago get him?",
+   "context": "1984 NBA draft · Chicago Bulls",
+   "reveal": "Hakeem Olajuwon and Sam Bowie went before him.",
+   "min": 1,
+   "max": 24,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "The most retold draft story there is; just not everyone remembers the exact number.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "As a high-school sophomore he was judged too short for the varsity.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "at a height of 5 feet 11 inches (1.80 m), he was deemed too short"
+     }
+    },
+    {
+     "text": "He also played baseball and football in high school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "where he played basketball, baseball, and football"
+     }
+    },
+    {
+     "text": "He later played professional baseball.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "former professional basketball player, and former baseball player"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-pettit58-finals-50",
+  "family": "points-game",
+  "scope": "finals",
+  "season": "1957-58",
+  "eventDate": null,
+  "franchise": "ATL",
+  "player": "Bob Pettit",
+  "answer": 50,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "A playoff record then. Giannis matched it in a title clincher 63 years later.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+   "quote": "Pettit led the Hawks to an NBA Championship with a then-playoff record 50 points in the Hawks' 110–109 series-clinching victory in game 6",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "St. Louis beat Boston by one point to win the 1958 title. How many did Bob Pettit score in that last game?",
+   "context": "1958 Finals, Game 6 · Hawks vs Celtics",
+   "reveal": "A playoff record then. Giannis matched it in a title clincher 63 years later.",
+   "min": 16,
+   "max": 96,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "A one-man job in a one-point win; the bars show how high the Finals go.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big scoring nights in the Finals",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Pettit '58",
+       "fact": "nba-pettit58-finals-50"
+      },
+      {
+       "label": "Baylor '62",
+       "fact": "nba-baylor62-finals-61"
+      },
+      {
+       "label": "West '69",
+       "fact": "nba-west69-g1"
+      },
+      {
+       "label": "Barry '75",
+       "fact": "nba-barry75-finals-g2-points"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He was All-Star Game MVP four times.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+      "quote": "4× NBA All-Star Game MVP (1956, 1958, 1959, 1962)"
+     }
+    },
+    {
+     "text": "He was an All-Star in every one of his 11 seasons.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+      "quote": "11× NBA All-Star (1955–1965)"
+     }
+    },
+    {
+     "text": "He was Rookie of the Year in 1955.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+      "quote": "NBA Rookie of the Year (1955)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-duncan-first-basketball-age",
+  "family": "age",
+  "scope": "combined",
+  "season": "1989-90",
+  "eventDate": null,
+  "franchise": "SAS",
+  "player": "Tim Duncan",
+  "answer": 14,
+  "unit": {
+   "singular": "year old",
+   "plural": "years old"
+  },
+  "claim": "A hurricane gave San Antonio five titles.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+   "quote": "took up basketball at 14 after Hurricane Hugo destroyed the island",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Tim Duncan was a swimmer until a hurricane wrecked the big pool on his island. How old was he when he took up basketball?",
+   "context": "Tim Duncan · Saint Croix, U.S. Virgin Islands",
+   "reveal": "A hurricane gave San Antonio five titles.",
+   "min": 8,
+   "max": 32,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Late for a future star, but he still had time to make a college team.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He had tried swimming in the ocean, but he was afraid of sharks.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+      "quote": "his fear of sharks ruined his enthusiasm for the sport"
+     }
+    },
+    {
+     "text": "His sister swam at the 1988 Olympics.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+      "quote": "Tricia swam for the U.S. Virgin Islands at the 1988 Summer Olympics"
+     }
+    },
+    {
+     "text": "He helped write a chapter of a psychology book in college.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+      "quote": "Duncan co-authored a chapter in the social psychology book"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-howard11-hawks-g1-46",
+  "family": "points-game",
+  "scope": "playoffs",
+  "season": "2010-11",
+  "eventDate": null,
+  "franchise": "ORL",
+  "player": "Dwight Howard",
+  "answer": 46,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "About half the team total, and Orlando lost.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+   "quote": "He had a playoff career-high 46 points and 19 rebounds in Orlando's 103–93 loss to Atlanta in Game 1",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Dwight Howard did everything he could for Orlando in Game 1 against Atlanta in 2011. How many of the 93 points did he score?",
+   "context": "2011 playoffs, Game 1 · Magic vs Hawks",
+   "reveal": "About half the team total, and Orlando lost.",
+   "min": 14,
+   "max": 70,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The team total is the frame; he was known for defense but he was nearly alone.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big nights in Orlando Magic games",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Howard '11",
+       "fact": "nba-howard11-hawks-g1-46"
+      },
+      {
+       "label": "Iverson '05",
+       "fact": "nba-iverson05-magic-60"
+      },
+      {
+       "label": "LeBron '09",
+       "fact": "nba-james09-magic-g1-points"
+      },
+      {
+       "label": "McGrady '04",
+       "fact": "nba-mcgrady04-wizards-62"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He once shot 39 free throws in a game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+      "quote": "attempted an NBA regular season record 39 free throws against the Golden State Warriors"
+     }
+    },
+    {
+     "text": "He led the league in technical fouls that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+      "quote": "Howard led the NBA in technical fouls with 18 in the regular season"
+     }
+    },
+    {
+     "text": "He was MVP runner-up to Derrick Rose.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+      "quote": "behind Derrick Rose"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-drummond16-missed-free-throws",
+  "family": "free-throws",
+  "scope": "regular-season",
+  "season": "2015-16",
+  "eventDate": "2016-01-20",
+  "franchise": "DET",
+  "player": "Andre Drummond",
+  "answer": 23,
+  "unit": {
+   "singular": "miss",
+   "plural": "misses"
+  },
+  "claim": "He took 36 that night.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+   "quote": "Drummond set an NBA record for free throws missed in a game with 23",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Shaquille O'Neal once went 0 for 11 at the line. How many free throws did Andre Drummond miss in one game in 2016, a record?",
+   "context": "Detroit Pistons · January 20, 2016",
+   "reveal": "He took 36 that night.",
+   "min": 4,
+   "max": 58,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "He was one of the worst free-throw shooters ever and he kept getting fouled; think double Shaq.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-shaq00-zero-for-free-throws"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "The old record, 22, belonged to Wilt Chamberlain.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+      "quote": "the previous record of 22 set by Wilt Chamberlain"
+     }
+    },
+    {
+     "text": "He became an All-Star for the first time days later.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+      "quote": "was named an All-Star for the first time in 2016"
+     }
+    },
+    {
+     "text": "He led the league in rebounding that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+      "quote": "4× NBA rebounding leader (2016, 2018–2020)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-lillard12-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "2011-12",
+  "eventDate": null,
+  "franchise": "POR",
+  "player": "Damian Lillard",
+  "answer": 6,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "He was the unanimous Rookie of the Year.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+   "quote": "2012: 1st round, 6th overall pick",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The chart shows where three other stars were drafted. With which pick did Portland take Damian Lillard out of little-known Weber State?",
+   "context": "2012 NBA draft · Portland Trail Blazers",
+   "reveal": "He was the unanimous Rookie of the Year.",
+   "min": 1,
+   "max": 36,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Small-school guards often slide, but Portland had a high pick.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Where future stars were drafted",
+     "unit": "pick",
+     "points": [
+      {
+       "label": "Stockton '84",
+       "fact": "nba-stockton84-draft-pick"
+      },
+      {
+       "label": "Curry '09",
+       "fact": "nba-curry09-draft-pick"
+      },
+      {
+       "label": "Lillard '12",
+       "fact": "nba-lillard12-draft-pick"
+      },
+      {
+       "label": "Giannis '13",
+       "fact": "nba-giannis13-draft-pick"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He led all rookies in scoring, assists, field goals and free throws.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+      "quote": "he led all rookies in scoring (19.0 ppg), assists (6.5 apg), field goals (553) and free throws (271)"
+     }
+    },
+    {
+     "text": "He won the Skills Challenge as a rookie.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+      "quote": "winning the Skills Challenge"
+     }
+    },
+    {
+     "text": "He grew up in Oakland.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+      "quote": "Oakland (Oakland, California)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-magic96-comeback-games",
+  "family": "games-played",
+  "scope": "regular-season",
+  "season": "1995-96",
+  "eventDate": null,
+  "franchise": "LAL",
+  "player": "Magic Johnson",
+  "answer": 32,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "The same number he wore on his jersey.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+   "quote": "returned in 1996, at age 36, to play 32 games for the Lakers",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Magic Johnson came back to the Lakers in January 1996, more than four years after retiring. How many games did he play that season?",
+   "context": "Los Angeles Lakers · 1995–96 regular season",
+   "reveal": "The same number he wore on his jersey.",
+   "min": 4,
+   "max": 50,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "He joined at mid-season, so the ceiling is about forty.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He had been All-Star Game MVP in 1992 while retired.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+      "quote": "returned to play in the 1992 All-Star Game, winning the All-Star MVP Award"
+     }
+    },
+    {
+     "text": "He got the nickname Magic at 15.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+      "quote": "Johnson was first dubbed \"Magic\" at 15"
+     }
+    },
+    {
+     "text": "He coached the Lakers briefly in 1994.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+      "quote": "Coaching 1994 | Los Angeles Lakers"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-butler22-celtics-g6-47",
+  "family": "points-game",
+  "scope": "playoffs",
+  "season": "2021-22",
+  "eventDate": "2022-05-27",
+  "franchise": "MIA",
+  "player": "Jimmy Butler",
+  "answer": 47,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He made all 11 of his free throws.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+   "quote": "Butler scored a playoff career-high 47 points along with nine rebounds, eight assists, and four steals",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Here are three famous Heat playoff nights. How many did Jimmy Butler score in Boston in 2022 to force a Game 7?",
+   "context": "2022 East finals, Game 6 · Heat at Celtics",
+   "reveal": "He made all 11 of his free throws.",
+   "min": 20,
+   "max": 96,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The chart already shows his famous 56; this one was his best until then.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big Heat playoff nights",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Wade '06",
+       "fact": "nba-wade06-g3"
+      },
+      {
+       "label": "LeBron '13",
+       "fact": "nba-lebron13-g7"
+      },
+      {
+       "label": "Butler '22",
+       "fact": "nba-butler22-celtics-g6-47"
+      },
+      {
+       "label": "Butler '23",
+       "fact": "nba-butler23-56-bucks-upset"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He made 16 of his 29 shots.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "He made 16 of 29 shots"
+     }
+    },
+    {
+     "text": "He is a big country music fan.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "Butler is a fan of country and emo music"
+     }
+    },
+    {
+     "text": "He has appeared in a Fall Out Boy video.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "the emo song \"So Much (for) Stardust\" by Fall Out Boy"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-hill95-allstar-votes",
+  "family": "awards-votes",
+  "scope": "all-star",
+  "season": "1994-95",
+  "eventDate": null,
+  "franchise": "DET",
+  "player": "Grant Hill",
+  "answer": 1.3,
+  "unit": {
+   "singular": "million votes",
+   "plural": "million votes"
+  },
+  "claim": "He edged Shaquille O'Neal: 1,289,585 votes.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+   "quote": "1,289,585 votes",
+   "derivation": "1,289,585 votes rounds to 1.3 million",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Yao Ming got 2.6 million All-Star votes in 2005. How many did Grant Hill get in 1995, the first rookie to lead all players?",
+   "context": "1995 All-Star Game · fan ballot",
+   "reveal": "He edged Shaquille O'Neal: 1,289,585 votes.",
+   "min": 0.3,
+   "max": 3.3,
+   "step": 0.1,
+   "difficulty": "hard",
+   "difficultyReason": "Ballots were paper then, so think well below Yao.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-yao05-allstar-votes"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "No rookie in any major American league had led the voting before.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+      "quote": "the first rookie in any of the four major professional sports leagues to lead all-star fan voting"
+     }
+    },
+    {
+     "text": "He shared Rookie of the Year.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+      "quote": "He was the co-winner of the 1995 NBA Rookie of the Year Award"
+     }
+    },
+    {
+     "text": "He stayed four years at Duke.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+      "quote": "A four-year player at Duke University"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wilt-30-20-seasons",
+  "family": "elite-seasons",
+  "scope": "career",
+  "season": "1965-66",
+  "firstSeason": "1959-60",
+  "eventDate": null,
+  "franchise": "PHI",
+  "player": "Wilt Chamberlain",
+  "answer": 7,
+  "unit": {
+   "singular": "season",
+   "plural": "seasons"
+  },
+  "claim": "Every one of his first seven seasons.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+   "quote": "Chamberlain is the only player to average 30 points and 20 rebounds per game in a season, a feat he accomplished seven times",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Nobody else has ever averaged 30 points and 20 rebounds in a season. How many times did Wilt Chamberlain do it?",
+   "context": "Wilt Chamberlain · 14 NBA seasons",
+   "reveal": "Every one of his first seven seasons.",
+   "min": 0,
+   "max": 18,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "He played 14 seasons and scored less later, so split his career in two.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He ran his own volleyball and track teams.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "sponsored his own professional volleyball and track and field teams"
+     }
+    },
+    {
+     "text": "The Harlem Globetrotters retired his number 13.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "No. 13 retired by Harlem Globetrotters"
+     }
+    },
+    {
+     "text": "He once averaged more than 48 minutes a game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "as well as 48 minutes per game"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-embiid22-jazz-59",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2022-23",
+  "eventDate": "2022-11-13",
+  "franchise": "PHI",
+  "player": "Joel Embiid",
+  "answer": 59,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He added seven blocks, five of them in the fourth quarter.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+   "quote": "Embiid scored a career-high 59 points along with 11 rebounds, eight assists and seven blocks",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Joel Embiid would score 70 in a 2024 game. How many did he score against Utah in November 2022, his best until then?",
+   "context": "76ers vs Utah Jazz · November 13, 2022",
+   "reveal": "He added seven blocks, five of them in the fourth quarter.",
+   "min": 32,
+   "max": 76,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "The 70 is the ceiling and a career best usually sits not far below it.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-embiid24-70-spurs"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He grew up in Cameroon planning to be a volleyball player.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+      "quote": "originally planned to play professional volleyball in Europe"
+     }
+    },
+    {
+     "text": "He modeled his game on Hakeem Olajuwon.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+      "quote": "modeling his game after NBA Hall of Fame center Hakeem Olajuwon"
+     }
+    },
+    {
+     "text": "He started playing basketball at 15.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+      "quote": "started playing basketball at age 15"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-howard18-nets-30-boards",
+  "family": "rebounds-game",
+  "scope": "regular-season",
+  "season": "2017-18",
+  "eventDate": "2018-03-21",
+  "franchise": "CHA",
+  "player": "Dwight Howard",
+  "answer": 30,
+  "unit": {
+   "singular": "rebound",
+   "plural": "rebounds"
+  },
+  "claim": "With 32 points too, he was only the eighth player with a 30–30 game.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+   "quote": "Howard recorded 32 points and a franchise-record 30 rebounds in a 111–105 win over the Nets",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "At 32, Dwight Howard had one more monster night for Charlotte, in Brooklyn in 2018. How many rebounds did he get?",
+   "context": "Hornets at Nets · March 21, 2018",
+   "reveal": "With 32 points too, he was only the eighth player with a 30–30 game.",
+   "min": 8,
+   "max": 60,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "He was past his prime, but the question says it belongs with the monsters.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Monster nights on the glass",
+     "unit": "rebounds",
+     "points": [
+      {
+       "label": "Rodman '92",
+       "fact": "nba-rodman92-34"
+      },
+      {
+       "label": "Shaq '00",
+       "fact": "nba-shaq00-finals-g2-24-boards"
+      },
+      {
+       "label": "Howard '18",
+       "fact": "nba-howard18-nets-30-boards"
+      },
+      {
+       "label": "Jokić '23",
+       "fact": "nba-jokic23-finals-g3-rebounds"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He won the 2008 dunk contest in a Superman cape.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+      "quote": "donning a Superman cape for one of the dunks"
+     }
+    },
+    {
+     "text": "Nobody had done it since Kevin Love in 2010.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+      "quote": "since Kevin Love in November 2010"
+     }
+    },
+    {
+     "text": "He was Defensive Player of the Year three times.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+      "quote": "three-time Defensive Player of the Year"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-yao02-lakers-20",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2002-03",
+  "eventDate": "2002-11-17",
+  "franchise": "HOU",
+  "player": "Yao Ming",
+  "answer": 20,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Charles Barkley lost a bet and had to kiss a donkey.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+   "quote": "he scored 20 points on a perfect 9-of-9 from the field and 2-of-2 from the free-throw line",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Yao Ming did not miss a shot against the Lakers in his eighth NBA game, in 2002. How many did he score?",
+   "context": "Rockets at Lakers · November 17, 2002",
+   "reveal": "Charles Barkley lost a bet and had to kiss a donkey.",
+   "min": 4,
+   "max": 48,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "He had been averaging 4; a perfect night for a rookie on few shots.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "Barkley had bet that Yao would never top 19 points as a rookie.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+      "quote": "if Yao scored more than 19 points in one of his rookie-season games"
+     }
+    },
+    {
+     "text": "He did not score at all in his first NBA game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+      "quote": "scoring no points and grabbing two rebounds"
+     }
+    },
+    {
+     "text": "He was averaging 4 points before that night.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+      "quote": "he averaged only 14 minutes and 4 points"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-drummond15-pacers-29-boards",
+  "family": "rebounds-game",
+  "scope": "regular-season",
+  "season": "2015-16",
+  "eventDate": "2015-11-03",
+  "franchise": "DET",
+  "player": "Andre Drummond",
+  "answer": 29,
+  "unit": {
+   "singular": "rebound",
+   "plural": "rebounds"
+  },
+  "claim": "Five days later he had 27 more against Portland.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+   "quote": "Drummond recorded 25 points and a career-high 29 rebounds in a loss to the Indiana Pacers",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Three other big rebounding nights are on the chart. How many did Andre Drummond grab against Indiana in 2015, his career high?",
+   "context": "Pistons vs Pacers · November 3, 2015",
+   "reveal": "Five days later he had 27 more against Portland.",
+   "min": 8,
+   "max": 64,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "He was the best rebounder of his time, but the chart has Barkley above 30.",
+   "ratings": {
+    "interest": 3,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big nights on the glass",
+     "unit": "rebounds",
+     "points": [
+      {
+       "label": "Barkley '96",
+       "fact": "nba-barkley96-rockets-rebounds"
+      },
+      {
+       "label": "Dončić '22",
+       "fact": "nba-luka22-knicks-triple-rebounds"
+      },
+      {
+       "label": "Drummond '15",
+       "fact": "nba-drummond15-pacers-29-boards"
+      },
+      {
+       "label": "Giannis '24",
+       "fact": "nba-giannis24-cup-final-rebounds-v5"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He was the first Piston since 1985 with back-to-back 20–20 games.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+      "quote": "first Piston with back-to-back 20/20 games since 1985"
+     }
+    },
+    {
+     "text": "He played one college season, at Connecticut.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+      "quote": "played one season of college basketball with the Connecticut Huskies"
+     }
+    },
+    {
+     "text": "He won gold with the United States at the 2014 World Cup.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+      "quote": "a gold medal in the FIBA Basketball World Cup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-westbrook19-triple-double-streak",
+  "family": "triple-double-streak",
+  "scope": "regular-season",
+  "season": "2018-19",
+  "eventDate": "2019-02-14",
+  "franchise": "OKC",
+  "player": "Russell Westbrook",
+  "answer": 11,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "He missed a twelfth by two assists.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+   "quote": "His streak of 11 consecutive games with a triple-double ended in the first game after the All-Star break",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Russell Westbrook broke Wilt Chamberlain's old record for triple-doubles in a row in 2019. How many straight did he get?",
+   "context": "Oklahoma City Thunder · January and February 2019",
+   "reveal": "He missed a twelfth by two assists.",
+   "min": 1,
+   "max": 33,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "Most stars go a season without two in a row; he did it for almost a month.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "He averaged a triple-double in four different seasons.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+      "quote": "a feat he achieved four times"
+     }
+    },
+    {
+     "text": "He passed Gary Payton as the franchise scoring leader during the run.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+      "quote": "as the career scoring leader in franchise history"
+     }
+    },
+    {
+     "text": "He was drafted by Seattle, which moved to Oklahoma City days later.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+      "quote": "by the Seattle SuperSonics, who then relocated"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-flagg26-magic-51",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2025-26",
+  "eventDate": "2026-04-03",
+  "franchise": "DAL",
+  "player": "Cooper Flagg",
+  "answer": 51,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He was the youngest player ever to score 50.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+   "quote": "Flagg put up a career-high 51 points in a 138–127 loss to the Orlando Magic",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Cooper Flagg was a 19-year-old rookie when he set a career high against Orlando in April 2026. How many did he score?",
+   "context": "Dallas Mavericks vs Orlando Magic · April 3, 2026",
+   "reveal": "He was the youngest player ever to score 50.",
+   "min": 25,
+   "max": 95,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Last season is fresh, and a famous rookie night had to be well past 40.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big nights at age 20 or younger",
+     "unit": "points",
+     "points": [
+      {
+       "label": "LeBron '05",
+       "fact": "nba-lebron05-raptors-56"
+      },
+      {
+       "label": "Booker '17",
+       "fact": "nba-booker17-70"
+      },
+      {
+       "label": "Flagg '26",
+       "fact": "nba-flagg26-magic-51"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "In January he had already passed a teenage record that had stood since 1980.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+      "quote": "surpassing Cliff Robinson who had scored 45 in a 1980 game"
+     }
+    },
+    {
+     "text": "He starred for one year at Duke.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+      "quote": "Flagg played college basketball for the Duke Blue Devils"
+     }
+    },
+    {
+     "text": "Dallas lost that night anyway.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+      "quote": "in a 138–127 loss to the Orlando Magic"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-pistons24-losing-streak",
+  "family": "losing-streak",
+  "scope": "regular-season",
+  "season": "2023-24",
+  "eventDate": "2023-12-28",
+  "franchise": "DET",
+  "player": null,
+  "answer": 28,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "They started 2–1, then did not win again until December 30.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+   "quote": "they lost an NBA record 28 games in a row from October 30 to December 30",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Charlotte lost 23 straight to end 2011–12. How many in a row did the 2023–24 Pistons lose, a record for one season?",
+   "context": "Detroit Pistons · October to December 2023",
+   "reveal": "They started 2–1, then did not win again until December 30.",
+   "min": 14,
+   "max": 62,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "The old streak is the floor; the dates cover two whole months.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-bobcats12-losing-streak"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "They went a whole month, November, without a win.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+      "quote": "They became the 13th team in NBA history to have a winless month"
+     }
+    },
+    {
+     "text": "Cade Cunningham was already on the team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+      "quote": "2 Cade Cunningham"
+     }
+    },
+    {
+     "text": "They missed the playoffs for the fifth season in a row.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+      "quote": "missed the playoffs for the fifth consecutive season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-nash-50-40-90-seasons",
+  "family": "elite-seasons",
+  "scope": "career",
+  "season": "2009-10",
+  "firstSeason": "2005-06",
+  "eventDate": null,
+  "franchise": "PHX",
+  "player": "Steve Nash",
+  "answer": 4,
+  "unit": {
+   "singular": "season",
+   "plural": "seasons"
+  },
+  "claim": "All in Phoenix. No one else has done it more than twice.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+   "quote": "Has more 50–40–90 seasons than any other player in NBA history",
+   "derivation": "4× member of 50–40–90 club: 2006, 2008–2010",
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Larry Bird did it twice. How many times did Steve Nash shoot 50 percent from the field, 40 from three and 90 at the line in a season?",
+   "context": "Steve Nash · 2005–06 to 2009–10",
+   "reveal": "All in Phoenix. No one else has done it more than twice.",
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Bird is the floor; he did it in a short peak with Phoenix.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "Only ten players had ever done it even once.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+      "quote": "One of only ten players to have ever shot 50–40–90"
+     }
+    },
+    {
+     "text": "Reggie Miller and Mark Price each did it once.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+      "quote": "joining Larry Bird, Reggie Miller, and Mark Price in the 50–40–90 club"
+     }
+    },
+    {
+     "text": "Kevin Durant has done it twice.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+      "quote": "Larry Bird and Kevin Durant (two times each)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-west62-knicks-63",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "1961-62",
+  "eventDate": "1962-01-17",
+  "franchise": "LAL",
+  "player": "Jerry West",
+  "answer": 63,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Nearly half of the team total, without a three-point line.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jerry_West",
+   "quote": "West scored a career-high 63 points in a 129–121 win over the New York Knicks",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Baylor, Chamberlain and Robertson all had famous nights in the 1960s. How many did 23-year-old Jerry West score against New York in 1962?",
+   "context": "Lakers vs Knicks · January 17, 1962",
+   "reveal": "Nearly half of the team total, without a three-point line.",
+   "min": 28,
+   "max": 120,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The chart runs from 56 to 100, and West was only in his second season.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Great scoring nights of the 1960s",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Baylor '60",
+       "fact": "nba-baylor60-71"
+      },
+      {
+       "label": "West '62",
+       "fact": "nba-west62-knicks-63"
+      },
+      {
+       "label": "Wilt '62",
+       "fact": "nba-wilt-100"
+      },
+      {
+       "label": "Oscar '64",
+       "fact": "nba-oscar64-lakers-56"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He won Pan American Games gold in college.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jerry_West",
+      "quote": "U.S. Pan American Games basketball team that won the gold medal"
+     }
+    },
+    {
+     "text": "He learned to shoot on a hoop nailed to a neighbor's shed.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jerry_West",
+      "quote": "shooting at a basketball hoop that a neighbor had nailed to his storage shed"
+     }
+    },
+    {
+     "text": "He averaged 30.8 points that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jerry_West",
+      "quote": "averaging 30.8 points, 7.9 rebounds and 5.4 assists per game"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-walton-career-games",
+  "family": "games-played",
+  "scope": "career",
+  "season": "1986-87",
+  "firstSeason": "1974-75",
+  "eventDate": null,
+  "franchise": "BOS",
+  "player": "Bill Walton",
+  "answer": 468,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "About four in ten. He still won MVP and two titles.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+   "quote": "Walton only played in 468 out of 1,148 possible regular season games across his 14-year NBA career",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Bad feet kept Bill Walton out for years. Out of 1,148 possible regular-season games, how many did he play?",
+   "context": "Bill Walton · Blazers, Clippers and Celtics",
+   "reveal": "About four in ten. He still won MVP and two titles.",
+   "min": 50,
+   "max": 1050,
+   "step": 5,
+   "difficulty": "expert",
+   "difficultyReason": "You know he was hurt a lot; the question is whether he made it to half.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He had 37 orthopedic operations.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+      "quote": "Walton underwent 37 orthopedic surgeries in his lifetime"
+     }
+    },
+    {
+     "text": "He overcame a stutter and became a famous announcer.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+      "quote": "Walton overcame his stuttering and became a broadcaster"
+     }
+    },
+    {
+     "text": "He won an Emmy in 2001.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+      "quote": "He earned an Emmy Award in 2001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-brunson24-spurs-61",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2023-24",
+  "eventDate": "2024-03-29",
+  "franchise": "NYK",
+  "player": "Jalen Brunson",
+  "answer": 61,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "One point short of the Knicks record, held by Carmelo Anthony.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+   "quote": "Brunson put up a career-high 61 points in a 130–126 overtime loss to the San Antonio Spurs",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Jalen Brunson scored 47 in a playoff game in 2024. How many had he scored in San Antonio that March, his career high?",
+   "context": "Knicks at Spurs · March 29, 2024",
+   "reveal": "One point short of the Knicks record, held by Carmelo Anthony.",
+   "min": 36,
+   "max": 76,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "His playoff night is a useful floor; this one went to overtime.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-brunson24-philly-47"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He was the first Knick with 40 points and 10 assists in a playoff game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+      "quote": "With 10 assists, he became the first Knick to score 40 points"
+     }
+    },
+    {
+     "text": "He was named player of the month for March.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+      "quote": "Brunson was awarded with player of the month for March"
+     }
+    },
+    {
+     "text": "He averaged 35.7 points in one perfect week for New York.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+      "quote": "averaging 35.7 points during a 3–0 week for the Knicks"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-jordan86-games-missed",
+  "family": "games-missed",
+  "scope": "regular-season",
+  "season": "1985-86",
+  "eventDate": null,
+  "franchise": "CHI",
+  "player": "Michael Jordan",
+  "answer": 64,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "He returned in time to score 63 in a playoff game in Boston.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+   "quote": "when he broke his foot in the third game of the year, causing him to miss 64 games",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Michael Jordan broke his foot in the third game of 1985–86. How many games did he miss before coming back?",
+   "context": "Chicago Bulls · 1985–86 regular season",
+   "reveal": "He returned in time to score 63 in a playoff game in Boston.",
+   "min": 10,
+   "max": 80,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "He was back for the playoffs, so he missed most of an 82-game season.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "Chicago still made the playoffs with a 30–52 record.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "The Bulls made the playoffs despite Jordan's injury and a 30–52 record"
+     }
+    },
+    {
+     "text": "Larry Bird called him God disguised as Michael Jordan.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "\"God disguised as Michael Jordan\""
+     }
+    },
+    {
+     "text": "He had been Rookie of the Year the season before.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "NBA Rookie of the Year (1985)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-dirk06-suns-g5-50",
+  "family": "points-game",
+  "scope": "playoffs",
+  "season": "2005-06",
+  "eventDate": "2006-06-01",
+  "franchise": "DAL",
+  "player": "Dirk Nowitzki",
+  "answer": 50,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Dallas reached its first Finals one game later.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+   "quote": "Nowitzki scored a playoff career high 50 points to lead the Mavericks to a victory in the crucial Game 5",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Two Luka Dončić playoff nights are on the chart. How many did Dirk Nowitzki score against Phoenix in Game 5 of the 2006 West finals?",
+   "context": "2006 West finals, Game 5 · Mavericks vs Suns",
+   "reveal": "Dallas reached its first Finals one game later.",
+   "min": 20,
+   "max": 100,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Beat the Luka games and you are in the right area; it was Dirk at his best.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big Mavericks playoff nights",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Dončić '20",
+       "fact": "nba-luka20-clippers-buzzer-43"
+      },
+      {
+       "label": "Dončić '24",
+       "fact": "nba-luka24-wolves-g2-32"
+      },
+      {
+       "label": "Nowitzki '06",
+       "fact": "nba-dirk06-suns-g5-50"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He was a ranked junior tennis player in Germany.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+      "quote": "a ranked junior tennis player in the German youth circuit"
+     }
+    },
+    {
+     "text": "His mother played for the West Germany national team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+      "quote": "Helga was a member of the West Germany national team"
+     }
+    },
+    {
+     "text": "His father played handball for his country.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+      "quote": "a handball player who represented Germany"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-mutombo-languages",
+  "family": "languages",
+  "scope": "career",
+  "season": "2008-09",
+  "firstSeason": "1991-92",
+  "eventDate": null,
+  "franchise": "DEN",
+  "player": "Dikembe Mutombo",
+  "answer": 9,
+  "unit": {
+   "singular": "language",
+   "plural": "languages"
+  },
+  "claim": "English, French, Spanish, Portuguese and five African languages.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+   "quote": "Dikembe spoke French, Spanish, Portuguese and five Central African languages including Lingala and Tshiluba",
+   "derivation": "English + French, Spanish and Portuguese + five Central African languages = 1 + 3 + 5 = 9",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Dikembe Mutombo came from Congo to Georgetown hoping to be a doctor. How many languages did he speak, English included?",
+   "context": "Dikembe Mutombo · off the court",
+   "reveal": "English, French, Spanish, Portuguese and five African languages.",
+   "min": 1,
+   "max": 24,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Think of a Congolese student in America: French, English, local languages and a few more.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He won three blocks titles in a row.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+      "quote": "3× NBA blocks leader (1994–1996)"
+     }
+    },
+    {
+     "text": "Two teams retired his number 55.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+      "quote": "his number 55 jersey was retired by the Nuggets and Atlanta Hawks"
+     }
+    },
+    {
+     "text": "He was one of ten children.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+      "quote": "Dikembe had 9 siblings"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wilt67-straight-makes",
+  "family": "field-goals",
+  "scope": "regular-season",
+  "season": "1966-67",
+  "eventDate": null,
+  "franchise": "PHI",
+  "player": "Wilt Chamberlain",
+  "answer": 35,
+  "unit": {
+   "singular": "field goal",
+   "plural": "field goals"
+  },
+  "claim": "The run was spread across four games.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+   "quote": "35 consecutive made field goals over four games in February",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Michael Jordan once made 13 shots in a row in a Finals game. How many did Wilt Chamberlain make without a miss in February 1967?",
+   "context": "Philadelphia 76ers · February 1967",
+   "reveal": "The run was spread across four games.",
+   "min": 5,
+   "max": 85,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "Jordan did it in one game; Wilt shot from close range and kept going for days.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-jordan91-straight-makes"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "Philadelphia won 46 of its first 50 games that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "including a record 46–4 start"
+     }
+    },
+    {
+     "text": "He was MVP for the third time that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "Chamberlain earned his third MVP award"
+     }
+    },
+    {
+     "text": "He was said to have dunked on a 12-foot basket in college.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "allegedly dunked on an experimental 12-foot basket"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-kyrie22-magic-60",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2021-22",
+  "eventDate": null,
+  "franchise": "BKN",
+  "player": "Kyrie Irving",
+  "answer": 60,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He had 41 by halftime.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+   "quote": "Irving scored 41 of his career-high and Nets franchise-record 60 points in the first half",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Guards kept catching fire in the early 2020s. How many did Kyrie Irving score in Orlando in March 2022, a Nets record?",
+   "context": "Brooklyn Nets at Orlando Magic · March 2022",
+   "reveal": "He had 41 by halftime.",
+   "min": 30,
+   "max": 100,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "He topped 40 by the half in a blowout, and the other bars show what a great guard night looks like.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Guards on fire",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Trae '21",
+       "fact": "nba-trae21-bucks-g1-48"
+      },
+      {
+       "label": "Kyrie '22",
+       "fact": "nba-kyrie22-magic-60"
+      },
+      {
+       "label": "Ja '22",
+       "fact": "nba-ja22-warriors-game2-47"
+      },
+      {
+       "label": "Mitchell '23",
+       "fact": "nba-mitchell23-seventy-one"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He made eight threes.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+      "quote": "including eight three-pointers"
+     }
+    },
+    {
+     "text": "He could not play home games in Brooklyn then because of the city vaccine rule.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+      "quote": "the city would be relaxing its COVID-19 vaccine mandate, allowing Irving to play at the Barclays Center"
+     }
+    },
+    {
+     "text": "Brooklyn won the game by 42 points.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+      "quote": "in a 150–108 victory over the Orlando Magic"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-sixers16-season-wins",
+  "family": "wins-season",
+  "scope": "regular-season",
+  "season": "2015-16",
+  "eventDate": null,
+  "franchise": "PHI",
+  "player": null,
+  "answer": 10,
+  "unit": {
+   "singular": "win",
+   "plural": "wins"
+  },
+  "claim": "One more. Architect Sam Hinkie resigned before the season ended.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+   "quote": "10–72 (.122)",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The 1972–73 76ers won 9 games, the worst 82-game record ever. How many did the \"Trust the Process\" 76ers win in 2015–16?",
+   "context": "Philadelphia 76ers · 2015–16 regular season",
+   "reveal": "One more. Architect Sam Hinkie resigned before the season ended.",
+   "min": 3,
+   "max": 34,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "The old record is the floor and this team was trying to lose.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-sixers73-wins"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "Brett Brown coached them through it.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+      "quote": "Head coach | Brett Brown"
+     }
+    },
+    {
+     "text": "They finished last in the East.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+      "quote": "Conference: 15th (Eastern)"
+     }
+    },
+    {
+     "text": "Bryan Colangelo took over from Hinkie as general manager.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+      "quote": "Sam Hinkie (resigned) Bryan Colangelo"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-eaton77-mechanic-pay",
+  "family": "salary",
+  "scope": "combined",
+  "season": "1976-77",
+  "eventDate": null,
+  "franchise": "UTA",
+  "player": "Mark Eaton",
+  "answer": 20000,
+  "unit": {
+   "singular": "dollar",
+   "plural": "dollars"
+  },
+  "claim": "Eight years later he set the single-season blocks record.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+   "quote": "worked as an auto mechanic, making $20,000 a year",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Blocks champion Mark Eaton, 7 feet 4, was fixing cars when a coach found him in 1977. How much was he earning a year, in dollars?",
+   "context": "Mark Eaton · before the NBA",
+   "reveal": "Eight years later he set the single-season blocks record.",
+   "min": 4000,
+   "max": 60000,
+   "step": 1000,
+   "difficulty": "hard",
+   "difficultyReason": "A mechanic's wage in 1977 dollars, not today's.",
+   "ratings": {
+    "interest": 3,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "He preferred water polo to basketball.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+      "quote": "Eaton was more interested in playing water polo than basketball"
+     }
+    },
+    {
+     "text": "He was a reserve on his high school team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+      "quote": "a reserve on his high school basketball team"
+     }
+    },
+    {
+     "text": "A chemistry professor discovered him.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+      "quote": "Lubin, a chemistry professor"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-barkley94-warriors-56",
+  "family": "points-game",
+  "scope": "playoffs",
+  "season": "1993-94",
+  "eventDate": "1994-05-04",
+  "franchise": "PHX",
+  "player": "Charles Barkley",
+  "answer": 56,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He made 23 of 31 shots. Only two playoff games had ever been bigger.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+   "quote": "Barkley hit 23 of 31 field-goal attempts and finished with 56 points",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Two of the most famous first-round nights are on the chart. How many did Charles Barkley score against Golden State in 1994?",
+   "context": "1994 playoffs, first round, Game 3 · Suns at Warriors",
+   "reveal": "He made 23 of 31 shots. Only two playoff games had ever been bigger.",
+   "min": 26,
+   "max": 106,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Between a great night and Jordan's record; he almost never missed.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big nights in the first round",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Barkley '94",
+       "fact": "nba-barkley94-warriors-56"
+      },
+      {
+       "label": "Curry '23",
+       "fact": "nba-curry23-game7-fifty"
+      },
+      {
+       "label": "Jordan '86",
+       "fact": "nba-jordan86-63"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He won Olympic gold in 1992 and 1996.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+      "quote": "He also competed in the 1992 and 1996 Olympic Games"
+     }
+    },
+    {
+     "text": "He was the 1993 MVP.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+      "quote": "the 1993 NBA Most Valuable Player (MVP)"
+     }
+    },
+    {
+     "text": "He nearly retired after that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+      "quote": "After contemplating retirement in the off-season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-nate06-dunk-attempts",
+  "family": "dunk-attempts",
+  "scope": "all-star",
+  "season": "2005-06",
+  "eventDate": null,
+  "franchise": "NYK",
+  "player": "Nate Robinson",
+  "answer": 14,
+  "unit": {
+   "singular": "attempt",
+   "plural": "attempts"
+  },
+  "claim": "He beat Andre Iguodala 141–140.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+   "quote": "he took 14 attempts to make his final dunk",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Nate Robinson won the 2006 dunk contest by a single point after miss upon miss. How many tries did his last dunk take?",
+   "context": "2006 Slam Dunk Contest · final dunk",
+   "reveal": "He beat Andre Iguodala 141–140.",
+   "min": 2,
+   "max": 36,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "Fans remember it dragging on; think of the longest wait you can imagine.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He is 5-foot-9, and he once blocked a shot by Yao Ming.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+      "quote": "Ming during the Knicks"
+     }
+    },
+    {
+     "text": "He played cornerback for the University of Washington.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+      "quote": "as a cornerback on the Husky football"
+     }
+    },
+    {
+     "text": "He was the first to win the contest three times.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+      "quote": "the first three-time Slam Dunk champion"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-giannis23-pacers-64",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2023-24",
+  "eventDate": "2023-12-13",
+  "franchise": "MIL",
+  "player": "Giannis Antetokounmpo",
+  "answer": 64,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He did it without making a single three.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+   "quote": "Antetokounmpo scored a career-high and Bucks-record 64 points and grabbed 14 rebounds",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The chart shows two big nights from the 2021 title run. How many did Giannis score against Indiana in 2023, a Bucks record?",
+   "context": "Milwaukee Bucks vs Indiana Pacers · December 13, 2023",
+   "reveal": "He did it without making a single three.",
+   "min": 36,
+   "max": 106,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "A record has to beat the 50 that won a title.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Big Bucks nights",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Giannis '21",
+       "fact": "nba-giannis21-g6"
+      },
+      {
+       "label": "Giannis '23",
+       "fact": "nba-giannis23-pacers-64"
+      },
+      {
+       "label": "Middleton '21",
+       "fact": "nba-middleton21-g4"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He was the first to score 60 without a three since Shaquille O'Neal in 2000.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+      "quote": "the first player since Shaquille O'Neal in 2000 to score at least 60 points without a made three-point basket"
+     }
+    },
+    {
+     "text": "His jersey number joins the last digits of his parents' birth years.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+      "quote": "so he combined the last digits of their birth years"
+     }
+    },
+    {
+     "text": "He was born Giannis Adetokunbo in Athens, to Nigerian parents.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+      "quote": "born Giannis Sina Ugo Adetokunbo"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-kidd-career-triple-doubles",
+  "family": "triple-doubles-career",
+  "scope": "career",
+  "season": "2012-13",
+  "firstSeason": "1994-95",
+  "eventDate": null,
+  "franchise": "NYK",
+  "player": "Jason Kidd",
+  "answer": 107,
+  "unit": {
+   "singular": "triple-double",
+   "plural": "triple-doubles"
+  },
+  "claim": "Only Robertson and Magic Johnson had more then.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+   "quote": "he ranked third in NBA history for career regular season triple-doubles with 107",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Oscar Robertson finished with 181 triple-doubles. How many did Jason Kidd have when he retired, third on the list at the time?",
+   "context": "Jason Kidd · 1994 to 2013",
+   "reveal": "Only Robertson and Magic Johnson had more then.",
+   "min": 20,
+   "max": 240,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "Robertson leads the pair; Kidd played 19 seasons as an all-around guard.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-oscar-career-td"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He shared Rookie of the Year with Grant Hill.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+      "quote": "sharing 1995 NBA Rookie of the Year honors with Hill"
+     }
+    },
+    {
+     "text": "He finally won a title with Dallas in 2011.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+      "quote": "defeated the Miami Heat in the 2011 NBA Finals"
+     }
+    },
+    {
+     "text": "He finished his playing career as a Knick.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+      "quote": "He finished his playing career in 2013 with the New York Knicks"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-westbrook19-lakers-21-assists",
+  "family": "assists-game",
+  "scope": "regular-season",
+  "season": "2018-19",
+  "eventDate": "2019-04-02",
+  "franchise": "OKC",
+  "player": "Russell Westbrook",
+  "answer": 21,
+  "unit": {
+   "singular": "assist",
+   "plural": "assists"
+  },
+  "claim": "Only Wilt Chamberlain had ever done 20–20–20 before.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+   "quote": "Westbrook had 20 points, 20 rebounds and 21 assists in a 119–103 win over the Los Angeles Lakers",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Russell Westbrook had 20 points and 20 rebounds against the Lakers in 2019. How many assists did he add?",
+   "context": "Thunder vs Lakers · April 2, 2019",
+   "reveal": "Only Wilt Chamberlain had ever done 20–20–20 before.",
+   "min": 6,
+   "max": 48,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The setup hints that the third number is big too; the record is 30.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Great passing nights",
+     "unit": "assists",
+     "points": [
+      {
+       "label": "Frazier '70",
+       "fact": "nba-frazier70-g7-ast"
+      },
+      {
+       "label": "Skiles '90",
+       "fact": "nba-skiles90-30"
+      },
+      {
+       "label": "Stockton '91",
+       "fact": "nba-stockton91-28"
+      },
+      {
+       "label": "Westbrook '19",
+       "fact": "nba-westbrook19-lakers-21-assists"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He later passed Oscar Robertson for the most triple-doubles ever.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+      "quote": "surpassing Oscar Robertson for the most triple-doubles in NBA history"
+     }
+    },
+    {
+     "text": "He led the league in assists that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+      "quote": "Westbrook led the league in assists per game"
+     }
+    },
+    {
+     "text": "Weeks earlier he had been suspended for his 16th technical foul.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+      "quote": "suspended for one game without pay for receiving his 16th technical foul of the season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-cp3-steals-titles",
+  "family": "titles",
+  "scope": "career",
+  "season": "2013-14",
+  "firstSeason": "2005-06",
+  "eventDate": null,
+  "franchise": "LAC",
+  "player": "Chris Paul",
+  "answer": 6,
+  "unit": {
+   "singular": "title",
+   "plural": "titles"
+  },
+  "claim": "All six came in seven seasons.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+   "quote": "led the NBA in steals a record six times (2008, 2009, 2011–2014)",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "John Stockton led the league in assists 9 times. How many times did Chris Paul lead it in steals, a record?",
+   "context": "Chris Paul · 2005–06 to 2013–14",
+   "reveal": "All six came in seven seasons.",
+   "min": 0,
+   "max": 16,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Stockton gives a sense of long dominance; steals titles move around more.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-stockton-assist-titles"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He led the players' union from 2013 to 2021.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+      "quote": "president of the National Basketball Players Association from 2013 to 2021"
+     }
+    },
+    {
+     "text": "He won five assists titles too.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+      "quote": "in assists five times (2008, 2009, 2014, 2015, 2022)"
+     }
+    },
+    {
+     "text": "He hosts celebrity bowling events for charity.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+      "quote": "participated in numerous celebrity and youth bowling events"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-korver03-draft-rights-price",
+  "family": "contract-value",
+  "scope": "draft",
+  "season": "2002-03",
+  "eventDate": null,
+  "franchise": "PHI",
+  "player": "Kyle Korver",
+  "answer": 125,
+  "unit": {
+   "singular": "thousand dollars",
+   "plural": "thousand dollars"
+  },
+  "claim": "The rest paid for their summer league team.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+   "quote": "immediately sold his draft rights to the 76ers for $125,000",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The Nets sold Kyle Korver on draft night in 2003 and reportedly bought a copier. How much did they get, in thousands of dollars?",
+   "context": "2003 NBA draft · Nets and 76ers",
+   "reveal": "The rest paid for their summer league team.",
+   "min": 10,
+   "max": 310,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "A second-round pick for cash: more than a copier, far less than a salary.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "Years later he told graduates that the copier broke and he was still playing.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+      "quote": "the copy machine broke...and I'm still playing"
+     }
+    },
+    {
+     "text": "He went on to set a record at the time for threes in consecutive games.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+      "quote": "consecutive games with a made three-pointer"
+     }
+    },
+    {
+     "text": "He led the league in three-point shooting in 2013–14.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+      "quote": "a 47.2 percent three-point shooting percentage which led the NBA"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-isaiah11-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "2010-11",
+  "eventDate": null,
+  "franchise": "SAC",
+  "player": "Isaiah Thomas",
+  "answer": 60,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "Six years later he was third in the league in scoring.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+   "quote": "with the 60th and final pick by the Sacramento Kings",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Isaiah Thomas, the 5-foot-9 future All-Star, was the very last player drafted in 2011. With which overall pick?",
+   "context": "2011 NBA draft · Sacramento Kings",
+   "reveal": "Six years later he was third in the league in scoring.",
+   "min": 24,
+   "max": 72,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Two rounds of thirty teams gives it away to anyone who does the arithmetic.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He later averaged 28.9 points in a season for Boston.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+      "quote": "averaging 28.9 points per game"
+     }
+    },
+    {
+     "text": "He made a documentary about his own draft.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+      "quote": "\"Road to the NBA–The Isaiah Thomas Story\""
+     }
+    },
+    {
+     "text": "Boston was the top seed in the East with him leading the way.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+      "quote": "the Celtics finished the 2016–2017 season as the top seed in the Eastern Conference"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-haliburton25-finals-winner",
+  "family": "time",
+  "scope": "finals",
+  "season": "2024-25",
+  "eventDate": "2025-06-05",
+  "franchise": "IND",
+  "player": "Tyrese Haliburton",
+  "answer": 0.3,
+  "unit": {
+   "singular": "second",
+   "plural": "seconds"
+  },
+  "claim": "It finished a 15-point comeback and beat Oklahoma City by one.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+   "quote": "scored a game-winning jumper with 0.3 seconds left",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Damian Lillard beat Houston with 0.9 seconds left in 2014. How much time was left when Tyrese Haliburton won Game 1 of the 2025 Finals?",
+   "context": "2025 Finals, Game 1 · Pacers at Thunder",
+   "reveal": "It finished a 15-point comeback and beat Oklahoma City by one.",
+   "min": 0,
+   "max": 2.4,
+   "step": 0.1,
+   "difficulty": "medium",
+   "difficultyReason": "Lillard left almost a second; Haliburton left even less.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-lillard14-rockets-series-winner-nine-tenths"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "No Finals game-winner had come later since Michael Jordan's in 1997.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+      "quote": "the latest game winner in an NBA Finals game since Michael Jordan's buzzer-beating shot in 1997"
+     }
+    },
+    {
+     "text": "His peers had voted him the most overrated player that spring.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+      "quote": "\"Most Overrated Player.\""
+     }
+    },
+    {
+     "text": "Weeks before, he had knocked out Milwaukee with a late layup.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+      "quote": "the game-winning layup with 1.3 seconds left in overtime"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-elmore73-blazers-17-blocks",
+  "family": "blocks-game",
+  "scope": "regular-season",
+  "season": "1973-74",
+  "eventDate": "1973-10-28",
+  "franchise": "LAL",
+  "player": "Elmore Smith",
+  "answer": 17,
+  "unit": {
+   "singular": "block",
+   "plural": "blocks"
+  },
+  "claim": "The NBA had only started counting blocks that month.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+   "quote": "Smith set a still-standing league record of 17 blocks in a game against Portland on October 28, 1973",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "The chart shows three legends at their best. How many shots did the Lakers' Elmore Smith block in one game in 1973, the all-time record?",
+   "context": "Lakers vs Trail Blazers · October 28, 1973",
+   "reveal": "The NBA had only started counting blocks that month.",
+   "min": 6,
+   "max": 46,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "It must beat every bar, and you probably never heard of him.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Great shot-blocking games",
+     "unit": "blocks",
+     "points": [
+      {
+       "label": "Bol '85",
+       "fact": "nba-bol85-first-start-blocks"
+      },
+      {
+       "label": "Hakeem '90",
+       "fact": "nba-hakeem90-quadruple-blocks"
+      },
+      {
+       "label": "Howard '09",
+       "fact": "nba-howard09-g4-blocks"
+      },
+      {
+       "label": "Smith '73",
+       "fact": "nba-elmore73-blazers-17-blocks"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He did not make his team as a high-school freshman.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+      "quote": "he did not make the team as he had no basketball skills"
+     }
+    },
+    {
+     "text": "He led the league in blocks that season, with 393.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+      "quote": "He also led the league in total blocked shots (393)"
+     }
+    },
+    {
+     "text": "Buffalo had drafted him third in 1971.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+      "quote": "1971: 1st round, 3rd overall pick"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-banchero24-pacers-50",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2024-25",
+  "eventDate": "2024-10-28",
+  "franchise": "ORL",
+  "player": "Paolo Banchero",
+  "answer": 50,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He was the fourth Magic player to reach that mark.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+   "quote": "Banchero put up a career-high 50 points, along with 13 rebounds, nine assists and two blocks",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Tracy McGrady scored 62 for Orlando in 2004. How many did Paolo Banchero score for the Magic against Indiana in 2024, at age 21?",
+   "context": "Magic vs Pacers · October 28, 2024",
+   "reveal": "He was the fourth Magic player to reach that mark.",
+   "min": 20,
+   "max": 90,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "McGrady is the team ceiling; Banchero was only in his third season.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-mcgrady04-wizards-62"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "His middle name is Napoleon.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+      "quote": "Paolo Napoleon James Banchero"
+     }
+    },
+    {
+     "text": "His mother was drafted by a WNBA team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+      "quote": "She was a third-round selection in the 2000 WNBA draft"
+     }
+    },
+    {
+     "text": "He holds Italian and American nationality.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+      "quote": "is an American and Italian professional basketball player"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-moses79-season-oreb",
+  "family": "rebounds-season",
+  "scope": "regular-season",
+  "season": "1978-79",
+  "eventDate": null,
+  "franchise": "HOU",
+  "player": "Moses Malone",
+  "answer": 587,
+  "unit": {
+   "singular": "rebound",
+   "plural": "rebounds"
+  },
+  "claim": "About seven a game.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+   "quote": "setting an all-time single-season record with 587 offensive rebounds",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Moses Malone won his first MVP on second chances. How many offensive rebounds did he grab in 1978–79, the most ever in a season?",
+   "context": "Houston Rockets · 1978–79 regular season",
+   "reveal": "About seven a game.",
+   "min": 100,
+   "max": 900,
+   "step": 2,
+   "difficulty": "expert",
+   "difficultyReason": "Five a game is excellent today; he did better than that for 82 nights.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He was a 13-time All-Star.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+      "quote": "Malone was a 13-time All-Star"
+     }
+    },
+    {
+     "text": "He also holds the career record, 6,731.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+      "quote": "most offensive rebounds in a career (6,731)"
+     }
+    },
+    {
+     "text": "He had 15 offensive rebounds in one 1977 playoff game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+      "quote": "Malone recorded 15 offensive rebounds in the overtime win"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-davis16-pistons-59",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2015-16",
+  "eventDate": "2016-02-21",
+  "franchise": "NOP",
+  "player": "Anthony Davis",
+  "answer": 59,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He had 20 rebounds as well.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+   "quote": "Davis scored a franchise-record 59 points and pulled down 20 rebounds",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Anthony Davis was 22 when he set the Pelicans record in Detroit in 2016. How many did he score?",
+   "context": "Pelicans at Pistons · February 21, 2016",
+   "reveal": "He had 20 rebounds as well.",
+   "min": 30,
+   "max": 110,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "The other bars run from 52 to 71; Davis was 22 and unguardable.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Career nights for big men",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Hakeem '90",
+       "fact": "nba-hakeem90-nuggets-52"
+      },
+      {
+       "label": "Robinson '94",
+       "fact": "nba-robinson94-71"
+      },
+      {
+       "label": "Davis '16",
+       "fact": "nba-davis16-pistons-59"
+      },
+      {
+       "label": "Embiid '24",
+       "fact": "nba-embiid24-70-spurs"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "The old team record, 50 by Jamal Mashburn, was exactly thirteen years old to the day.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+      "quote": "50 points by Jamal Mashburn exactly 13 years earlier"
+     }
+    },
+    {
+     "text": "He later had a triple-double with ten blocks.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+      "quote": "a career-high 10 blocks in a 116–99 loss to the Utah Jazz"
+     }
+    },
+    {
+     "text": "Since 1983, only Shaquille O'Neal and Chris Webber had also had 50 points and 20 rebounds.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Anthony_Davis",
+      "quote": "Davis joined Shaquille O'Neal and Chris Webber as the only NBA players with"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-cavs25-start",
+  "family": "win-streak",
+  "scope": "regular-season",
+  "season": "2024-25",
+  "eventDate": "2024-11-17",
+  "franchise": "CLE",
+  "player": null,
+  "answer": 15,
+  "unit": {
+   "singular": "win",
+   "plural": "wins"
+  },
+  "claim": "Boston ended the run by three points.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+   "quote": "The Cavaliers began their regular season with a 15-game win streak",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Golden State opened 2015–16 with 24 straight wins. How many did the 2024–25 Cavaliers win before their first loss?",
+   "context": "Cleveland Cavaliers · October and November 2024",
+   "reveal": "Boston ended the run by three points.",
+   "min": 3,
+   "max": 42,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "Golden State is the record, so Cleveland has to be below it.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-gsw16-start"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "Only three earlier teams had started 15–0.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+      "quote": "it became the 4th time in NBA history a team has started the regular season with a 15–0 record"
+     }
+    },
+    {
+     "text": "They swept Miami in the first round.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+      "quote": "Cleveland swept the Heat in dominant fashion"
+     }
+    },
+    {
+     "text": "Indiana then knocked them out in five games.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_Cleveland_Cavaliers_season",
+      "quote": "who would upset them in five games"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-holiday23-pacers-51",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2022-23",
+  "eventDate": "2023-03-29",
+  "franchise": "MIL",
+  "player": "Jrue Holiday",
+  "answer": 51,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He needed only 32 minutes.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+   "quote": "he scored a career-high 51 points, along with eight rebounds and eight assists",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Jrue Holiday is famous for his defense. How many did he score on one hot night against Indiana in March 2023, his career high?",
+   "context": "Bucks at Pacers · March 29, 2023",
+   "reveal": "He needed only 32 minutes.",
+   "min": 16,
+   "max": 68,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The question calls it a career night, so go far beyond his usual 19.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He and his brothers Justin and Aaron were the first three brothers on court together.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+      "quote": "became the first trio of brothers to share an NBA court simultaneously"
+     }
+    },
+    {
+     "text": "He took a leave of absence to care for his wife in 2016.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+      "quote": "while on a leave of absence to care for his wife"
+     }
+    },
+    {
+     "text": "He won his first title with Milwaukee in 2021.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jrue_Holiday",
+      "quote": "awarding Holiday his first championship"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-sabonis25-celtics-28-boards",
+  "family": "rebounds-game",
+  "scope": "regular-season",
+  "season": "2024-25",
+  "eventDate": "2025-01-10",
+  "franchise": "SAC",
+  "player": "Domantas Sabonis",
+  "answer": 28,
+  "unit": {
+   "singular": "rebound",
+   "plural": "rebounds"
+  },
+  "claim": "He matched it a month later against New Orleans.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+   "quote": "Sabonis logged 23 points and a career-high 28 rebounds in a 114–97 win over the Boston Celtics",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Kevin Love grabbed 31 rebounds in a game in 2010. How many did Domantas Sabonis get in Boston in January 2025, his career high?",
+   "context": "Kings at Celtics · January 10, 2025",
+   "reveal": "He matched it a month later against New Orleans.",
+   "min": 8,
+   "max": 60,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "He led the league with about 14 a night; a career high is roughly double that.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-love10-knicks-thirty-one-boards"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "His father Arvydas is in the Hall of Fame.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+      "quote": "Son of the Hall of Fame player Arvydas Sabonis"
+     }
+    },
+    {
+     "text": "He was born in Portland while his father played for the Blazers.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+      "quote": "was playing for the Portland Trail Blazers"
+     }
+    },
+    {
+     "text": "His mother was the first Miss Lithuania.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Domantas_Sabonis",
+      "quote": "the first Miss Lithuania in 1988"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-rodman-freshman-height",
+  "family": "height",
+  "scope": "combined",
+  "season": "1985-86",
+  "eventDate": null,
+  "franchise": "DET",
+  "player": "Dennis Rodman",
+  "answer": 66,
+  "unit": {
+   "singular": "inch",
+   "plural": "inches"
+  },
+  "claim": "5 feet 6. He grew most of the rest after high school.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+   "quote": "Measuring only 5 ft 6 in (1.68 m) as a freshman in high school",
+   "derivation": "5 ft 6 in = 5 × 12 + 6 = 66 inches",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Dennis Rodman became one of the best rebounders ever at 6 feet 7. How tall was he as a high-school freshman, in inches?",
+   "context": "Dennis Rodman · ninth grade",
+   "reveal": "5 feet 6. He grew most of the rest after high school.",
+   "min": 56,
+   "max": 84,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "You know the ending, 79 inches; the story is how far from it he started.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He was cleaning an airport at night when he grew.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+      "quote": "an overnight janitor at Dallas Fort Worth International Airport"
+     }
+    },
+    {
+     "text": "He could not make a layup as a boy.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+      "quote": "he was \"unable to hit a layup\""
+     }
+    },
+    {
+     "text": "He failed to make the football team as well.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Dennis_Rodman",
+      "quote": "he also failed to make the football teams"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-harden16-knicks-53",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2016-17",
+  "eventDate": "2016-12-31",
+  "franchise": "HOU",
+  "player": "James Harden",
+  "answer": 53,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "With 17 assists and 16 rebounds, the first 50–15–15 game ever.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/James_Harden",
+   "quote": "Harden recorded another triple-double with 53 points, 17 assists and 16 rebounds",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "James Harden scored 61 at Madison Square Garden in 2019. How many did he put up against the Knicks on New Year's Eve 2016?",
+   "context": "Houston Rockets vs Knicks · December 31, 2016",
+   "reveal": "With 17 assists and 16 rebounds, the first 50–15–15 game ever.",
+   "min": 30,
+   "max": 98,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "His best Knicks night is the ceiling; a triple-double takes work away from scoring.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-harden19-msg-61"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "It tied Wilt Chamberlain for the most points in a triple-double at the time.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/James_Harden",
+      "quote": "He tied Wilt Chamberlain for the most points in a triple-double in NBA history"
+     }
+    },
+    {
+     "text": "He made nine threes, a career high then.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/James_Harden",
+      "quote": "Harden set career highs for points and three-pointers (with nine)"
+     }
+    },
+    {
+     "text": "It was his seventeenth career triple-double.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/James_Harden",
+      "quote": "It was his 17th career triple-double"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-malone85-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "1984-85",
+  "eventDate": null,
+  "franchise": "UTA",
+  "player": "Karl Malone",
+  "answer": 13,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "A year earlier the Jazz had found John Stockton.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+   "quote": "The Utah Jazz selected him in the first round of the 1985 NBA draft with the 13th overall pick",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Karl Malone retired as the second-leading scorer in NBA history. With which pick did Utah get him in 1985?",
+   "context": "1985 NBA draft · Utah Jazz",
+   "reveal": "A year earlier the Jazz had found John Stockton.",
+   "min": 1,
+   "max": 36,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "Louisiana Tech was not a big stage, so he slid out of the top ten.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Draft steals of the 1980s",
+     "unit": "pick",
+     "points": [
+      {
+       "label": "Stockton '84",
+       "fact": "nba-stockton84-draft-pick"
+      },
+      {
+       "label": "Malone '85",
+       "fact": "nba-malone85-draft-pick"
+      },
+      {
+       "label": "Rodman '86",
+       "fact": "nba-rodman86-draft"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He made the playoffs in all 19 of his seasons.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+      "quote": "Malone appeared in the playoffs every season in his career"
+     }
+    },
+    {
+     "text": "He was called the Mailman.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+      "quote": "nicknamed \"the Mailman\""
+     }
+    },
+    {
+     "text": "He led his high school to three state titles in a row.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+      "quote": "three consecutive Louisiana Class C titles"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-jordan94-batting-average",
+  "family": "batting-average",
+  "scope": "combined",
+  "season": "1993-94",
+  "eventDate": null,
+  "franchise": "CHI",
+  "player": "Michael Jordan",
+  "answer": 0.202,
+  "unit": {
+   "singular": "batting average",
+   "plural": "batting average"
+  },
+  "claim": "He hit three home runs and stole 30 bases.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+   "quote": "batting .202 with three home runs, 51 runs batted in, 30 stolen bases",
+   "derivation": "batting .202 = 0.202",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Michael Jordan quit basketball and played minor-league baseball in 1994. What was his batting average for Birmingham?",
+   "context": "Birmingham Barons · 1994, Double-A",
+   "reveal": "He hit three home runs and stole 30 bases.",
+   "min": 0.1,
+   "max": 0.4,
+   "step": 0.002,
+   "difficulty": "hard",
+   "difficultyReason": "A good hitter is near .300; he had not played since high school.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He struck out 114 times.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "114 strikeouts"
+     }
+    },
+    {
+     "text": "Birmingham was a White Sox farm team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "a Double-A minor league affiliate of the Chicago White Sox"
+     }
+    },
+    {
+     "text": "He retired a few months after his father was murdered.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+      "quote": "He later said that the murder of his father three months"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-wilt-rebounding-titles",
+  "family": "titles-stat",
+  "scope": "career",
+  "season": "1972-73",
+  "firstSeason": "1959-60",
+  "eventDate": null,
+  "franchise": "LAL",
+  "player": "Wilt Chamberlain",
+  "answer": 11,
+  "unit": {
+   "singular": "title",
+   "plural": "titles"
+  },
+  "claim": "Bill Russell won two of the other three.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+   "quote": "11× NBA rebounding champion (1960–1963, 1966–1969, 1971–1973)",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Dennis Rodman won 7 rebounding titles in a row. How many did Wilt Chamberlain win in his 14 seasons?",
+   "context": "Wilt Chamberlain · 1959–60 to 1972–73",
+   "reveal": "Bill Russell won two of the other three.",
+   "min": 1,
+   "max": 18,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Rodman is the floor, 14 seasons is the ceiling, and Russell was in the way.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 3
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-rodman-reb-titles"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He never fouled out of a game.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "Chamberlain had never fouled out in his career"
+     }
+    },
+    {
+     "text": "He is in the beach volleyball Hall of Fame.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "enshrined in both the IVA and beach volleyball Hall of Fames"
+     }
+    },
+    {
+     "text": "He was a high jumper in high school and college.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+      "quote": "won the high jump in the Big Eight Conference"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-isaiah16-heat-fourth-29",
+  "family": "points-period",
+  "scope": "regular-season",
+  "season": "2016-17",
+  "eventDate": "2016-12-30",
+  "franchise": "BOS",
+  "player": "Isaiah Thomas",
+  "answer": 29,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "More than half of his 52, a career high.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+   "quote": "he scored 29 of his career-high 52 points in the fourth quarter",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "How many did 5-foot-9 Isaiah Thomas score in one fourth quarter against Miami in 2016, a Celtics record for any quarter?",
+   "context": "Celtics vs Heat · December 30, 2016, fourth quarter",
+   "reveal": "More than half of his 52, a career high.",
+   "min": 8,
+   "max": 68,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "A team record for a proud team, but not quite Klay Thompson.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Points in one period",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Isiah '88",
+       "fact": "nba-isiah88-finals-injured-quarter-25"
+      },
+      {
+       "label": "Curry '16",
+       "fact": "nba-curry16-ot-points"
+      },
+      {
+       "label": "Thompson '15",
+       "fact": "nba-klay15-quarter-37"
+      },
+      {
+       "label": "Thomas '16",
+       "fact": "nba-isaiah16-heat-fourth-29"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "His father, a Lakers fan, bet that he would name him after Isiah Thomas if Detroit won the 1989 title.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+      "quote": "he would name his son after Pistons star"
+     }
+    },
+    {
+     "text": "He lost a front tooth in a playoff game and scored 33.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+      "quote": "\"Thomas lost a front tooth following an inadvertent elbow"
+     }
+    },
+    {
+     "text": "He made a three in 50 straight games for Boston.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+      "quote": "three-pointer to a franchise-best 50 straight games"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-butler11-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "2010-11",
+  "eventDate": null,
+  "franchise": "CHI",
+  "player": "Jimmy Butler",
+  "answer": 30,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "He was the last pick of the first round.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+   "quote": "in the first round of the 2011 NBA draft with the 30th overall pick",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Plenty of teams passed on these stars. With which pick did Chicago take Jimmy Butler in 2011?",
+   "context": "2011 NBA draft · Chicago Bulls",
+   "reveal": "He was the last pick of the first round.",
+   "min": 8,
+   "max": 64,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "He was a late first-rounder; the other bars show how far stars can fall.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Stars who had to wait",
+     "unit": "pick",
+     "points": [
+      {
+       "label": "Kobe '96",
+       "fact": "nba-kobe96-draft-pick"
+      },
+      {
+       "label": "Butler '11",
+       "fact": "nba-butler11-draft-pick"
+      },
+      {
+       "label": "Giannis '13",
+       "fact": "nba-giannis13-draft-pick"
+      },
+      {
+       "label": "Jokić '14",
+       "fact": "nba-jokic-draft-pick"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He started at a junior college in Tyler, Texas.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "Tyler JC (2007–2008)"
+     }
+    },
+    {
+     "text": "He was named Most Improved Player in 2015.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+      "quote": "In 2015, he was named the NBA Most Improved Player"
+     }
+    },
+    {
+     "text": "He once scored 56 in a playoff win over Milwaukee.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+      "quote": "Jimmy Butler scoring a career-high 56 points in a 119–114 victory"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-mcgrady98-sleep-hours",
+  "family": "hours-asleep",
+  "scope": "combined",
+  "season": "1997-98",
+  "eventDate": null,
+  "franchise": "TOR",
+  "player": "Tracy McGrady",
+  "answer": 20,
+  "unit": {
+   "singular": "hour",
+   "plural": "hours"
+  },
+  "claim": "He called that first year hell.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+   "quote": "feeling lonely in Toronto and sleeping for up to 20 hours a day",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Tracy McGrady was a lonely 18-year-old rookie in Toronto. Up to how many hours a day did he say he slept?",
+   "context": "Toronto Raptors · 1997–98 season",
+   "reveal": "He called that first year hell.",
+   "min": 6,
+   "max": 24,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "The clock caps it at 24, and the question would not ask if it were normal.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He barely played until a new coach took over.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+      "quote": "McGrady began playing more under new coach Butch Carter"
+     }
+    },
+    {
+     "text": "He was the ninth pick, straight out of high school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+      "quote": "was selected as the ninth overall pick by the Toronto Raptors in the 1997 NBA draft"
+     }
+    },
+    {
+     "text": "He was a talented baseball player in high school.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+      "quote": "McGrady played high school basketball and baseball"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-kawhi25-pistons-55",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2025-26",
+  "eventDate": "2025-12-28",
+  "franchise": "LAC",
+  "player": "Kawhi Leonard",
+  "answer": 55,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "It tied James Harden's month-old team record.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+   "quote": "Leonard scored a career-high 55 points, along with 11 rebounds, five steals, and three blocks",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Kawhi Leonard scored 41 in the 2019 Game 7 with the four-bounce winner. How many did he get at 34, against Detroit in December 2025?",
+   "context": "Clippers vs Pistons · December 28, 2025",
+   "reveal": "It tied James Harden's month-old team record.",
+   "min": 20,
+   "max": 76,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "His famous playoff nights were in the forties; this one beat them all.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-kawhi19-philly-game7-41"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He scored 26 of them in the third quarter.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+      "quote": "scored 26 points in the third quarter alone"
+     }
+    },
+    {
+     "text": "He is a cousin of an NFL receiver, Stevie Johnson.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+      "quote": "a cousin of NFL player Stevie Johnson"
+     }
+    },
+    {
+     "text": "He is one of three players to be Finals MVP with more than one team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+      "quote": "one of only three players to win Finals MVP with multiple teams"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-carter-nba-seasons",
+  "family": "seasons-count",
+  "scope": "career",
+  "season": "2019-20",
+  "firstSeason": "1998-99",
+  "eventDate": null,
+  "franchise": "ATL",
+  "player": "Vince Carter",
+  "answer": 22,
+  "unit": {
+   "singular": "season",
+   "plural": "seasons"
+  },
+  "claim": "He is the only man to play in four different decades.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+   "quote": "played for 22 seasons in the National Basketball Association",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Vince Carter was a rookie in 1999 and was still playing in 2020. How many NBA seasons did he play?",
+   "context": "Vince Carter · Raptors to Hawks",
+   "reveal": "He is the only man to play in four different decades.",
+   "min": 5,
+   "max": 31,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Count the winters from early 1999 to early 2020, and include both ends.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 5,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "He was the fifth player to reach 1,500 games.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+      "quote": "he became the fifth player in NBA history to play at least 1,500 games"
+     }
+    },
+    {
+     "text": "His nicknames included Air Canada.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+      "quote": "\"Air Canada\" (a play on the Canadian airline of the same name)"
+     }
+    },
+    {
+     "text": "He dunked over a French center at the 2000 Olympics.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+      "quote": "His Dunk of Death against France during the 2000 Summer Olympics"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-bam26-wizards-83",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "2025-26",
+  "eventDate": "2026-03-10",
+  "franchise": "MIA",
+  "player": "Bam Adebayo",
+  "answer": 83,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "He passed Kobe Bryant's 81.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+   "quote": "Adebayo scored 83 points in a 150–129 victory over the Washington Wizards",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Only Wilt Chamberlain, with 100, ever scored more. How many did Miami's Bam Adebayo score against Washington in March 2026?",
+   "context": "Heat vs Wizards · March 10, 2026",
+   "reveal": "He passed Kobe Bryant's 81.",
+   "min": 40,
+   "max": 160,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "He leapfrogged a famous Kobe Bryant night, so start there.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 5,
+    "estimability": 5,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-wilt-100"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He made 36 of 43 free throws.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+      "quote": "36-of-43 from the free throw line"
+     }
+    },
+    {
+     "text": "His mother nicknamed him after Bamm-Bamm from The Flintstones.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+      "quote": "the show's character Bamm-Bamm Rubble"
+     }
+    },
+    {
+     "text": "He has made six All-Defensive teams.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+      "quote": "a six-time NBA All-Defensive Team honoree"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-parker01-draft-pick",
+  "family": "draft-pick",
+  "scope": "draft",
+  "season": "2000-01",
+  "eventDate": null,
+  "franchise": "SAS",
+  "player": "Tony Parker",
+  "answer": 28,
+  "unit": {
+   "singular": "overall pick",
+   "plural": "overall pick"
+  },
+  "claim": "He quickly became the starting point guard.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+   "quote": "He was selected by the Spurs with the 28th overall pick in the 2001 NBA draft",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "San Antonio found Manu Ginóbili with pick 57 in 1999. Two years later, with which pick did it get Tony Parker?",
+   "context": "2001 NBA draft · San Antonio Spurs",
+   "reveal": "He quickly became the starting point guard.",
+   "min": 4,
+   "max": 64,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Ginóbili was a last-minute steal; Parker went a round earlier.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-ginobili99-draft-pick"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He won four titles with San Antonio.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+      "quote": "Parker won four NBA championships (2003, 2005, 2007, and 2014)"
+     }
+    },
+    {
+     "text": "He went to the French national sports institute in Paris.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+      "quote": "INSEP (Paris, France)"
+     }
+    },
+    {
+     "text": "He, Tim Duncan and Manu Ginóbili were the Spurs' Big Three.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+      "quote": "as a member of the team's Big Three along with Tim Duncan and Manu Ginóbili"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-havlicek73-hawks-54",
+  "family": "points-game",
+  "scope": "playoffs",
+  "season": "1972-73",
+  "eventDate": null,
+  "franchise": "BOS",
+  "player": "John Havlicek",
+  "answer": 54,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Fifty years on, Jayson Tatum came within three.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+   "quote": "During game one of the series Havlicek scored a career high 54 points",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "The chart shows three modern Celtics playoff nights. How many did John Havlicek score against Atlanta in 1973, a team playoff record?",
+   "context": "1973 playoffs, Game 1 · Celtics vs Hawks",
+   "reveal": "Fifty years on, Jayson Tatum came within three.",
+   "min": 24,
+   "max": 100,
+   "step": 1,
+   "difficulty": "medium",
+   "difficultyReason": "Fifty is a wall for almost everyone, and the record has to beat Tatum.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Celtics playoff nights",
+     "unit": "points",
+     "points": [
+      {
+       "label": "Havlicek '73",
+       "fact": "nba-havlicek73-hawks-54"
+      },
+      {
+       "label": "Rondo '12",
+       "fact": "nba-rondo12-heat-g2-44"
+      },
+      {
+       "label": "Tatum '22",
+       "fact": "nba-tatum22-bucks-g6-46"
+      },
+      {
+       "label": "Tatum '23",
+       "fact": "nba-tatum23-game7-51"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He made the steal behind the call \"Havlicek stole the ball!\"",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+      "quote": "\"Havlicek stole the ball!\" was dubbed by the NBA as \"the most famous radio call in basketball history.\""
+     }
+    },
+    {
+     "text": "Boston had the best record in the league that season.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+      "quote": "finished with the league's best record"
+     }
+    },
+    {
+     "text": "A shoulder injury in the next round wrecked their title hopes.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+      "quote": "after Havlicek suffered a severe right shoulder injury"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-garnett97-contract",
+  "family": "contract-value",
+  "scope": "combined",
+  "season": "1997-98",
+  "eventDate": null,
+  "franchise": "MIN",
+  "player": "Kevin Garnett",
+  "answer": 126,
+  "unit": {
+   "singular": "million dollars",
+   "plural": "million dollars"
+  },
+  "claim": "Many writers blamed it for the lockout that shortened the 1998–99 season.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+   "quote": "agreed on a six-year contract extension that was worth an unparalleled $126 million",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Kevin Garnett was 21 when Minnesota gave him a six-year deal in 1997. How much was it worth, in millions of dollars?",
+   "context": "Minnesota Timberwolves · October 1, 1997",
+   "reveal": "Many writers blamed it for the lockout that shortened the 1998–99 season.",
+   "min": 20,
+   "max": 300,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Owners were shocked, so think far above normal for 1997 but below today's deals.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "The deal was done an hour before the deadline.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+      "quote": "One hour before the deadline on October 1, 1997"
+     }
+    },
+    {
+     "text": "He made his film debut in Uncut Gems.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+      "quote": "his feature film debut in the 2019 crime thriller Uncut Gems"
+     }
+    },
+    {
+     "text": "He was All-Star Game MVP in 2003.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+      "quote": "winning the All-Star MVP award in 2003"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-barry74-blazers-64",
+  "family": "points-game",
+  "scope": "regular-season",
+  "season": "1973-74",
+  "eventDate": "1974-03-26",
+  "franchise": "GSW",
+  "player": "Rick Barry",
+  "answer": 64,
+  "unit": {
+   "singular": "point",
+   "plural": "points"
+  },
+  "claim": "Two more than Stephen Curry's 62 against Portland in 2021, and without a three-point line.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+   "quote": "he scored a career-high 64 points and grabbed 10 rebounds in a 143–120 win over the visiting Portland Trail Blazers",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "David Thompson scored 73 in a 1978 game. How many did Rick Barry score for the Warriors against Portland in 1974?",
+   "context": "Warriors vs Trail Blazers · March 26, 1974",
+   "reveal": "Two more than Stephen Curry's 62 against Portland in 2021, and without a three-point line.",
+   "min": 40,
+   "max": 100,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Thompson nearly won a scoring title that night; Barry came close to him without threes.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-thompson78-pistons-73"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He shot his free throws underhand.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+      "quote": "his unorthodox underhand free throw technique"
+     }
+    },
+    {
+     "text": "He was the best free-throw shooter in league history when he retired.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+      "quote": "the best of any NBA player at the time of his retirement in 1980"
+     }
+    },
+    {
+     "text": "His teammates made him captain the next season, and they won the title.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+      "quote": "Barry was elected captain by his teammates"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-hakeem-five-by-fives",
+  "family": "five-by-fives",
+  "scope": "career",
+  "season": "2001-02",
+  "firstSeason": "1984-85",
+  "eventDate": null,
+  "franchise": "HOU",
+  "player": "Hakeem Olajuwon",
+  "answer": 6,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "He played 18 seasons, which shows how rare it is.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+   "quote": "is the all-time leader in 5x5 games (when a player has at least 5 points, 5 rebounds, 5 assists, 5 steals and 5 blocks) with six",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "A 5x5 means at least five in points, rebounds, assists, steals and blocks. How many did Hakeem Olajuwon have, the most ever?",
+   "context": "Hakeem Olajuwon · 1984 to 2002",
+   "reveal": "He played 18 seasons, which shows how rare it is.",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "difficulty": "expert",
+   "difficultyReason": "He was made for it, yet nobody else comes close to many.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "funFacts": [
+    {
+     "text": "He is one of four men with a quadruple-double.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "is one of four NBA players to record a quadruple-double"
+     }
+    },
+    {
+     "text": "He spelled his name Akeem until 1991.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "he altered his name from Akeem to the more conventional spelling of Hakeem"
+     }
+    },
+    {
+     "text": "His parents ran a cement business.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+      "quote": "owners of a cement business"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-yao-height-inches",
+  "family": "height",
+  "scope": "career",
+  "season": "2010-11",
+  "firstSeason": "2002-03",
+  "eventDate": null,
+  "franchise": "HOU",
+  "player": "Yao Ming",
+  "answer": 90,
+  "unit": {
+   "singular": "inch",
+   "plural": "inches"
+  },
+  "claim": "7 feet 6, and he made eight All-Star teams.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+   "quote": "Listed height | 7 ft 6 in (2.29 m)",
+   "derivation": "7 ft 6 in = 7 × 12 + 6 = 90 inches",
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Yao Ming was the tallest active player in the NBA when he retired. How tall was he, in inches?",
+   "context": "Yao Ming · listed height",
+   "reveal": "7 feet 6, and he made eight All-Star teams.",
+   "min": 70,
+   "max": 100,
+   "step": 1,
+   "difficulty": "easy",
+   "difficultyReason": "Fans can picture him; the trick is turning feet into inches.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 4,
+    "estimability": 5,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "He weighed 11 pounds at birth.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+      "quote": "At birth, Yao weighed 11 pounds"
+     }
+    },
+    {
+     "text": "China had him carry its flag at the 2004 Olympic opening ceremony.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+      "quote": "Yao carried the Chinese flag during the opening ceremony"
+     }
+    },
+    {
+     "text": "He outpolled Shaquille O'Neal for the All-Star start as a rookie.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+      "quote": "Yao was voted to start for the West over O'Neal"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-archibald73-ppg",
+  "family": "scoring-average",
+  "scope": "regular-season",
+  "season": "1972-73",
+  "eventDate": null,
+  "franchise": "SAC",
+  "player": "Nate Archibald",
+  "answer": 34,
+  "unit": {
+   "singular": "point per game",
+   "plural": "points per game"
+  },
+  "claim": "He led the league in assists too, the first player to win both.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+   "quote": "Archibald's scoring average of 34.0 points per game broke the NBA record for a guard",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Allen Iverson won the 2001 scoring title with 31.1 a game. What did 6-foot-1 \"Tiny\" Archibald average when he led the league in 1972–73?",
+   "context": "Kansas City–Omaha Kings · 1972–73 regular season",
+   "reveal": "He led the league in assists too, the first player to win both.",
+   "min": 27,
+   "max": 51,
+   "step": 0.1,
+   "difficulty": "medium",
+   "difficultyReason": "Iverson is the floor for a small guard carrying a team.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 3,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-iverson01-season-ppg"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He was playing 46 minutes a night.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+      "quote": "in 46 minutes a game"
+     }
+    },
+    {
+     "text": "His 910 assists that season were a record too.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+      "quote": "His 910 assists that season (11.4 assists per game) were also an NBA record at the time"
+     }
+    },
+    {
+     "text": "The Sporting News named him its MVP.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+      "quote": "He was named the Sporting News NBA MVP that season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-mwilliams93-free-throw-streak",
+  "family": "free-throws",
+  "scope": "regular-season",
+  "season": "1993-94",
+  "eventDate": null,
+  "franchise": "MIN",
+  "player": "Micheal Williams",
+  "answer": 97,
+  "unit": {
+   "singular": "free throw",
+   "plural": "free throws"
+  },
+  "claim": "The old record was 78, by Calvin Murphy.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+   "quote": "He holds the NBA record for most consecutive free throws made with 97",
+   "derivation": null,
+   "asOf": "2026-12-23"
+  },
+  "question": {
+   "prompt": "Minnesota guard Micheal Williams stopped missing free throws in 1993 and set the NBA record. How many did he make in a row?",
+   "context": "Minnesota Timberwolves · 1993",
+   "reveal": "The old record was 78, by Calvin Murphy.",
+   "min": 30,
+   "max": 140,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "Most fans have never heard of him or his number; imagine a long perfect run and add some.",
+   "ratings": {
+    "interest": 3,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "funFacts": [
+    {
+     "text": "The streak ran across two seasons.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+      "quote": "continuing his streak into the following season (1993–94), making his first 13 attempts"
+     }
+    },
+    {
+     "text": "He was the 48th pick of the 1988 draft.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+      "quote": "with the 48th overall pick in the 1988 NBA draft"
+     }
+    },
+    {
+     "text": "Detroit was his first team.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+      "quote": "by the Detroit Pistons with whom he played 49 games in his rookie season"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-rondo17-nets-assists",
+  "family": "assists-game",
+  "scope": "regular-season",
+  "season": "2017-18",
+  "eventDate": "2017-12-27",
+  "franchise": "NOP",
+  "player": "Rajon Rondo",
+  "answer": 25,
+  "unit": {
+   "singular": "assist",
+   "plural": "assists"
+  },
+  "claim": "He broke Chris Paul's team record.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+   "quote": "he set a franchise record with a career-high 25 assists in a 128–113 win over the Brooklyn Nets",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Rajon Rondo set a Pelicans record against Brooklyn in December 2017. How many assists did he have?",
+   "context": "Pelicans vs Nets · December 27, 2017",
+   "reveal": "He broke Chris Paul's team record.",
+   "min": 4,
+   "max": 58,
+   "step": 1,
+   "difficulty": "hard",
+   "difficultyReason": "The league record is 30, and nobody had been this high in twenty years.",
+   "ratings": {
+    "interest": 4,
+    "recognizability": 3,
+    "estimability": 4,
+    "surprise": 4
+   },
+   "format": {
+    "kind": "missing-point",
+    "chart": {
+     "title": "Nights of nonstop passing",
+     "unit": "assists",
+     "points": [
+      {
+       "label": "Magic '84",
+       "fact": "nba-magic84-assists"
+      },
+      {
+       "label": "Skiles '90",
+       "fact": "nba-skiles90-30"
+      },
+      {
+       "label": "Rondo '17",
+       "fact": "nba-rondo17-nets-assists"
+      },
+      {
+       "label": "Jokić '25",
+       "fact": "nba-jokic25-assists-22"
+      }
+     ]
+    }
+   },
+   "funFacts": [
+    {
+     "text": "He won two NBA titles.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+      "quote": "Rondo won two NBA championships"
+     }
+    },
+    {
+     "text": "He broke a school record at Oak Hill Academy.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+      "quote": "broke Jeff McInnis's single-season school record of 303 assists"
+     }
+    },
+    {
+     "text": "He once had 19 assists without a turnover.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+      "quote": "he recorded a career-high 19 assists without a turnover"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "nba-lebron25-double-digit-streak",
+  "family": "scoring-streak",
+  "scope": "regular-season",
+  "season": "2025-26",
+  "eventDate": "2025-12-04",
+  "franchise": "LAL",
+  "player": "LeBron James",
+  "answer": 1297,
+  "unit": {
+   "singular": "game",
+   "plural": "games"
+  },
+  "claim": "It ended when he passed for the winning shot.",
+  "verifiedOn": "2026-12-23",
+  "source": {
+   "url": "https://en.wikipedia.org/wiki/LeBron_James",
+   "quote": "This ended his record-making streak of 1,297 consecutive games with at least 10 points",
+   "derivation": null,
+   "asOf": null
+  },
+  "question": {
+   "prompt": "Stephen Curry made a three in 268 straight games. For how many straight games, through December 2025, did LeBron James score at least 10?",
+   "context": "LeBron James · streak ended December 2025",
+   "reveal": "It ended when he passed for the winning shot.",
+   "min": 500,
+   "max": 1700,
+   "step": 10,
+   "difficulty": "expert",
+   "difficultyReason": "Eighteen-plus seasons at about 70 games each gets you close.",
+   "ratings": {
+    "interest": 5,
+    "recognizability": 4,
+    "estimability": 4,
+    "surprise": 5
+   },
+   "format": {
+    "kind": "reference",
+    "references": [
+     "nba-curry23-three-streak"
+    ]
+   },
+   "funFacts": [
+    {
+     "text": "He finished the last game with eight points.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/LeBron_James",
+      "quote": "finishing the game with eight points"
+     }
+    },
+    {
+     "text": "Rui Hachimura made the winner at the buzzer.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/LeBron_James",
+      "quote": "James assisted on Rui Hachimura's game-winning, buzzer-beating 3-pointer"
+     }
+    },
+    {
+     "text": "In 2020–21 he had become the first to reach 1,000.",
+     "source": {
+      "name": "Wikipedia contributors (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/LeBron_James",
+      "quote": "the first player in NBA history to score 10 points or more in 1,000 consecutive games"
+     }
+    }
+   ]
+  }
  }
 ]

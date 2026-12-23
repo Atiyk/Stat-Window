@@ -1,0 +1,345 @@
+{
+  "date": "2027-02-22",
+  "theme": {
+    "title": "Last Pick, Last Shot",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-isaiah11-draft-pick",
+      "sport": "NBA",
+      "prompt": "Isaiah Thomas, the 5-foot-9 future All-Star, was the very last player drafted in 2011. With which overall pick?",
+      "context": "2011 NBA draft · Sacramento Kings",
+      "answer": 60,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "note": "Six years later he was third in the league in scoring.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+        "quote": "with the 60th and final pick by the Sacramento Kings"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He later averaged 28.9 points in a season for Boston.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+            "quote": "averaging 28.9 points per game"
+          }
+        },
+        {
+          "text": "He made a documentary about his own draft.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+            "quote": "\"Road to the NBA–The Isaiah Thomas Story\""
+          }
+        },
+        {
+          "text": "Boston was the top seed in the East with him leading the way.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+            "quote": "the Celtics finished the 2016–2017 season as the top seed in the Eastern Conference"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "draft-pick",
+        "era": "2010s",
+        "subjects": [
+          "Isaiah Thomas",
+          "Sacramento Kings"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-haliburton25-finals-winner",
+      "sport": "NBA",
+      "prompt": "Damian Lillard beat Houston with 0.9 seconds left in 2014. How much time was left when Tyrese Haliburton won Game 1 of the 2025 Finals?",
+      "context": "2025 Finals, Game 1 · Pacers at Thunder",
+      "answer": 0.3,
+      "unit": {
+        "singular": "second",
+        "plural": "seconds"
+      },
+      "min": 0,
+      "max": 2.4,
+      "step": 0.1,
+      "note": "It finished a 15-point comeback and beat Oklahoma City by one.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+        "quote": "scored a game-winning jumper with 0.3 seconds left"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "No Finals game-winner had come later since Michael Jordan's in 1997.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+            "quote": "the latest game winner in an NBA Finals game since Michael Jordan's buzzer-beating shot in 1997"
+          }
+        },
+        {
+          "text": "His peers had voted him the most overrated player that spring.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+            "quote": "\"Most Overrated Player.\""
+          }
+        },
+        {
+          "text": "Weeks before, he had knocked out Milwaukee with a late layup.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tyrese_Haliburton",
+            "quote": "the game-winning layup with 1.3 seconds left in overtime"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "time",
+        "era": "cross-era",
+        "subjects": [
+          "Tyrese Haliburton",
+          "Indiana Pacers"
+        ],
+        "supports": [
+          "nba-lillard14-rockets-series-winner-nine-tenths"
+        ]
+      }
+    },
+    {
+      "id": "nba-elmore73-blazers-17-blocks",
+      "sport": "NBA",
+      "prompt": "The chart shows three legends at their best. How many shots did the Lakers' Elmore Smith block in one game in 1973, the all-time record?",
+      "context": "Lakers vs Trail Blazers · October 28, 1973",
+      "answer": 17,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 6,
+      "max": 46,
+      "step": 1,
+      "note": "The NBA had only started counting blocks that month.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+        "quote": "Smith set a still-standing league record of 17 blocks in a game against Portland on October 28, 1973"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He did not make his team as a high-school freshman.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+            "quote": "he did not make the team as he had no basketball skills"
+          }
+        },
+        {
+          "text": "He led the league in blocks that season, with 393.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+            "quote": "He also led the league in total blocked shots (393)"
+          }
+        },
+        {
+          "text": "Buffalo had drafted him third in 1971.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Elmore_Smith",
+            "quote": "1971: 1st round, 3rd overall pick"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great shot-blocking games",
+        "unit": "blocks",
+        "points": [
+          {
+            "label": "Bol '85",
+            "value": 12
+          },
+          {
+            "label": "Hakeem '90",
+            "value": 11
+          },
+          {
+            "label": "Howard '09",
+            "value": 9
+          },
+          {
+            "label": "Smith '73",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "blocks-game",
+        "era": "cross-era",
+        "subjects": [
+          "Elmore Smith",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-bol85-first-start-blocks",
+          "nba-hakeem90-quadruple-blocks",
+          "nba-howard09-g4-blocks"
+        ]
+      }
+    },
+    {
+      "id": "nba-banchero24-pacers-50",
+      "sport": "NBA",
+      "prompt": "Tracy McGrady scored 62 for Orlando in 2004. How many did Paolo Banchero score for the Magic against Indiana in 2024, at age 21?",
+      "context": "Magic vs Pacers · October 28, 2024",
+      "answer": 50,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 90,
+      "step": 1,
+      "note": "He was the fourth Magic player to reach that mark.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+        "quote": "Banchero put up a career-high 50 points, along with 13 rebounds, nine assists and two blocks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "His middle name is Napoleon.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+            "quote": "Paolo Napoleon James Banchero"
+          }
+        },
+        {
+          "text": "His mother was drafted by a WNBA team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+            "quote": "She was a third-round selection in the 2000 WNBA draft"
+          }
+        },
+        {
+          "text": "He holds Italian and American nationality.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Paolo_Banchero",
+            "quote": "is an American and Italian professional basketball player"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Paolo Banchero",
+          "Orlando Magic"
+        ],
+        "supports": [
+          "nba-mcgrady04-wizards-62"
+        ]
+      }
+    },
+    {
+      "id": "nba-moses79-season-oreb",
+      "sport": "NBA",
+      "prompt": "Moses Malone won his first MVP on second chances. How many offensive rebounds did he grab in 1978–79, the most ever in a season?",
+      "context": "Houston Rockets · 1978–79 regular season",
+      "answer": 587,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 100,
+      "max": 900,
+      "step": 2,
+      "note": "About seven a game.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+        "quote": "setting an all-time single-season record with 587 offensive rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He was a 13-time All-Star.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "Malone was a 13-time All-Star"
+          }
+        },
+        {
+          "text": "He also holds the career record, 6,731.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "most offensive rebounds in a career (6,731)"
+          }
+        },
+        {
+          "text": "He had 15 offensive rebounds in one 1977 playoff game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "Malone recorded 15 offensive rebounds in the overtime win"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "rebounds-season",
+        "era": "1970s",
+        "subjects": [
+          "Moses Malone",
+          "Houston Rockets"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

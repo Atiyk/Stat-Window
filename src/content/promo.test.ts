@@ -172,6 +172,7 @@ describe('upcoming answers', () => {
     'celtics-2024-wins@2027-01-04': '2023–24 season label vs 2008 Finals comeback',
     'celtics-2024-wins@2027-01-06': 'chart range 60 to 65 wins vs Bird’s 60 points',
     'elgin-baylor-scoring-record@2027-01-20': 'date November 15 vs Lakers playoff wins',
+    'elgin-baylor-scoring-record@2027-02-13': 'Baylor’s 61 in the 1962 Finals vs Mikan’s 61 in a 1952 game',
     'elgin-baylor-scoring-record@2027-01-27': 'season label 1960–61 vs Shaq’s 61 points',
     'celtics-title-streak@2026-12-21': 'eight titles vs Bird’s steals in a 1985 opener',
     'ray-allen-2010-finals-threes@2026-12-21': 'Allen’s eight threes vs Bird’s steals',

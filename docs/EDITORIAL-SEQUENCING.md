@@ -406,3 +406,14 @@ Fourteen new days, 70 new facts, appended with `npm run nba:extend`. Every slot 
 - **Number coincidences.** Five printed-leak waivers and five promo-page entries were added; each is a different player, game or stat, with the reason beside it.
 - **Survival.** New scheduled days hold back a few already-played questions that print a related upcoming answer. On 2026-12-23 the pool is 175 questions instead of 187, against a minimum of 100.
 - **No stories.** The optional reveal stories were not written for these days; each question has three sourced fun facts.
+
+## February 2027 batch B: 2027-02-11 to 2027-02-27
+
+Seventeen new days, 85 new facts, appended with `npm run nba:extend`. Every slot and its editorial note is in `data/nba/editorial/extension-audit.json`.
+
+- **Sources.** Every source and fun-fact quote was matched character for character against the Wikipedia page text on 2026-12-23.
+- **Replaced before review.** Five drafts were dropped because an earlier day already printed the answer: Parish's career games, Korver's 127-game streak, LeBron's 48 at Detroit, Harden's 27-point quarter and the 370-point Pistons-Nuggets game.
+- **Independent review.** A separate reviewer read all 85. It found no wrong answer, several unsupported or outdated statements in prompts, reveals and fun facts, two giveaways, two references too close to the answer and a dozen fun facts players had already seen. The must-fix points and nearly all should-fix points were applied. One of them also corrected the graduation fact on 2027-02-06.
+- **Number coincidences.** Six printed-leak waivers and one promo-page entry were added; each is a different game, stat or team, with the reason beside it.
+- **Survival.** On 2026-12-23 the pool is 165 questions instead of 175, against a minimum of 100.
+- **No stories.** The optional reveal stories were not written for these days; each question has three sourced fun facts.

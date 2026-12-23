@@ -1,0 +1,345 @@
+{
+  "date": "2027-02-26",
+  "theme": {
+    "title": "Money Well Spent",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-parker01-draft-pick",
+      "sport": "NBA",
+      "prompt": "San Antonio found Manu Ginóbili with pick 57 in 1999. Two years later, with which pick did it get Tony Parker?",
+      "context": "2001 NBA draft · San Antonio Spurs",
+      "answer": 28,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 4,
+      "max": 64,
+      "step": 1,
+      "note": "He quickly became the starting point guard.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+        "quote": "He was selected by the Spurs with the 28th overall pick in the 2001 NBA draft"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He won four titles with San Antonio.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+            "quote": "Parker won four NBA championships (2003, 2005, 2007, and 2014)"
+          }
+        },
+        {
+          "text": "He went to the French national sports institute in Paris.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+            "quote": "INSEP (Paris, France)"
+          }
+        },
+        {
+          "text": "He, Tim Duncan and Manu Ginóbili were the Spurs' Big Three.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tony_Parker",
+            "quote": "as a member of the team's Big Three along with Tim Duncan and Manu Ginóbili"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "draft-pick",
+        "era": "cross-era",
+        "subjects": [
+          "Tony Parker",
+          "San Antonio Spurs"
+        ],
+        "supports": [
+          "nba-ginobili99-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-havlicek73-hawks-54",
+      "sport": "NBA",
+      "prompt": "The chart shows three modern Celtics playoff nights. How many did John Havlicek score against Atlanta in 1973, a team playoff record?",
+      "context": "1973 playoffs, Game 1 · Celtics vs Hawks",
+      "answer": 54,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 24,
+      "max": 100,
+      "step": 1,
+      "note": "Fifty years on, Jayson Tatum came within three.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+        "quote": "During game one of the series Havlicek scored a career high 54 points"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He made the steal behind the call \"Havlicek stole the ball!\"",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+            "quote": "\"Havlicek stole the ball!\" was dubbed by the NBA as \"the most famous radio call in basketball history.\""
+          }
+        },
+        {
+          "text": "Boston had the best record in the league that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+            "quote": "finished with the league's best record"
+          }
+        },
+        {
+          "text": "A shoulder injury in the next round wrecked their title hopes.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Havlicek",
+            "quote": "after Havlicek suffered a severe right shoulder injury"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Celtics playoff nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Havlicek '73",
+            "value": null
+          },
+          {
+            "label": "Rondo '12",
+            "value": 44
+          },
+          {
+            "label": "Tatum '22",
+            "value": 46
+          },
+          {
+            "label": "Tatum '23",
+            "value": 51
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "John Havlicek",
+          "Boston Celtics"
+        ],
+        "supports": [
+          "nba-rondo12-heat-g2-44",
+          "nba-tatum22-bucks-g6-46",
+          "nba-tatum23-game7-51"
+        ]
+      }
+    },
+    {
+      "id": "nba-garnett97-contract",
+      "sport": "NBA",
+      "prompt": "Kevin Garnett was 21 when Minnesota gave him a six-year deal in 1997. How much was it worth, in millions of dollars?",
+      "context": "Minnesota Timberwolves · October 1, 1997",
+      "answer": 126,
+      "unit": {
+        "singular": "million dollars",
+        "plural": "million dollars"
+      },
+      "min": 20,
+      "max": 300,
+      "step": 1,
+      "note": "Many writers blamed it for the lockout that shortened the 1998–99 season.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+        "quote": "agreed on a six-year contract extension that was worth an unparalleled $126 million"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "The deal was done an hour before the deadline.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "One hour before the deadline on October 1, 1997"
+          }
+        },
+        {
+          "text": "He made his film debut in Uncut Gems.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "his feature film debut in the 2019 crime thriller Uncut Gems"
+          }
+        },
+        {
+          "text": "He was All-Star Game MVP in 2003.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "winning the All-Star MVP award in 2003"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "contract-value",
+        "era": "1990s",
+        "subjects": [
+          "Kevin Garnett",
+          "Minnesota Timberwolves"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-barry74-blazers-64",
+      "sport": "NBA",
+      "prompt": "David Thompson scored 73 in a 1978 game. How many did Rick Barry score for the Warriors against Portland in 1974?",
+      "context": "Warriors vs Trail Blazers · March 26, 1974",
+      "answer": 64,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "note": "Two more than Stephen Curry's 62 against Portland in 2021, and without a three-point line.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+        "quote": "he scored a career-high 64 points and grabbed 10 rebounds in a 143–120 win over the visiting Portland Trail Blazers"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He shot his free throws underhand.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+            "quote": "his unorthodox underhand free throw technique"
+          }
+        },
+        {
+          "text": "He was the best free-throw shooter in league history when he retired.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+            "quote": "the best of any NBA player at the time of his retirement in 1980"
+          }
+        },
+        {
+          "text": "His teammates made him captain the next season, and they won the title.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rick_Barry",
+            "quote": "Barry was elected captain by his teammates"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "1970s",
+        "subjects": [
+          "Rick Barry",
+          "Golden State Warriors"
+        ],
+        "supports": [
+          "nba-thompson78-pistons-73"
+        ]
+      }
+    },
+    {
+      "id": "nba-hakeem-five-by-fives",
+      "sport": "NBA",
+      "prompt": "A 5x5 means at least five in points, rebounds, assists, steals and blocks. How many did Hakeem Olajuwon have, the most ever?",
+      "context": "Hakeem Olajuwon · 1984 to 2002",
+      "answer": 6,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "note": "He played 18 seasons, which shows how rare it is.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+        "quote": "is the all-time leader in 5x5 games (when a player has at least 5 points, 5 rebounds, 5 assists, 5 steals and 5 blocks) with six"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He is one of four men with a quadruple-double.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "is one of four NBA players to record a quadruple-double"
+          }
+        },
+        {
+          "text": "He spelled his name Akeem until 1991.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "he altered his name from Akeem to the more conventional spelling of Hakeem"
+          }
+        },
+        {
+          "text": "His parents ran a cement business.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "owners of a cement business"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "five-by-fives",
+        "era": "cross-era",
+        "subjects": [
+          "Hakeem Olajuwon",
+          "Houston Rockets"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

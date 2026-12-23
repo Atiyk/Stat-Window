@@ -45,7 +45,7 @@ npm run nba:report                                 # regenerate docs/nba/*
 npm test                                           # every gate has a test that must fail on bad data
 ```
 
-### Adding a day (next: 2027-02-11)
+### Adding a day (next: 2027-02-28)
 Start with `docs/QUESTION-FACTORY.md`; this is the publishing end of it.
 1. Write five facts in `data/nba/facts.json` (or move five ids out of `calendar.reserve`). Each needs a Wikipedia URL you have opened, a quote of 160 characters or fewer that contains the number, scope, season, unit, range, step, difficulty and a one-line difficulty reason.
 2. Append a day to `calendar.days` with the next date, a theme (`kind`, `title`, `subtitle`, `recap`) and the five ids in ladder order: easy, medium, hard, hard, expert. The day must use recall, reference and missing-point in a 2/2/1 mix whose sequence differs from the day before and after.

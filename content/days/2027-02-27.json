@@ -1,0 +1,346 @@
+{
+  "date": "2027-02-27",
+  "theme": {
+    "title": "Tall Order",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-yao-height-inches",
+      "sport": "NBA",
+      "prompt": "Yao Ming was the tallest active player in the NBA when he retired. How tall was he, in inches?",
+      "context": "Yao Ming · listed height",
+      "answer": 90,
+      "unit": {
+        "singular": "inch",
+        "plural": "inches"
+      },
+      "min": 70,
+      "max": 100,
+      "step": 1,
+      "note": "7 feet 6, and he made eight All-Star teams.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+        "quote": "Listed height | 7 ft 6 in (2.29 m)",
+        "derivation": "7 ft 6 in = 7 × 12 + 6 = 90 inches"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He weighed 11 pounds at birth.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "At birth, Yao weighed 11 pounds"
+          }
+        },
+        {
+          "text": "China had him carry its flag at the 2004 Olympic opening ceremony.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "Yao carried the Chinese flag during the opening ceremony"
+          }
+        },
+        {
+          "text": "He outpolled Shaquille O'Neal for the All-Star start as a rookie.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "Yao was voted to start for the West over O'Neal"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "height",
+        "era": "cross-era",
+        "subjects": [
+          "Yao Ming",
+          "Houston Rockets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-archibald73-ppg",
+      "sport": "NBA",
+      "prompt": "Allen Iverson won the 2001 scoring title with 31.1 a game. What did 6-foot-1 \"Tiny\" Archibald average when he led the league in 1972–73?",
+      "context": "Kansas City–Omaha Kings · 1972–73 regular season",
+      "answer": 34,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 27,
+      "max": 51,
+      "step": 0.1,
+      "note": "He led the league in assists too, the first player to win both.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+        "quote": "Archibald's scoring average of 34.0 points per game broke the NBA record for a guard"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He was playing 46 minutes a night.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+            "quote": "in 46 minutes a game"
+          }
+        },
+        {
+          "text": "His 910 assists that season were a record too.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+            "quote": "His 910 assists that season (11.4 assists per game) were also an NBA record at the time"
+          }
+        },
+        {
+          "text": "The Sporting News named him its MVP.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Archibald",
+            "quote": "He was named the Sporting News NBA MVP that season"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-average",
+        "era": "cross-era",
+        "subjects": [
+          "Nate Archibald",
+          "Sacramento Kings"
+        ],
+        "supports": [
+          "nba-iverson01-season-ppg"
+        ]
+      }
+    },
+    {
+      "id": "nba-mwilliams93-free-throw-streak",
+      "sport": "NBA",
+      "prompt": "Minnesota guard Micheal Williams stopped missing free throws in 1993 and set the NBA record. How many did he make in a row?",
+      "context": "Minnesota Timberwolves · 1993",
+      "answer": 97,
+      "unit": {
+        "singular": "free throw",
+        "plural": "free throws"
+      },
+      "min": 30,
+      "max": 140,
+      "step": 1,
+      "note": "The old record was 78, by Calvin Murphy.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+        "quote": "He holds the NBA record for most consecutive free throws made with 97"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "The streak ran across two seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+            "quote": "continuing his streak into the following season (1993–94), making his first 13 attempts"
+          }
+        },
+        {
+          "text": "He was the 48th pick of the 1988 draft.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+            "quote": "with the 48th overall pick in the 1988 NBA draft"
+          }
+        },
+        {
+          "text": "Detroit was his first team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Micheal_Williams",
+            "quote": "by the Detroit Pistons with whom he played 49 games in his rookie season"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "free-throws",
+        "era": "1990s",
+        "subjects": [
+          "Micheal Williams",
+          "Minnesota Timberwolves"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-rondo17-nets-assists",
+      "sport": "NBA",
+      "prompt": "Rajon Rondo set a Pelicans record against Brooklyn in December 2017. How many assists did he have?",
+      "context": "Pelicans vs Nets · December 27, 2017",
+      "answer": 25,
+      "unit": {
+        "singular": "assist",
+        "plural": "assists"
+      },
+      "min": 4,
+      "max": 58,
+      "step": 1,
+      "note": "He broke Chris Paul's team record.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+        "quote": "he set a franchise record with a career-high 25 assists in a 128–113 win over the Brooklyn Nets"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He won two NBA titles.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+            "quote": "Rondo won two NBA championships"
+          }
+        },
+        {
+          "text": "He broke a school record at Oak Hill Academy.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+            "quote": "broke Jeff McInnis's single-season school record of 303 assists"
+          }
+        },
+        {
+          "text": "He once had 19 assists without a turnover.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+            "quote": "he recorded a career-high 19 assists without a turnover"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Nights of nonstop passing",
+        "unit": "assists",
+        "points": [
+          {
+            "label": "Magic '84",
+            "value": 21
+          },
+          {
+            "label": "Skiles '90",
+            "value": 30
+          },
+          {
+            "label": "Rondo '17",
+            "value": null
+          },
+          {
+            "label": "Jokić '25",
+            "value": 22
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "assists-game",
+        "era": "cross-era",
+        "subjects": [
+          "Rajon Rondo",
+          "New Orleans Pelicans"
+        ],
+        "supports": [
+          "nba-magic84-assists",
+          "nba-skiles90-30",
+          "nba-jokic25-assists-22"
+        ]
+      }
+    },
+    {
+      "id": "nba-lebron25-double-digit-streak",
+      "sport": "NBA",
+      "prompt": "Stephen Curry made a three in 268 straight games. For how many straight games, through December 2025, did LeBron James score at least 10?",
+      "context": "LeBron James · streak ended December 2025",
+      "answer": 1297,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 500,
+      "max": 1700,
+      "step": 10,
+      "note": "It ended when he passed for the winning shot.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/LeBron_James",
+        "quote": "This ended his record-making streak of 1,297 consecutive games with at least 10 points"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He finished the last game with eight points.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/LeBron_James",
+            "quote": "finishing the game with eight points"
+          }
+        },
+        {
+          "text": "Rui Hachimura made the winner at the buzzer.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/LeBron_James",
+            "quote": "James assisted on Rui Hachimura's game-winning, buzzer-beating 3-pointer"
+          }
+        },
+        {
+          "text": "In 2020–21 he had become the first to reach 1,000.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/LeBron_James",
+            "quote": "the first player in NBA history to score 10 points or more in 1,000 consecutive games"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-streak",
+        "era": "2020s",
+        "subjects": [
+          "LeBron James",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-curry23-three-streak"
+        ]
+      }
+    }
+  ]
+}

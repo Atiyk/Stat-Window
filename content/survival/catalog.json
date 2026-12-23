@@ -61,7 +61,10 @@
       "era": "2020s",
       "steps": 32,
       "day": "2026-11-18",
-      "notBefore": "2026-11-19"
+      "notBefore": "2027-02-22",
+      "leaks": [
+        "nba-giannis23-pacers-64"
+      ]
     },
     "nba-celtics24-playoff-losses": {
       "tier": "medium",
@@ -190,7 +193,10 @@
       "era": "1980s",
       "steps": 26,
       "day": "2026-11-20",
-      "notBefore": "2026-11-21"
+      "notBefore": "2027-02-16",
+      "leaks": [
+        "nba-jordan84-draft-pick"
+      ]
     },
     "nba-grizzlies21-margin": {
       "tier": "easy",
@@ -835,10 +841,11 @@
       "era": "2000s",
       "steps": 70,
       "day": "2026-12-03",
-      "notBefore": "2026-12-04",
+      "notBefore": "2027-02-21",
       "leaks": [
         "nba-wilt-100",
-        "nba-baylor60-71"
+        "nba-baylor60-71",
+        "nba-nate06-dunk-attempts"
       ]
     },
     "nba-sonics94-opening-streak": {
@@ -900,7 +907,10 @@
       "era": "1990s",
       "steps": 240,
       "day": "2026-12-04",
-      "notBefore": "2026-12-05"
+      "notBefore": "2027-02-16",
+      "leaks": [
+        "nba-duncan-first-basketball-age"
+      ]
     },
     "nba-hakeem90-quadruple-blocks": {
       "tier": "medium",
@@ -1065,9 +1075,10 @@
       "era": "1990s",
       "steps": 54,
       "day": "2026-12-07",
-      "notBefore": "2026-12-08",
+      "notBefore": "2027-02-12",
       "leaks": [
-        "nba-celtics86-wins"
+        "nba-celtics86-wins",
+        "nba-webb-height-inches"
       ]
     },
     "nba-finals84-g5-heat": {
@@ -1139,7 +1150,10 @@
       "era": "2010s",
       "steps": 22,
       "day": "2026-12-08",
-      "notBefore": "2026-12-09"
+      "notBefore": "2027-02-22",
+      "leaks": [
+        "nba-westbrook19-lakers-21-assists"
+      ]
     },
     "nba-horry05-g5": {
       "tier": "hard",
@@ -1208,10 +1222,11 @@
       "era": "2020s",
       "steps": 38,
       "day": "2026-12-09",
-      "notBefore": "2026-12-10",
+      "notBefore": "2027-02-22",
       "leaks": [
         "nba-celtics24-wins",
-        "nba-celtics24-seed-gap"
+        "nba-celtics24-seed-gap",
+        "nba-giannis23-pacers-64"
       ]
     },
     "nba-green16-g7": {
@@ -1276,10 +1291,11 @@
       "era": "1960s",
       "steps": 65,
       "day": "2026-12-10",
-      "notBefore": "2026-12-11",
+      "notBefore": "2027-02-19",
       "leaks": [
         "nba-wilt-100",
-        "nba-wilt-100-ftm"
+        "nba-wilt-100-ftm",
+        "nba-west62-knicks-63"
       ]
     },
     "nba-curry13-knicks-54": {
@@ -1421,9 +1437,10 @@
       "era": "2020s",
       "steps": 50,
       "day": "2026-12-13",
-      "notBefore": "2026-12-27",
+      "notBefore": "2027-02-17",
       "leaks": [
-        "nba-ja22-warriors-game2-47"
+        "nba-ja22-warriors-game2-47",
+        "nba-butler22-celtics-g6-47"
       ]
     },
     "nba-rodman96-rpg": {
@@ -1605,12 +1622,13 @@
       "era": "2010s",
       "steps": 58,
       "day": "2026-12-16",
-      "notBefore": "2026-12-17",
+      "notBefore": "2027-02-15",
       "leaks": [
         "nba-celtics24-wins",
         "nba-celtics08-wins",
         "nba-raptors19-regular-wins",
-        "nba-hawks15-regular-wins"
+        "nba-hawks15-regular-wins",
+        "nba-butler20-coffee-price"
       ]
     },
     "nba-spurs14-streak": {
@@ -1755,10 +1773,11 @@
       "era": "2010s",
       "steps": 140,
       "day": "2026-12-18",
-      "notBefore": "2026-12-19",
+      "notBefore": "2027-02-15",
       "leaks": [
         "nba-jackson98-regular-apg",
-        "nba-bibby02-regular-apg"
+        "nba-bibby02-regular-apg",
+        "nba-butler20-coffee-price"
       ]
     },
     "nba-giannis19-regular-rpg": {
@@ -2012,10 +2031,11 @@
       "era": "2010s",
       "steps": 190,
       "day": "2026-12-22",
-      "notBefore": "2027-01-14",
+      "notBefore": "2027-02-16",
       "leaks": [
         "nba-noah11-rebounds-average",
-        "nba-spurs14-finals-avg-margin-fourteen"
+        "nba-spurs14-finals-avg-margin-fourteen",
+        "nba-duncan-first-basketball-age"
       ]
     },
     "nba-allen13-g6-seconds": {
@@ -2098,7 +2118,11 @@
       "era": "2020s",
       "steps": 50,
       "day": "2026-12-23",
-      "notBefore": "2026-12-24"
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-butler20-coffee-price",
+        "nba-butler11-draft-pick"
+      ]
     },
     "nba-sixers01-regular-wins": {
       "tier": "easy",
@@ -2138,11 +2162,12 @@
       "era": "2000s",
       "steps": 14,
       "day": "2026-12-24",
-      "notBefore": "2026-12-25",
+      "notBefore": "2027-02-18",
       "leaks": [
         "nba-wemby24-10-blocks-blazers",
         "nba-giannis21-finals-g6-blocks",
-        "nba-hakeem90-quadruple-blocks"
+        "nba-hakeem90-quadruple-blocks",
+        "nba-yao02-lakers-20"
       ]
     },
     "nba-kawhi19-philly-game7-41": {
@@ -2270,11 +2295,12 @@
       "era": "2020s",
       "steps": 110,
       "day": "2026-12-26",
-      "notBefore": "2026-12-27",
+      "notBefore": "2027-02-17",
       "leaks": [
         "nba-giannis21-g6",
         "nba-butler23-56-bucks-upset",
-        "nba-klay16-okc-game6-41"
+        "nba-klay16-okc-game6-41",
+        "nba-butler22-celtics-g6-47"
       ]
     },
     "nba-sixers73-wins": {
@@ -2331,13 +2357,14 @@
       "era": "2010s",
       "steps": 115,
       "day": "2026-12-27",
-      "notBefore": "2027-01-27",
+      "notBefore": "2027-02-17",
       "leaks": [
         "nba-bobcats12-wins",
         "nba-lebron13-g7",
         "nba-miller12-g5-threes",
         "nba-klay16-okc-game6-41",
-        "nba-kawhi19-philly-game7-41"
+        "nba-kawhi19-philly-game7-41",
+        "nba-lillard12-draft-pick"
       ]
     },
     "nba-thunder25-regular-wins": {
@@ -2584,7 +2611,10 @@
       "era": "2010s",
       "steps": 80,
       "day": "2026-12-31",
-      "notBefore": "2027-01-01"
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-butler11-draft-pick"
+      ]
     },
     "nba-westbrook17-td": {
       "tier": "easy",
@@ -2938,7 +2968,10 @@
       "era": "2000s",
       "steps": 26,
       "day": "2027-01-06",
-      "notBefore": "2027-01-07"
+      "notBefore": "2027-02-19",
+      "leaks": [
+        "nba-nash-50-40-90-seasons"
+      ]
     },
     "nba-bird85-hawks-sixty": {
       "tier": "expert",
@@ -2972,9 +3005,10 @@
       "era": "1970s",
       "steps": 210,
       "day": "2027-01-07",
-      "notBefore": "2027-01-08",
+      "notBefore": "2027-02-23",
       "leaks": [
-        "nba-westbrook17-td"
+        "nba-westbrook17-td",
+        "nba-elmore73-blazers-17-blocks"
       ]
     },
     "nba-russell60-51-rebounds": {
@@ -2998,7 +3032,10 @@
       "era": "2010s",
       "steps": 19,
       "day": "2027-01-07",
-      "notBefore": "2027-01-08"
+      "notBefore": "2027-02-12",
+      "leaks": [
+        "nba-durant14-thirty-streak"
+      ]
     },
     "nba-ad20-lakers-ten-straight-wcf-winner": {
       "tier": "expert",
@@ -3021,9 +3058,10 @@
       "era": "2000s",
       "steps": 55,
       "day": "2027-01-08",
-      "notBefore": "2027-01-09",
+      "notBefore": "2027-02-21",
       "leaks": [
-        "nba-kobe-81"
+        "nba-kobe-81",
+        "nba-nate06-dunk-attempts"
       ]
     },
     "nba-celtics84-wins": {
@@ -3215,7 +3253,10 @@
       "era": "2010s",
       "steps": 28,
       "day": "2027-01-11",
-      "notBefore": "2027-01-12"
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-isaiah16-heat-fourth-29"
+      ]
     },
     "nba-jordan97-flu-game": {
       "tier": "hard",
@@ -3224,14 +3265,15 @@
       "era": "1990s",
       "steps": 58,
       "day": "2027-01-11",
-      "notBefore": "2027-02-10",
+      "notBefore": "2027-02-16",
       "leaks": [
         "nba-jordan98-g6",
         "nba-jordan86-63",
         "nba-jordan93-g4-55",
         "nba-pippen97-g3-threes",
         "nba-iverson97-forty-streak",
-        "nba-jordan90-three-point-contest"
+        "nba-jordan90-three-point-contest",
+        "nba-jordan84-draft-pick"
       ]
     },
     "nba-six-overtime-game": {
@@ -3250,9 +3292,10 @@
       "era": "2010s",
       "steps": 400,
       "day": "2027-01-11",
-      "notBefore": "2027-01-12",
+      "notBefore": "2027-02-25",
       "leaks": [
-        "nba-kyrie16-finals-g7-shot-53-sec"
+        "nba-kyrie16-finals-g7-shot-53-sec",
+        "nba-harden16-knicks-53"
       ]
     },
     "nba-cavs09-home-wins": {
@@ -3275,12 +3318,13 @@
       "era": "2000s",
       "steps": 15,
       "day": "2027-01-12",
-      "notBefore": "2027-01-13",
+      "notBefore": "2027-02-20",
       "leaks": [
         "nba-duncan03-g6-blocks",
         "nba-wemby24-10-blocks-blazers",
         "nba-giannis21-finals-g6-blocks",
-        "nba-hakeem90-quadruple-blocks"
+        "nba-hakeem90-quadruple-blocks",
+        "nba-mutombo-languages"
       ]
     },
     "nba-rodman86-draft": {
@@ -3387,11 +3431,12 @@
       "era": "2010s",
       "steps": 180,
       "day": "2027-01-14",
-      "notBefore": "2027-01-15",
+      "notBefore": "2027-02-15",
       "leaks": [
         "nba-howard09-regular-rpg",
         "nba-barkley93-suns-rpg",
-        "nba-giannis19-regular-rpg"
+        "nba-giannis19-regular-rpg",
+        "nba-butler20-coffee-price"
       ]
     },
     "nba-celtics08-playoff-games": {
@@ -3459,7 +3504,10 @@
       "era": "1990s",
       "steps": 30,
       "day": "2027-01-15",
-      "notBefore": "2027-01-16"
+      "notBefore": "2027-02-12",
+      "leaks": [
+        "nba-miller05-lakers-39"
+      ]
     },
     "nba-magic-career-apg": {
       "tier": "hard",
@@ -3541,7 +3589,10 @@
       "era": "1990s",
       "steps": 200,
       "day": "2027-01-16",
-      "notBefore": "2027-01-17"
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-mcgrady98-sleep-hours"
+      ]
     },
     "nba-luka24-73-hawks": {
       "tier": "easy",
@@ -3666,9 +3717,10 @@
       "era": "2020s",
       "steps": 80,
       "day": "2027-01-19",
-      "notBefore": "2027-01-20",
+      "notBefore": "2027-02-15",
       "leaks": [
-        "nba-melo14-knicks-msg-62"
+        "nba-melo14-knicks-msg-62",
+        "nba-towns24-hornets-62"
       ]
     },
     "nba-harden19-30-streak": {
@@ -4153,9 +4205,10 @@
       "era": "2020s",
       "steps": 50,
       "day": "2027-01-27",
-      "notBefore": "2027-01-28",
+      "notBefore": "2027-02-24",
       "leaks": [
-        "nba-tatum22-bucks-g6-46"
+        "nba-tatum22-bucks-g6-46",
+        "nba-holiday23-pacers-51"
       ]
     },
     "nba-bucks19-opening-win-streak": {
@@ -4283,11 +4336,12 @@
       "era": "1990s",
       "steps": 55,
       "day": "2027-01-29",
-      "notBefore": "2027-01-30",
+      "notBefore": "2027-02-27",
       "leaks": [
         "nba-shaq00-finals-g2-24-boards",
         "nba-love10-knicks-thirty-one-boards",
-        "nba-jokic23-finals-g3-rebounds"
+        "nba-jokic23-finals-g3-rebounds",
+        "nba-hakeem-five-by-fives"
       ]
     },
     "nba-acgreen-games-streak": {
@@ -4725,9 +4779,10 @@
       "era": "1950s",
       "steps": 40,
       "day": "2027-02-05",
-      "notBefore": "2027-02-06",
+      "notBefore": "2027-02-20",
       "leaks": [
-        "nba-dirk11-24-ft"
+        "nba-dirk11-24-ft",
+        "nba-dirk06-suns-g5-50"
       ]
     },
     "nba-love11-double-double-streak": {
@@ -5039,6 +5094,1016 @@
       "notBefore": "2027-02-11",
       "leaks": [
         "nba-howard09-g4-blocks"
+      ]
+    },
+    "nba-webb-height-inches": {
+      "tier": "easy",
+      "family": "height",
+      "franchise": "ATL",
+      "era": "1990s",
+      "steps": 26,
+      "day": "2027-02-11",
+      "notBefore": "2027-02-12",
+      "leaks": [
+        "nba-rodman-reb-titles",
+        "nba-bogues-height-inches"
+      ]
+    },
+    "nba-wilkens-career-wins": {
+      "tier": "medium",
+      "family": "wins-career",
+      "franchise": null,
+      "era": "2000s",
+      "steps": 120,
+      "day": "2027-02-11",
+      "notBefore": "2027-02-12"
+    },
+    "nba-miller05-lakers-39": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "IND",
+      "era": "2000s",
+      "steps": 76,
+      "day": "2027-02-11",
+      "notBefore": "2027-02-12",
+      "leaks": [
+        "nba-kobe16-final-game",
+        "nba-jordan03-age40-points"
+      ]
+    },
+    "nba-durant14-thirty-streak": {
+      "tier": "hard",
+      "family": "scoring-streak",
+      "franchise": "OKC",
+      "era": "2010s",
+      "steps": 40,
+      "day": "2027-02-11",
+      "notBefore": "2027-02-12",
+      "leaks": [
+        "nba-spurs14-blowouts",
+        "nba-harden19-30-streak",
+        "nba-durant14-season-ppg"
+      ]
+    },
+    "nba-dawkins84-season-fouls": {
+      "tier": "expert",
+      "family": "fouls-season",
+      "franchise": "BKN",
+      "era": "1980s",
+      "steps": 400,
+      "day": "2027-02-11",
+      "notBefore": "2027-02-12"
+    },
+    "nba-dirk98-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "DAL",
+      "era": "1990s",
+      "steps": 39,
+      "day": "2027-02-12",
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-giannis13-draft-pick",
+        "nba-mcgrady98-sleep-hours"
+      ]
+    },
+    "nba-sga25-jazz-54": {
+      "tier": "medium",
+      "family": "points-game",
+      "franchise": "OKC",
+      "era": "2020s",
+      "steps": 65,
+      "day": "2027-02-12",
+      "notBefore": "2027-02-13",
+      "leaks": [
+        "nba-harden19-msg-61",
+        "nba-westbrook17-50-nuggets-winner"
+      ]
+    },
+    "nba-tatum21-spurs-comeback-32": {
+      "tier": "hard",
+      "family": "comeback",
+      "franchise": "BOS",
+      "era": "2020s",
+      "steps": 42,
+      "day": "2027-02-12",
+      "notBefore": "2027-02-13"
+    },
+    "nba-wilt68-assist-total": {
+      "tier": "hard",
+      "family": "assists-season",
+      "franchise": "PHI",
+      "era": "1960s",
+      "steps": 350,
+      "day": "2027-02-12",
+      "notBefore": "2027-02-13"
+    },
+    "nba-cp3-highschool-61": {
+      "tier": "expert",
+      "family": "points-game",
+      "franchise": null,
+      "era": "2000s",
+      "steps": 66,
+      "day": "2027-02-12",
+      "notBefore": "2027-02-13"
+    },
+    "nba-garnett95-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "MIN",
+      "era": "1990s",
+      "steps": 39,
+      "day": "2027-02-13",
+      "notBefore": "2027-02-14",
+      "leaks": [
+        "nba-kobe96-draft-pick"
+      ]
+    },
+    "nba-mikan52-royals-61": {
+      "tier": "medium",
+      "family": "points-game",
+      "franchise": "LAL",
+      "era": "1950s",
+      "steps": 96,
+      "day": "2027-02-13",
+      "notBefore": "2027-02-14",
+      "leaks": [
+        "nba-wilt-100",
+        "nba-baylor60-71",
+        "nba-west69-g1"
+      ]
+    },
+    "nba-cousy59-lakers-28-assists": {
+      "tier": "hard",
+      "family": "assists-game",
+      "franchise": "BOS",
+      "era": "1950s",
+      "steps": 54,
+      "day": "2027-02-13",
+      "notBefore": "2027-02-14",
+      "leaks": [
+        "nba-cousy53-playoff-fts"
+      ]
+    },
+    "nba-wade09-knicks-fourth-24": {
+      "tier": "hard",
+      "family": "points-period",
+      "franchise": "MIA",
+      "era": "2000s",
+      "steps": 40,
+      "day": "2027-02-13",
+      "notBefore": "2027-02-14",
+      "leaks": [
+        "nba-lebron09-g1-scoring-share-v5",
+        "nba-gervin78-quarter-33",
+        "nba-isiah84-94-seconds"
+      ]
+    },
+    "nba-wells97-foul-out-seconds": {
+      "tier": "expert",
+      "family": "foul-out-time",
+      "franchise": "DAL",
+      "era": "1990s",
+      "steps": 240,
+      "day": "2027-02-13",
+      "notBefore": "2027-02-14"
+    },
+    "nba-towns24-hornets-62": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "MIN",
+      "era": "2020s",
+      "steps": 64,
+      "day": "2027-02-14",
+      "notBefore": "2027-02-15",
+      "leaks": [
+        "nba-ant24-nuggets-g1-43",
+        "nba-melo14-knicks-msg-62",
+        "nba-rose18-emotional-fifty",
+        "nba-garnett05-suns-47"
+      ]
+    },
+    "nba-gilmore-games-streak": {
+      "tier": "medium",
+      "family": "games-streak",
+      "franchise": "CHI",
+      "era": "1980s",
+      "steps": 150,
+      "day": "2027-02-14",
+      "notBefore": "2027-02-15",
+      "leaks": [
+        "nba-acgreen-games-streak"
+      ]
+    },
+    "nba-butler20-coffee-price": {
+      "tier": "hard",
+      "family": "price",
+      "franchise": "MIA",
+      "era": "2010s",
+      "steps": 59,
+      "day": "2027-02-14",
+      "notBefore": "2027-02-15"
+    },
+    "nba-west66-made-free-throws": {
+      "tier": "hard",
+      "family": "free-throws",
+      "franchise": "LAL",
+      "era": "1960s",
+      "steps": 400,
+      "day": "2027-02-14",
+      "notBefore": "2027-02-15"
+    },
+    "nba-hakeem87-sonics-49": {
+      "tier": "expert",
+      "family": "points-game",
+      "franchise": "HOU",
+      "era": "1980s",
+      "steps": 56,
+      "day": "2027-02-14",
+      "notBefore": "2027-02-15",
+      "leaks": [
+        "nba-hakeem90-nuggets-52"
+      ]
+    },
+    "nba-jordan84-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "CHI",
+      "era": "1980s",
+      "steps": 23,
+      "day": "2027-02-15",
+      "notBefore": "2027-02-16"
+    },
+    "nba-pettit58-finals-50": {
+      "tier": "medium",
+      "family": "points-game",
+      "franchise": "ATL",
+      "era": "1950s",
+      "steps": 80,
+      "day": "2027-02-15",
+      "notBefore": "2027-02-16",
+      "leaks": [
+        "nba-west69-g1",
+        "nba-barry75-finals-g2-points"
+      ]
+    },
+    "nba-duncan-first-basketball-age": {
+      "tier": "hard",
+      "family": "age",
+      "franchise": "SAS",
+      "era": "1980s",
+      "steps": 24,
+      "day": "2027-02-15",
+      "notBefore": "2027-02-16"
+    },
+    "nba-howard11-hawks-g1-46": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "ORL",
+      "era": "2010s",
+      "steps": 56,
+      "day": "2027-02-15",
+      "notBefore": "2027-02-16",
+      "leaks": [
+        "nba-iverson05-magic-60",
+        "nba-mcgrady04-wizards-62"
+      ]
+    },
+    "nba-drummond16-missed-free-throws": {
+      "tier": "expert",
+      "family": "free-throws",
+      "franchise": "DET",
+      "era": "2010s",
+      "steps": 54,
+      "day": "2027-02-15",
+      "notBefore": "2027-02-16",
+      "leaks": [
+        "nba-shaq00-zero-for-free-throws"
+      ]
+    },
+    "nba-lillard12-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "POR",
+      "era": "2010s",
+      "steps": 35,
+      "day": "2027-02-16",
+      "notBefore": "2027-02-17",
+      "leaks": [
+        "nba-giannis13-draft-pick",
+        "nba-stockton84-draft-pick",
+        "nba-curry09-draft-pick"
+      ]
+    },
+    "nba-magic96-comeback-games": {
+      "tier": "medium",
+      "family": "games-played",
+      "franchise": "LAL",
+      "era": "1990s",
+      "steps": 46,
+      "day": "2027-02-16",
+      "notBefore": "2027-02-17"
+    },
+    "nba-butler22-celtics-g6-47": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "MIA",
+      "era": "2020s",
+      "steps": 76,
+      "day": "2027-02-16",
+      "notBefore": "2027-02-17",
+      "leaks": [
+        "nba-lebron13-g7",
+        "nba-wade06-g3",
+        "nba-butler20-regular-apg",
+        "nba-butler23-56-bucks-upset",
+        "nba-ja22-warriors-game2-47"
+      ]
+    },
+    "nba-hill95-allstar-votes": {
+      "tier": "hard",
+      "family": "awards-votes",
+      "franchise": "DET",
+      "era": "1990s",
+      "steps": 30,
+      "day": "2027-02-16",
+      "notBefore": "2027-02-17",
+      "leaks": [
+        "nba-yao05-allstar-votes"
+      ]
+    },
+    "nba-wilt-30-20-seasons": {
+      "tier": "expert",
+      "family": "elite-seasons",
+      "franchise": "PHI",
+      "era": "1960s",
+      "steps": 18,
+      "day": "2027-02-16",
+      "notBefore": "2027-02-17"
+    },
+    "nba-embiid22-jazz-59": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "PHI",
+      "era": "2020s",
+      "steps": 44,
+      "day": "2027-02-17",
+      "notBefore": "2027-02-18",
+      "leaks": [
+        "nba-embiid24-70-spurs"
+      ]
+    },
+    "nba-howard18-nets-30-boards": {
+      "tier": "medium",
+      "family": "rebounds-game",
+      "franchise": "CHA",
+      "era": "2010s",
+      "steps": 52,
+      "day": "2027-02-17",
+      "notBefore": "2027-02-18",
+      "leaks": [
+        "nba-rodman92-34",
+        "nba-shaq00-finals-g2-24-boards",
+        "nba-jokic23-finals-g3-rebounds"
+      ]
+    },
+    "nba-yao02-lakers-20": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "HOU",
+      "era": "2000s",
+      "steps": 44,
+      "day": "2027-02-17",
+      "notBefore": "2027-02-18",
+      "leaks": [
+        "nba-kobe03-40-streak"
+      ]
+    },
+    "nba-drummond15-pacers-29-boards": {
+      "tier": "hard",
+      "family": "rebounds-game",
+      "franchise": "DET",
+      "era": "2010s",
+      "steps": 56,
+      "day": "2027-02-17",
+      "notBefore": "2027-02-18",
+      "leaks": [
+        "nba-luka22-knicks-triple-rebounds",
+        "nba-giannis24-cup-final-rebounds-v5",
+        "nba-barkley96-rockets-rebounds"
+      ]
+    },
+    "nba-westbrook19-triple-double-streak": {
+      "tier": "expert",
+      "family": "triple-double-streak",
+      "franchise": "OKC",
+      "era": "2010s",
+      "steps": 32,
+      "day": "2027-02-17",
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-wilt-rebounding-titles"
+      ]
+    },
+    "nba-flagg26-magic-51": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "DAL",
+      "era": "2020s",
+      "steps": 70,
+      "day": "2027-02-18",
+      "notBefore": "2027-02-19",
+      "leaks": [
+        "nba-booker17-70",
+        "nba-lebron05-raptors-56"
+      ]
+    },
+    "nba-pistons24-losing-streak": {
+      "tier": "medium",
+      "family": "losing-streak",
+      "franchise": "DET",
+      "era": "2020s",
+      "steps": 48,
+      "day": "2027-02-18",
+      "notBefore": "2027-02-19",
+      "leaks": [
+        "nba-bobcats12-losing-streak"
+      ]
+    },
+    "nba-nash-50-40-90-seasons": {
+      "tier": "hard",
+      "family": "elite-seasons",
+      "franchise": "PHX",
+      "era": "2000s",
+      "steps": 12,
+      "day": "2027-02-18",
+      "notBefore": "2027-02-19"
+    },
+    "nba-west62-knicks-63": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "LAL",
+      "era": "1960s",
+      "steps": 92,
+      "day": "2027-02-18",
+      "notBefore": "2027-02-19",
+      "leaks": [
+        "nba-wilt-100",
+        "nba-baylor60-71",
+        "nba-wilt-100-fga",
+        "nba-oscar64-lakers-56"
+      ]
+    },
+    "nba-walton-career-games": {
+      "tier": "expert",
+      "family": "games-played",
+      "franchise": "BOS",
+      "era": "1980s",
+      "steps": 200,
+      "day": "2027-02-18",
+      "notBefore": "2027-02-19"
+    },
+    "nba-brunson24-spurs-61": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "NYK",
+      "era": "2020s",
+      "steps": 40,
+      "day": "2027-02-19",
+      "notBefore": "2027-02-20",
+      "leaks": [
+        "nba-brunson24-philly-47"
+      ]
+    },
+    "nba-jordan86-games-missed": {
+      "tier": "medium",
+      "family": "games-missed",
+      "franchise": "CHI",
+      "era": "1980s",
+      "steps": 70,
+      "day": "2027-02-19",
+      "notBefore": "2027-02-20",
+      "leaks": [
+        "nba-jordan86-63"
+      ]
+    },
+    "nba-dirk06-suns-g5-50": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "DAL",
+      "era": "2000s",
+      "steps": 80,
+      "day": "2027-02-19",
+      "notBefore": "2027-02-20",
+      "leaks": [
+        "nba-luka20-clippers-buzzer-43",
+        "nba-luka24-wolves-g2-32"
+      ]
+    },
+    "nba-mutombo-languages": {
+      "tier": "hard",
+      "family": "languages",
+      "franchise": "DEN",
+      "era": "2000s",
+      "steps": 23,
+      "day": "2027-02-19",
+      "notBefore": "2027-02-20",
+      "leaks": [
+        "nba-howard09-g4-blocks"
+      ]
+    },
+    "nba-wilt67-straight-makes": {
+      "tier": "expert",
+      "family": "field-goals",
+      "franchise": "PHI",
+      "era": "1960s",
+      "steps": 80,
+      "day": "2027-02-19",
+      "notBefore": "2027-02-20",
+      "leaks": [
+        "nba-jordan91-straight-makes",
+        "nba-jordan92-finals-shrug-first-half-35"
+      ]
+    },
+    "nba-kyrie22-magic-60": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "BKN",
+      "era": "2020s",
+      "steps": 70,
+      "day": "2027-02-20",
+      "notBefore": "2027-02-21",
+      "leaks": [
+        "nba-mitchell23-seventy-one",
+        "nba-trae21-bucks-g1-48",
+        "nba-ja22-warriors-game2-47"
+      ]
+    },
+    "nba-sixers16-season-wins": {
+      "tier": "medium",
+      "family": "wins-season",
+      "franchise": "PHI",
+      "era": "2010s",
+      "steps": 31,
+      "day": "2027-02-20",
+      "notBefore": "2027-02-21",
+      "leaks": [
+        "nba-sixers73-wins",
+        "nba-lebron-kyrie16-g5-combined-82"
+      ]
+    },
+    "nba-eaton77-mechanic-pay": {
+      "tier": "hard",
+      "family": "salary",
+      "franchise": "UTA",
+      "era": "1970s",
+      "steps": 56,
+      "day": "2027-02-20",
+      "notBefore": "2027-02-21"
+    },
+    "nba-barkley94-warriors-56": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "PHX",
+      "era": "1990s",
+      "steps": 80,
+      "day": "2027-02-20",
+      "notBefore": "2027-02-21",
+      "leaks": [
+        "nba-jordan86-63",
+        "nba-curry23-game7-fifty",
+        "nba-mutombo94-series-blocks"
+      ]
+    },
+    "nba-nate06-dunk-attempts": {
+      "tier": "expert",
+      "family": "dunk-attempts",
+      "franchise": "NYK",
+      "era": "2000s",
+      "steps": 34,
+      "day": "2027-02-20",
+      "notBefore": "2027-02-21"
+    },
+    "nba-giannis23-pacers-64": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "MIL",
+      "era": "2020s",
+      "steps": 70,
+      "day": "2027-02-21",
+      "notBefore": "2027-02-22",
+      "leaks": [
+        "nba-celtics24-wins",
+        "nba-celtics24-seed-gap",
+        "nba-giannis21-g6"
+      ]
+    },
+    "nba-kidd-career-triple-doubles": {
+      "tier": "medium",
+      "family": "triple-doubles-career",
+      "franchise": "NYK",
+      "era": "2010s",
+      "steps": 220,
+      "day": "2027-02-21",
+      "notBefore": "2027-02-22",
+      "leaks": [
+        "nba-oscar-career-td"
+      ]
+    },
+    "nba-westbrook19-lakers-21-assists": {
+      "tier": "hard",
+      "family": "assists-game",
+      "franchise": "OKC",
+      "era": "2010s",
+      "steps": 42,
+      "day": "2027-02-21",
+      "notBefore": "2027-02-22",
+      "leaks": [
+        "nba-stockton91-28",
+        "nba-frazier70-g7-ast",
+        "nba-dirk-dallas-21-seasons"
+      ]
+    },
+    "nba-cp3-steals-titles": {
+      "tier": "hard",
+      "family": "titles",
+      "franchise": "LAC",
+      "era": "2010s",
+      "steps": 16,
+      "day": "2027-02-21",
+      "notBefore": "2027-02-22",
+      "leaks": [
+        "nba-cp3-2022-perfect-playoff-shots",
+        "nba-spurs14-finals-avg-margin-fourteen",
+        "nba-stockton-assist-titles"
+      ]
+    },
+    "nba-korver03-draft-rights-price": {
+      "tier": "expert",
+      "family": "contract-value",
+      "franchise": "PHI",
+      "era": "2000s",
+      "steps": 300,
+      "day": "2027-02-21",
+      "notBefore": "2027-02-22"
+    },
+    "nba-isaiah11-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "SAC",
+      "era": "2010s",
+      "steps": 48,
+      "day": "2027-02-22",
+      "notBefore": "2027-02-23"
+    },
+    "nba-haliburton25-finals-winner": {
+      "tier": "medium",
+      "family": "time",
+      "franchise": "IND",
+      "era": "2020s",
+      "steps": 24,
+      "day": "2027-02-22",
+      "notBefore": "2027-02-24",
+      "leaks": [
+        "nba-lillard14-rockets-series-winner-nine-tenths",
+        "nba-cavs25-start"
+      ]
+    },
+    "nba-elmore73-blazers-17-blocks": {
+      "tier": "hard",
+      "family": "blocks-game",
+      "franchise": "LAL",
+      "era": "1970s",
+      "steps": 40,
+      "day": "2027-02-22",
+      "notBefore": "2027-02-23",
+      "leaks": [
+        "nba-howard09-g4-blocks",
+        "nba-hakeem90-quadruple-blocks",
+        "nba-bol85-first-start-blocks"
+      ]
+    },
+    "nba-banchero24-pacers-50": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "ORL",
+      "era": "2020s",
+      "steps": 70,
+      "day": "2027-02-22",
+      "notBefore": "2027-02-23",
+      "leaks": [
+        "nba-mcgrady04-35-seconds",
+        "nba-mcgrady04-wizards-62"
+      ]
+    },
+    "nba-moses79-season-oreb": {
+      "tier": "expert",
+      "family": "rebounds-season",
+      "franchise": "HOU",
+      "era": "1970s",
+      "steps": 400,
+      "day": "2027-02-22",
+      "notBefore": "2027-02-23"
+    },
+    "nba-davis16-pistons-59": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "NOP",
+      "era": "2010s",
+      "steps": 80,
+      "day": "2027-02-23",
+      "notBefore": "2027-02-24",
+      "leaks": [
+        "nba-embiid24-70-spurs",
+        "nba-hakeem90-nuggets-52"
+      ]
+    },
+    "nba-cavs25-start": {
+      "tier": "medium",
+      "family": "win-streak",
+      "franchise": "CLE",
+      "era": "2020s",
+      "steps": 39,
+      "day": "2027-02-23",
+      "notBefore": "2027-02-24",
+      "leaks": [
+        "nba-gsw16-start"
+      ]
+    },
+    "nba-holiday23-pacers-51": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "MIL",
+      "era": "2020s",
+      "steps": 52,
+      "day": "2027-02-23",
+      "notBefore": "2027-02-24",
+      "leaks": [
+        "nba-tatum23-game7-51"
+      ]
+    },
+    "nba-sabonis25-celtics-28-boards": {
+      "tier": "hard",
+      "family": "rebounds-game",
+      "franchise": "SAC",
+      "era": "2020s",
+      "steps": 52,
+      "day": "2027-02-23",
+      "notBefore": "2027-02-24",
+      "leaks": [
+        "nba-love10-knicks-thirty-one-boards"
+      ]
+    },
+    "nba-rodman-freshman-height": {
+      "tier": "expert",
+      "family": "height",
+      "franchise": "DET",
+      "era": "1980s",
+      "steps": 28,
+      "day": "2027-02-23",
+      "notBefore": "2027-02-24",
+      "leaks": [
+        "nba-hawks86-third-quarter",
+        "nba-rodman-reb-titles",
+        "nba-bol85-first-start-blocks"
+      ]
+    },
+    "nba-harden16-knicks-53": {
+      "tier": "easy",
+      "family": "points-game",
+      "franchise": "HOU",
+      "era": "2010s",
+      "steps": 68,
+      "day": "2027-02-24",
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-harden19-msg-61",
+        "nba-westbrook17-50-nuggets-winner",
+        "nba-lebron14-bobcats-61"
+      ]
+    },
+    "nba-malone85-draft-pick": {
+      "tier": "medium",
+      "family": "draft-pick",
+      "franchise": "UTA",
+      "era": "1980s",
+      "steps": 35,
+      "day": "2027-02-24",
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-rodman86-draft",
+        "nba-stockton84-draft-pick"
+      ]
+    },
+    "nba-jordan94-batting-average": {
+      "tier": "hard",
+      "family": "batting-average",
+      "franchise": "CHI",
+      "era": "1990s",
+      "steps": 150,
+      "day": "2027-02-24",
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-ewing94-blocks"
+      ]
+    },
+    "nba-wilt-rebounding-titles": {
+      "tier": "hard",
+      "family": "titles-stat",
+      "franchise": "LAL",
+      "era": "1970s",
+      "steps": 17,
+      "day": "2027-02-24",
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-rodman-reb-titles",
+        "nba-wilt-30-20-seasons"
+      ]
+    },
+    "nba-isaiah16-heat-fourth-29": {
+      "tier": "expert",
+      "family": "points-period",
+      "franchise": "BOS",
+      "era": "2010s",
+      "steps": 60,
+      "day": "2027-02-24",
+      "notBefore": "2027-02-25",
+      "leaks": [
+        "nba-klay16-60-minutes",
+        "nba-klay15-quarter-37",
+        "nba-isiah88-finals-injured-quarter-25"
+      ]
+    },
+    "nba-butler11-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "CHI",
+      "era": "2010s",
+      "steps": 56,
+      "day": "2027-02-25",
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-jokic-draft-pick",
+        "nba-giannis13-draft-pick",
+        "nba-kobe96-draft-pick"
+      ]
+    },
+    "nba-mcgrady98-sleep-hours": {
+      "tier": "medium",
+      "family": "hours-asleep",
+      "franchise": "TOR",
+      "era": "1990s",
+      "steps": 18,
+      "day": "2027-02-25",
+      "notBefore": "2027-02-26"
+    },
+    "nba-kawhi25-pistons-55": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "LAC",
+      "era": "2020s",
+      "steps": 56,
+      "day": "2027-02-25",
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-kawhi19-philly-game7-41"
+      ]
+    },
+    "nba-carter-nba-seasons": {
+      "tier": "hard",
+      "family": "seasons-count",
+      "franchise": "ATL",
+      "era": "2010s",
+      "steps": 26,
+      "day": "2027-02-25",
+      "notBefore": "2027-02-26"
+    },
+    "nba-bam26-wizards-83": {
+      "tier": "expert",
+      "family": "points-game",
+      "franchise": "MIA",
+      "era": "2020s",
+      "steps": 120,
+      "day": "2027-02-25",
+      "notBefore": "2027-02-26",
+      "leaks": [
+        "nba-wilt-100",
+        "nba-kobe-81"
+      ]
+    },
+    "nba-parker01-draft-pick": {
+      "tier": "easy",
+      "family": "draft-pick",
+      "franchise": "SAS",
+      "era": "2000s",
+      "steps": 60,
+      "day": "2027-02-26",
+      "notBefore": "2027-02-27",
+      "leaks": [
+        "nba-ginobili99-draft-pick"
+      ]
+    },
+    "nba-havlicek73-hawks-54": {
+      "tier": "medium",
+      "family": "points-game",
+      "franchise": "BOS",
+      "era": "1970s",
+      "steps": 76,
+      "day": "2027-02-26",
+      "notBefore": "2027-02-27",
+      "leaks": [
+        "nba-tatum23-game7-51",
+        "nba-tatum22-bucks-g6-46",
+        "nba-rondo12-heat-g2-44"
+      ]
+    },
+    "nba-garnett97-contract": {
+      "tier": "hard",
+      "family": "contract-value",
+      "franchise": "MIN",
+      "era": "1990s",
+      "steps": 280,
+      "day": "2027-02-26",
+      "notBefore": "2027-02-27"
+    },
+    "nba-barry74-blazers-64": {
+      "tier": "hard",
+      "family": "points-game",
+      "franchise": "GSW",
+      "era": "1970s",
+      "steps": 60,
+      "day": "2027-02-26",
+      "notBefore": "2027-02-27",
+      "leaks": [
+        "nba-curry21-blazers-62",
+        "nba-thompson78-pistons-73"
+      ]
+    },
+    "nba-hakeem-five-by-fives": {
+      "tier": "expert",
+      "family": "five-by-fives",
+      "franchise": "HOU",
+      "era": "2000s",
+      "steps": 30,
+      "day": "2027-02-26",
+      "notBefore": "2027-02-27",
+      "leaks": [
+        "nba-bibby02-regular-apg"
+      ]
+    },
+    "nba-yao-height-inches": {
+      "tier": "easy",
+      "family": "height",
+      "franchise": "HOU",
+      "era": "2010s",
+      "steps": 30,
+      "day": "2027-02-27",
+      "notBefore": "2027-02-28"
+    },
+    "nba-archibald73-ppg": {
+      "tier": "medium",
+      "family": "scoring-average",
+      "franchise": "SAC",
+      "era": "1970s",
+      "steps": 240,
+      "day": "2027-02-27",
+      "notBefore": "2027-02-28",
+      "leaks": [
+        "nba-iverson01-season-ppg"
+      ]
+    },
+    "nba-mwilliams93-free-throw-streak": {
+      "tier": "hard",
+      "family": "free-throws",
+      "franchise": "MIN",
+      "era": "1990s",
+      "steps": 110,
+      "day": "2027-02-27",
+      "notBefore": "2027-02-28"
+    },
+    "nba-rondo17-nets-assists": {
+      "tier": "hard",
+      "family": "assists-game",
+      "franchise": "NOP",
+      "era": "2010s",
+      "steps": 54,
+      "day": "2027-02-27",
+      "notBefore": "2027-02-28",
+      "leaks": [
+        "nba-magic84-assists",
+        "nba-jokic25-assists-22"
+      ]
+    },
+    "nba-lebron25-double-digit-streak": {
+      "tier": "expert",
+      "family": "scoring-streak",
+      "franchise": "LAL",
+      "era": "2020s",
+      "steps": 120,
+      "day": "2027-02-27",
+      "notBefore": "2027-02-28",
+      "leaks": [
+        "nba-curry23-three-streak"
       ]
     },
     "nba-bulls96-18-streak": {
@@ -5521,9 +6586,10 @@
       "era": "2010s",
       "steps": 50,
       "day": null,
-      "notBefore": "2027-01-06",
+      "notBefore": "2027-02-15",
       "leaks": [
-        "nba-mitchell20-bubble-fiftyseven"
+        "nba-mitchell20-bubble-fiftyseven",
+        "nba-butler20-coffee-price"
       ]
     },
     "nba-blazers77-g4-margin": {

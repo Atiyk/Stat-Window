@@ -1,0 +1,366 @@
+{
+  "date": "2027-02-21",
+  "theme": {
+    "title": "A Little Help",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-giannis23-pacers-64",
+      "sport": "NBA",
+      "prompt": "The chart shows two big nights from the 2021 title run. How many did Giannis score against Indiana in 2023, a Bucks record?",
+      "context": "Milwaukee Bucks vs Indiana Pacers · December 13, 2023",
+      "answer": 64,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 36,
+      "max": 106,
+      "step": 1,
+      "note": "He did it without making a single three.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+        "quote": "Antetokounmpo scored a career-high and Bucks-record 64 points and grabbed 14 rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was the first to score 60 without a three since Shaquille O'Neal in 2000.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+            "quote": "the first player since Shaquille O'Neal in 2000 to score at least 60 points without a made three-point basket"
+          }
+        },
+        {
+          "text": "His jersey number joins the last digits of his parents' birth years.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+            "quote": "so he combined the last digits of their birth years"
+          }
+        },
+        {
+          "text": "He was born Giannis Adetokunbo in Athens, to Nigerian parents.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+            "quote": "born Giannis Sina Ugo Adetokunbo"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big Bucks nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Giannis '21",
+            "value": 50
+          },
+          {
+            "label": "Giannis '23",
+            "value": null
+          },
+          {
+            "label": "Middleton '21",
+            "value": 40
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "2020s",
+        "subjects": [
+          "Giannis Antetokounmpo",
+          "Milwaukee Bucks"
+        ],
+        "supports": [
+          "nba-giannis21-g6",
+          "nba-middleton21-g4"
+        ]
+      }
+    },
+    {
+      "id": "nba-kidd-career-triple-doubles",
+      "sport": "NBA",
+      "prompt": "Oscar Robertson finished with 181 triple-doubles. How many did Jason Kidd have when he retired, third on the list at the time?",
+      "context": "Jason Kidd · 1994 to 2013",
+      "answer": 107,
+      "unit": {
+        "singular": "triple-double",
+        "plural": "triple-doubles"
+      },
+      "min": 20,
+      "max": 240,
+      "step": 1,
+      "note": "Only Robertson and Magic Johnson had more then.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+        "quote": "he ranked third in NBA history for career regular season triple-doubles with 107"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He shared Rookie of the Year with Grant Hill.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+            "quote": "sharing 1995 NBA Rookie of the Year honors with Hill"
+          }
+        },
+        {
+          "text": "He finally won a title with Dallas in 2011.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+            "quote": "defeated the Miami Heat in the 2011 NBA Finals"
+          }
+        },
+        {
+          "text": "He finished his playing career as a Knick.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jason_Kidd",
+            "quote": "He finished his playing career in 2013 with the New York Knicks"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "triple-doubles-career",
+        "era": "cross-era",
+        "subjects": [
+          "Jason Kidd",
+          "New York Knicks"
+        ],
+        "supports": [
+          "nba-oscar-career-td"
+        ]
+      }
+    },
+    {
+      "id": "nba-westbrook19-lakers-21-assists",
+      "sport": "NBA",
+      "prompt": "Russell Westbrook had 20 points and 20 rebounds against the Lakers in 2019. How many assists did he add?",
+      "context": "Thunder vs Lakers · April 2, 2019",
+      "answer": 21,
+      "unit": {
+        "singular": "assist",
+        "plural": "assists"
+      },
+      "min": 6,
+      "max": 48,
+      "step": 1,
+      "note": "Only Wilt Chamberlain had ever done 20–20–20 before.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+        "quote": "Westbrook had 20 points, 20 rebounds and 21 assists in a 119–103 win over the Los Angeles Lakers"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He later passed Oscar Robertson for the most triple-doubles ever.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+            "quote": "surpassing Oscar Robertson for the most triple-doubles in NBA history"
+          }
+        },
+        {
+          "text": "He led the league in assists that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+            "quote": "Westbrook led the league in assists per game"
+          }
+        },
+        {
+          "text": "Weeks earlier he had been suspended for his 16th technical foul.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+            "quote": "suspended for one game without pay for receiving his 16th technical foul of the season"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great passing nights",
+        "unit": "assists",
+        "points": [
+          {
+            "label": "Frazier '70",
+            "value": 19
+          },
+          {
+            "label": "Skiles '90",
+            "value": 30
+          },
+          {
+            "label": "Stockton '91",
+            "value": 28
+          },
+          {
+            "label": "Westbrook '19",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "assists-game",
+        "era": "cross-era",
+        "subjects": [
+          "Russell Westbrook",
+          "Oklahoma City Thunder"
+        ],
+        "supports": [
+          "nba-frazier70-g7-ast",
+          "nba-skiles90-30",
+          "nba-stockton91-28"
+        ]
+      }
+    },
+    {
+      "id": "nba-cp3-steals-titles",
+      "sport": "NBA",
+      "prompt": "John Stockton led the league in assists 9 times. How many times did Chris Paul lead it in steals, a record?",
+      "context": "Chris Paul · 2005–06 to 2013–14",
+      "answer": 6,
+      "unit": {
+        "singular": "title",
+        "plural": "titles"
+      },
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "note": "All six came in seven seasons.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+        "quote": "led the NBA in steals a record six times (2008, 2009, 2011–2014)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He led the players' union from 2013 to 2021.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+            "quote": "president of the National Basketball Players Association from 2013 to 2021"
+          }
+        },
+        {
+          "text": "He won five assists titles too.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+            "quote": "in assists five times (2008, 2009, 2014, 2015, 2022)"
+          }
+        },
+        {
+          "text": "He hosts celebrity bowling events for charity.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+            "quote": "participated in numerous celebrity and youth bowling events"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "titles",
+        "era": "cross-era",
+        "subjects": [
+          "Chris Paul",
+          "Los Angeles Clippers"
+        ],
+        "supports": [
+          "nba-stockton-assist-titles"
+        ]
+      }
+    },
+    {
+      "id": "nba-korver03-draft-rights-price",
+      "sport": "NBA",
+      "prompt": "The Nets sold Kyle Korver on draft night in 2003 and reportedly bought a copier. How much did they get, in thousands of dollars?",
+      "context": "2003 NBA draft · Nets and 76ers",
+      "answer": 125,
+      "unit": {
+        "singular": "thousand dollars",
+        "plural": "thousand dollars"
+      },
+      "min": 10,
+      "max": 310,
+      "step": 1,
+      "note": "The rest paid for their summer league team.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+        "quote": "immediately sold his draft rights to the 76ers for $125,000"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Years later he told graduates that the copier broke and he was still playing.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+            "quote": "the copy machine broke...and I'm still playing"
+          }
+        },
+        {
+          "text": "He went on to set a record at the time for threes in consecutive games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+            "quote": "consecutive games with a made three-pointer"
+          }
+        },
+        {
+          "text": "He led the league in three-point shooting in 2013–14.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kyle_Korver",
+            "quote": "a 47.2 percent three-point shooting percentage which led the NBA"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "contract-value",
+        "era": "2000s",
+        "subjects": [
+          "Kyle Korver",
+          "Philadelphia 76ers"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

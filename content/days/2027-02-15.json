@@ -1,0 +1,369 @@
+{
+  "date": "2027-02-15",
+  "theme": {
+    "title": "How It All Began",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-jordan84-draft-pick",
+      "sport": "NBA",
+      "prompt": "Michael Jordan was not the first pick of the 1984 draft. With which overall pick did Chicago get him?",
+      "context": "1984 NBA draft · Chicago Bulls",
+      "answer": 3,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "note": "Hakeem Olajuwon and Sam Bowie went before him.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "1984: 1st round, 3rd overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "As a high-school sophomore he was judged too short for the varsity.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "at a height of 5 feet 11 inches (1.80 m), he was deemed too short"
+          }
+        },
+        {
+          "text": "He also played baseball and football in high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "where he played basketball, baseball, and football"
+          }
+        },
+        {
+          "text": "He later played professional baseball.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "former professional basketball player, and former baseball player"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "draft-pick",
+        "era": "1980s",
+        "subjects": [
+          "Michael Jordan",
+          "Chicago Bulls"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-pettit58-finals-50",
+      "sport": "NBA",
+      "prompt": "St. Louis beat Boston by one point to win the 1958 title. How many did Bob Pettit score in that last game?",
+      "context": "1958 Finals, Game 6 · Hawks vs Celtics",
+      "answer": 50,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 16,
+      "max": 96,
+      "step": 1,
+      "note": "A playoff record then. Giannis matched it in a title clincher 63 years later.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+        "quote": "Pettit led the Hawks to an NBA Championship with a then-playoff record 50 points in the Hawks' 110–109 series-clinching victory in game 6"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He was All-Star Game MVP four times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+            "quote": "4× NBA All-Star Game MVP (1956, 1958, 1959, 1962)"
+          }
+        },
+        {
+          "text": "He was an All-Star in every one of his 11 seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+            "quote": "11× NBA All-Star (1955–1965)"
+          }
+        },
+        {
+          "text": "He was Rookie of the Year in 1955.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bob_Pettit",
+            "quote": "NBA Rookie of the Year (1955)"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big scoring nights in the Finals",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Pettit '58",
+            "value": null
+          },
+          {
+            "label": "Baylor '62",
+            "value": 61
+          },
+          {
+            "label": "West '69",
+            "value": 53
+          },
+          {
+            "label": "Barry '75",
+            "value": 36
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Bob Pettit",
+          "Atlanta Hawks"
+        ],
+        "supports": [
+          "nba-baylor62-finals-61",
+          "nba-west69-g1",
+          "nba-barry75-finals-g2-points"
+        ]
+      }
+    },
+    {
+      "id": "nba-duncan-first-basketball-age",
+      "sport": "NBA",
+      "prompt": "Tim Duncan was a swimmer until a hurricane wrecked the big pool on his island. How old was he when he took up basketball?",
+      "context": "Tim Duncan · Saint Croix, U.S. Virgin Islands",
+      "answer": 14,
+      "unit": {
+        "singular": "year old",
+        "plural": "years old"
+      },
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "note": "A hurricane gave San Antonio five titles.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+        "quote": "took up basketball at 14 after Hurricane Hugo destroyed the island"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He had tried swimming in the ocean, but he was afraid of sharks.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+            "quote": "his fear of sharks ruined his enthusiasm for the sport"
+          }
+        },
+        {
+          "text": "His sister swam at the 1988 Olympics.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+            "quote": "Tricia swam for the U.S. Virgin Islands at the 1988 Summer Olympics"
+          }
+        },
+        {
+          "text": "He helped write a chapter of a psychology book in college.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+            "quote": "Duncan co-authored a chapter in the social psychology book"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "age",
+        "era": "1980s",
+        "subjects": [
+          "Tim Duncan",
+          "San Antonio Spurs"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-howard11-hawks-g1-46",
+      "sport": "NBA",
+      "prompt": "Dwight Howard did everything he could for Orlando in Game 1 against Atlanta in 2011. How many of the 93 points did he score?",
+      "context": "2011 playoffs, Game 1 · Magic vs Hawks",
+      "answer": 46,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 14,
+      "max": 70,
+      "step": 1,
+      "note": "About half the team total, and Orlando lost.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+        "quote": "He had a playoff career-high 46 points and 19 rebounds in Orlando's 103–93 loss to Atlanta in Game 1"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He once shot 39 free throws in a game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+            "quote": "attempted an NBA regular season record 39 free throws against the Golden State Warriors"
+          }
+        },
+        {
+          "text": "He led the league in technical fouls that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+            "quote": "Howard led the NBA in technical fouls with 18 in the regular season"
+          }
+        },
+        {
+          "text": "He was MVP runner-up to Derrick Rose.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+            "quote": "behind Derrick Rose"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights in Orlando Magic games",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Howard '11",
+            "value": null
+          },
+          {
+            "label": "Iverson '05",
+            "value": 60
+          },
+          {
+            "label": "LeBron '09",
+            "value": 49
+          },
+          {
+            "label": "McGrady '04",
+            "value": 62
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Dwight Howard",
+          "Orlando Magic"
+        ],
+        "supports": [
+          "nba-iverson05-magic-60",
+          "nba-james09-magic-g1-points",
+          "nba-mcgrady04-wizards-62"
+        ]
+      }
+    },
+    {
+      "id": "nba-drummond16-missed-free-throws",
+      "sport": "NBA",
+      "prompt": "Shaquille O'Neal once went 0 for 11 at the line. How many free throws did Andre Drummond miss in one game in 2016, a record?",
+      "context": "Detroit Pistons · January 20, 2016",
+      "answer": 23,
+      "unit": {
+        "singular": "miss",
+        "plural": "misses"
+      },
+      "min": 4,
+      "max": 58,
+      "step": 1,
+      "note": "He took 36 that night.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+        "quote": "Drummond set an NBA record for free throws missed in a game with 23"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "The old record, 22, belonged to Wilt Chamberlain.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+            "quote": "the previous record of 22 set by Wilt Chamberlain"
+          }
+        },
+        {
+          "text": "He became an All-Star for the first time days later.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+            "quote": "was named an All-Star for the first time in 2016"
+          }
+        },
+        {
+          "text": "He led the league in rebounding that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+            "quote": "4× NBA rebounding leader (2016, 2018–2020)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "free-throws",
+        "era": "cross-era",
+        "subjects": [
+          "Andre Drummond",
+          "Detroit Pistons"
+        ],
+        "supports": [
+          "nba-shaq00-zero-for-free-throws"
+        ]
+      }
+    }
+  ]
+}

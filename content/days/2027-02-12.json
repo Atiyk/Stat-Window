@@ -1,0 +1,339 @@
+{
+  "date": "2027-02-12",
+  "theme": {
+    "title": "More Than a Box Score",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-dirk98-draft-pick",
+      "sport": "NBA",
+      "prompt": "Giannis Antetokounmpo went 15th in 2013. Fifteen years earlier, with which pick was 20-year-old German Dirk Nowitzki taken?",
+      "context": "1998 NBA draft · Dirk Nowitzki",
+      "answer": 9,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "note": "Milwaukee drafted him and immediately traded him to Dallas.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+        "quote": "1998: 1st round, 9th overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He became the first European to start an All-Star Game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "the first European player to start in an All-Star Game"
+          }
+        },
+        {
+          "text": "He played his whole NBA career, 21 seasons, for Dallas.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "the only player to ever play for a single NBA franchise for 21 seasons"
+          }
+        },
+        {
+          "text": "He was also the first European MVP.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "the first European player to receive the NBA Most Valuable Player Award"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "draft-pick",
+        "era": "cross-era",
+        "subjects": [
+          "Dirk Nowitzki",
+          "Dallas Mavericks"
+        ],
+        "supports": [
+          "nba-giannis13-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-sga25-jazz-54",
+      "sport": "NBA",
+      "prompt": "In 2025, Shai Gilgeous-Alexander was heading for his first MVP. How many did he score against Utah that January, his best night until then?",
+      "context": "Thunder vs Jazz · January 22, 2025",
+      "answer": 54,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 95,
+      "step": 1,
+      "note": "A week later he scored 52 against Golden State.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+        "quote": "Gilgeous-Alexander recorded a career-high 54 points, eight rebounds, five assists, three steals"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He and his cousin Nickeil Alexander-Walker lived together in high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+            "quote": "having lived together at their high school coach Zach Ferrell's house"
+          }
+        },
+        {
+          "text": "He was the first Canadian to win the scoring title.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+            "quote": "the first Canadian to lead the NBA in scoring"
+          }
+        },
+        {
+          "text": "He was MVP again the next season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+            "quote": "2× NBA Most Valuable Player (2025, 2026)"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights by MVP guards",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Westbrook '17",
+            "value": 50
+          },
+          {
+            "label": "Harden '19",
+            "value": 61
+          },
+          {
+            "label": "SGA '25",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Shai Gilgeous-Alexander",
+          "Oklahoma City Thunder"
+        ],
+        "supports": [
+          "nba-westbrook17-50-nuggets-winner",
+          "nba-harden19-msg-61"
+        ]
+      }
+    },
+    {
+      "id": "nba-tatum21-spurs-comeback-32",
+      "sport": "NBA",
+      "prompt": "Jayson Tatum scored 60 as Boston came all the way back against San Antonio in 2021. How many points had the Celtics been down?",
+      "context": "Celtics vs Spurs · April 30, 2021",
+      "answer": 32,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 4,
+      "max": 46,
+      "step": 1,
+      "note": "It was the third-biggest comeback in NBA history then.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+        "quote": "Tatum brought the Celtics back from a 32-point deficit against the San Antonio Spurs"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "His 60 tied Larry Bird for the most by a Celtic.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+            "quote": "tying him with Larry Bird for the highest points total by a Celtics player"
+          }
+        },
+        {
+          "text": "Bradley Beal went to the same high school and inspired him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+            "quote": "He was inspired by Bradley Beal"
+          }
+        },
+        {
+          "text": "Boston picked him third in 2017.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+            "quote": "with the third overall pick in the 2017 NBA draft"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "comeback",
+        "era": "2020s",
+        "subjects": [
+          "Jayson Tatum",
+          "Boston Celtics"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-wilt68-assist-total",
+      "sport": "NBA",
+      "prompt": "Oscar Robertson once had 899 assists in a season. How many did Wilt Chamberlain have in 1967–68, when a center led the league?",
+      "context": "Philadelphia 76ers · 1967–68 regular season",
+      "answer": 702,
+      "unit": {
+        "singular": "assist",
+        "plural": "assists"
+      },
+      "min": 300,
+      "max": 1000,
+      "step": 2,
+      "note": "He beat point guard Lenny Wilkens by 23.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+        "quote": "his total of 702 beating runner-up point guard and future Hall-of-Famer Lenny Wilkens' total by 23"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He compared it to Babe Ruth leading the league in bunts.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "Babe Ruth leading the league in sacrifice bunts"
+          }
+        },
+        {
+          "text": "No center had ever led the league in assists before.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "the first center in NBA history to finish the season as the leader in assists"
+          }
+        },
+        {
+          "text": "Philadelphia had the best record for the third year in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "The 76ers had the best record in the league for the third consecutive season"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "assists-season",
+        "era": "1960s",
+        "subjects": [
+          "Wilt Chamberlain",
+          "Philadelphia 76ers"
+        ],
+        "supports": [
+          "nba-oscar62-assists"
+        ]
+      }
+    },
+    {
+      "id": "nba-cp3-highschool-61",
+      "sport": "NBA",
+      "prompt": "Days after his grandfather was killed, a teenage Chris Paul scored one point for each year of his life. How many?",
+      "context": "West Forsyth High School · senior season",
+      "answer": 61,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 86,
+      "step": 1,
+      "note": "Then he missed a free throw on purpose and took himself out, six short of the state record.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+        "quote": "scoring 61 points in a game, then intentionally missing the following free throw"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He called his grandfather his best friend.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+            "quote": "has described him as his \"best friend.\""
+          }
+        },
+        {
+          "text": "He and his brother spent summers working at his service station.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+            "quote": "working at a service station owned by their grandfather Nathaniel Jones"
+          }
+        },
+        {
+          "text": "He averaged 30.8 points that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Chris_Paul",
+            "quote": "Paul finished the season with averages of 30.8 points"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-game",
+        "era": "2000s",
+        "subjects": [
+          "Chris Paul"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

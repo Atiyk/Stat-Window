@@ -1,0 +1,345 @@
+{
+  "date": "2027-02-25",
+  "theme": {
+    "title": "Wake-Up Call",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-butler11-draft-pick",
+      "sport": "NBA",
+      "prompt": "Plenty of teams passed on these stars. With which pick did Chicago take Jimmy Butler in 2011?",
+      "context": "2011 NBA draft · Chicago Bulls",
+      "answer": 30,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 8,
+      "max": 64,
+      "step": 1,
+      "note": "He was the last pick of the first round.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+        "quote": "in the first round of the 2011 NBA draft with the 30th overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He started at a junior college in Tyler, Texas.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "Tyler JC (2007–2008)"
+          }
+        },
+        {
+          "text": "He was named Most Improved Player in 2015.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "In 2015, he was named the NBA Most Improved Player"
+          }
+        },
+        {
+          "text": "He once scored 56 in a playoff win over Milwaukee.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+            "quote": "Jimmy Butler scoring a career-high 56 points in a 119–114 victory"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Stars who had to wait",
+        "unit": "pick",
+        "points": [
+          {
+            "label": "Kobe '96",
+            "value": 13
+          },
+          {
+            "label": "Butler '11",
+            "value": null
+          },
+          {
+            "label": "Giannis '13",
+            "value": 15
+          },
+          {
+            "label": "Jokić '14",
+            "value": 41
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "draft-pick",
+        "era": "cross-era",
+        "subjects": [
+          "Jimmy Butler",
+          "Chicago Bulls"
+        ],
+        "supports": [
+          "nba-kobe96-draft-pick",
+          "nba-giannis13-draft-pick",
+          "nba-jokic-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-mcgrady98-sleep-hours",
+      "sport": "NBA",
+      "prompt": "Tracy McGrady was a lonely 18-year-old rookie in Toronto. Up to how many hours a day did he say he slept?",
+      "context": "Toronto Raptors · 1997–98 season",
+      "answer": 20,
+      "unit": {
+        "singular": "hour",
+        "plural": "hours"
+      },
+      "min": 6,
+      "max": 24,
+      "step": 1,
+      "note": "He called that first year hell.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+        "quote": "feeling lonely in Toronto and sleeping for up to 20 hours a day"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He barely played until a new coach took over.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+            "quote": "McGrady began playing more under new coach Butch Carter"
+          }
+        },
+        {
+          "text": "He was the ninth pick, straight out of high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+            "quote": "was selected as the ninth overall pick by the Toronto Raptors in the 1997 NBA draft"
+          }
+        },
+        {
+          "text": "He was a talented baseball player in high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+            "quote": "McGrady played high school basketball and baseball"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "hours-asleep",
+        "era": "1990s",
+        "subjects": [
+          "Tracy McGrady",
+          "Toronto Raptors"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-kawhi25-pistons-55",
+      "sport": "NBA",
+      "prompt": "Kawhi Leonard scored 41 in the 2019 Game 7 with the four-bounce winner. How many did he get at 34, against Detroit in December 2025?",
+      "context": "Clippers vs Pistons · December 28, 2025",
+      "answer": 55,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 76,
+      "step": 1,
+      "note": "It tied James Harden's month-old team record.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+        "quote": "Leonard scored a career-high 55 points, along with 11 rebounds, five steals, and three blocks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He scored 26 of them in the third quarter.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+            "quote": "scored 26 points in the third quarter alone"
+          }
+        },
+        {
+          "text": "He is a cousin of an NFL receiver, Stevie Johnson.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+            "quote": "a cousin of NFL player Stevie Johnson"
+          }
+        },
+        {
+          "text": "He is one of three players to be Finals MVP with more than one team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kawhi_Leonard",
+            "quote": "one of only three players to win Finals MVP with multiple teams"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Kawhi Leonard",
+          "Los Angeles Clippers"
+        ],
+        "supports": [
+          "nba-kawhi19-philly-game7-41"
+        ]
+      }
+    },
+    {
+      "id": "nba-carter-nba-seasons",
+      "sport": "NBA",
+      "prompt": "Vince Carter was a rookie in 1999 and was still playing in 2020. How many NBA seasons did he play?",
+      "context": "Vince Carter · Raptors to Hawks",
+      "answer": 22,
+      "unit": {
+        "singular": "season",
+        "plural": "seasons"
+      },
+      "min": 5,
+      "max": 31,
+      "step": 1,
+      "note": "He is the only man to play in four different decades.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+        "quote": "played for 22 seasons in the National Basketball Association"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was the fifth player to reach 1,500 games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+            "quote": "he became the fifth player in NBA history to play at least 1,500 games"
+          }
+        },
+        {
+          "text": "His nicknames included Air Canada.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+            "quote": "\"Air Canada\" (a play on the Canadian airline of the same name)"
+          }
+        },
+        {
+          "text": "He dunked over a French center at the 2000 Olympics.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+            "quote": "His Dunk of Death against France during the 2000 Summer Olympics"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "seasons-count",
+        "era": "cross-era",
+        "subjects": [
+          "Vince Carter",
+          "Atlanta Hawks"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-bam26-wizards-83",
+      "sport": "NBA",
+      "prompt": "Only Wilt Chamberlain, with 100, ever scored more. How many did Miami's Bam Adebayo score against Washington in March 2026?",
+      "context": "Heat vs Wizards · March 10, 2026",
+      "answer": 83,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 40,
+      "max": 160,
+      "step": 1,
+      "note": "He passed Kobe Bryant's 81.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+        "quote": "Adebayo scored 83 points in a 150–129 victory over the Washington Wizards"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He made 36 of 43 free throws.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+            "quote": "36-of-43 from the free throw line"
+          }
+        },
+        {
+          "text": "His mother nicknamed him after Bamm-Bamm from The Flintstones.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+            "quote": "the show's character Bamm-Bamm Rubble"
+          }
+        },
+        {
+          "text": "He has made six All-Defensive teams.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bam_Adebayo",
+            "quote": "a six-time NBA All-Defensive Team honoree"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Bam Adebayo",
+          "Miami Heat"
+        ],
+        "supports": [
+          "nba-wilt-100"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "date": "2027-02-18",
+  "theme": {
+    "title": "Young Guns, Old Wounds",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-flagg26-magic-51",
+      "sport": "NBA",
+      "prompt": "Cooper Flagg was a 19-year-old rookie when he set a career high against Orlando in April 2026. How many did he score?",
+      "context": "Dallas Mavericks vs Orlando Magic · April 3, 2026",
+      "answer": 51,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 25,
+      "max": 95,
+      "step": 1,
+      "note": "He was the youngest player ever to score 50.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+        "quote": "Flagg put up a career-high 51 points in a 138–127 loss to the Orlando Magic"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "In January he had already passed a teenage record that had stood since 1980.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+            "quote": "surpassing Cliff Robinson who had scored 45 in a 1980 game"
+          }
+        },
+        {
+          "text": "He starred for one year at Duke.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+            "quote": "Flagg played college basketball for the Duke Blue Devils"
+          }
+        },
+        {
+          "text": "Dallas lost that night anyway.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Cooper_Flagg",
+            "quote": "in a 138–127 loss to the Orlando Magic"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights at age 20 or younger",
+        "unit": "points",
+        "points": [
+          {
+            "label": "LeBron '05",
+            "value": 56
+          },
+          {
+            "label": "Booker '17",
+            "value": 70
+          },
+          {
+            "label": "Flagg '26",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Cooper Flagg",
+          "Dallas Mavericks"
+        ],
+        "supports": [
+          "nba-lebron05-raptors-56",
+          "nba-booker17-70"
+        ]
+      }
+    },
+    {
+      "id": "nba-pistons24-losing-streak",
+      "sport": "NBA",
+      "prompt": "Charlotte lost 23 straight to end 2011–12. How many in a row did the 2023–24 Pistons lose, a record for one season?",
+      "context": "Detroit Pistons · October to December 2023",
+      "answer": 28,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 14,
+      "max": 62,
+      "step": 1,
+      "note": "They started 2–1, then did not win again until December 30.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+        "quote": "they lost an NBA record 28 games in a row from October 30 to December 30"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "They went a whole month, November, without a win.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+            "quote": "They became the 13th team in NBA history to have a winless month"
+          }
+        },
+        {
+          "text": "Cade Cunningham was already on the team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+            "quote": "2 Cade Cunningham"
+          }
+        },
+        {
+          "text": "They missed the playoffs for the fifth season in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Detroit_Pistons_season",
+            "quote": "missed the playoffs for the fifth consecutive season"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "losing-streak",
+        "era": "cross-era",
+        "subjects": [
+          "Detroit Pistons"
+        ],
+        "supports": [
+          "nba-bobcats12-losing-streak"
+        ]
+      }
+    },
+    {
+      "id": "nba-nash-50-40-90-seasons",
+      "sport": "NBA",
+      "prompt": "Larry Bird did it twice. How many times did Steve Nash shoot 50 percent from the field, 40 from three and 90 at the line in a season?",
+      "context": "Steve Nash · 2005–06 to 2009–10",
+      "answer": 4,
+      "unit": {
+        "singular": "season",
+        "plural": "seasons"
+      },
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "note": "All in Phoenix. No one else has done it more than twice.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+        "quote": "Has more 50–40–90 seasons than any other player in NBA history",
+        "derivation": "4× member of 50–40–90 club: 2006, 2008–2010"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Only ten players had ever done it even once.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+            "quote": "One of only ten players to have ever shot 50–40–90"
+          }
+        },
+        {
+          "text": "Reggie Miller and Mark Price each did it once.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+            "quote": "joining Larry Bird, Reggie Miller, and Mark Price in the 50–40–90 club"
+          }
+        },
+        {
+          "text": "Kevin Durant has done it twice.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Steve_Nash",
+            "quote": "Larry Bird and Kevin Durant (two times each)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "elite-seasons",
+        "era": "2000s",
+        "subjects": [
+          "Steve Nash",
+          "Phoenix Suns"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-west62-knicks-63",
+      "sport": "NBA",
+      "prompt": "Baylor, Chamberlain and Robertson all had famous nights in the 1960s. How many did 23-year-old Jerry West score against New York in 1962?",
+      "context": "Lakers vs Knicks · January 17, 1962",
+      "answer": 63,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 28,
+      "max": 120,
+      "step": 1,
+      "note": "Nearly half of the team total, without a three-point line.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jerry_West",
+        "quote": "West scored a career-high 63 points in a 129–121 win over the New York Knicks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He won Pan American Games gold in college.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "U.S. Pan American Games basketball team that won the gold medal"
+          }
+        },
+        {
+          "text": "He learned to shoot on a hoop nailed to a neighbor's shed.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "shooting at a basketball hoop that a neighbor had nailed to his storage shed"
+          }
+        },
+        {
+          "text": "He averaged 30.8 points that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "averaging 30.8 points, 7.9 rebounds and 5.4 assists per game"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great scoring nights of the 1960s",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Baylor '60",
+            "value": 71
+          },
+          {
+            "label": "West '62",
+            "value": null
+          },
+          {
+            "label": "Wilt '62",
+            "value": 100
+          },
+          {
+            "label": "Oscar '64",
+            "value": 56
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "1960s",
+        "subjects": [
+          "Jerry West",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-baylor60-71",
+          "nba-wilt-100",
+          "nba-oscar64-lakers-56"
+        ]
+      }
+    },
+    {
+      "id": "nba-walton-career-games",
+      "sport": "NBA",
+      "prompt": "Bad feet kept Bill Walton out for years. Out of 1,148 possible regular-season games, how many did he play?",
+      "context": "Bill Walton · Blazers, Clippers and Celtics",
+      "answer": 468,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 50,
+      "max": 1050,
+      "step": 5,
+      "note": "About four in ten. He still won MVP and two titles.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+        "quote": "Walton only played in 468 out of 1,148 possible regular season games across his 14-year NBA career"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He had 37 orthopedic operations.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+            "quote": "Walton underwent 37 orthopedic surgeries in his lifetime"
+          }
+        },
+        {
+          "text": "He overcame a stutter and became a famous announcer.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+            "quote": "Walton overcame his stuttering and became a broadcaster"
+          }
+        },
+        {
+          "text": "He won an Emmy in 2001.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bill_Walton",
+            "quote": "He earned an Emmy Award in 2001"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "games-played",
+        "era": "cross-era",
+        "subjects": [
+          "Bill Walton",
+          "Boston Celtics"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

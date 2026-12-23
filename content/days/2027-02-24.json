@@ -1,0 +1,367 @@
+{
+  "date": "2027-02-24",
+  "theme": {
+    "title": "Swing and a Miss",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-harden16-knicks-53",
+      "sport": "NBA",
+      "prompt": "James Harden scored 61 at Madison Square Garden in 2019. How many did he put up against the Knicks on New Year's Eve 2016?",
+      "context": "Houston Rockets vs Knicks · December 31, 2016",
+      "answer": 53,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 98,
+      "step": 1,
+      "note": "With 17 assists and 16 rebounds, the first 50–15–15 game ever.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/James_Harden",
+        "quote": "Harden recorded another triple-double with 53 points, 17 assists and 16 rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "It tied Wilt Chamberlain for the most points in a triple-double at the time.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/James_Harden",
+            "quote": "He tied Wilt Chamberlain for the most points in a triple-double in NBA history"
+          }
+        },
+        {
+          "text": "He made nine threes, a career high then.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/James_Harden",
+            "quote": "Harden set career highs for points and three-pointers (with nine)"
+          }
+        },
+        {
+          "text": "It was his seventeenth career triple-double.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/James_Harden",
+            "quote": "It was his 17th career triple-double"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "2010s",
+        "subjects": [
+          "James Harden",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-harden19-msg-61"
+        ]
+      }
+    },
+    {
+      "id": "nba-malone85-draft-pick",
+      "sport": "NBA",
+      "prompt": "Karl Malone retired as the second-leading scorer in NBA history. With which pick did Utah get him in 1985?",
+      "context": "1985 NBA draft · Utah Jazz",
+      "answer": 13,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 36,
+      "step": 1,
+      "note": "A year earlier the Jazz had found John Stockton.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+        "quote": "The Utah Jazz selected him in the first round of the 1985 NBA draft with the 13th overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He made the playoffs in all 19 of his seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+            "quote": "Malone appeared in the playoffs every season in his career"
+          }
+        },
+        {
+          "text": "He was called the Mailman.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+            "quote": "nicknamed \"the Mailman\""
+          }
+        },
+        {
+          "text": "He led his high school to three state titles in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+            "quote": "three consecutive Louisiana Class C titles"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Draft steals of the 1980s",
+        "unit": "pick",
+        "points": [
+          {
+            "label": "Stockton '84",
+            "value": 16
+          },
+          {
+            "label": "Malone '85",
+            "value": null
+          },
+          {
+            "label": "Rodman '86",
+            "value": 27
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "draft-pick",
+        "era": "1980s",
+        "subjects": [
+          "Karl Malone",
+          "Utah Jazz"
+        ],
+        "supports": [
+          "nba-stockton84-draft-pick",
+          "nba-rodman86-draft"
+        ]
+      }
+    },
+    {
+      "id": "nba-jordan94-batting-average",
+      "sport": "NBA",
+      "prompt": "Michael Jordan quit basketball and played minor-league baseball in 1994. What was his batting average for Birmingham?",
+      "context": "Birmingham Barons · 1994, Double-A",
+      "answer": 0.202,
+      "unit": {
+        "singular": "batting average",
+        "plural": "batting average"
+      },
+      "min": 0.1,
+      "max": 0.4,
+      "step": 0.002,
+      "note": "He hit three home runs and stole 30 bases.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "batting .202 with three home runs, 51 runs batted in, 30 stolen bases",
+        "derivation": "batting .202 = 0.202"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He struck out 114 times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "114 strikeouts"
+          }
+        },
+        {
+          "text": "Birmingham was a White Sox farm team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "a Double-A minor league affiliate of the Chicago White Sox"
+          }
+        },
+        {
+          "text": "He retired a few months after his father was murdered.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "He later said that the murder of his father three months"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "batting-average",
+        "era": "1990s",
+        "subjects": [
+          "Michael Jordan",
+          "Chicago Bulls"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-wilt-rebounding-titles",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman won 7 rebounding titles in a row. How many did Wilt Chamberlain win in his 14 seasons?",
+      "context": "Wilt Chamberlain · 1959–60 to 1972–73",
+      "answer": 11,
+      "unit": {
+        "singular": "title",
+        "plural": "titles"
+      },
+      "min": 1,
+      "max": 18,
+      "step": 1,
+      "note": "Bill Russell won two of the other three.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+        "quote": "11× NBA rebounding champion (1960–1963, 1966–1969, 1971–1973)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He never fouled out of a game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "Chamberlain had never fouled out in his career"
+          }
+        },
+        {
+          "text": "He is in the beach volleyball Hall of Fame.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "enshrined in both the IVA and beach volleyball Hall of Fames"
+          }
+        },
+        {
+          "text": "He was a high jumper in high school and college.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "won the high jump in the Big Eight Conference"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "titles-stat",
+        "era": "cross-era",
+        "subjects": [
+          "Wilt Chamberlain",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-rodman-reb-titles"
+        ]
+      }
+    },
+    {
+      "id": "nba-isaiah16-heat-fourth-29",
+      "sport": "NBA",
+      "prompt": "How many did 5-foot-9 Isaiah Thomas score in one fourth quarter against Miami in 2016, a Celtics record for any quarter?",
+      "context": "Celtics vs Heat · December 30, 2016, fourth quarter",
+      "answer": 29,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 8,
+      "max": 68,
+      "step": 1,
+      "note": "More than half of his 52, a career high.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+        "quote": "he scored 29 of his career-high 52 points in the fourth quarter"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "His father, a Lakers fan, bet that he would name him after Isiah Thomas if Detroit won the 1989 title.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+            "quote": "he would name his son after Pistons star"
+          }
+        },
+        {
+          "text": "He lost a front tooth in a playoff game and scored 33.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+            "quote": "\"Thomas lost a front tooth following an inadvertent elbow"
+          }
+        },
+        {
+          "text": "He made a three in 50 straight games for Boston.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isaiah_Thomas_(basketball)",
+            "quote": "three-pointer to a franchise-best 50 straight games"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Points in one period",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Isiah '88",
+            "value": 25
+          },
+          {
+            "label": "Curry '16",
+            "value": 17
+          },
+          {
+            "label": "Thompson '15",
+            "value": 37
+          },
+          {
+            "label": "Thomas '16",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-period",
+        "era": "cross-era",
+        "subjects": [
+          "Isaiah Thomas",
+          "Boston Celtics"
+        ],
+        "supports": [
+          "nba-isiah88-finals-injured-quarter-25",
+          "nba-curry16-ot-points",
+          "nba-klay15-quarter-37"
+        ]
+      }
+    }
+  ]
+}

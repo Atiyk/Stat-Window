@@ -1,0 +1,340 @@
+{
+  "date": "2027-02-11",
+  "theme": {
+    "title": "Not Done Yet",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-webb-height-inches",
+      "sport": "NBA",
+      "prompt": "Muggsy Bogues, the shortest NBA player ever, stood 63 inches. How tall was dunk champion Spud Webb, in inches?",
+      "context": "Spud Webb · listed height",
+      "answer": 67,
+      "unit": {
+        "singular": "inch",
+        "plural": "inches"
+      },
+      "min": 60,
+      "max": 86,
+      "step": 1,
+      "note": "5 feet 7. He won the 1986 dunk contest at that height.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Spud_Webb",
+        "quote": "A 5 ft 7 in (170 cm) point guard",
+        "derivation": "5 ft 7 in = 5 × 12 + 7 = 67 inches"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "Detroit drafted him 87th overall and never used him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Spud_Webb",
+            "quote": "1985: 4th round, 87th overall pick"
+          }
+        },
+        {
+          "text": "Twenty years later, Nate Robinson won a dunk contest by jumping over him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+            "quote": "he jumped over 1986 champion Spud Webb"
+          }
+        },
+        {
+          "text": "He played for the Rhode Island Gulls before the NBA.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Spud_Webb",
+            "quote": "1985 | Rhode Island Gulls"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "height",
+        "era": "cross-era",
+        "subjects": [
+          "Spud Webb",
+          "Atlanta Hawks"
+        ],
+        "supports": [
+          "nba-bogues-height-inches"
+        ]
+      }
+    },
+    {
+      "id": "nba-wilkens-career-wins",
+      "sport": "NBA",
+      "prompt": "Lenny Wilkens coached six teams over 32 seasons. How many regular-season games had he won when he retired in 2005, the record then?",
+      "context": "Lenny Wilkens · career as head coach",
+      "answer": 1332,
+      "unit": {
+        "singular": "win",
+        "plural": "wins"
+      },
+      "min": 600,
+      "max": 1800,
+      "step": 10,
+      "note": "Don Nelson and Gregg Popovich have since passed him.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+        "quote": "a record he held when he retired with 1,332 victories"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He coached the 1996 Olympic team to gold.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+            "quote": "the head coach of the Olympic gold medal–winning 1996 U.S. men's basketball team"
+          }
+        },
+        {
+          "text": "No one has coached more games: 2,487.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+            "quote": "at 2,487 regular-season games"
+          }
+        },
+        {
+          "text": "In Seattle he played and coached at the same time.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Lenny_Wilkens",
+            "quote": "serving both roles for the Seattle SuperSonics from 1969 to 1972"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "wins-career",
+        "era": "cross-era",
+        "subjects": [
+          "Lenny Wilkens"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-miller05-lakers-39",
+      "sport": "NBA",
+      "prompt": "Reggie Miller was in his last season and months from turning 40. How many did he score against the Lakers in March 2005?",
+      "context": "Pacers vs Lakers · March 18, 2005",
+      "answer": 39,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 10,
+      "max": 86,
+      "step": 1,
+      "note": "One point for every year of his age.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+        "quote": "He scored 39 points against the Los Angeles Lakers on March 18 at the age of 39"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "As a child he wore braces on both legs.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+            "quote": "continuously wearing braces on both legs"
+          }
+        },
+        {
+          "text": "Indiana needed him after the Detroit brawl suspensions.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+            "quote": "Miller averaged nearly 20 points per game for stretches of the season"
+          }
+        },
+        {
+          "text": "He was the 11th pick in 1987.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Reggie_Miller",
+            "quote": "in the first round of the 1987 NBA draft with the 11th overall pick"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights near the end of a career",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Jordan '03",
+            "value": 43
+          },
+          {
+            "label": "Miller '05",
+            "value": null
+          },
+          {
+            "label": "Kobe '16",
+            "value": 60
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Reggie Miller",
+          "Indiana Pacers"
+        ],
+        "supports": [
+          "nba-jordan03-age40-points",
+          "nba-kobe16-final-game"
+        ]
+      }
+    },
+    {
+      "id": "nba-durant14-thirty-streak",
+      "sport": "NBA",
+      "prompt": "James Harden once scored 30 or more in 32 straight games. How long was Kevin Durant's best run in his 2014 MVP season?",
+      "context": "Oklahoma City Thunder · January 2014",
+      "answer": 12,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 2,
+      "max": 42,
+      "step": 1,
+      "note": "One of those nights was a 54-point game, his career high at the time.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+        "quote": "scoring 30 or more points in 12 straight games"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He wore 35 in memory of a youth coach.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "in honor of his AAU coach, Charles Craig"
+          }
+        },
+        {
+          "text": "Texas retired his number after one college season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "No. 35 retired by Texas Longhorns"
+          }
+        },
+        {
+          "text": "He grew five inches before his last year of high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "growing 5 inches (13 cm) before the start of the season"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-streak",
+        "era": "2010s",
+        "subjects": [
+          "Kevin Durant",
+          "Oklahoma City Thunder"
+        ],
+        "supports": [
+          "nba-harden19-30-streak"
+        ]
+      }
+    },
+    {
+      "id": "nba-dawkins84-season-fouls",
+      "sport": "NBA",
+      "prompt": "Darryl Dawkins broke backboards and rules. How many personal fouls did \"Chocolate Thunder\" commit in 1983–84, the most ever?",
+      "context": "New Jersey Nets · 1983–84 regular season",
+      "answer": 386,
+      "unit": {
+        "singular": "foul",
+        "plural": "fouls"
+      },
+      "min": 120,
+      "max": 520,
+      "step": 1,
+      "note": "Nearly five a night. Six and you are out.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+        "quote": "an NBA record for fouls in a season (386) in 1983–84"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Stevie Wonder gave him the nickname.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+            "quote": "Stevie Wonder gave him the nickname Chocolate Thunder"
+          }
+        },
+        {
+          "text": "He claimed to come from the planet Lovetron.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+            "quote": "an alien from the planet Lovetron"
+          }
+        },
+        {
+          "text": "His two broken backboards brought in the breakaway rim.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Darryl_Dawkins",
+            "quote": "which shattered two backboards in 1979, led the NBA to adopt breakaway rims"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "fouls-season",
+        "era": "1980s",
+        "subjects": [
+          "Darryl Dawkins",
+          "Brooklyn Nets"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

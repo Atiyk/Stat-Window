@@ -1,0 +1,373 @@
+{
+  "date": "2027-02-13",
+  "theme": {
+    "title": "Gone in a Flash",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-garnett95-draft-pick",
+      "sport": "NBA",
+      "prompt": "Kobe Bryant went 13th out of high school in 1996. A year earlier, with which pick did Minnesota take high schooler Kevin Garnett?",
+      "context": "1995 NBA draft · Minnesota Timberwolves",
+      "answer": 5,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "note": "He was the first player drafted straight from high school in 20 years.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+        "quote": "he was selected with the fifth overall pick by the Minnesota Timberwolves",
+        "derivation": "fifth overall pick = 5"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He is one of five players with both an MVP and a Defensive Player of the Year award.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "he is one of five NBA players to have won both the NBA Most Valuable Player Award and the NBA Defensive Player of the Year Award"
+          }
+        },
+        {
+          "text": "He did not play organized basketball until high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "he did not play organized basketball until high school"
+          }
+        },
+        {
+          "text": "He played 21 NBA seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "who played 21 seasons in the National Basketball Association"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "draft-pick",
+        "era": "1990s",
+        "subjects": [
+          "Kevin Garnett",
+          "Minnesota Timberwolves"
+        ],
+        "supports": [
+          "nba-kobe96-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-mikan52-royals-61",
+      "sport": "NBA",
+      "prompt": "The chart shows big Lakers and Warriors nights from the 1960s. How many of his team's 91 points did George Mikan score one night in 1952?",
+      "context": "Lakers vs Rochester Royals · January 20, 1952",
+      "answer": 61,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 24,
+      "max": 120,
+      "step": 1,
+      "note": "Two-thirds of the offense, in double overtime.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/George_Mikan",
+        "quote": "he scored a personal-best 61 points in a 91-81 double-overtime victory against the Rochester Royals"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "The league widened the lane because of him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/George_Mikan",
+            "quote": "the widening of the foul lane—known as the \"Mikan Rule\""
+          }
+        },
+        {
+          "text": "He wore thick glasses while he played.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/George_Mikan",
+            "quote": "wore thick glasses for his nearsightedness"
+          }
+        },
+        {
+          "text": "He played in the 19–18 game that helped bring in the shot clock.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/George_Mikan",
+            "quote": "the Pistons took a 19–18 lead"
+          }
+        }
+      ],
+      "chart": {
+        "title": "The first great scoring nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Mikan '52",
+            "value": null
+          },
+          {
+            "label": "Baylor '60",
+            "value": 71
+          },
+          {
+            "label": "Wilt '62",
+            "value": 100
+          },
+          {
+            "label": "West '69",
+            "value": 53
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "George Mikan",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-baylor60-71",
+          "nba-wilt-100",
+          "nba-west69-g1"
+        ]
+      }
+    },
+    {
+      "id": "nba-cousy59-lakers-28-assists",
+      "sport": "NBA",
+      "prompt": "Scott Skiles set the assists record with 30 in 1990. How many did Bob Cousy have against the Lakers in 1959, the record at the time?",
+      "context": "Celtics vs Minneapolis Lakers · 1958–59 regular season",
+      "answer": 28,
+      "unit": {
+        "singular": "assist",
+        "plural": "assists"
+      },
+      "min": 6,
+      "max": 60,
+      "step": 1,
+      "note": "Nobody beat it for 19 years.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+        "quote": "setting an NBA record with 28 assists in a game against the Minneapolis Lakers"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He had 19 of them in one half, a record nobody has broken.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+            "quote": "19 assists in a half which has never been broken"
+          }
+        },
+        {
+          "text": "He became left-handed for a while after breaking his right hand as a boy.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+            "quote": "The injury forced him to play left-handed"
+          }
+        },
+        {
+          "text": "He spoke only French until he went to school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bob_Cousy",
+            "quote": "The younger Cousy spoke French for the first five years of his life"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "assists-game",
+        "era": "cross-era",
+        "subjects": [
+          "Bob Cousy",
+          "Boston Celtics"
+        ],
+        "supports": [
+          "nba-skiles90-30"
+        ]
+      }
+    },
+    {
+      "id": "nba-wade09-knicks-fourth-24",
+      "sport": "NBA",
+      "prompt": "Dwyane Wade scored 46 in a win over the Knicks in 2009. How many of those came in the fourth quarter?",
+      "context": "Heat vs Knicks · 2008–09 regular season, fourth quarter",
+      "answer": 24,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 8,
+      "max": 48,
+      "step": 1,
+      "note": "More than half his night in 12 minutes.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+        "quote": "Wade tied a franchise record, scoring 24 points in the final quarter to secure a 120–115 win over the New York Knicks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He scored 40 in the next game, against Cleveland.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+            "quote": "In the next game, he scored 40 points against the Cleveland Cavaliers"
+          }
+        },
+        {
+          "text": "He wore number 3 for the Holy Trinity.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+            "quote": "because it represents the Holy Trinity"
+          }
+        },
+        {
+          "text": "He played football as well as basketball growing up.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+            "quote": "Wade turned to basketball and football"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Points in one short burst",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Gervin '78",
+            "value": 33
+          },
+          {
+            "label": "Isiah '84",
+            "value": 16
+          },
+          {
+            "label": "Wade '09",
+            "value": null
+          },
+          {
+            "label": "Curry '16",
+            "value": 17
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-period",
+        "era": "cross-era",
+        "subjects": [
+          "Dwyane Wade",
+          "Miami Heat"
+        ],
+        "supports": [
+          "nba-gervin78-quarter-33",
+          "nba-isiah84-94-seconds",
+          "nba-curry16-ot-points"
+        ]
+      }
+    },
+    {
+      "id": "nba-wells97-foul-out-seconds",
+      "sport": "NBA",
+      "prompt": "Dallas told rookie Bubba Wells to foul Dennis Rodman over and over in 1997. How many seconds did he play before fouling out?",
+      "context": "Mavericks vs Bulls · December 1997",
+      "answer": 163,
+      "unit": {
+        "singular": "second",
+        "plural": "seconds"
+      },
+      "min": 31,
+      "max": 511,
+      "step": 2,
+      "note": "Two minutes and 43 seconds.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+        "quote": "Wells fouled out late in the third quarter after registering his sixth personal foul in a total of 2 minutes and 43 seconds playing time",
+        "derivation": "2 minutes and 43 seconds = 2 × 60 + 43 = 163 seconds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "The plan failed: Rodman made 9 of 12 free throws.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+            "quote": "Rodman hit 9-of-12 free throws"
+          }
+        },
+        {
+          "text": "The tactic later became famous as Hack-a-Shaq.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+            "quote": "sometimes called Hack-a-Shaq"
+          }
+        },
+        {
+          "text": "He played only 39 NBA games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bubba_Wells",
+            "quote": "appeared in 39 games during 1997–98 season"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "foul-out-time",
+        "era": "1990s",
+        "subjects": [
+          "Bubba Wells",
+          "Dallas Mavericks"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

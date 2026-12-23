@@ -1,0 +1,345 @@
+{
+  "date": "2027-02-14",
+  "theme": {
+    "title": "Something in the Coffee",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-towns24-hornets-62",
+      "sport": "NBA",
+      "prompt": "Karl-Anthony Towns caught fire early against Charlotte in January 2024. How many did he score to set the Timberwolves record?",
+      "context": "Timberwolves vs Hornets · January 22, 2024",
+      "answer": 62,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 36,
+      "max": 100,
+      "step": 1,
+      "note": "He had 44 by halftime, and Minnesota lost by three.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+        "quote": "Towns put up a career-high and Timberwolves franchise-record 62 points"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He broke his own team record of 60.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+            "quote": "then Timberwolves franchise-record 60 points"
+          }
+        },
+        {
+          "text": "His 44 in the first half was a team record too.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+            "quote": "44 points set a record for the most points scored in a half in Timberwolves franchise history"
+          }
+        },
+        {
+          "text": "He made the All-Star team days later.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl-Anthony_Towns",
+            "quote": "he was named to his fourth All-Star Game as a Western Conference reserve"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big Timberwolves nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Garnett '05",
+            "value": 47
+          },
+          {
+            "label": "Rose '18",
+            "value": 50
+          },
+          {
+            "label": "Towns '24",
+            "value": null
+          },
+          {
+            "label": "Edwards '24",
+            "value": 43
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Karl-Anthony Towns",
+          "Minnesota Timberwolves"
+        ],
+        "supports": [
+          "nba-garnett05-suns-47",
+          "nba-rose18-emotional-fifty",
+          "nba-ant24-nuggets-g1-43"
+        ]
+      }
+    },
+    {
+      "id": "nba-gilmore-games-streak",
+      "sport": "NBA",
+      "prompt": "A.C. Green holds the NBA iron-man record at 1,192 straight games. How many in a row did 7-foot-2 Artis Gilmore once play?",
+      "context": "Artis Gilmore · 1970s and early 1980s",
+      "answer": 670,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 100,
+      "max": 1600,
+      "step": 10,
+      "note": "About eight full seasons without missing a game.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+        "quote": "Gilmore once played in 670 consecutive games"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "His nickname was the A-Train.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+            "quote": "Nicknamed \"The A-Train\""
+          }
+        },
+        {
+          "text": "He made two-thirds of his shots in 1980–81.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+            "quote": "including a career-best 67% during the 1980–81 season"
+          }
+        },
+        {
+          "text": "He was Rookie of the Year and MVP in the ABA.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Artis_Gilmore",
+            "quote": "the ABA Rookie of the Year, and an ABA Most Valuable Player (MVP)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "games-streak",
+        "era": "cross-era",
+        "subjects": [
+          "Artis Gilmore",
+          "Chicago Bulls"
+        ],
+        "supports": [
+          "nba-acgreen-games-streak"
+        ]
+      }
+    },
+    {
+      "id": "nba-butler20-coffee-price",
+      "sport": "NBA",
+      "prompt": "Jimmy Butler sold coffee from his hotel room in the 2020 NBA bubble. How much did he charge for a cup, in dollars?",
+      "context": "Big Face Coffee · Orlando bubble, 2020",
+      "answer": 20,
+      "unit": {
+        "singular": "dollar",
+        "plural": "dollars"
+      },
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "note": "He later turned Big Face Coffee into a real brand.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+        "quote": "charging $20 per cup"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He made it with a French press.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "using his French press coffee brewer"
+          }
+        },
+        {
+          "text": "He plans to work in coffee after he retires.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "planned to dedicate his time into the coffee roastery business post-retirement"
+          }
+        },
+        {
+          "text": "He has starred in a Luke Bryan video.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "the country song \"Light It Up\" by Luke Bryan"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "price",
+        "era": "2010s",
+        "subjects": [
+          "Jimmy Butler",
+          "Miami Heat"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-west66-made-free-throws",
+      "sport": "NBA",
+      "prompt": "Nobody has made more free throws in a season than Jerry West did in 1965–66. How many did he make?",
+      "context": "Los Angeles Lakers · 1965–66 regular season",
+      "answer": 840,
+      "unit": {
+        "singular": "free throw",
+        "plural": "free throws"
+      },
+      "min": 300,
+      "max": 1100,
+      "step": 2,
+      "note": "More than ten a game.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jerry_West",
+        "quote": "He made an NBA record 840 free throws"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He averaged 31.3 points that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "West averaged a career-best 31.3 points"
+          }
+        },
+        {
+          "text": "He played in nine NBA Finals.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "Having played in nine NBA Finals"
+          }
+        },
+        {
+          "text": "He once played on with a broken nose in college.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "He broke his nose during an incident in the game, but he continued to play"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "free-throws",
+        "era": "1960s",
+        "subjects": [
+          "Jerry West",
+          "Los Angeles Lakers"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-hakeem87-sonics-49",
+      "sport": "NBA",
+      "prompt": "Hakeem Olajuwon's career high was 52 points. How many did he score, with 25 rebounds, when Seattle knocked Houston out in 1987?",
+      "context": "1987 playoffs, second round · Rockets vs SuperSonics",
+      "answer": 49,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "note": "It was the best playoff scoring night of his career.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+        "quote": "putting up a playoff career-high 49 points and 25 rebounds in their final game"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He was the third of eight children.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "He was the third of eight children"
+          }
+        },
+        {
+          "text": "He said the Dream Shake came from a soccer move.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "The Dream Shake was actually one of my soccer moves"
+          }
+        },
+        {
+          "text": "He retired as the career leader in blocks.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "He ended his career as the league's all-time leader in blocks (3,830)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "1980s",
+        "subjects": [
+          "Hakeem Olajuwon",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-hakeem90-nuggets-52"
+        ]
+      }
+    }
+  ]
+}

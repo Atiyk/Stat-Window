@@ -1,0 +1,363 @@
+{
+  "date": "2027-02-20",
+  "theme": {
+    "title": "Under the Hood",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-kyrie22-magic-60",
+      "sport": "NBA",
+      "prompt": "Guards kept catching fire in the early 2020s. How many did Kyrie Irving score in Orlando in March 2022, a Nets record?",
+      "context": "Brooklyn Nets at Orlando Magic · March 2022",
+      "answer": 60,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 100,
+      "step": 1,
+      "note": "He had 41 by halftime.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+        "quote": "Irving scored 41 of his career-high and Nets franchise-record 60 points in the first half"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He made eight threes.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+            "quote": "including eight three-pointers"
+          }
+        },
+        {
+          "text": "He could not play home games in Brooklyn then because of the city vaccine rule.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+            "quote": "the city would be relaxing its COVID-19 vaccine mandate, allowing Irving to play at the Barclays Center"
+          }
+        },
+        {
+          "text": "Brooklyn won the game by 42 points.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kyrie_Irving",
+            "quote": "in a 150–108 victory over the Orlando Magic"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Guards on fire",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Trae '21",
+            "value": 48
+          },
+          {
+            "label": "Kyrie '22",
+            "value": null
+          },
+          {
+            "label": "Ja '22",
+            "value": 47
+          },
+          {
+            "label": "Mitchell '23",
+            "value": 71
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "2020s",
+        "subjects": [
+          "Kyrie Irving",
+          "Brooklyn Nets"
+        ],
+        "supports": [
+          "nba-trae21-bucks-g1-48",
+          "nba-ja22-warriors-game2-47",
+          "nba-mitchell23-seventy-one"
+        ]
+      }
+    },
+    {
+      "id": "nba-sixers16-season-wins",
+      "sport": "NBA",
+      "prompt": "The 1972–73 76ers won 9 games, the worst 82-game record ever. How many did the \"Trust the Process\" 76ers win in 2015–16?",
+      "context": "Philadelphia 76ers · 2015–16 regular season",
+      "answer": 10,
+      "unit": {
+        "singular": "win",
+        "plural": "wins"
+      },
+      "min": 3,
+      "max": 34,
+      "step": 1,
+      "note": "One more. Architect Sam Hinkie resigned before the season ended.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+        "quote": "10–72 (.122)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "Brett Brown coached them through it.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+            "quote": "Head coach | Brett Brown"
+          }
+        },
+        {
+          "text": "They finished last in the East.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+            "quote": "Conference: 15th (Eastern)"
+          }
+        },
+        {
+          "text": "Bryan Colangelo took over from Hinkie as general manager.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Philadelphia_76ers_season",
+            "quote": "Sam Hinkie (resigned) Bryan Colangelo"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "wins-season",
+        "era": "cross-era",
+        "subjects": [
+          "Philadelphia 76ers"
+        ],
+        "supports": [
+          "nba-sixers73-wins"
+        ]
+      }
+    },
+    {
+      "id": "nba-eaton77-mechanic-pay",
+      "sport": "NBA",
+      "prompt": "Blocks champion Mark Eaton, 7 feet 4, was fixing cars when a coach found him in 1977. How much was he earning a year, in dollars?",
+      "context": "Mark Eaton · before the NBA",
+      "answer": 20000,
+      "unit": {
+        "singular": "dollar",
+        "plural": "dollars"
+      },
+      "min": 4000,
+      "max": 60000,
+      "step": 1000,
+      "note": "Eight years later he set the single-season blocks record.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+        "quote": "worked as an auto mechanic, making $20,000 a year"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He preferred water polo to basketball.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+            "quote": "Eaton was more interested in playing water polo than basketball"
+          }
+        },
+        {
+          "text": "He was a reserve on his high school team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+            "quote": "a reserve on his high school basketball team"
+          }
+        },
+        {
+          "text": "A chemistry professor discovered him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+            "quote": "Lubin, a chemistry professor"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "salary",
+        "era": "1970s",
+        "subjects": [
+          "Mark Eaton",
+          "Utah Jazz"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-barkley94-warriors-56",
+      "sport": "NBA",
+      "prompt": "Two of the most famous first-round nights are on the chart. How many did Charles Barkley score against Golden State in 1994?",
+      "context": "1994 playoffs, first round, Game 3 · Suns at Warriors",
+      "answer": 56,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 26,
+      "max": 106,
+      "step": 1,
+      "note": "He made 23 of 31 shots. Only two playoff games had ever been bigger.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+        "quote": "Barkley hit 23 of 31 field-goal attempts and finished with 56 points"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He won Olympic gold in 1992 and 1996.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+            "quote": "He also competed in the 1992 and 1996 Olympic Games"
+          }
+        },
+        {
+          "text": "He was the 1993 MVP.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+            "quote": "the 1993 NBA Most Valuable Player (MVP)"
+          }
+        },
+        {
+          "text": "He nearly retired after that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+            "quote": "After contemplating retirement in the off-season"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights in the first round",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Barkley '94",
+            "value": null
+          },
+          {
+            "label": "Curry '23",
+            "value": 50
+          },
+          {
+            "label": "Jordan '86",
+            "value": 63
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Charles Barkley",
+          "Phoenix Suns"
+        ],
+        "supports": [
+          "nba-curry23-game7-fifty",
+          "nba-jordan86-63"
+        ]
+      }
+    },
+    {
+      "id": "nba-nate06-dunk-attempts",
+      "sport": "NBA",
+      "prompt": "Nate Robinson won the 2006 dunk contest by a single point after miss upon miss. How many tries did his last dunk take?",
+      "context": "2006 Slam Dunk Contest · final dunk",
+      "answer": 14,
+      "unit": {
+        "singular": "attempt",
+        "plural": "attempts"
+      },
+      "min": 2,
+      "max": 36,
+      "step": 1,
+      "note": "He beat Andre Iguodala 141–140.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+        "quote": "he took 14 attempts to make his final dunk"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He is 5-foot-9, and he once blocked a shot by Yao Ming.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+            "quote": "Ming during the Knicks"
+          }
+        },
+        {
+          "text": "He played cornerback for the University of Washington.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+            "quote": "as a cornerback on the Husky football"
+          }
+        },
+        {
+          "text": "He was the first to win the contest three times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Robinson",
+            "quote": "the first three-time Slam Dunk champion"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "dunk-attempts",
+        "era": "2000s",
+        "subjects": [
+          "Nate Robinson",
+          "New York Knicks"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

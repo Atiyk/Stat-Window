@@ -1,0 +1,370 @@
+{
+  "date": "2027-02-16",
+  "theme": {
+    "title": "By Popular Demand",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-lillard12-draft-pick",
+      "sport": "NBA",
+      "prompt": "The chart shows where three other stars were drafted. With which pick did Portland take Damian Lillard out of little-known Weber State?",
+      "context": "2012 NBA draft · Portland Trail Blazers",
+      "answer": 6,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 36,
+      "step": 1,
+      "note": "He was the unanimous Rookie of the Year.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+        "quote": "2012: 1st round, 6th overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He led all rookies in scoring, assists, field goals and free throws.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+            "quote": "he led all rookies in scoring (19.0 ppg), assists (6.5 apg), field goals (553) and free throws (271)"
+          }
+        },
+        {
+          "text": "He won the Skills Challenge as a rookie.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+            "quote": "winning the Skills Challenge"
+          }
+        },
+        {
+          "text": "He grew up in Oakland.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Damian_Lillard",
+            "quote": "Oakland (Oakland, California)"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Where future stars were drafted",
+        "unit": "pick",
+        "points": [
+          {
+            "label": "Stockton '84",
+            "value": 16
+          },
+          {
+            "label": "Curry '09",
+            "value": 7
+          },
+          {
+            "label": "Lillard '12",
+            "value": null
+          },
+          {
+            "label": "Giannis '13",
+            "value": 15
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "draft-pick",
+        "era": "cross-era",
+        "subjects": [
+          "Damian Lillard",
+          "Portland Trail Blazers"
+        ],
+        "supports": [
+          "nba-stockton84-draft-pick",
+          "nba-curry09-draft-pick",
+          "nba-giannis13-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-magic96-comeback-games",
+      "sport": "NBA",
+      "prompt": "Magic Johnson came back to the Lakers in January 1996, more than four years after retiring. How many games did he play that season?",
+      "context": "Los Angeles Lakers · 1995–96 regular season",
+      "answer": 32,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 4,
+      "max": 50,
+      "step": 1,
+      "note": "The same number he wore on his jersey.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+        "quote": "returned in 1996, at age 36, to play 32 games for the Lakers"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He had been All-Star Game MVP in 1992 while retired.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+            "quote": "returned to play in the 1992 All-Star Game, winning the All-Star MVP Award"
+          }
+        },
+        {
+          "text": "He got the nickname Magic at 15.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+            "quote": "Johnson was first dubbed \"Magic\" at 15"
+          }
+        },
+        {
+          "text": "He coached the Lakers briefly in 1994.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Magic_Johnson",
+            "quote": "Coaching 1994 | Los Angeles Lakers"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "games-played",
+        "era": "1990s",
+        "subjects": [
+          "Magic Johnson",
+          "Los Angeles Lakers"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-butler22-celtics-g6-47",
+      "sport": "NBA",
+      "prompt": "Here are three famous Heat playoff nights. How many did Jimmy Butler score in Boston in 2022 to force a Game 7?",
+      "context": "2022 East finals, Game 6 · Heat at Celtics",
+      "answer": 47,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 96,
+      "step": 1,
+      "note": "He made all 11 of his free throws.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+        "quote": "Butler scored a playoff career-high 47 points along with nine rebounds, eight assists, and four steals"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He made 16 of his 29 shots.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "He made 16 of 29 shots"
+          }
+        },
+        {
+          "text": "He is a big country music fan.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "Butler is a fan of country and emo music"
+          }
+        },
+        {
+          "text": "He has appeared in a Fall Out Boy video.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jimmy_Butler",
+            "quote": "the emo song \"So Much (for) Stardust\" by Fall Out Boy"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big Heat playoff nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Wade '06",
+            "value": 42
+          },
+          {
+            "label": "LeBron '13",
+            "value": 37
+          },
+          {
+            "label": "Butler '22",
+            "value": null
+          },
+          {
+            "label": "Butler '23",
+            "value": 56
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Jimmy Butler",
+          "Miami Heat"
+        ],
+        "supports": [
+          "nba-wade06-g3",
+          "nba-lebron13-g7",
+          "nba-butler23-56-bucks-upset"
+        ]
+      }
+    },
+    {
+      "id": "nba-hill95-allstar-votes",
+      "sport": "NBA",
+      "prompt": "Yao Ming got 2.6 million All-Star votes in 2005. How many did Grant Hill get in 1995, the first rookie to lead all players?",
+      "context": "1995 All-Star Game · fan ballot",
+      "answer": 1.3,
+      "unit": {
+        "singular": "million votes",
+        "plural": "million votes"
+      },
+      "min": 0.3,
+      "max": 3.3,
+      "step": 0.1,
+      "note": "He edged Shaquille O'Neal: 1,289,585 votes.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+        "quote": "1,289,585 votes",
+        "derivation": "1,289,585 votes rounds to 1.3 million"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "No rookie in any major American league had led the voting before.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+            "quote": "the first rookie in any of the four major professional sports leagues to lead all-star fan voting"
+          }
+        },
+        {
+          "text": "He shared Rookie of the Year.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+            "quote": "He was the co-winner of the 1995 NBA Rookie of the Year Award"
+          }
+        },
+        {
+          "text": "He stayed four years at Duke.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Grant_Hill",
+            "quote": "A four-year player at Duke University"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "awards-votes",
+        "era": "cross-era",
+        "subjects": [
+          "Grant Hill",
+          "Detroit Pistons"
+        ],
+        "supports": [
+          "nba-yao05-allstar-votes"
+        ]
+      }
+    },
+    {
+      "id": "nba-wilt-30-20-seasons",
+      "sport": "NBA",
+      "prompt": "Nobody else has ever averaged 30 points and 20 rebounds in a season. How many times did Wilt Chamberlain do it?",
+      "context": "Wilt Chamberlain · 14 NBA seasons",
+      "answer": 7,
+      "unit": {
+        "singular": "season",
+        "plural": "seasons"
+      },
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "note": "Every one of his first seven seasons.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+        "quote": "Chamberlain is the only player to average 30 points and 20 rebounds per game in a season, a feat he accomplished seven times"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He ran his own volleyball and track teams.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "sponsored his own professional volleyball and track and field teams"
+          }
+        },
+        {
+          "text": "The Harlem Globetrotters retired his number 13.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "No. 13 retired by Harlem Globetrotters"
+          }
+        },
+        {
+          "text": "He once averaged more than 48 minutes a game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "as well as 48 minutes per game"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "elite-seasons",
+        "era": "cross-era",
+        "subjects": [
+          "Wilt Chamberlain",
+          "Philadelphia 76ers"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

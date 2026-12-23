@@ -1,0 +1,341 @@
+{
+  "date": "2027-02-19",
+  "theme": {
+    "title": "Say It in Numbers",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-brunson24-spurs-61",
+      "sport": "NBA",
+      "prompt": "Jalen Brunson scored 47 in a playoff game in 2024. How many had he scored in San Antonio that March, his career high?",
+      "context": "Knicks at Spurs · March 29, 2024",
+      "answer": 61,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 36,
+      "max": 76,
+      "step": 1,
+      "note": "One point short of the Knicks record, held by Carmelo Anthony.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+        "quote": "Brunson put up a career-high 61 points in a 130–126 overtime loss to the San Antonio Spurs"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was the first Knick with 40 points and 10 assists in a playoff game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+            "quote": "With 10 assists, he became the first Knick to score 40 points"
+          }
+        },
+        {
+          "text": "He was named player of the month for March.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+            "quote": "Brunson was awarded with player of the month for March"
+          }
+        },
+        {
+          "text": "He averaged 35.7 points in one perfect week for New York.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jalen_Brunson",
+            "quote": "averaging 35.7 points during a 3–0 week for the Knicks"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "2020s",
+        "subjects": [
+          "Jalen Brunson",
+          "New York Knicks"
+        ],
+        "supports": [
+          "nba-brunson24-philly-47"
+        ]
+      }
+    },
+    {
+      "id": "nba-jordan86-games-missed",
+      "sport": "NBA",
+      "prompt": "Michael Jordan broke his foot in the third game of 1985–86. How many games did he miss before coming back?",
+      "context": "Chicago Bulls · 1985–86 regular season",
+      "answer": 64,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "note": "He returned in time to score 63 in a playoff game in Boston.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+        "quote": "when he broke his foot in the third game of the year, causing him to miss 64 games"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "Chicago still made the playoffs with a 30–52 record.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "The Bulls made the playoffs despite Jordan's injury and a 30–52 record"
+          }
+        },
+        {
+          "text": "Larry Bird called him God disguised as Michael Jordan.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "\"God disguised as Michael Jordan\""
+          }
+        },
+        {
+          "text": "He had been Rookie of the Year the season before.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+            "quote": "NBA Rookie of the Year (1985)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "games-missed",
+        "era": "1980s",
+        "subjects": [
+          "Michael Jordan",
+          "Chicago Bulls"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-dirk06-suns-g5-50",
+      "sport": "NBA",
+      "prompt": "Two Luka Dončić playoff nights are on the chart. How many did Dirk Nowitzki score against Phoenix in Game 5 of the 2006 West finals?",
+      "context": "2006 West finals, Game 5 · Mavericks vs Suns",
+      "answer": 50,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "note": "Dallas reached its first Finals one game later.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+        "quote": "Nowitzki scored a playoff career high 50 points to lead the Mavericks to a victory in the crucial Game 5"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was a ranked junior tennis player in Germany.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "a ranked junior tennis player in the German youth circuit"
+          }
+        },
+        {
+          "text": "His mother played for the West Germany national team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "Helga was a member of the West Germany national team"
+          }
+        },
+        {
+          "text": "His father played handball for his country.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+            "quote": "a handball player who represented Germany"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big Mavericks playoff nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Dončić '20",
+            "value": 43
+          },
+          {
+            "label": "Dončić '24",
+            "value": 32
+          },
+          {
+            "label": "Nowitzki '06",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Dirk Nowitzki",
+          "Dallas Mavericks"
+        ],
+        "supports": [
+          "nba-luka20-clippers-buzzer-43",
+          "nba-luka24-wolves-g2-32"
+        ]
+      }
+    },
+    {
+      "id": "nba-mutombo-languages",
+      "sport": "NBA",
+      "prompt": "Dikembe Mutombo came from Congo to Georgetown hoping to be a doctor. How many languages did he speak, English included?",
+      "context": "Dikembe Mutombo · off the court",
+      "answer": 9,
+      "unit": {
+        "singular": "language",
+        "plural": "languages"
+      },
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "note": "English, French, Spanish, Portuguese and five African languages.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+        "quote": "Dikembe spoke French, Spanish, Portuguese and five Central African languages including Lingala and Tshiluba",
+        "derivation": "English + French, Spanish and Portuguese + five Central African languages = 1 + 3 + 5 = 9"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He won three blocks titles in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "3× NBA blocks leader (1994–1996)"
+          }
+        },
+        {
+          "text": "Two teams retired his number 55.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "his number 55 jersey was retired by the Nuggets and Atlanta Hawks"
+          }
+        },
+        {
+          "text": "He was one of ten children.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "Dikembe had 9 siblings"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "languages",
+        "era": "cross-era",
+        "subjects": [
+          "Dikembe Mutombo",
+          "Denver Nuggets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-wilt67-straight-makes",
+      "sport": "NBA",
+      "prompt": "Michael Jordan once made 13 shots in a row in a Finals game. How many did Wilt Chamberlain make without a miss in February 1967?",
+      "context": "Philadelphia 76ers · February 1967",
+      "answer": 35,
+      "unit": {
+        "singular": "field goal",
+        "plural": "field goals"
+      },
+      "min": 5,
+      "max": 85,
+      "step": 1,
+      "note": "The run was spread across four games.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+        "quote": "35 consecutive made field goals over four games in February"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Philadelphia won 46 of its first 50 games that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "including a record 46–4 start"
+          }
+        },
+        {
+          "text": "He was MVP for the third time that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "Chamberlain earned his third MVP award"
+          }
+        },
+        {
+          "text": "He was said to have dunked on a 12-foot basket in college.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Wilt_Chamberlain",
+            "quote": "allegedly dunked on an experimental 12-foot basket"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "field-goals",
+        "era": "cross-era",
+        "subjects": [
+          "Wilt Chamberlain",
+          "Philadelphia 76ers"
+        ],
+        "supports": [
+          "nba-jordan91-straight-makes"
+        ]
+      }
+    }
+  ]
+}

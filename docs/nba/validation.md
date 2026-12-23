@@ -10,15 +10,15 @@ All gates pass: 0 errors.
 
 | Measure | Value |
 |---|---|
-| Verified facts (one question each) | 528 |
-| Scheduled questions | 430 |
+| Verified facts (one question each) | 613 |
+| Scheduled questions | 515 |
 | Reserve questions | 98 |
-| Days | 86 (2026-11-17 to 2027-02-10) |
+| Days | 103 (2026-11-17 to 2027-02-27) |
 | Themed days (not "mixed") | 6 |
-| Stat families | 92 |
+| Stat families | 106 |
 | Franchises | 30 |
-| Players | 145 |
-| Seasons | 67 |
+| Players | 164 |
+| Seasons | 71 |
 | Rejected examples logged | 27 |
 
 ## SQLite build
@@ -29,35 +29,35 @@ All gates pass: 0 errors.
 | sources | 5 |
 | franchises | 30 |
 | team_names | 49 |
-| players | 145 |
-| seasons | 67 |
-| stat_families | 95 |
-| stat_facts | 528 |
-| question_candidates | 528 |
-| question_tags | 1566 |
-| daily_themes | 86 |
-| daily_slates | 86 |
-| daily_slate_questions | 430 |
+| players | 164 |
+| seasons | 71 |
+| stat_families | 109 |
+| stat_facts | 613 |
+| question_candidates | 613 |
+| question_tags | 1819 |
+| daily_themes | 103 |
+| daily_slates | 103 |
+| daily_slate_questions | 515 |
 
 Integrity: integrity_check ok, no foreign-key violations, every fact verified and sourced.
-Canonical dump sha256 (status as of 2026-11-16): `b7ec29f17a70f7e426dac47425a5b98a2171221b200aa6cbc7ecc9a4884e0c9c`.
+Canonical dump sha256 (status as of 2026-11-16): `c3a76ad7da752ccf50832678e52da47133d2037b3e772c83d4106f4c529a2599`.
 
 ## Difficulty
 
 | Difficulty | All facts | Scheduled |
 |---|---|---|
-| easy | 89 | 86 |
-| medium | 109 | 86 |
-| hard | 213 | 172 |
-| expert | 117 | 86 |
+| easy | 106 | 103 |
+| medium | 126 | 103 |
+| hard | 247 | 206 |
+| expert | 134 | 103 |
 
 Mean editorial ratings by slot (interest / recognizability / estimability / surprise):
 
-- Slot 1 (easy): 4.51 / 4.43 / 3.67 / 4.31
-- Slot 2 (medium): 3.91 / 3.69 / 3.34 / 4.50
-- Slot 3 (hard): 3.92 / 3.45 / 2.94 / 4.78
-- Slot 4 (hard): 3.93 / 3.41 / 3.03 / 4.77
-- Slot 5 (expert): 4.83 / 4.57 / 3.69 / 4.97
+- Slot 1 (easy): 4.48 / 4.44 / 3.82 / 4.36
+- Slot 2 (medium): 3.92 / 3.75 / 3.40 / 4.50
+- Slot 3 (hard): 3.93 / 3.53 / 3.15 / 4.74
+- Slot 4 (hard): 3.93 / 3.42 / 3.18 / 4.66
+- Slot 5 (expert): 4.71 / 4.50 / 3.76 / 4.96
 
 ## Range fairness
 
@@ -65,18 +65,19 @@ Where each answer sits on its scale (0 = min, 9 = top tenth). A flat spread mean
 
 | Tenth | Questions |
 |---|---|
-| 1 | 9 |
-| 2 | 48 |
-| 3 | 174 |
-| 4 | 81 |
-| 5 | 58 |
-| 6 | 99 |
-| 7 | 40 |
+| 0 | 1 |
+| 1 | 12 |
+| 2 | 59 |
+| 3 | 211 |
+| 4 | 92 |
+| 5 | 62 |
+| 6 | 114 |
+| 7 | 43 |
 | 8 | 17 |
 | 9 | 2 |
 
-Share of answers in the middle fifth: 27.8% (gate: at most 35%).
-Simulated "always centre the window" player: mean 52.42 points per question, best 90 (gate: no question above 90).
+Share of answers in the middle fifth: 26.4% (gate: at most 35%).
+Simulated "always centre the window" player: mean 52.18 points per question, best 90 (gate: no question above 90).
 Every answer sits strictly inside its scale and at least 8% away from either end; every scale has 5–400 whole steps.
 
 ## Editorial balance, by week
@@ -95,24 +96,26 @@ Every answer sits strictly inside its scale and at least 8% away from either end
 | 2027-01-19 to 2027-01-25 | 20 | 6 | LAL (4) |
 | 2027-01-26 to 2027-02-01 | 20 | 7 | SAS (4) |
 | 2027-02-02 to 2027-02-08 | 21 | 7 | LAL (6) |
+| 2027-02-09 to 2027-02-15 | 21 | 8 | CHI (3) |
+| 2027-02-16 to 2027-02-22 | 21 | 7 | PHI (5) |
 
 Every rolling 7-day window is also checked: at least 6 families, at least 3 eras, at most 10 questions about one franchise, and no two days in a row led by the same franchise. Each day has at most 2 questions from one family and at most 1 simple scoring average.
 
 ## Novelty
 
-128 players and 30 franchises appear. 18 of 86 days introduce no new player or franchise.
+150 players and 30 franchises appear. 23 of 103 days introduce no new player or franchise.
 
 ## Eras
 
 - 1940s: 1
-- 1950s: 6
-- 1960s: 33
-- 1970s: 41
-- 1980s: 49
-- 1990s: 77
-- 2000s: 114
-- 2010s: 128
-- 2020s: 78
+- 1950s: 9
+- 1960s: 38
+- 1970s: 48
+- 1980s: 58
+- 1990s: 88
+- 2000s: 126
+- 2010s: 148
+- 2020s: 96
 - timeless: 1
 
 ## Rejected candidates (examples)

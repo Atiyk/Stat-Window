@@ -1,0 +1,369 @@
+{
+  "date": "2027-02-17",
+  "theme": {
+    "title": "Big Man Business",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-embiid22-jazz-59",
+      "sport": "NBA",
+      "prompt": "Joel Embiid would score 70 in a 2024 game. How many did he score against Utah in November 2022, his best until then?",
+      "context": "76ers vs Utah Jazz · November 13, 2022",
+      "answer": 59,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 32,
+      "max": 76,
+      "step": 1,
+      "note": "He added seven blocks, five of them in the fourth quarter.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+        "quote": "Embiid scored a career-high 59 points along with 11 rebounds, eight assists and seven blocks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He grew up in Cameroon planning to be a volleyball player.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+            "quote": "originally planned to play professional volleyball in Europe"
+          }
+        },
+        {
+          "text": "He modeled his game on Hakeem Olajuwon.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+            "quote": "modeling his game after NBA Hall of Fame center Hakeem Olajuwon"
+          }
+        },
+        {
+          "text": "He started playing basketball at 15.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Joel_Embiid",
+            "quote": "started playing basketball at age 15"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "2020s",
+        "subjects": [
+          "Joel Embiid",
+          "Philadelphia 76ers"
+        ],
+        "supports": [
+          "nba-embiid24-70-spurs"
+        ]
+      }
+    },
+    {
+      "id": "nba-howard18-nets-30-boards",
+      "sport": "NBA",
+      "prompt": "At 32, Dwight Howard had one more monster night for Charlotte, in Brooklyn in 2018. How many rebounds did he get?",
+      "context": "Hornets at Nets · March 21, 2018",
+      "answer": 30,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "note": "With 32 points too, he was only the eighth player with a 30–30 game.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+        "quote": "Howard recorded 32 points and a franchise-record 30 rebounds in a 111–105 win over the Nets"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He won the 2008 dunk contest in a Superman cape.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+            "quote": "donning a Superman cape for one of the dunks"
+          }
+        },
+        {
+          "text": "Nobody had done it since Kevin Love in 2010.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+            "quote": "since Kevin Love in November 2010"
+          }
+        },
+        {
+          "text": "He was Defensive Player of the Year three times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwight_Howard",
+            "quote": "three-time Defensive Player of the Year"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Monster nights on the glass",
+        "unit": "rebounds",
+        "points": [
+          {
+            "label": "Rodman '92",
+            "value": 34
+          },
+          {
+            "label": "Shaq '00",
+            "value": 24
+          },
+          {
+            "label": "Howard '18",
+            "value": null
+          },
+          {
+            "label": "Jokić '23",
+            "value": 21
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Dwight Howard",
+          "Charlotte Hornets"
+        ],
+        "supports": [
+          "nba-rodman92-34",
+          "nba-shaq00-finals-g2-24-boards",
+          "nba-jokic23-finals-g3-rebounds"
+        ]
+      }
+    },
+    {
+      "id": "nba-yao02-lakers-20",
+      "sport": "NBA",
+      "prompt": "Yao Ming did not miss a shot against the Lakers in his eighth NBA game, in 2002. How many did he score?",
+      "context": "Rockets at Lakers · November 17, 2002",
+      "answer": 20,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 4,
+      "max": 48,
+      "step": 1,
+      "note": "Charles Barkley lost a bet and had to kiss a donkey.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+        "quote": "he scored 20 points on a perfect 9-of-9 from the field and 2-of-2 from the free-throw line"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Barkley had bet that Yao would never top 19 points as a rookie.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "if Yao scored more than 19 points in one of his rookie-season games"
+          }
+        },
+        {
+          "text": "He did not score at all in his first NBA game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "scoring no points and grabbing two rebounds"
+          }
+        },
+        {
+          "text": "He was averaging 4 points before that night.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "he averaged only 14 minutes and 4 points"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-game",
+        "era": "2000s",
+        "subjects": [
+          "Yao Ming",
+          "Houston Rockets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-drummond15-pacers-29-boards",
+      "sport": "NBA",
+      "prompt": "Three other big rebounding nights are on the chart. How many did Andre Drummond grab against Indiana in 2015, his career high?",
+      "context": "Pistons vs Pacers · November 3, 2015",
+      "answer": 29,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 8,
+      "max": 64,
+      "step": 1,
+      "note": "Five days later he had 27 more against Portland.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+        "quote": "Drummond recorded 25 points and a career-high 29 rebounds in a loss to the Indiana Pacers"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was the first Piston since 1985 with back-to-back 20–20 games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+            "quote": "first Piston with back-to-back 20/20 games since 1985"
+          }
+        },
+        {
+          "text": "He played one college season, at Connecticut.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+            "quote": "played one season of college basketball with the Connecticut Huskies"
+          }
+        },
+        {
+          "text": "He won gold with the United States at the 2014 World Cup.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Andre_Drummond",
+            "quote": "a gold medal in the FIBA Basketball World Cup"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights on the glass",
+        "unit": "rebounds",
+        "points": [
+          {
+            "label": "Barkley '96",
+            "value": 33
+          },
+          {
+            "label": "Dončić '22",
+            "value": 21
+          },
+          {
+            "label": "Drummond '15",
+            "value": null
+          },
+          {
+            "label": "Giannis '24",
+            "value": 19
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Andre Drummond",
+          "Detroit Pistons"
+        ],
+        "supports": [
+          "nba-barkley96-rockets-rebounds",
+          "nba-luka22-knicks-triple-rebounds",
+          "nba-giannis24-cup-final-rebounds-v5"
+        ]
+      }
+    },
+    {
+      "id": "nba-westbrook19-triple-double-streak",
+      "sport": "NBA",
+      "prompt": "Russell Westbrook broke Wilt Chamberlain's old record for triple-doubles in a row in 2019. How many straight did he get?",
+      "context": "Oklahoma City Thunder · January and February 2019",
+      "answer": 11,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 1,
+      "max": 33,
+      "step": 1,
+      "note": "He missed a twelfth by two assists.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+        "quote": "His streak of 11 consecutive games with a triple-double ended in the first game after the All-Star break"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He averaged a triple-double in four different seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+            "quote": "a feat he achieved four times"
+          }
+        },
+        {
+          "text": "He passed Gary Payton as the franchise scoring leader during the run.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+            "quote": "as the career scoring leader in franchise history"
+          }
+        },
+        {
+          "text": "He was drafted by Seattle, which moved to Oklahoma City days later.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Russell_Westbrook",
+            "quote": "by the Seattle SuperSonics, who then relocated"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "triple-double-streak",
+        "era": "2010s",
+        "subjects": [
+          "Russell Westbrook",
+          "Oklahoma City Thunder"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

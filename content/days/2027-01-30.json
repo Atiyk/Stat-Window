@@ -1,0 +1,369 @@
+{
+  "date": "2027-01-30",
+  "theme": {
+    "title": "The Long Way Up",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-curry16-season-ppg",
+      "sport": "NBA",
+      "prompt": "Stephen Curry was the first unanimous MVP in 2015–16. How many points per game did he average?",
+      "context": "Golden State Warriors · 2015–16 regular season",
+      "answer": 30.1,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 18,
+      "max": 48,
+      "step": 0.1,
+      "note": "He also led the league in steals and free-throw percentage.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+        "quote": "Curry led the league in scoring (30.1 points per game), steals (2.14), and free throw percentage (.908)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was the first guard to win back-to-back MVPs since Steve Nash.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "the first guard to do so since Steve Nash in 2004–05 and 2005–06"
+          }
+        },
+        {
+          "text": "No one had joined the 50–40–90 club at that scoring level before.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "the first to achieve this feat while averaging over 30 points per game"
+          }
+        },
+        {
+          "text": "He had recorded his sixth career triple-double that December against Sacramento.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "Curry recorded his sixth career triple-double"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "scoring-average",
+        "era": "2010s",
+        "subjects": [
+          "Stephen Curry",
+          "Golden State Warriors"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-mcgrady04-wizards-62",
+      "sport": "NBA",
+      "prompt": "The chart shows other stars of the 2000s at their hottest. How many points did Tracy McGrady score against Washington in 2004?",
+      "context": "Orlando Magic vs Washington Wizards · March 2004",
+      "answer": 62,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 105,
+      "step": 1,
+      "note": "It came in a lost season: Orlando finished with the East's worst record.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+        "quote": "McGrady scored a career-high 62 points in a winning effort versus the Washington Wizards"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He won the scoring title that season, his second in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+            "quote": "despite McGrady winning his second consecutive scoring title"
+          }
+        },
+        {
+          "text": "That summer he was traded to Houston in a seven-player deal.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+            "quote": "were traded to the Houston Rockets as part of a seven-player deal"
+          }
+        },
+        {
+          "text": "He and Vince Carter are cousins who played together in Toronto.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tracy_McGrady",
+            "quote": "eventually forming a duo with his cousin Vince Carter"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Scoring nights of the 2000s",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Iverson '01",
+            "value": 48
+          },
+          {
+            "label": "McGrady '04",
+            "value": null
+          },
+          {
+            "label": "Kobe '06",
+            "value": 81
+          },
+          {
+            "label": "Wade '06",
+            "value": 42
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "2000s",
+        "subjects": [
+          "Tracy McGrady",
+          "Orlando Magic"
+        ],
+        "supports": [
+          "nba-iverson01-g1",
+          "nba-kobe-81",
+          "nba-wade06-g3"
+        ]
+      }
+    },
+    {
+      "id": "nba-durant14-25-streak",
+      "sport": "NBA",
+      "prompt": "James Harden once scored 30 or more in 32 straight games. How many games in a row did Kevin Durant score at least 25 in his MVP season?",
+      "context": "Oklahoma City Thunder · 2013–14 regular season",
+      "answer": 41,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 18,
+      "max": 82,
+      "step": 1,
+      "note": "It passed Michael Jordan's best run. He did it from January to April.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+        "quote": "he surpassed Michael Jordan's record for consecutive games scoring 25 points or more: 41"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "In January he averaged 35.9 points.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "Durant averaged 35.9 points per game while scoring 30 or more points in 12 straight games"
+          }
+        },
+        {
+          "text": "The Thunder won 59 games that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "The Thunder finished the year with 59 wins"
+          }
+        },
+        {
+          "text": "He was a Finals MVP twice.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "two NBA Finals Most Valuable Player Awards"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-streak",
+        "era": "2010s",
+        "subjects": [
+          "Kevin Durant",
+          "Oklahoma City Thunder"
+        ],
+        "supports": [
+          "nba-harden19-30-streak"
+        ]
+      }
+    },
+    {
+      "id": "nba-arenas06-overtime-points",
+      "sport": "NBA",
+      "prompt": "Gilbert Arenas torched Kobe's Lakers in overtime in 2006, a record at the time. How many points did he score in those five minutes?",
+      "context": "Wizards at Lakers · December 17, 2006",
+      "answer": 16,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "note": "He finished with 60, and Washington won 147–141.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Gilbert_Arenas",
+        "quote": "Arenas' 16 points in the extra period also set an NBA record for most points in one overtime"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "One nickname was Hibachi, because he cooked opponents.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Gilbert_Arenas",
+            "quote": "He was also nicknamed \"Hibachi\" for \"cooking\" his opponents"
+          }
+        },
+        {
+          "text": "Agent Zero came from his jersey number.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Gilbert_Arenas",
+            "quote": "Arenas was nicknamed \"Agent Zero\" while playing with Washington, due to his jersey number (0)"
+          }
+        },
+        {
+          "text": "The team record he broke, Earl Monroe's 56, was also set in overtime against the Lakers.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Gilbert_Arenas",
+            "quote": "The previous record of 56 points was held by Earl Monroe"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-period",
+        "era": "2000s",
+        "subjects": [
+          "Gilbert Arenas",
+          "Washington Wizards"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-maravich77-knicks-68",
+      "sport": "NBA",
+      "prompt": "The chart shows huge nights by modern guards. How many did Pete Maravich score against the Knicks in 1977, before the three-point line?",
+      "context": "New Orleans Jazz vs New York Knicks · February 25, 1977",
+      "answer": 68,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 40,
+      "max": 125,
+      "step": 1,
+      "note": "He led the league in scoring that season.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Pete_Maravich",
+        "quote": "His 68-point masterpiece against the Knicks was at the time the most points ever scored by a guard in a single game"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He averaged 44.2 points in college, before the three-point line.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Pete_Maravich",
+            "quote": "having scored 3,667 points at an average of 44.2 per game"
+          }
+        },
+        {
+          "text": "Freshmen could not play for the varsity then, so he did it in three seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Pete_Maravich",
+            "quote": "before freshmen were allowed to play varsity by the NCAA"
+          }
+        },
+        {
+          "text": "His father coached him at LSU.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Pete_Maravich",
+            "quote": "which was coached by his father, Press Maravich"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Huge nights by guards",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Maravich '77",
+            "value": null
+          },
+          {
+            "label": "Curry '13",
+            "value": 54
+          },
+          {
+            "label": "Mitchell '20",
+            "value": 57
+          },
+          {
+            "label": "Curry '21",
+            "value": 62
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Pete Maravich",
+          "Utah Jazz"
+        ],
+        "supports": [
+          "nba-curry13-knicks-54",
+          "nba-mitchell20-bubble-fiftyseven",
+          "nba-curry21-blazers-62"
+        ]
+      }
+    }
+  ]
+}

@@ -42,9 +42,21 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "awards-count",
+  "label": "Awards count",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "awards-votes",
   "label": "Awards votes",
   "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "blocks-career",
+  "label": "Blocks career",
+  "firstSeason": "1973-74",
   "simpleScoringAverage": false
  },
  {
@@ -56,6 +68,12 @@
  {
   "id": "blocks-period",
   "label": "Blocks period",
+  "firstSeason": "1973-74",
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "blocks-season",
+  "label": "Blocks season",
   "firstSeason": "1973-74",
   "simpleScoringAverage": false
  },
@@ -78,6 +96,24 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "contest-points",
+  "label": "Contest points",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "contest-streak",
+  "label": "Contest streak",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "contract-length",
+  "label": "Contract length",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "defense-streak",
   "label": "Defense streak",
   "firstSeason": null,
@@ -92,6 +128,12 @@
  {
   "id": "distance",
   "label": "Distance",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "double-double-streak",
+  "label": "Double-double streak",
   "firstSeason": null,
   "simpleScoringAverage": false
  },
@@ -132,8 +174,20 @@
   "simpleScoringAverage": false
  },
  {
+  "id": "games-streak",
+  "label": "Games streak",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
   "id": "games-together",
   "label": "Games together",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "height",
+  "label": "Height",
   "firstSeason": null,
   "simpleScoringAverage": false
  },
@@ -506,6 +560,12 @@
  {
   "id": "wins-situational",
   "label": "Wins situational",
+  "firstSeason": null,
+  "simpleScoringAverage": false
+ },
+ {
+  "id": "word-count",
+  "label": "Word count",
   "firstSeason": null,
   "simpleScoringAverage": false
  }

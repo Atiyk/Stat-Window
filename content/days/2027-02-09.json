@@ -1,0 +1,349 @@
+{
+  "date": "2027-02-09",
+  "theme": {
+    "title": "Peak Performance",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-luka24-season-ppg",
+      "sport": "NBA",
+      "prompt": "Kevin Durant averaged 32.0 points as the 2014 MVP. What did Luka Dončić average when he led the league in 2023–24?",
+      "context": "Dallas Mavericks · 2023–24 regular season",
+      "answer": 33.9,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 27,
+      "max": 51,
+      "step": 0.1,
+      "note": "He carried Dallas to the Finals that spring, then was traded to the Lakers the next season.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87",
+        "quote": "In the 2023–24 season he led the NBA in scoring averaging 33.9 points per game"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was a unanimous pick for the All-Rookie First Team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87",
+            "quote": "Dončić was unanimously selected to the NBA All-Rookie First Team"
+          }
+        },
+        {
+          "text": "His trade to Los Angeles is called one of the most shocking in American sports.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87",
+            "quote": "one of the most shocking and unexpected trades in American sports history"
+          }
+        },
+        {
+          "text": "He was the first player with six 30-point triple-doubles in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Luka_Don%C4%8Di%C4%87",
+            "quote": "He became the first player to record six consecutive 30-point triple-doubles in NBA history"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-average",
+        "era": "cross-era",
+        "subjects": [
+          "Luka Dončić",
+          "Dallas Mavericks"
+        ],
+        "supports": [
+          "nba-durant14-season-ppg"
+        ]
+      }
+    },
+    {
+      "id": "nba-pippen97-nuggets-47",
+      "sport": "NBA",
+      "prompt": "The chart shows big nights for Bulls stars, mostly Michael Jordan. How many did Scottie Pippen score in his highest game, against Denver?",
+      "context": "Chicago Bulls vs Denver Nuggets · February 18, 1997",
+      "answer": 47,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 85,
+      "step": 1,
+      "note": "He made 19 of 27 shots, the best scoring night of a career spent beside Jordan.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Scottie_Pippen",
+        "quote": "Pippen scored a career high of 47 points in a 134–123 win over the Denver Nuggets on February 18"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He won an NBA title and Olympic gold in the same year twice, in 1992 and 1996.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Scottie_Pippen",
+            "quote": "having done so in both 1992 and 1996"
+          }
+        },
+        {
+          "text": "The Dream Team he played on beat its opponents by 44 points on average.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Scottie_Pippen",
+            "quote": "which beat its opponents by an average of 44 points"
+          }
+        },
+        {
+          "text": "Seattle drafted him fifth in 1987 before he ever played for Chicago.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Scottie_Pippen",
+            "quote": "1987: 1st round, 5th overall pick Drafted by | Seattle SuperSonics"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big scoring nights for the Bulls",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Jordan '86",
+            "value": 63
+          },
+          {
+            "label": "Jordan '93",
+            "value": 55
+          },
+          {
+            "label": "Pippen '97",
+            "value": null
+          },
+          {
+            "label": "Flu Game '97",
+            "value": 38
+          },
+          {
+            "label": "Rose '11",
+            "value": 44
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Scottie Pippen",
+          "Chicago Bulls"
+        ],
+        "supports": [
+          "nba-jordan86-63",
+          "nba-jordan93-g4-55",
+          "nba-jordan97-flu-game",
+          "nba-rose11-hawks-g3-points"
+        ]
+      }
+    },
+    {
+      "id": "nba-mutombo94-series-blocks",
+      "sport": "NBA",
+      "prompt": "In 1994 Denver became the first eighth seed to knock out a top seed. How many shots did Dikembe Mutombo block in the five games?",
+      "context": "1994 playoffs, first round · Nuggets vs SuperSonics",
+      "answer": 31,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 6,
+      "max": 75,
+      "step": 1,
+      "note": "More than six a game, a record for a five-game series.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+        "quote": "his total of 31 blocks remains a record for a five-game series"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He ended the series lying on the floor, holding the ball over his head.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "fell to the ground, holding the ball over his head in a moment of joy"
+          }
+        },
+        {
+          "text": "He started the finger wag in 1992, partly to win endorsements.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "in 1992 as a way to become more marketable and gain product-endorsement contracts"
+          }
+        },
+        {
+          "text": "He won Defensive Player of the Year the next season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "Mutombo was selected for his second All-Star game and received the NBA Defensive Player of the Year Award"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "blocks-series",
+        "era": "1990s",
+        "subjects": [
+          "Dikembe Mutombo",
+          "Denver Nuggets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-stockton-assist-titles",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman led the NBA in rebounding 7 years in a row. How many in a row did John Stockton lead it in assists?",
+      "context": "Utah Jazz · consecutive assist titles",
+      "answer": 9,
+      "unit": {
+        "singular": "assist title",
+        "plural": "assist titles"
+      },
+      "min": 2,
+      "max": 22,
+      "step": 1,
+      "note": "Nine straight, one more than Bob Cousy managed.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/John_Stockton",
+        "quote": "9× NBA assists leader (1988–1996)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He played all 82 games over and over: 17 complete seasons in all.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "playing every game of 17 seasons"
+          }
+        },
+        {
+          "text": "He retired with 15,806 assists.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "Assists | 15,806 (10.5 apg)"
+          }
+        },
+        {
+          "text": "He also led the league in steals twice.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "2× NBA steals leader (1989, 1992)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "titles",
+        "era": "cross-era",
+        "subjects": [
+          "John Stockton",
+          "Utah Jazz"
+        ],
+        "supports": [
+          "nba-rodman-reb-titles"
+        ]
+      }
+    },
+    {
+      "id": "nba-jordan90-three-point-contest",
+      "sport": "NBA",
+      "prompt": "Michael Jordan entered the Three-Point Contest in 1990. With 30 points available, how many did he score?",
+      "context": "NBA Three-Point Contest · Miami, 1990",
+      "answer": 5,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "note": "It is the lowest score in contest history, a mark he shares.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+        "quote": "Detlef Schrempf and Michael Jordan share the record for the fewest points scored in any round with five in 1988 and 1990, respectively"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Detlef Schrempf had set the same low mark two years earlier.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "Detlef Schrempf and Michael Jordan share the record for the fewest points scored in any round"
+          }
+        },
+        {
+          "text": "Craig Hodges, his Bulls teammate, won that contest.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "Craig Hodges and Damian Lillard (incumbent) have each won three times"
+          }
+        },
+        {
+          "text": "The first winner was Larry Bird, in 1986.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "First award | Larry Bird, 1986"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "contest-points",
+        "era": "1980s",
+        "subjects": [
+          "Michael Jordan"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

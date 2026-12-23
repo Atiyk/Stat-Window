@@ -1,0 +1,346 @@
+{
+  "date": "2027-02-04",
+  "theme": {
+    "title": "The Number Behind the Name",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-sga25-season-ppg",
+      "sport": "NBA",
+      "prompt": "Derrick Rose averaged 25.0 points in his 2011 MVP season. What did Shai Gilgeous-Alexander average as MVP in 2024–25?",
+      "context": "Oklahoma City Thunder · 2024–25 regular season",
+      "answer": 32.7,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 26,
+      "max": 50,
+      "step": 0.1,
+      "note": "He won the scoring title, MVP and Finals MVP in the same season.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+        "quote": "Gilgeous-Alexander won the NBA MVP award after leading the league in scoring with an average of 32.7 points per game"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was the fourth player to win MVP, Finals MVP and the scoring title in one season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+            "quote": "becoming the fourth player in NBA history to win the MVP award, Finals MVP award, and scoring title all in the same season"
+          }
+        },
+        {
+          "text": "He set his career high against Utah in January.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+            "quote": "Gilgeous-Alexander recorded a career-high 54 points"
+          }
+        },
+        {
+          "text": "As a second-year player he once grabbed 20 rebounds in a triple-double.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shai_Gilgeous-Alexander",
+            "quote": "and a career-high 20 rebounds in a 117–104 win over the Minnesota Timberwolves"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-average",
+        "era": "cross-era",
+        "subjects": [
+          "Shai Gilgeous-Alexander",
+          "Oklahoma City Thunder"
+        ],
+        "supports": [
+          "nba-rose11-season-ppg"
+        ]
+      }
+    },
+    {
+      "id": "nba-parish97-retirement-age",
+      "sport": "NBA",
+      "prompt": "Celtics legend Robert Parish finished his career by winning a title on Michael Jordan's 1997 Bulls. How old was he when he retired?",
+      "context": "Chicago Bulls · 1997 champions",
+      "answer": 43,
+      "unit": {
+        "singular": "year old",
+        "plural": "years old"
+      },
+      "min": 35,
+      "max": 60,
+      "step": 1,
+      "note": "He had played 1,611 games over 21 seasons.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Robert_Parish",
+        "quote": "winning an NBA title with the Bulls in 1997 before retiring from the NBA at age 43"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "Teams drafted him three times, twice in the ABA.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Robert_Parish",
+            "quote": "to be drafted three times—twice by teams from the ABA and once in 1976 by the Golden State Warriors"
+          }
+        },
+        {
+          "text": "He came to Boston in the 1980 trade that also brought Kevin McHale.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Robert_Parish",
+            "quote": "he was traded to the Boston Celtics along with a draft pick that the Celtics would use to select forward Kevin McHale"
+          }
+        },
+        {
+          "text": "Only LeBron James has played more NBA games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Robert_Parish",
+            "quote": "ranking second of all-time in the NBA, behind only LeBron James"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "age",
+        "era": "1990s",
+        "subjects": [
+          "Robert Parish",
+          "Chicago Bulls"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-iverson97-forty-streak",
+      "sport": "NBA",
+      "prompt": "Kobe Bryant had 9 straight 40-point games at his peak in 2003. How many in a row did Allen Iverson have as a rookie in 1997?",
+      "context": "Philadelphia 76ers · April 1997",
+      "answer": 5,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 1,
+      "max": 14,
+      "step": 1,
+      "note": "It broke Wilt Chamberlain's rookie record of three.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+        "quote": "doing so in five straight games, including a 50-point effort in Cleveland against the Cavaliers",
+        "derivation": "\"five straight games\" = 5"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He crossed over Michael Jordan that season and scored 37 against the 55–8 Bulls.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "Iverson scored 37 points and memorably crossed over Michael Jordan"
+          }
+        },
+        {
+          "text": "The Sixers still finished with one of the worst records in the league.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "a 22–60 record in 1996–97"
+          }
+        },
+        {
+          "text": "He was named Rookie of the Year.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "Iverson was named the NBA Rookie of the Year"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-streak",
+        "era": "cross-era",
+        "subjects": [
+          "Allen Iverson",
+          "Philadelphia 76ers"
+        ],
+        "supports": [
+          "nba-kobe03-40-streak"
+        ]
+      }
+    },
+    {
+      "id": "nba-bol86-season-blocks",
+      "sport": "NBA",
+      "prompt": "Manute Bol was one of the tallest players ever when he joined Washington in 1985. How many shots did he block as a rookie?",
+      "context": "Washington Bullets · 1985–86 regular season",
+      "answer": 397,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 150,
+      "max": 540,
+      "step": 1,
+      "note": "Nearly five a game, a rookie record that has never been approached.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+        "quote": "His total of 397 blocks set the NBA rookie record"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "A story says he killed a lion with a spear; Charles Barkley has his doubts.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+            "quote": "he killed a lion with a spear, although former teammate Charles Barkley has questioned the validity of the story"
+          }
+        },
+        {
+          "text": "In 1987 the Bullets paired him with tiny Muggsy Bogues.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+            "quote": "the Bullets drafted the 5 ft 3 in (1.60 m) point guard Muggsy Bogues"
+          }
+        },
+        {
+          "text": "He ran away from home twice to get an education.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+            "quote": "on two separate instances ran away from home"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "blocks-season",
+        "era": "1980s",
+        "subjects": [
+          "Manute Bol",
+          "Washington Wizards"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-kobe07-blazers-65",
+      "sport": "NBA",
+      "prompt": "The chart shows other nights of 60 or more. How many did Kobe Bryant score against Portland in March 2007 to end a losing streak?",
+      "context": "Los Angeles Lakers vs Portland · March 2007",
+      "answer": 65,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 40,
+      "max": 105,
+      "step": 1,
+      "note": "His second-best game ever, and the first of four straight with 50 or more.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+        "quote": "In March 2007, Bryant scored a season-high 65 points against the Blazers, ending a seven-game losing streak"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He followed it with 50 against Minnesota and 60 in Memphis.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "The following game, he recorded 50 points against the Timberwolves, after which he scored 60 points in a road win against the Memphis Grizzlies"
+          }
+        },
+        {
+          "text": "He chose number 8 by adding the digits of a camp jersey, 143.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "Bryant wore 143 at the Adidas ABCD camp and chose 8 by adding those digits"
+          }
+        },
+        {
+          "text": "He was All-Star MVP for the second time that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "he earned his second All-Star MVP trophy"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Nights of 60 or more",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Jordan '90",
+            "value": 69
+          },
+          {
+            "label": "Kobe '06",
+            "value": 81
+          },
+          {
+            "label": "Kobe '07",
+            "value": null
+          },
+          {
+            "label": "Kobe '16",
+            "value": 60
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Kobe Bryant",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-jordan90-cavs-69-v52d",
+          "nba-kobe-81",
+          "nba-kobe16-final-game"
+        ]
+      }
+    }
+  ]
+}

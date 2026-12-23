@@ -1,0 +1,369 @@
+{
+  "date": "2027-02-10",
+  "theme": {
+    "title": "Hard to Believe",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-kobe06-season-ppg",
+      "sport": "NBA",
+      "prompt": "The chart shows three other stars' big scoring seasons. What did Kobe Bryant average in 2005–06, the year he scored 81?",
+      "context": "Los Angeles Lakers · 2005–06 regular season",
+      "answer": 35.4,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 28,
+      "max": 52,
+      "step": 0.1,
+      "note": "It won him his first scoring title, yet he finished only fourth in the MVP vote.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+        "quote": "He won the scoring title for the first time, averaging 35.4, the fifth player to average 35+ in a season"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He scored at least 45 points in four straight games, the first to do so since 1964.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "the first player since 1964 to score 45 points or more in four consecutive games"
+          }
+        },
+        {
+          "text": "He received 22 first-place MVP votes, second only to Steve Nash.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "received 22 first place votes—second only to winner Steve Nash"
+          }
+        },
+        {
+          "text": "That spring he hit both a tying shot and a winning shot against Phoenix in Game 4.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "culminating with his overtime-forcing and game-winning shots in Game 4"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great scoring seasons",
+        "unit": "ppg",
+        "points": [
+          {
+            "label": "Baylor '62",
+            "value": 38.3
+          },
+          {
+            "label": "Alcindor '71",
+            "value": 31.7
+          },
+          {
+            "label": "Iverson '01",
+            "value": 31.1
+          },
+          {
+            "label": "Kobe '06",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "scoring-average",
+        "era": "cross-era",
+        "subjects": [
+          "Kobe Bryant",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-baylor62-season-ppg-v52a",
+          "nba-alcindor71-ppg",
+          "nba-iverson01-season-ppg"
+        ]
+      }
+    },
+    {
+      "id": "nba-malone90-bucks-61",
+      "sport": "NBA",
+      "prompt": "Karl Malone was at his most unstoppable when Milwaukee visited Utah in January 1990. How many points did he score?",
+      "context": "Utah Jazz vs Milwaukee Bucks · January 27, 1990",
+      "answer": 61,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 35,
+      "max": 105,
+      "step": 1,
+      "note": "He made 21 of 26 shots and 19 of 23 free throws in a 48-point blowout.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+        "quote": "On January 27, 1990, Malone scored a career-high 61 points in a 144–96 victory against the Milwaukee Bucks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "As a child he worked on a farm, chopped trees, hunted and fished.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+            "quote": "As a child, Malone often worked on the farm, chopped trees, hunted, and fished"
+          }
+        },
+        {
+          "text": "A month before, he had scored 52 in Charlotte.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+            "quote": "Malone recorded 52 points and 17 rebounds in a 114–100 road win over the Charlotte Hornets"
+          }
+        },
+        {
+          "text": "He made more free throws than any other player in NBA history.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Karl_Malone",
+            "quote": "he holds the records for most free throws made and attempted"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-game",
+        "era": "1980s",
+        "subjects": [
+          "Karl Malone",
+          "Utah Jazz"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-moses79-rebounds-37",
+      "sport": "NBA",
+      "prompt": "The chart shows great rebounding nights since. How many did Moses Malone grab for Houston one night in February 1979?",
+      "context": "Houston Rockets · February 9, 1979",
+      "answer": 37,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 16,
+      "max": 86,
+      "step": 1,
+      "note": "He was named MVP that season at 24.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+        "quote": "On February 9, he grabbed a career-high 37 rebounds versus the New Orleans Jazz"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He set a record with 437 offensive rebounds in his first full season, then broke it.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "Malone set a then-NBA record with 437 offensive rebounds in a season, going on to surpass the mark two years later"
+          }
+        },
+        {
+          "text": "He led the league in rebounding six times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "6× NBA rebounding leader (1979, 1981–1985)"
+          }
+        },
+        {
+          "text": "He was the national high-school player of the year in 1974.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "National high school player of the year (1974)"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Monster nights on the glass",
+        "unit": "rebounds",
+        "points": [
+          {
+            "label": "Moses '79",
+            "value": null
+          },
+          {
+            "label": "Rodman '92",
+            "value": 34
+          },
+          {
+            "label": "Shaq '00",
+            "value": 24
+          },
+          {
+            "label": "Love '10",
+            "value": 31
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Moses Malone",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-rodman92-34",
+          "nba-shaq00-finals-g2-24-boards",
+          "nba-love10-knicks-thirty-one-boards"
+        ]
+      }
+    },
+    {
+      "id": "nba-thompson78-pistons-73",
+      "sport": "NBA",
+      "prompt": "David Thompson went into the last day of 1977–78 needing a huge game to win the scoring title. How many did he score in Detroit?",
+      "context": "Nuggets at Pistons · April 9, 1978",
+      "answer": 73,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 40,
+      "max": 140,
+      "step": 1,
+      "note": "It was not enough: George Gervin answered that night and won the title.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/David_Thompson_(basketball)",
+        "quote": "Thompson scored 73 points against the Detroit Pistons in an effort to win the NBA scoring title"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Michael Jordan said the whole meaning of vertical leap began with him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/David_Thompson_(basketball)",
+            "quote": "\"The whole meaning of vertical leap began with David Thompson.\""
+          }
+        },
+        {
+          "text": "His nickname was Skywalker.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/David_Thompson_(basketball)",
+            "quote": "earned him the nickname of \"Skywalker\""
+          }
+        },
+        {
+          "text": "He lost the scoring title by less than a tenth of a point per game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/David_Thompson_(basketball)",
+            "quote": "which he lost by less than 0.1 points per game"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "points-game",
+        "era": "1970s",
+        "subjects": [
+          "David Thompson",
+          "Denver Nuggets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-wemby26-playoff-blocks",
+      "sport": "NBA",
+      "prompt": "Dwight Howard blocked 9 shots in a 2009 Finals game. How many did Victor Wembanyama block in one 2026 playoff game to set the record?",
+      "context": "2026 West semifinals, Game 1 · Spurs vs Timberwolves",
+      "answer": 12,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 3,
+      "max": 24,
+      "step": 1,
+      "note": "He had a triple-double, and San Antonio lost by two.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+        "quote": "His 12 blocks set the record for the most blocks in a playoff game in NBA history"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He also had 11 points and 15 rebounds.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+            "quote": "Wembanyama put up a triple-double with 11 points, 15 rebounds, and 12 blocks"
+          }
+        },
+        {
+          "text": "He was the first unanimous Defensive Player of the Year that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+            "quote": "first unanimous winner of the Defensive Player of the Year award"
+          }
+        },
+        {
+          "text": "He took the Spurs to the Finals in his first postseason.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Victor_Wembanyama",
+            "quote": "he led the Spurs to the NBA Finals in his first postseaso"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "blocks-game",
+        "era": "cross-era",
+        "subjects": [
+          "Victor Wembanyama",
+          "San Antonio Spurs"
+        ],
+        "supports": [
+          "nba-howard09-g4-blocks"
+        ]
+      }
+    }
+  ]
+}

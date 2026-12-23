@@ -1,0 +1,345 @@
+{
+  "date": "2027-01-31",
+  "theme": {
+    "title": "Giants and Gunners",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-giannis13-draft-pick",
+      "sport": "NBA",
+      "prompt": "Nikola Jokić, a three-time MVP, went 41st in the 2014 draft. A year earlier, where did Milwaukee take Giannis Antetokounmpo?",
+      "context": "2013 NBA draft · Milwaukee Bucks",
+      "answer": 15,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 2,
+      "max": 50,
+      "step": 1,
+      "note": "Fifteenth, straight from a Greek club team in Athens.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+        "quote": "he was selected 15th overall by the Milwaukee Bucks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He won two MVP awards before turning 26.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+            "quote": "the only players in NBA history to win two MVPs before turning 26"
+          }
+        },
+        {
+          "text": "Within four years he led the Bucks in all five major statistical categories.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+            "quote": "he led the Bucks in all five major statistical categories"
+          }
+        },
+        {
+          "text": "He was the first Buck to win Most Improved Player.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo",
+            "quote": "becoming the first player in Bucks history win that award"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "draft-pick",
+        "era": "2010s",
+        "subjects": [
+          "Giannis Antetokounmpo",
+          "Milwaukee Bucks"
+        ],
+        "supports": [
+          "nba-jokic-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-duncan-alldefense-streak",
+      "sport": "NBA",
+      "prompt": "Tim Duncan made an All-Defensive team as a rookie and kept making one every year. How many seasons in a row did the streak last?",
+      "context": "San Antonio Spurs · from 1997–98 onward",
+      "answer": 13,
+      "unit": {
+        "singular": "season",
+        "plural": "seasons"
+      },
+      "min": 3,
+      "max": 30,
+      "step": 1,
+      "note": "It is the longest such run to start a career in NBA history.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+        "quote": "Duncan was named to one of the two All-Defensive teams in each of his first 13 seasons, an NBA record"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He was a competitive swimmer until a hurricane wrecked the pool.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+            "quote": "took up basketball at 14 after Hurricane Hugo destroyed the island's only Olympic-sized pool"
+          }
+        },
+        {
+          "text": "He won Rookie of the Month every single month of his first season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+            "quote": "won the NBA Rookie of the Month award every single month that season"
+          }
+        },
+        {
+          "text": "He was Finals MVP in only his second season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Tim_Duncan",
+            "quote": "to win NBA Finals MVP in his first two seasons after being drafted"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "seasons-count",
+        "era": "cross-era",
+        "subjects": [
+          "Tim Duncan",
+          "San Antonio Spurs"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-oscar64-lakers-56",
+      "sport": "NBA",
+      "prompt": "The chart shows big nights for the giants of the 1960s. How many did Oscar Robertson score against the Lakers in 1964, his best ever?",
+      "context": "Cincinnati Royals vs Lakers · December 18, 1964",
+      "answer": 56,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 120,
+      "step": 1,
+      "note": "He added 12 assists in a four-point win.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+        "quote": "On December 18, 1964, Robertson recorded a career-high 56 points on 17-for-33 shooting from the field"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "In 1962 he became the first player to average a triple-double.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+            "quote": "he became the first player in NBA history to average a triple-double for a season"
+          }
+        },
+        {
+          "text": "The lawsuit that led to NBA free agency carries his name.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+            "quote": "As Robertson was the president of the Players Association, the case bore his name"
+          }
+        },
+        {
+          "text": "In college he once had 45 points, 23 rebounds and 10 assists in a game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Oscar_Robertson",
+            "quote": "45 points, 23 rebounds, and 10 assists against Indiana State in 1959"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Scoring giants of the 1960s",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Baylor '60",
+            "value": 71
+          },
+          {
+            "label": "Wilt '62",
+            "value": 100
+          },
+          {
+            "label": "Oscar '64",
+            "value": null
+          },
+          {
+            "label": "West '69",
+            "value": 53
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "1960s",
+        "subjects": [
+          "Oscar Robertson",
+          "Sacramento Kings"
+        ],
+        "supports": [
+          "nba-baylor60-71",
+          "nba-wilt-100",
+          "nba-west69-g1"
+        ]
+      }
+    },
+    {
+      "id": "nba-moses82-offensive-rebounds",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman grabbed 11 offensive rebounds in a famous 1996 Finals game. How many did Moses Malone get in one night in 1982?",
+      "context": "Houston Rockets vs Seattle SuperSonics · February 11, 1982",
+      "answer": 21,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 6,
+      "max": 46,
+      "step": 1,
+      "note": "He broke the league record, which was already his.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+        "quote": "Malone eclipsed his own league record with 21 offensive rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He had scored a career-high 53 nine days earlier.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "a single-game career-high with 53 points on February 2 against the San Diego Clippers"
+          }
+        },
+        {
+          "text": "He went from high school straight to the pros in 1974.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "Malone began his professional career out of high school after he was selected in the third round of the 1974 ABA draft"
+          }
+        },
+        {
+          "text": "Buffalo had him for two games before trading him to Houston.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Moses_Malone",
+            "quote": "the Buffalo Braves, who traded him after two games to the Houston Rockets"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "offensive-rebounds",
+        "era": "cross-era",
+        "subjects": [
+          "Moses Malone",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-rodman96-finals-oreb"
+        ]
+      }
+    },
+    {
+      "id": "nba-artest04-suspension-games",
+      "sport": "NBA",
+      "prompt": "Ron Artest was banned for the rest of 2004–05 after the Malice at the Palace. How many games did he miss, playoffs included?",
+      "context": "Indiana Pacers · 2004–05 season",
+      "answer": 86,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 10,
+      "max": 115,
+      "step": 1,
+      "note": "He missed 73 in the regular season and 13 in the playoffs.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Malice_at_the_Palace",
+        "quote": "a suspension that eventually totaled 86 games (73 regular season and 13 subsequent playoff games)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Ben Wallace, whose shove started it, missed only six games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Malice_at_the_Palace",
+            "quote": "Ben Wallace (DET) 6 games"
+          }
+        },
+        {
+          "text": "The fan he went after had not thrown the cup.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Malice_at_the_Palace",
+            "quote": "who he believed threw a cup at him"
+          }
+        },
+        {
+          "text": "Suspensions cost him almost five million dollars.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Malice_at_the_Palace",
+            "quote": "US$4,997,500"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "games-missed",
+        "era": "2000s",
+        "subjects": [
+          "Ron Artest",
+          "Indiana Pacers"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

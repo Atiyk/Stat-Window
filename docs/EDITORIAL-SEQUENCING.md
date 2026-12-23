@@ -395,3 +395,14 @@ A story (`question.story`, docs/V7-SPRINT.md 4.4) is one sourced sentence shown 
 **Gates.** `validateNba` (schema, approved host, no repeat of the reveal or a fun fact, no later same-day answer, no Survival-reserve answer for the same player or team-season), the printed-leak test (story text and bars against every later answer), the promo upcoming-answer test (story text, quote and bars), and `content:trivia:check`. A clash is rewritten, never waived. Published days get no stories: adding one changes a locked file.
 
 **Relation matching (critic fix, 2026-12-06).** Naming was not enough: "They went 17–0 in January", "Miami won 27 straight" and "drafted him 27th overall" passed the gate. Every exposure and target now carries its facts.json relation. Text of a question about the same player, or the same franchise and season, is matched in every clause, any noun counts, and so does a record subtracted from a total record printed earlier for that relation or naming that team (72–10 minus "39–2 at home" = 33 road wins). Everywhere, ordinals count as numbers, a team is also named by its city, and "17 games" counts against a wins answer. Scoring runs ("a 27–8 run") are not records. When writing a story, a note or a fun fact, avoid any figure from the same player's or team-season's later questions, including a home/road or monthly split of a famous record. Survival also holds out any reserve fact whose answer a daily reveal prints (`printedReserves` in scripts/nba/survival.ts).
+
+## February 2027 batch A: 2027-01-28 to 2027-02-10
+
+Fourteen new days, 70 new facts, appended with `npm run nba:extend`. Every slot and its editorial note is in `data/nba/editorial/extension-audit.json`.
+
+- **Sources.** Every source and fun-fact quote was matched character for character against the Wikipedia page text on 2026-12-23.
+- **Replaced before review.** Six drafts were dropped because an earlier day already asked or printed the answer: Rodman's rebounding titles (asked 2026-12-12), Jordan's scoring titles, McHale's 56, Booker's age, Wilt's rookie average and LeBron's debut.
+- **Independent review.** A separate reviewer read all 70. It found no wrong answer, one wrong chart bar (Sprewell's 25 was a half, not a game), one giveaway between days, several stale "record" phrases and repeated wording. The must-fix and should-fix points were changed, except that "The chart shows" still opens many chart questions.
+- **Number coincidences.** Five printed-leak waivers and five promo-page entries were added; each is a different player, game or stat, with the reason beside it.
+- **Survival.** New scheduled days hold back a few already-played questions that print a related upcoming answer. On 2026-12-23 the pool is 175 questions instead of 187, against a minimum of 100.
+- **No stories.** The optional reveal stories were not written for these days; each question has three sourced fun facts.

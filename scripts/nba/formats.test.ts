@@ -5,6 +5,7 @@ import { deriveAnswer, formatIssues, metaOf, resolveChart, supportsOf, type Form
 import { PLAYER_FORMATS, sequenceIssues, slateFormatIssues, VARIETY_FROM } from '../../src/content/formats.ts';
 import { buildSlates, loadNbaData, questionFromFact, ROOT, V5_CONTENT_FROM, v5Context, validateNba, type Fact, type NbaData } from './model.ts';
 import { buildCatalog, leakHorizon } from './survival.ts';
+import { readExtensionAudit } from './extend.ts';
 import { parseSlate, QuestionSchema } from '../../src/content/schema.ts';
 import { formatOf } from '../../src/content/formats.ts';
 import { LAUNCH_DAY } from '../../src/engine/launch-config.ts';
@@ -274,12 +275,14 @@ describe('V5 formats in the real calendar', () => {
 type AuditFile = { entries: { day: string; slot: number; id: string; verdict: string; format: string; note: string; replaced?: string }[] };
 const readAuditFile = (name: string) => JSON.parse(readFileSync(join(ROOT, 'data', 'nba', 'editorial', name), 'utf8')) as AuditFile;
 const v52AuditStart = '2026-11-30';
+/** Last day the frozen V5–V5.3 audits cover. Days added later are recorded in extension-audit.json (extend.ts). */
+const frozenAuditEnd = '2027-01-27';
 const v53Audit = readAuditFile('v53-audit.json');
 const kind = (id: string) => real.facts.find((x) => x.id === id)!.question.format?.kind ?? 'recall';
 
 describe('V5 launch inventory audit', () => {
   const audit = readAuditFile('launch-audit.json');
-  const launch = real.calendar.days.filter((d) => d.date >= V5_CONTENT_FROM);
+  const launch = real.calendar.days.filter((d) => d.date >= V5_CONTENT_FROM && d.date <= frozenAuditEnd);
   it('records exactly one reviewed decision for every V5.0 launch-inventory slot', () => {
     expect(audit.entries.length).toBe(launch.length * 5);
     const slots = new Set(audit.entries.map((e) => `${e.day}#${e.slot}`));
@@ -297,7 +300,7 @@ describe('V5 launch inventory audit', () => {
 
 describe('V5.1 official-season audit (frozen record)', () => {
   const audit = readAuditFile('v51-audit.json');
-  const official = real.calendar.days.filter((d) => d.date >= v52AuditStart);
+  const official = real.calendar.days.filter((d) => d.date >= v52AuditStart && d.date <= frozenAuditEnd);
   it('still records one decision per historical slot', () => {
     expect(audit.entries.length).toBe(official.length * 5);
     for (const e of audit.entries) expect(e.note.trim().length).toBeGreaterThan(5);
@@ -307,16 +310,19 @@ describe('V5.1 official-season audit (frozen record)', () => {
 describe('Official-season audits (V5.2 and V5.3)', () => {
   const v52Audit = readAuditFile('v52-audit.json');
   const official = real.calendar.days.filter((d) => d.date >= VARIETY_FROM);
-  const entries = [...v53Audit.entries, ...v52Audit.entries];
+  const added = readExtensionAudit().entries;
+  const entries = [...v53Audit.entries, ...v52Audit.entries, ...added];
   it('records exactly one editorial decision per official slot, naming the question now in it', () => {
     const bySlot = new Map(entries.map((e) => [`${e.day}#${e.slot}`, e]));
     expect(v52Audit.entries.every((e) => e.day >= v52AuditStart)).toBe(true);
     expect(v53Audit.entries.every((e) => e.day < v52AuditStart)).toBe(true);
+    expect(v52Audit.entries.every((e) => e.day <= frozenAuditEnd)).toBe(true);
+    expect(added.every((e) => e.day > frozenAuditEnd && e.verdict === 'added')).toBe(true);
     expect(entries.length).toBe(official.length * 5);
     for (const d of official) d.questions.forEach((id, i) => {
       const e = bySlot.get(`${d.date}#${i + 1}`);
       expect(e?.id, `${d.date} Q${i + 1}`).toBe(id);
-      expect(['retained', 'reframed', 'replaced']).toContain(e!.verdict);
+      expect(['retained', 'reframed', 'replaced', 'added']).toContain(e!.verdict);
       expect(e!.note.trim().length).toBeGreaterThan(5);
       expect(e!.format).toBe(kind(id));
     });

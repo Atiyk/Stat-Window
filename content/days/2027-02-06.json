@@ -1,0 +1,344 @@
+{
+  "date": "2027-02-06",
+  "theme": {
+    "title": "Night After Night",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-kobe96-draft-pick",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman went 27th in 1986. Ten years later Charlotte drafted 17-year-old Kobe Bryant for the Lakers. With which overall pick?",
+      "context": "1996 NBA draft · Charlotte Hornets",
+      "answer": 13,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "note": "Thirteenth. The Lakers gave up center Vlade Divac to get him.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+        "quote": "He was selected by the Charlotte Hornets with the 13th pick; he was then traded to the Lakers"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "The Hornets had never considered drafting him before agreeing to the trade.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "Before the agreement, the Hornets had never considered drafting Bryant"
+          }
+        },
+        {
+          "text": "The Lakers told Charlotte which player to take only minutes before the pick.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "the Lakers told the Hornets to select Bryant minutes before the pick was made"
+          }
+        },
+        {
+          "text": "He won the Slam Dunk Contest as a rookie.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "he earned NBA All-Rookie Second Team honors and won the 1997 Slam Dunk Contest"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "draft-pick",
+        "era": "cross-era",
+        "subjects": [
+          "Kobe Bryant",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-rodman86-draft"
+        ]
+      }
+    },
+    {
+      "id": "nba-curry21-three-point-contest",
+      "sport": "NBA",
+      "prompt": "Stephen Curry set a Three-Point Contest record for points in a round in 2021. How many did he score?",
+      "context": "NBA Three-Point Contest · Atlanta, 2021",
+      "answer": 31,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "note": "Tyrese Haliburton and Buddy Hield have since matched it.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+        "quote": "The current record for the most points scored by a single contestant is 31 points, which was achieved by Stephen Curry in 2021"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "Kyrie Irving is the youngest winner, at 20.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "Kyrie Irving is the youngest player to win the contest at the age of 20"
+          }
+        },
+        {
+          "text": "Dirk Nowitzki and Karl-Anthony Towns are the tallest players ever to win it.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "Dirk Nowitzki and Karl-Anthony Towns are the only 7-foot players to win the contest"
+          }
+        },
+        {
+          "text": "The event was first called the \"Long Distance Shootout\".",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "The contest was originally named the \"Long Distance Shootout\""
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "contest-points",
+        "era": "2020s",
+        "subjects": [
+          "Stephen Curry"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-west65-series-ppg",
+      "sport": "NBA",
+      "prompt": "Michael Jordan averaged 41.0 in the 1993 Finals. What did Jerry West average against Baltimore in 1965, a record for any playoff series?",
+      "context": "1965 playoffs · Lakers vs Bullets",
+      "answer": 46.3,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 34,
+      "max": 66,
+      "step": 0.1,
+      "note": "With Elgin Baylor hurt, West had to do it alone, and the Lakers won.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jerry_West",
+        "quote": "West holds the NBA record for the highest points per game average in a playoff series with 46.3"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "His silhouette is the basis for the NBA logo.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "in reference to his silhouette being the basis for the NBA logo"
+          }
+        },
+        {
+          "text": "He is the only Finals MVP from a losing team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "the only player in NBA history to be named Finals MVP despite being on the losing team (1969)"
+          }
+        },
+        {
+          "text": "He was called Mr. Clutch for shots like his long buzzer-beater in the 1970 Finals.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jerry_West",
+            "quote": "famous buzzer-beating 60-foot shot that tied game 3 of the 1970 NBA Finals"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "scoring-average",
+        "era": "cross-era",
+        "subjects": [
+          "Jerry West",
+          "Los Angeles Lakers"
+        ],
+        "supports": [
+          "nba-jordan93-finals-ppg"
+        ]
+      }
+    },
+    {
+      "id": "nba-carter05-quarter-fts",
+      "sport": "NBA",
+      "prompt": "Vince Carter set an NBA record for free throws made in a quarter, the fourth against Miami in 2005. How many did he make?",
+      "context": "New Jersey Nets vs Miami Heat · December 23, 2005",
+      "answer": 16,
+      "unit": {
+        "singular": "free throw",
+        "plural": "free throws"
+      },
+      "min": 6,
+      "max": 40,
+      "step": 1,
+      "note": "He finished with 51 points, matching his career high.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+        "quote": "Carter set an NBA record for the most free throws made in a quarter (4th quarter) with 16 against Miami"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He squeezed in his North Carolina graduation ceremony before a Raptors playoff game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+            "quote": "squeezing in attendance at May 2001 graduation ceremonies at North Carolina before leaving to make a Raptors' playoff game"
+          }
+        },
+        {
+          "text": "He led Team USA in scoring at the 2000 Olympics and won gold.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+            "quote": "where he led the team in scoring and captured a gold medal"
+          }
+        },
+        {
+          "text": "Golden State drafted him and traded him to Toronto.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Vince_Carter",
+            "quote": "by the Golden State Warriors, who traded him to the Toronto Raptors"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "free-throws",
+        "era": "2000s",
+        "subjects": [
+          "Vince Carter",
+          "Brooklyn Nets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-jokic25-assists-22",
+      "sport": "NBA",
+      "prompt": "The chart shows great passing nights by guards. How many assists did center Nikola Jokić have in his 30-point, 20-rebound game in 2025?",
+      "context": "Nuggets vs Suns · March 7, 2025",
+      "answer": 22,
+      "unit": {
+        "singular": "assist",
+        "plural": "assists"
+      },
+      "min": 6,
+      "max": 48,
+      "step": 1,
+      "note": "The first 30–20–20 game ever.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+        "quote": "Jokić had 31 points, 21 rebounds and a career-high 22 assists in a 149–141 overtime win over the Phoenix Suns"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He wanted to be a jockey but grew too big.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+            "quote": "Jokić originally wanted to be a jockey but his father suggested he turn to basketball"
+          }
+        },
+        {
+          "text": "A Taco Bell ad covered the announcement when he was drafted.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+            "quote": "was overshadowed by a Taco Bell commercial which aired above it simultaneously"
+          }
+        },
+        {
+          "text": "His own best had been 19 until that night.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nikola_Joki%C4%87",
+            "quote": "Jokić posted a then career-high 19 assists"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great passing nights",
+        "unit": "assists",
+        "points": [
+          {
+            "label": "Frazier '70",
+            "value": 19
+          },
+          {
+            "label": "Skiles '90",
+            "value": 30
+          },
+          {
+            "label": "Stockton '91",
+            "value": 28
+          },
+          {
+            "label": "Jokić '25",
+            "value": null
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "assists-game",
+        "era": "cross-era",
+        "subjects": [
+          "Nikola Jokić",
+          "Denver Nuggets"
+        ],
+        "supports": [
+          "nba-frazier70-g7-ast",
+          "nba-skiles90-30",
+          "nba-stockton91-28"
+        ]
+      }
+    }
+  ]
+}

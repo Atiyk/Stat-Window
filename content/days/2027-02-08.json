@@ -1,0 +1,340 @@
+{
+  "date": "2027-02-08",
+  "theme": {
+    "title": "Center of Attention",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-curry09-draft-pick",
+      "sport": "NBA",
+      "prompt": "The chart shows where two other all-time greats were drafted. With which overall pick did Golden State take Stephen Curry in 2009?",
+      "context": "2009 NBA draft · Golden State Warriors",
+      "answer": 7,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 1,
+      "max": 45,
+      "step": 1,
+      "note": "Seventh. Six players went ahead of the greatest shooter the game has seen.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+        "quote": "Curry was selected by the Warriors as the seventh overall pick in the 2009 NBA draft"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "As a college sophomore he set the NCAA record for threes in a season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "He set the NCAA single-season record for three-pointers made (162) as a sophomore"
+          }
+        },
+        {
+          "text": "He has the highest career free-throw percentage in NBA history.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "Curry has the highest career free-throw percentage in NBA history"
+          }
+        },
+        {
+          "text": "He later became the first player to be voted MVP unanimously.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "Curry was named the league's first ever unanimous MVP"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Where the greats were drafted",
+        "unit": "pick",
+        "points": [
+          {
+            "label": "Rodman '86",
+            "value": 27
+          },
+          {
+            "label": "Curry '09",
+            "value": null
+          },
+          {
+            "label": "Jokić '14",
+            "value": 41
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "draft-pick",
+        "era": "cross-era",
+        "subjects": [
+          "Stephen Curry",
+          "Golden State Warriors"
+        ],
+        "supports": [
+          "nba-rodman86-draft",
+          "nba-jokic-draft-pick"
+        ]
+      }
+    },
+    {
+      "id": "nba-rondo12-heat-g2-44",
+      "sport": "NBA",
+      "prompt": "Jayson Tatum later scored 51 for Boston in a Game 7. How many did pass-first Rajon Rondo score in Miami in Game 2 of the 2012 East finals?",
+      "context": "2012 East finals, Game 2 · Celtics at Heat",
+      "answer": 44,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 90,
+      "step": 1,
+      "note": "The best scoring night of his life came in an overtime loss.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+        "quote": "Rondo scored a career-high 44 points while grabbing 8 rebounds and adding 10 assists"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "Phoenix drafted him and traded him to Boston right away.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+            "quote": "being drafted 21st overall by the Phoenix Suns in the 2006 NBA draft and immediately traded to the Boston Celtics"
+          }
+        },
+        {
+          "text": "That spring he passed Bob Cousy for most 10-assist playoff games as a Celtic.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+            "quote": "Rondo passed Bob Cousy for having 39 playoff games of 10 or more assists"
+          }
+        },
+        {
+          "text": "He and Larry Bird are the only Celtics with a triple-double in a Game 7.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Rajon_Rondo",
+            "quote": "He joined Larry Bird as the only Celtics players to record a triple-double in a game 7"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Rajon Rondo",
+          "Boston Celtics"
+        ],
+        "supports": [
+          "nba-tatum23-game7-51"
+        ]
+      }
+    },
+    {
+      "id": "nba-iverson02-practice-rant",
+      "sport": "NBA",
+      "prompt": "\"We talkin' about practice.\" In his famous 2002 press conference, how many times did Allen Iverson say the word?",
+      "context": "Philadelphia 76ers · May 2002",
+      "answer": 22,
+      "unit": {
+        "singular": "time",
+        "plural": "times"
+      },
+      "min": 4,
+      "max": 60,
+      "step": 1,
+      "note": "He was answering a coach who had criticized him for missing it.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+        "quote": "went on a rant that included the word \"practice\" 22 times"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Coach Larry Brown had criticized him after a first-round loss to Boston.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "Brown criticized Iverson for missing team practices"
+          }
+        },
+        {
+          "text": "He had just won his second scoring title in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "averaged 31.4 points per game to earn his second consecutive scoring title"
+          }
+        },
+        {
+          "text": "He was Rookie of the Year five years earlier.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "Iverson was named the NBA Rookie of the Year"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "word-count",
+        "era": "2000s",
+        "subjects": [
+          "Allen Iverson",
+          "Philadelphia 76ers"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-eaton85-season-blocks",
+      "sport": "NBA",
+      "prompt": "Manute Bol blocked 397 shots in 1985–86, the second-most ever. How many did 7-foot-4 Mark Eaton block to set the record a year earlier?",
+      "context": "Utah Jazz · 1984–85 regular season",
+      "answer": 456,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 320,
+      "max": 760,
+      "step": 2,
+      "note": "He averaged 5.6 a game. Victor Wembanyama has not come close.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+        "quote": "holds the NBA single-season records for blocks (456) and blocked shots per game average (5.6)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was working as an auto mechanic when a college coach found him.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+            "quote": "graduating and working as an auto mechanic"
+          }
+        },
+        {
+          "text": "He barely played at UCLA before the Jazz drafted him in the fourth round.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+            "quote": "He was drafted in the fourth round of the 1982 NBA draft by the Utah Jazz as a long-term project"
+          }
+        },
+        {
+          "text": "He led the league in blocks four times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Mark_Eaton",
+            "quote": "He led the league in blocks four times"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "blocks-season",
+        "era": "1980s",
+        "subjects": [
+          "Mark Eaton",
+          "Utah Jazz"
+        ],
+        "supports": [
+          "nba-bol86-season-blocks"
+        ]
+      }
+    },
+    {
+      "id": "nba-shaq00-zero-for-free-throws",
+      "sport": "NBA",
+      "prompt": "Shaquille O'Neal missed every free throw he took in a December 2000 game in Seattle. How many did he miss?",
+      "context": "Lakers at SuperSonics · December 8, 2000",
+      "answer": 11,
+      "unit": {
+        "singular": "missed free throw",
+        "plural": "missed free throws"
+      },
+      "min": 2,
+      "max": 34,
+      "step": 1,
+      "note": "None for eleven, a record. He said he hit 80 percent in practice.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Shaquille_O%27Neal",
+        "quote": "He once missed all 11 of his free throw attempts in a game against the Seattle SuperSonics on December 8, 2000, a record"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Fouling him on purpose became a tactic called Hack-a-Shaq.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shaquille_O%27Neal",
+            "quote": "a tactic known as \"Hack-a-Shaq\""
+          }
+        },
+        {
+          "text": "He made 52.7 percent of his free throws for his career.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shaquille_O%27Neal",
+            "quote": "his free throw shooting, with a career average of 52.7%"
+          }
+        },
+        {
+          "text": "He put his free-throw trouble down to a mental block.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Shaquille_O%27Neal",
+            "quote": "O'Neal believes his free throw woes were a mental issue"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "free-throws",
+        "era": "2000s",
+        "subjects": [
+          "Shaquille O'Neal",
+          "Los Angeles Lakers"
+        ],
+        "supports": []
+      }
+    }
+  ]
+}

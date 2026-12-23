@@ -1,0 +1,368 @@
+{
+  "date": "2027-02-07",
+  "theme": {
+    "title": "Against All Odds",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-kareem-mvp-awards",
+      "sport": "NBA",
+      "prompt": "How many regular-season MVP awards did Kareem Abdul-Jabbar win?",
+      "context": "Kareem Abdul-Jabbar · career MVP awards",
+      "answer": 6,
+      "unit": {
+        "singular": "MVP award",
+        "plural": "MVP awards"
+      },
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "note": "Six, more than Jordan, Russell or LeBron.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar",
+        "quote": "Abdul-Jabbar won a record six NBA Most Valuable Player (MVP) awards"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was the first player to win MVP twice in his first three seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar",
+            "quote": "became the first player to be named the NBA Most Valuable Player twice in his first three years"
+          }
+        },
+        {
+          "text": "His high-school teams put together a 71-game winning streak.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar",
+            "quote": "a 71–game winning streak"
+          }
+        },
+        {
+          "text": "He passed Wilt Chamberlain's career scoring record on the road against Utah.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kareem_Abdul-Jabbar",
+            "quote": "On the road against Utah on April 5, 1984, Abdul-Jabbar broke Chamberlain's record for most career points in the NBA"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "awards-count",
+        "era": "cross-era",
+        "subjects": [
+          "Kareem Abdul-Jabbar",
+          "Los Angeles Lakers"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-wade09-knicks-55",
+      "sport": "NBA",
+      "prompt": "The chart shows Miami scoring nights from Dwyane Wade and LeBron James. How many did Wade score against the Knicks in his 2009 career best?",
+      "context": "Miami Heat vs New York Knicks · April 2009",
+      "answer": 55,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 25,
+      "max": 95,
+      "step": 1,
+      "note": "He sat down one point short of what was then Glen Rice's team record.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+        "quote": "Wade recorded a career-high 55 points on 63% field goal shooting and added nine rebounds and four assists"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He had 50 after only three quarters.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+            "quote": "Wade recorded 50 points in only three quarters and was pulled out of the game"
+          }
+        },
+        {
+          "text": "He won his only scoring title that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+            "quote": "Wade averaged a league-leading 30.2 points for his first NBA scoring title"
+          }
+        },
+        {
+          "text": "Miami made the playoffs a year after winning 15 games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dwyane_Wade",
+            "quote": "become only the second team to make the postseason after winning 15 or fewer games the season before"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Miami scoring nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Wade '06",
+            "value": 42
+          },
+          {
+            "label": "Wade '09",
+            "value": null
+          },
+          {
+            "label": "LeBron '12",
+            "value": 45
+          },
+          {
+            "label": "LeBron '13",
+            "value": 37
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Dwyane Wade",
+          "Miami Heat"
+        ],
+        "supports": [
+          "nba-wade06-g3",
+          "nba-lebron12-boston-g6-45",
+          "nba-lebron13-g7"
+        ]
+      }
+    },
+    {
+      "id": "nba-hodges91-contest-streak",
+      "sport": "NBA",
+      "prompt": "Craig Hodges of the Bulls once could not miss in the Three-Point Contest. How many shots in a row did he make in 1991?",
+      "context": "NBA Three-Point Contest · Charlotte, 1991",
+      "answer": 19,
+      "unit": {
+        "singular": "shot in a row",
+        "plural": "shots in a row"
+      },
+      "min": 4,
+      "max": 25,
+      "step": 1,
+      "note": "He is one of three players to win the contest three times.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+        "quote": "Craig Hodges also holds the records of most consecutive shots made (19)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "Larry Bird won the first contest, in 1986.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "Larry Bird, the inaugural winner of this contest"
+          }
+        },
+        {
+          "text": "Rimas Kurtinaitis is the only non-NBA player to have entered.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "Rimas Kurtinaitis is the only non-NBA player to participate in the contest"
+          }
+        },
+        {
+          "text": "Hodges entered a record eight times.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Three-Point_Contest",
+            "quote": "most appearances (8)"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "contest-streak",
+        "era": "1990s",
+        "subjects": [
+          "Craig Hodges"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-hakeem90-nuggets-52",
+      "sport": "NBA",
+      "prompt": "The chart shows three other centers' biggest nights. What did Hakeem Olajuwon score in 1990, the highest total of his career?",
+      "context": "Rockets vs Nuggets · April 19, 1990",
+      "answer": 52,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 25,
+      "max": 110,
+      "step": 1,
+      "note": "Houston lost in overtime. Three weeks earlier he'd had a quadruple-double.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+        "quote": "on April 19, 1990, scored a career-high 52 points in a 130–127 overtime loss to the Denver Nuggets"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He did not play basketball until he was 15.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "Olajuwon did not play basketball until the age of 15 in high school"
+          }
+        },
+        {
+          "text": "He credited soccer goalkeeping for his footwork.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "Olajuwon was a soccer goalkeeper which helped give him the footwork and agility"
+          }
+        },
+        {
+          "text": "His quadruple-double that March was only the third in NBA history.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Hakeem_Olajuwon",
+            "quote": "became the third player in NBA history to record a quadruple-double"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Career nights for great centers",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Hakeem '90",
+            "value": null
+          },
+          {
+            "label": "Robinson '94",
+            "value": 71
+          },
+          {
+            "label": "Shaq '00",
+            "value": 61
+          },
+          {
+            "label": "Embiid '24",
+            "value": 70
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Hakeem Olajuwon",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-robinson94-71",
+          "nba-shaq00-birthday-clippers-sixtyone",
+          "nba-embiid24-70-spurs"
+        ]
+      }
+    },
+    {
+      "id": "nba-isiah84-94-seconds",
+      "sport": "NBA",
+      "prompt": "Tracy McGrady once scored 13 points in 35 seconds. How many did Isiah Thomas score in 94 seconds to force overtime in a 1984 decider?",
+      "context": "1984 playoffs, Game 5 · Pistons vs Knicks",
+      "answer": 16,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 7,
+      "max": 36,
+      "step": 1,
+      "note": "He then fouled out, and Bernard King’s Knicks won in overtime.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Isiah_Thomas",
+        "quote": "Thomas scored 16 points in 94 seconds to force the game into overtime, but then fouled out"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Four years later he scored 25 in a Finals quarter on a badly sprained ankle.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isiah_Thomas",
+            "quote": "Thomas scored 25 points in the third quarter, an NBA Finals record"
+          }
+        },
+        {
+          "text": "He scored 47 in a 186–184 triple-overtime win over Denver that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isiah_Thomas",
+            "quote": "Thomas scored 47 points and recorded 17 assists during a 186–184 triple overtime win over the Denver Nuggets"
+          }
+        },
+        {
+          "text": "Detroit drafted him second in 1981.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Isiah_Thomas",
+            "quote": "1981: 1st round, 2nd overall pick"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-period",
+        "era": "cross-era",
+        "subjects": [
+          "Isiah Thomas",
+          "Detroit Pistons"
+        ],
+        "supports": [
+          "nba-mcgrady04-35-seconds"
+        ]
+      }
+    }
+  ]
+}

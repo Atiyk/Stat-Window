@@ -152,8 +152,11 @@ describe('supply and the beta gate', () => {
     // the first passing day again, from Dec 5 to Dec 4, with the same gates.
     // V7 held out reserve facts whose answers public reveals print (klay16 and others), which
     // moved the first passing day back from Dec 4 to Dec 5, again with unchanged gates.
-    const dayBefore = '2026-12-04';
-    const firstPassing = '2026-12-05';
+    // Feb 2027 batch: more scheduled days hold back a few past questions whose text prints an
+    // upcoming related answer (leakHorizon), so the recomputed day moves to Dec 7. That date has
+    // passed: the live pool on Dec 23 is 175 questions against the unchanged 100-question gate.
+    const dayBefore = '2026-12-06';
+    const firstPassing = '2026-12-07';
     expect(supplyOf(poolOn(dayBefore), dayBefore).beta).toBe(false);
     expect(supplyOf(poolOn(firstPassing), firstPassing).beta).toBe(true);
     expect(first).toBe(firstPassing);

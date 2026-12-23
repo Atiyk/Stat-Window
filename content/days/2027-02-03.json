@@ -1,0 +1,367 @@
+{
+  "date": "2027-02-03",
+  "theme": {
+    "title": "Better Than You Remember",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-lin12-lakers-points",
+      "sport": "NBA",
+      "prompt": "At the height of Linsanity in 2012, Jeremy Lin and the Knicks beat Kobe's Lakers. How many points did Lin score?",
+      "context": "Knicks vs Lakers · February 10, 2012",
+      "answer": 38,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 15,
+      "max": 75,
+      "step": 1,
+      "note": "He outscored Kobe Bryant, who had 34, in a 92–85 win.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jeremy_Lin",
+        "quote": "On February 10, Lin scored a new career-high 38 points and had seven assists"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "Three weeks earlier he was playing in the development league.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jeremy_Lin",
+            "quote": "on January 20, he recorded a triple-double with 28 points, 11 rebounds, and 12 assists"
+          }
+        },
+        {
+          "text": "The New York Times asked whether he was the best stroke of luck for the Knicks since Patrick Ewing.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jeremy_Lin",
+            "quote": "\"the Knicks' grandest stroke of fortune\" since drafting Patrick Ewing in the 1985 NBA draft"
+          }
+        },
+        {
+          "text": "He played college basketball at Harvard and made the All-Ivy League first team.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jeremy_Lin",
+            "quote": "was again a unanimous selection for the All-Ivy League First Team"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big nights for Knicks scorers",
+        "unit": "points",
+        "points": [
+          {
+            "label": "King '84",
+            "value": 60
+          },
+          {
+            "label": "Lin '12",
+            "value": null
+          },
+          {
+            "label": "Carmelo '14",
+            "value": 62
+          },
+          {
+            "label": "Brunson '24",
+            "value": 47
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Jeremy Lin",
+          "New York Knicks"
+        ],
+        "supports": [
+          "nba-king84-christmas-60",
+          "nba-melo14-knicks-msg-62",
+          "nba-brunson24-philly-47"
+        ]
+      }
+    },
+    {
+      "id": "nba-stockton84-draft-pick",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman lasted until pick 27 in 1986. Where did Utah take John Stockton, a little-known guard from Gonzaga, in 1984?",
+      "context": "1984 NBA draft · Utah Jazz",
+      "answer": 16,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 2,
+      "max": 42,
+      "step": 1,
+      "note": "Sixteenth. Thousands of Jazz fans at the draft party greeted the pick with silence.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/John_Stockton",
+        "quote": "Stockton was selected by the Utah Jazz in the first round of the 1984 NBA draft as the 16th overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He missed only 22 games in 19 seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "missing only 22 games in his 19-season career"
+          }
+        },
+        {
+          "text": "A 1997 poll named him the second-dirtiest player in the league, behind Rodman.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "he was voted as the second dirtiest player in the league behind Dennis Rodman"
+          }
+        },
+        {
+          "text": "He played every single game in 17 of his seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/John_Stockton",
+            "quote": "playing every game of 17 seasons"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "draft-pick",
+        "era": "1980s",
+        "subjects": [
+          "John Stockton",
+          "Utah Jazz"
+        ],
+        "supports": [
+          "nba-rodman86-draft"
+        ]
+      }
+    },
+    {
+      "id": "nba-garnett05-suns-47",
+      "sport": "NBA",
+      "prompt": "The chart shows two later Timberwolves nights. How many did Kevin Garnett score against Phoenix in 2005, the most of his career?",
+      "context": "Timberwolves vs Suns · January 4, 2005",
+      "answer": 47,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 20,
+      "max": 85,
+      "step": 1,
+      "note": "He had 17 rebounds too, in a loss.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+        "quote": "On January 4, 2005, Garnett scored a career-high 47 points and grabbed 17 rebounds in a 122–115 loss to the Phoenix Suns"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was drafted straight out of high school in 1995.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "became the first NBA player drafted directly out of high school i"
+          }
+        },
+        {
+          "text": "He played point guard at times for Minnesota.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "even running Garnett himself as point forward or a real point guard"
+          }
+        },
+        {
+          "text": "The Wolves missed the playoffs that year for the first time in eight seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Garnett",
+            "quote": "the Timberwolves failed to qualify for the playoffs for the first time in eight seasons"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Big scoring nights for Minnesota",
+        "unit": "points",
+        "points": [
+          {
+            "label": "Garnett '05",
+            "value": null
+          },
+          {
+            "label": "Rose '18",
+            "value": 50
+          },
+          {
+            "label": "Edwards '24",
+            "value": 43
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Kevin Garnett",
+          "Minnesota Timberwolves"
+        ],
+        "supports": [
+          "nba-rose18-emotional-fifty",
+          "nba-ant24-nuggets-g1-43"
+        ]
+      }
+    },
+    {
+      "id": "nba-yao05-allstar-votes",
+      "sport": "NBA",
+      "prompt": "Yao Ming broke Michael Jordan's record for All-Star votes in 2005. How many million did he get?",
+      "context": "2005 NBA All-Star Game fan voting",
+      "answer": 2.6,
+      "unit": {
+        "singular": "million votes",
+        "plural": "million votes"
+      },
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "note": "He received 2,558,278, helped by ballots printed in Chinese.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+        "quote": "Yao broke the record previously held by Michael Jordan for most All-Star votes, with 2,558,278 total votes",
+        "derivation": "2,558,278 votes = 2.6 million to one decimal"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "The NBA started printing All-Star ballots in Chinese in 2003.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "The NBA began offering All-Star ballots in three languages—English, Spanish and Chinese"
+          }
+        },
+        {
+          "text": "With two 7-foot teammates in 2000, he was part of a \"Walking Great Wall\".",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "\"the Walking Great Wall\""
+          }
+        },
+        {
+          "text": "He vowed not to shave for half a year unless China reached the 2004 Olympic quarterfinals.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Yao_Ming",
+            "quote": "He then vowed to abstain from shaving his beard for half a year"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "awards-votes",
+        "era": "2000s",
+        "subjects": [
+          "Yao Ming",
+          "Houston Rockets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-curry23-three-streak",
+      "sport": "NBA",
+      "prompt": "Stephen Curry once made a three in 157 straight regular-season games. How many regular-season games did his longer streak from 2018 last?",
+      "context": "Golden State Warriors · December 2018 to December 2023",
+      "answer": 268,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 164,
+      "max": 464,
+      "step": 2,
+      "note": "Five years of games, through a Finals MVP and a title.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+        "quote": "made at least one three-pointer in an NBA-record 268 consecutive regular season games from 2018 to 2023"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He went to Davidson, which recruited him hard when bigger schools passed.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "He ultimately chose to attend Davidson College, which had aggressively recruit"
+          }
+        },
+        {
+          "text": "His father Dell played most of his NBA career in Charlotte.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "his father spent most of his NBA career with the Charlo"
+          }
+        },
+        {
+          "text": "Virginia Tech, where his father starred, offered him only a walk-on spot.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+            "quote": "was only offered a walk-on spot due in part to his slender 160-pound frame"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "threes-streak",
+        "era": "cross-era",
+        "subjects": [
+          "Stephen Curry",
+          "Golden State Warriors"
+        ],
+        "supports": [
+          "nba-curry-three-streak"
+        ]
+      }
+    }
+  ]
+}

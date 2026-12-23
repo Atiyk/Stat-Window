@@ -39,17 +39,19 @@ The cutover must be a future date when the release reaches production. If the de
 ```bash
 npm run content:publish -- --today $(date -u +%F)   # write content/days from data/nba and update the lock
 npm run content:check                              # schema, NBA gates, lock; runs inside npm run build
+npm run nba:extend -- --batch file.json --check    # append whole new days (facts, calendar, audit) after the last one
 npm run nba:db                                     # build build/nba.sqlite and print counts + dump hash
 npm run nba:report                                 # regenerate docs/nba/*
 npm test                                           # every gate has a test that must fail on bad data
 ```
 
-### Adding a day (next: 2027-01-28)
+### Adding a day (next: 2027-02-11)
 Start with `docs/QUESTION-FACTORY.md`; this is the publishing end of it.
 1. Write five facts in `data/nba/facts.json` (or move five ids out of `calendar.reserve`). Each needs a Wikipedia URL you have opened, a quote of 160 characters or fewer that contains the number, scope, season, unit, range, step, difficulty and a one-line difficulty reason.
 2. Append a day to `calendar.days` with the next date, a theme (`kind`, `title`, `subtitle`, `recap`) and the five ids in ladder order: easy, medium, hard, hard, expert. The day must use recall, reference and missing-point in a 2/2/1 mix whose sequence differs from the day before and after.
 3. Run `npm run content:publish`, then `npm run nba:report`, then `npm test`. The validator tells you if the day breaks a rule (family limits, the rolling 7-day mix, franchise repeats, a stat used before it was recorded, a range that rewards guessing the middle).
-4. Record one decision per slot with `scripts/nba/revise.ts` (the coverage test in `scripts/nba/formats.test.ts` needs an audit entry for every official slot).
+   For a batch of whole days, put each day (date, theme, five facts with an editorial note) in a JSON file and run `npm run nba:extend`. It does steps 1, 2 and 4 together, refuses any day that is not the next free date, and never touches existing days. Then run `npm run content:publish`, `npm run nba:report`, `npm run survival:catalog` and `node --experimental-strip-types scripts/nba/category-labels.ts`. Reserve facts can be chart bars or references but not scheduled questions, because Survival has already shown them.
+4. Record one decision per slot (`scripts/nba/extend.ts` does this for new days, `scripts/nba/revise.ts` for changed ones; the coverage test in `scripts/nba/formats.test.ts` needs an audit entry for every official slot).
 5. Commit `data/nba`, `content/days`, `content/published.lock.json` and `docs/nba` together and open a PR. CI runs the same gates. Merging to main publishes.
 
 Changing a day on or before today is refused outright; future days follow `data/nba`.

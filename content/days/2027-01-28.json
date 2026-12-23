@@ -1,0 +1,363 @@
+{
+  "date": "2027-01-28",
+  "theme": {
+    "title": "Out of Nowhere",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-tatum23-allstar-55",
+      "sport": "NBA",
+      "prompt": "The chart shows two Jayson Tatum playoff nights. How many points did he score to set the All-Star Game record in 2023?",
+      "context": "2023 NBA All-Star Game",
+      "answer": 55,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 30,
+      "max": 95,
+      "step": 1,
+      "note": "He broke Anthony Davis's record of 52 and was named MVP.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+        "quote": "Tatum tallied 55 points, 10 rebounds, and six assists, breaking Anthony Davis's previous All-Star record"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He was the first player with a 50-point game in the regular season, the playoffs and the All-Star Game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+            "quote": "to score at least 50 points in the regular season, the playoffs, and the All-Star Game"
+          }
+        },
+        {
+          "text": "Nine days earlier he became the youngest player to make 1,000 career threes.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+            "quote": "becoming the youngest player at 24 years and 244 days old to reach 1,000 career three-pointers"
+          }
+        },
+        {
+          "text": "He once scored 122 points over three playoff games against Brooklyn, a Celtics record.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Jayson_Tatum",
+            "quote": "with a combined total of 122 points"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Jayson Tatum scoring nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "G6 '22",
+            "value": 46
+          },
+          {
+            "label": "All-Star '23",
+            "value": null
+          },
+          {
+            "label": "G7 '23",
+            "value": 51
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "2020s",
+        "subjects": [
+          "Jayson Tatum"
+        ],
+        "supports": [
+          "nba-tatum22-bucks-g6-46",
+          "nba-tatum23-game7-51"
+        ]
+      }
+    },
+    {
+      "id": "nba-ginobili99-draft-pick",
+      "sport": "NBA",
+      "prompt": "The 1999 draft had 58 picks. With which one did San Antonio take future Hall of Famer Manu Ginóbili?",
+      "context": "1999 NBA draft · San Antonio Spurs",
+      "answer": 57,
+      "unit": {
+        "singular": "overall pick",
+        "plural": "overall pick"
+      },
+      "min": 5,
+      "max": 62,
+      "step": 1,
+      "note": "Second to last. He won four titles with the Spurs.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Manu_Gin%C3%B3bili",
+        "quote": "NBA draft | 1999: 2nd round, 57th overall pick"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He won a EuroLeague title, an NBA title and Olympic gold, a feat only Bill Bradley had managed.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manu_Gin%C3%B3bili",
+            "quote": "to have won a EuroLeague title, an NBA championship, and an Olympic gold medal"
+          }
+        },
+        {
+          "text": "He was NBA Sixth Man of the Year in 2008.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manu_Gin%C3%B3bili",
+            "quote": "NBA Sixth Man of the Year (2008)"
+          }
+        },
+        {
+          "text": "He came from a basketball family in Bahía Blanca, where his father coached.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manu_Gin%C3%B3bili",
+            "quote": "Jorge was a coach at Bahiense del Norte, a local basketball club"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "draft-pick",
+        "era": "1990s",
+        "subjects": [
+          "Manu Ginóbili",
+          "San Antonio Spurs"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-mutombo99-rebounds-29",
+      "sport": "NBA",
+      "prompt": "The chart shows giant rebounding nights around his era. How many did Dikembe Mutombo grab in December 1999 while making all 11 of his shots?",
+      "context": "Hawks vs Timberwolves · December 14, 1999",
+      "answer": 29,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 10,
+      "max": 65,
+      "step": 1,
+      "note": "He also scored 27 points and blocked six shots.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+        "quote": "scored 27 points, on 11-for-11 shooting from the field, grabbed a season-high 29 rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was drafted fourth in 1991 out of Georgetown.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "the Denver Nuggets selected Mutombo with the fourth overall pick"
+          }
+        },
+        {
+          "text": "An Adidas ad said man does not fly in the house of Mutombo.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "\"Man does not fly ... in the house of Mutombo\""
+          }
+        },
+        {
+          "text": "He led the 2001 All-Star Game with 22 rebounds.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Dikembe_Mutombo",
+            "quote": "he led the game with 22 rebounds and three blocks"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great nights on the glass",
+        "unit": "rebounds",
+        "points": [
+          {
+            "label": "Rodman '92",
+            "value": 34
+          },
+          {
+            "label": "Mutombo '99",
+            "value": null
+          },
+          {
+            "label": "Shaq '00",
+            "value": 24
+          },
+          {
+            "label": "Love '10",
+            "value": 31
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Dikembe Mutombo",
+          "Atlanta Hawks"
+        ],
+        "supports": [
+          "nba-rodman92-34",
+          "nba-shaq00-finals-g2-24-boards",
+          "nba-love10-knicks-thirty-one-boards"
+        ]
+      }
+    },
+    {
+      "id": "nba-bogues-career-blocks",
+      "sport": "NBA",
+      "prompt": "Muggsy Bogues, the shortest player in NBA history, really did block shots. How many in his 14 seasons?",
+      "context": "Muggsy Bogues · career total",
+      "answer": 39,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "note": "One of them was on 7-foot Patrick Ewing.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+        "quote": "He blocked 39 shots throughout his NBA career, including one from 7-foot-tall Patrick Ewing"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He was also a standout wrestler.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+            "quote": "Bogues was a standout wrestler and baseball player growing up"
+          }
+        },
+        {
+          "text": "His nickname came from a character in The Bowery Boys.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+            "quote": "he was nicknamed \"Muggsy\" after a diminutive character from The Bowery Boys"
+          }
+        },
+        {
+          "text": "He later coached the Charlotte Sting of the WNBA.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+            "quote": "he served as head coach of the now-defunct Charlotte Sting of the WNBA"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "blocks-career",
+        "era": "cross-era",
+        "subjects": [
+          "Muggsy Bogues",
+          "Charlotte Hornets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-iverson05-magic-60",
+      "sport": "NBA",
+      "prompt": "Allen Iverson scored 48 in his most famous Finals game. How many did he score against Orlando in 2005, his career high?",
+      "context": "Philadelphia 76ers vs Orlando Magic · February 12, 2005",
+      "answer": 60,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "note": "He had six assists and five steals as well.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+        "quote": "On February 12, 2005, Iverson scored a career-high 60 points on 24-for-27 shooting from the free throw line"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "He won his fourth scoring title that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "A rejuvenated Iverson won his fourth NBA scoring title"
+          }
+        },
+        {
+          "text": "He shot 27 free throws that night and missed only three.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "24-for-27 shooting from the free throw line"
+          }
+        },
+        {
+          "text": "Two months later he had 16 assists in a game, also a career high.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Allen_Iverson",
+            "quote": "a career-high 16 assists in a 103–98 win over the Cleveland Cavaliers"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "2000s",
+        "subjects": [
+          "Allen Iverson",
+          "Philadelphia 76ers"
+        ],
+        "supports": [
+          "nba-iverson01-g1"
+        ]
+      }
+    }
+  ]
+}

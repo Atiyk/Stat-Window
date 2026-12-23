@@ -1,0 +1,351 @@
+{
+  "date": "2027-02-02",
+  "theme": {
+    "title": "Records and Rivals",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-bogues-height-inches",
+      "sport": "NBA",
+      "prompt": "Muggsy Bogues is the shortest player in NBA history. How tall was he, in inches?",
+      "context": "Muggsy Bogues · listed height",
+      "answer": 63,
+      "unit": {
+        "singular": "inch",
+        "plural": "inches"
+      },
+      "min": 54,
+      "max": 84,
+      "step": 1,
+      "note": "5 feet 3 inches, and he lasted 14 NBA seasons.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+        "quote": "the 5 ft 3 in (1.60 m) Bogues played point guard for four teams during his 14-season career in the NBA",
+        "derivation": "5 ft 3 in = 5 × 12 + 3 = 63 inches"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "He ranked in the top ten in steals in three different seasons.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+            "quote": "in the top ten in steals in three of those seasons"
+          }
+        },
+        {
+          "text": "He finished in the top seven in assists six seasons in a row.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+            "quote": "Bogues finished in the top seven in assists in six consecutive seasons"
+          }
+        },
+        {
+          "text": "He spent ten seasons with the Charlotte Hornets.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Muggsy_Bogues",
+            "quote": "Best known for his 10 seasons with the Charlotte Hornets"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "height",
+        "era": "cross-era",
+        "subjects": [
+          "Muggsy Bogues",
+          "Charlotte Hornets"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-russell-career-rpg",
+      "sport": "NBA",
+      "prompt": "Dennis Rodman averaged 18.7 rebounds in 1991–92, his best season. What did Bill Russell average across his whole career?",
+      "context": "Boston Celtics · career rebounds per game",
+      "answer": 22.5,
+      "unit": {
+        "singular": "rebound per game",
+        "plural": "rebounds per game"
+      },
+      "min": 14,
+      "max": 36,
+      "step": 0.1,
+      "note": "Over 13 seasons, Russell averaged more than Rodman did in his very best one.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+        "quote": "Rebounds | 21,620 (22.5 rpg)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He was so tense before games that he regularly threw up in the locker room.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+            "quote": "He was so tense before every game that he regularly vomited in the locker room"
+          }
+        },
+        {
+          "text": "When Wilt Chamberlain earned $100,000, Russell demanded $100,001.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+            "quote": "Russell went to Auerbach and demanded a $100,001 salary"
+          }
+        },
+        {
+          "text": "He was the first Black NBA coach to win a championship, while still playing.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bill_Russell",
+            "quote": "becoming the first black NBA coach to win a championship"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "rebounds-average",
+        "era": "cross-era",
+        "subjects": [
+          "Bill Russell",
+          "Boston Celtics"
+        ],
+        "supports": [
+          "nba-rodman92-rpg"
+        ]
+      }
+    },
+    {
+      "id": "nba-kobe06-forty-point-games",
+      "sport": "NBA",
+      "prompt": "Kobe Bryant won his first scoring title in 2005–06. In how many of his games that season did he score at least 40 points?",
+      "context": "Los Angeles Lakers · 2005–06 regular season",
+      "answer": 27,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 4,
+      "max": 58,
+      "step": 1,
+      "note": "A Lakers record: about one night in three.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+        "quote": "he set single-season franchise records for most 40-point games (27) and most points scored (2,832)"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "In January alone he averaged 43.4 points.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "For January, he averaged 43.4 points per game, the eighth highest for a single month"
+          }
+        },
+        {
+          "text": "He was the first player since 1964 to score 45 or more in four straight games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "the first player since 1964 to score 45 points or more in four consecutive games"
+          }
+        },
+        {
+          "text": "He grew up partly in Italy, where his father played professionally.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+            "quote": "spent part of his childhood in Italy"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "scoring-games",
+        "era": "2000s",
+        "subjects": [
+          "Kobe Bryant",
+          "Los Angeles Lakers"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-thurmond65-rebounds",
+      "sport": "NBA",
+      "prompt": "Bill Russell once had 51 rebounds in a game. How many did Nate Thurmond grab in one 1965 game for San Francisco?",
+      "context": "San Francisco Warriors · 1965",
+      "answer": 42,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 30,
+      "max": 64,
+      "step": 1,
+      "note": "Only Russell and Wilt Chamberlain have ever had more. It also matched his jersey number.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Nate_Thurmond",
+        "quote": "In 1965, he grabbed 42 rebounds in a game; only Wilt Chamberlain and Bill Russell recorded more rebounds in an NBA game"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He recorded the first official quadruple-double, in his first game as a Bull.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Thurmond",
+            "quote": "becoming the first player in NBA history to officially record a quadruple-double"
+          }
+        },
+        {
+          "text": "He turned down Ohio State to avoid being Jerry Lucas's backup.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Thurmond",
+            "quote": "to avoid becoming a backup to Jerry Lucas, a high school rival"
+          }
+        },
+        {
+          "text": "Both Golden State and Cleveland retired his jersey.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Nate_Thurmond",
+            "quote": "retired by both the Golden State Warriors and the Cleveland Cavaliers"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Nate Thurmond",
+          "Golden State Warriors"
+        ],
+        "supports": [
+          "nba-russell60-51-rebounds"
+        ]
+      }
+    },
+    {
+      "id": "nba-lebron14-bobcats-61",
+      "sport": "NBA",
+      "prompt": "The chart shows LeBron James on big playoff nights. How many did he score against Charlotte in 2014, his regular-season career high?",
+      "context": "Miami Heat vs Charlotte Bobcats · March 3, 2014",
+      "answer": 61,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 34,
+      "max": 102,
+      "step": 1,
+      "note": "Eleven years into his career, he found a night bigger than any before or since.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/LeBron_James",
+        "quote": "On March 3 of the 2013–14 season, James scored a career-high 61 points against the Charlotte Bobcats"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "No one had made more threes in a 60-point game at the time.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/LeBron_James",
+            "quote": "a record for the most three-point field goals made in a 60-point game"
+          }
+        },
+        {
+          "text": "Miami went on to its fourth straight Finals that spring.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/LeBron_James",
+            "quote": "Miami earned their fourth consecutive Finals berth, again facing the Spurs"
+          }
+        },
+        {
+          "text": "He went first overall in the 2003 draft, straight from high school.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/LeBron_James",
+            "quote": "The Cleveland Cavaliers selected James as the first overall pick of the 2003 NBA draft"
+          }
+        }
+      ],
+      "chart": {
+        "title": "LeBron James scoring nights",
+        "unit": "points",
+        "points": [
+          {
+            "label": "G1 '09",
+            "value": 49
+          },
+          {
+            "label": "G6 '12",
+            "value": 45
+          },
+          {
+            "label": "G7 '13",
+            "value": 37
+          },
+          {
+            "label": "March '14",
+            "value": null
+          },
+          {
+            "label": "G1 '18",
+            "value": 51
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "LeBron James",
+          "Miami Heat"
+        ],
+        "supports": [
+          "nba-james09-magic-g1-points",
+          "nba-lebron12-boston-g6-45",
+          "nba-lebron13-g7",
+          "nba-lebron18-g1"
+        ]
+      }
+    }
+  ]
+}

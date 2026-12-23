@@ -1,0 +1,374 @@
+{
+  "date": "2027-01-29",
+  "theme": {
+    "title": "Nights to Remember",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+  },
+  "questions": [
+    {
+      "id": "nba-durant14-season-ppg",
+      "sport": "NBA",
+      "prompt": "Kevin Durant won the 2014 MVP award with the Thunder. How many points per game did he average that season?",
+      "context": "Oklahoma City Thunder · 2013–14 regular season",
+      "answer": 32,
+      "unit": {
+        "singular": "point per game",
+        "plural": "points per game"
+      },
+      "min": 24,
+      "max": 50,
+      "step": 0.1,
+      "note": "Along with 7.4 rebounds and 5.5 assists, as Oklahoma City won 59 games.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+        "quote": "Durant was voted the NBA Most Valuable Player behind averages of 32.0 points, 7.4 rebounds, and 5.5 assists per game"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "easy",
+      "funFacts": [
+        {
+          "text": "Without the injured Russell Westbrook, he averaged 35.9 points in January.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "Durant averaged 35.9 points per game while scoring 30 or more points in 12 straight games"
+          }
+        },
+        {
+          "text": "He scored 54 against Golden State in January.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "including a career-high 54 points against the Golden State Warriors"
+          }
+        },
+        {
+          "text": "That April he passed a Michael Jordan record for consecutive 25-point games.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Kevin_Durant",
+            "quote": "he surpassed Michael Jordan's record for consecutive games scoring 25 points or more"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "scoring-average",
+        "era": "2010s",
+        "subjects": [
+          "Kevin Durant",
+          "Oklahoma City Thunder"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-barkley96-rockets-rebounds",
+      "sport": "NBA",
+      "prompt": "The chart shows huge rebounding nights from bigger men. How many did 6-foot-6 Charles Barkley grab in his first game as a Rocket in 1996?",
+      "context": "Houston Rockets · November 1996",
+      "answer": 33,
+      "unit": {
+        "singular": "rebound",
+        "plural": "rebounds"
+      },
+      "min": 10,
+      "max": 65,
+      "step": 1,
+      "note": "A career high, on his first night alongside Hakeem Olajuwon and Clyde Drexler.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+        "quote": "In his first game with the Houston Rockets, Barkley had a career-high 33 rebounds"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "medium",
+      "funFacts": [
+        {
+          "text": "He missed the season opener, suspended for fighting Charles Oakley in a preseason game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+            "quote": "Barkley was suspended for the season opener and fined $5,000 for fighting Charles Oakley"
+          }
+        },
+        {
+          "text": "He averaged 13.5 rebounds that season, second-best of his career.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+            "quote": "averaging 13.5 per game, the second-best in his career"
+          }
+        },
+        {
+          "text": "Injuries and suspensions limited him to 53 games that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Charles_Barkley",
+            "quote": "played only 53 games, missing 14 because of a laceration and bruise on his left pelvis"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Monster nights on the glass",
+        "unit": "rebounds",
+        "points": [
+          {
+            "label": "Barkley '96",
+            "value": null
+          },
+          {
+            "label": "Shaq '00",
+            "value": 24
+          },
+          {
+            "label": "Love '10",
+            "value": 31
+          },
+          {
+            "label": "Jokić '23",
+            "value": 21
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "rebounds-game",
+        "era": "cross-era",
+        "subjects": [
+          "Charles Barkley",
+          "Houston Rockets"
+        ],
+        "supports": [
+          "nba-shaq00-finals-g2-24-boards",
+          "nba-love10-knicks-thirty-one-boards",
+          "nba-jokic23-finals-g3-rebounds"
+        ]
+      }
+    },
+    {
+      "id": "nba-acgreen-games-streak",
+      "sport": "NBA",
+      "prompt": "A.C. Green missed three games as a sophomore, then never missed another. How many regular-season games in a row did he play?",
+      "context": "Four teams · 1986 to 2001",
+      "answer": 1192,
+      "unit": {
+        "singular": "game",
+        "plural": "games"
+      },
+      "min": 700,
+      "max": 1500,
+      "step": 10,
+      "note": "More than 14 full seasons without a night off.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/A.C._Green",
+        "quote": "most consecutive regular-season games played with 1,192"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "The streak survived losing two teeth to an elbow; he played in a mask.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/A.C._Green",
+            "quote": "Green lost two teeth and sustained a head injury"
+          }
+        },
+        {
+          "text": "Those initials are his whole first name; they don't stand for anything.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/A.C._Green",
+            "quote": "His given name is the initials \"A.C.\""
+          }
+        },
+        {
+          "text": "He won titles with the Lakers 13 years apart, in 1987 and 2000.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/A.C._Green",
+            "quote": "he won three championships in 1987, 1988 and 2000"
+          }
+        }
+      ],
+      "meta": {
+        "format": "recall",
+        "family": "games-streak",
+        "era": "cross-era",
+        "subjects": [
+          "A.C. Green",
+          "Miami Heat"
+        ],
+        "supports": []
+      }
+    },
+    {
+      "id": "nba-bol85-first-start-blocks",
+      "sport": "NBA",
+      "prompt": "The chart shows great shot-blocking nights. How many did Washington's Manute Bol block in his very first NBA start in 1985?",
+      "context": "Bullets vs Bucks · December 1985",
+      "answer": 12,
+      "unit": {
+        "singular": "block",
+        "plural": "blocks"
+      },
+      "min": 1,
+      "max": 28,
+      "step": 1,
+      "note": "A team record, in overtime, along with 18 points.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+        "quote": "during his first career start on December 12, Bol set a Washington franchise record with 12 blocks"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "hard",
+      "funFacts": [
+        {
+          "text": "He arrived in the NBA with a 31-inch waist.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+            "quote": "he initially had a 31\" (80 cm) waist"
+          }
+        },
+        {
+          "text": "He and Muggsy Bogues, the tallest and shortest players in the league, were teammates for a season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+            "quote": "pairing the tallest and shortest players in the league on the court for one season"
+          }
+        },
+        {
+          "text": "He led the league in blocks that season.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Manute_Bol",
+            "quote": "Bol led the league with 5.0 blocks per game during the 1985–86 season"
+          }
+        }
+      ],
+      "chart": {
+        "title": "Great shot-blocking nights",
+        "unit": "blocks",
+        "points": [
+          {
+            "label": "Bol '85",
+            "value": null
+          },
+          {
+            "label": "Hakeem '90",
+            "value": 11
+          },
+          {
+            "label": "Duncan '03",
+            "value": 8
+          },
+          {
+            "label": "Howard '09",
+            "value": 9
+          },
+          {
+            "label": "Wemby '24",
+            "value": 10
+          }
+        ]
+      },
+      "meta": {
+        "format": "missing-point",
+        "family": "blocks-game",
+        "era": "cross-era",
+        "subjects": [
+          "Manute Bol",
+          "Washington Wizards"
+        ],
+        "supports": [
+          "nba-hakeem90-quadruple-blocks",
+          "nba-duncan03-g6-blocks",
+          "nba-howard09-g4-blocks",
+          "nba-wemby24-10-blocks-blazers"
+        ]
+      }
+    },
+    {
+      "id": "nba-king84-christmas-60",
+      "sport": "NBA",
+      "prompt": "Jalen Brunson scored 47 for the Knicks in a 2024 playoff game. How many did Bernard King score for them on Christmas Day 1984?",
+      "context": "Knicks vs Nets · December 25, 1984",
+      "answer": 60,
+      "unit": {
+        "singular": "point",
+        "plural": "points"
+      },
+      "min": 34,
+      "max": 100,
+      "step": 1,
+      "note": "He had 40 by halftime, and the Knicks lost anyway.",
+      "source": {
+        "name": "Wikipedia contributors (CC BY-SA 4.0)",
+        "url": "https://en.wikipedia.org/wiki/Bernard_King",
+        "quote": "on Christmas Day, 1984, King lit up the New Jersey Nets for 60 points in a losing effort"
+      },
+      "verified": {
+        "on": "2026-12-23",
+        "by": "Stat Window editorial"
+      },
+      "difficulty": "expert",
+      "funFacts": [
+        {
+          "text": "Earlier that year he scored 50 on back-to-back nights in Texas.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bernard_King",
+            "quote": "King made history by becoming the first player since Rick Barry in 1967 to score at least 50 points in consecutive games"
+          }
+        },
+        {
+          "text": "He tore up his knee that spring and came back years later as an All-Star.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bernard_King",
+            "quote": "since his devastating 1985 knee injury"
+          }
+        },
+        {
+          "text": "He was only the tenth player in NBA history to score 60 in a game.",
+          "source": {
+            "name": "Wikipedia contributors (CC BY-SA 4.0)",
+            "url": "https://en.wikipedia.org/wiki/Bernard_King",
+            "quote": "becoming just the tenth player in NBA history to score 60 or more points in a single game"
+          }
+        }
+      ],
+      "meta": {
+        "format": "reference",
+        "family": "points-game",
+        "era": "cross-era",
+        "subjects": [
+          "Bernard King",
+          "New York Knicks"
+        ],
+        "supports": [
+          "nba-brunson24-philly-47"
+        ]
+      }
+    }
+  ]
+}

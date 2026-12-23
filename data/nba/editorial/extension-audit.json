@@ -1,0 +1,705 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "day": "2027-01-28",
+   "slot": 1,
+   "id": "nba-tatum23-allstar-55",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "One player, three stages: the chart is the story of his biggest nights.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-28",
+   "slot": 2,
+   "id": "nba-ginobili99-draft-pick",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The most famous draft steal of his era.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-28",
+   "slot": 3,
+   "id": "nba-mutombo99-rebounds-29",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A defender having the best all-around night of his life.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-28",
+   "slot": 4,
+   "id": "nba-bogues-career-blocks",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A number nobody expects to be above zero.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-28",
+   "slot": 5,
+   "id": "nba-iverson05-magic-60",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The famous game anchors the forgotten better one.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-29",
+   "slot": 1,
+   "id": "nba-durant14-season-ppg",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A clean MVP-season estimate for a star every fan knows.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-29",
+   "slot": 2,
+   "id": "nba-barkley96-rockets-rebounds",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The Round Mound of Rebound against taller men.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-29",
+   "slot": 3,
+   "id": "nba-acgreen-games-streak",
+   "verdict": "added",
+   "format": "recall",
+   "note": "An iron man most fans know only by name.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-29",
+   "slot": 4,
+   "id": "nba-bol85-first-start-blocks",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A debut start that became a team record.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-29",
+   "slot": 5,
+   "id": "nba-king84-christmas-60",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A holiday record most fans have heard of but few can quote.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-30",
+   "slot": 1,
+   "id": "nba-curry16-season-ppg",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Everyone remembers the threes; the average is the fresh angle.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-30",
+   "slot": 2,
+   "id": "nba-mcgrady04-wizards-62",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A generation of scorers with one bar missing.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-30",
+   "slot": 3,
+   "id": "nba-durant14-25-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two modern scoring runs with different bars.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-30",
+   "slot": 4,
+   "id": "nba-arenas06-overtime-points",
+   "verdict": "added",
+   "format": "recall",
+   "note": "One star, five minutes, one absurd number.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-30",
+   "slot": 5,
+   "id": "nba-maravich77-knicks-68",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Pistol Pete, measured against the shooters he inspired.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-31",
+   "slot": 1,
+   "id": "nba-giannis13-draft-pick",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two overlooked Europeans who became MVPs make a natural pair.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-31",
+   "slot": 2,
+   "id": "nba-duncan-alldefense-streak",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The quietest superstar, measured by consistency.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-31",
+   "slot": 3,
+   "id": "nba-oscar64-lakers-56",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The best all-around player of his day, on the scorers' scale.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-31",
+   "slot": 4,
+   "id": "nba-moses82-offensive-rebounds",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The two best offensive rebounders on one scale.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-01-31",
+   "slot": 5,
+   "id": "nba-artest04-suspension-games",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The most infamous night in league history, turned into arithmetic.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-01",
+   "slot": 1,
+   "id": "nba-jordan87-season-ppg",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A modern scoring champion is the right yardstick for the greatest season of the best-known scorer.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-01",
+   "slot": 2,
+   "id": "nba-magic81-contract-years",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A contract no team would write today.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-01",
+   "slot": 3,
+   "id": "nba-dantley84-suns-46",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A Hall of Fame scorer most younger fans have never seen.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-01",
+   "slot": 4,
+   "id": "nba-gervin78-quarter-33",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The same hot-hand feat, 37 years apart.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-01",
+   "slot": 5,
+   "id": "nba-shaq93-nets-15-blocks",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The biggest name in the group had the biggest night.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-02",
+   "slot": 1,
+   "id": "nba-bogues-height-inches",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A question anyone can answer by imagining him next to other players.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-02",
+   "slot": 2,
+   "id": "nba-russell-career-rpg",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A famous modern season as the floor for an older career average.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-02",
+   "slot": 3,
+   "id": "nba-kobe06-forty-point-games",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A rate question behind a season everyone remembers for one night.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-02",
+   "slot": 4,
+   "id": "nba-thurmond65-rebounds",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The third name on a very short list.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-02",
+   "slot": 5,
+   "id": "nba-lebron14-bobcats-61",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The highest-scoring night of the all-time scoring leader.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-03",
+   "slot": 1,
+   "id": "nba-lin12-lakers-points",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Linsanity is an instant hook, and the Knicks bars give it scale.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-03",
+   "slot": 2,
+   "id": "nba-stockton84-draft-pick",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two Hall of Famers teams were slow to believe in.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-03",
+   "slot": 3,
+   "id": "nba-garnett05-suns-47",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Minnesota's greatest player on his highest night.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-03",
+   "slot": 4,
+   "id": "nba-yao05-allstar-votes",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Popularity as a number, from a vote few fans remember the size of.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-03",
+   "slot": 5,
+   "id": "nba-curry23-three-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The best shooter against his own record.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-04",
+   "slot": 1,
+   "id": "nba-sga25-season-ppg",
+   "verdict": "added",
+   "format": "reference",
+   "note": "MVP guard against MVP guard, fourteen years apart.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-04",
+   "slot": 2,
+   "id": "nba-parish97-retirement-age",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A Celtic champion hiding on the end of the Bulls bench.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-04",
+   "slot": 3,
+   "id": "nba-iverson97-forty-streak",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A rookie measured against prime Kobe.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-04",
+   "slot": 4,
+   "id": "nba-bol86-season-blocks",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A giant and a giant number.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-04",
+   "slot": 5,
+   "id": "nba-kobe07-blazers-65",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "His second-biggest night, hidden behind his most famous one.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-05",
+   "slot": 1,
+   "id": "nba-lebron05-raptors-56",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Cleveland's record nights in order, starting with a kid.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-05",
+   "slot": 2,
+   "id": "nba-popovich-winning-seasons",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Fans can build the answer from the Duncan years and beyond.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-05",
+   "slot": 3,
+   "id": "nba-cousy53-playoff-fts",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A record from the last season but one before the shot clock.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-05",
+   "slot": 4,
+   "id": "nba-love11-double-double-streak",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Four months of the same box score.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-05",
+   "slot": 5,
+   "id": "nba-jordan03-age40-points",
+   "verdict": "added",
+   "format": "reference",
+   "note": "The last great Jordan night, and most fans have never heard of it.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-06",
+   "slot": 1,
+   "id": "nba-kobe96-draft-pick",
+   "verdict": "added",
+   "format": "reference",
+   "note": "One of the most retold draft nights, asked as a plain number.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-06",
+   "slot": 2,
+   "id": "nba-curry21-three-point-contest",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The best shooter in the event built for him.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-06",
+   "slot": 3,
+   "id": "nba-west65-series-ppg",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Jordan as the yardstick, and someone who beat it.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-06",
+   "slot": 4,
+   "id": "nba-carter05-quarter-fts",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A dunk legend with a record made standing still.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-06",
+   "slot": 5,
+   "id": "nba-jokic25-assists-22",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "A center measured against the great point guards.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-07",
+   "slot": 1,
+   "id": "nba-kareem-mvp-awards",
+   "verdict": "added",
+   "format": "recall",
+   "note": "A clean, recognizable record that starts the day with confidence.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-07",
+   "slot": 2,
+   "id": "nba-wade09-knicks-55",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Miami's franchise star against his own Finals legend.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-07",
+   "slot": 3,
+   "id": "nba-hodges91-contest-streak",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The hottest hand the contest has seen.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-07",
+   "slot": 4,
+   "id": "nba-hakeem90-nuggets-52",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The most complete center against the pure scorers.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-07",
+   "slot": 5,
+   "id": "nba-isiah84-94-seconds",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two of the fastest scoring bursts ever, side by side.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-08",
+   "slot": 1,
+   "id": "nba-curry09-draft-pick",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Three famous draft slots tell one story: greatness is found all over the board.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-08",
+   "slot": 2,
+   "id": "nba-rondo12-heat-g2-44",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A passer who scored like a superstar for one night.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-08",
+   "slot": 3,
+   "id": "nba-iverson02-practice-rant",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The most quoted press conference in the sport, turned into a number.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-08",
+   "slot": 4,
+   "id": "nba-eaton85-season-blocks",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two giants, back-to-back seasons, one unbreakable record.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-08",
+   "slot": 5,
+   "id": "nba-shaq00-zero-for-free-throws",
+   "verdict": "added",
+   "format": "recall",
+   "note": "Shaq's famous weakness at its absolute worst, with a laugh in the reveal.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-09",
+   "slot": 1,
+   "id": "nba-luka24-season-ppg",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Two scoring champions a generation apart; the older one really does help.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-09",
+   "slot": 2,
+   "id": "nba-pippen97-nuggets-47",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The other half of the Bulls dynasty gets his own night.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-09",
+   "slot": 3,
+   "id": "nba-mutombo94-series-blocks",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The image everyone knows, and the blocks behind it.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-09",
+   "slot": 4,
+   "id": "nba-stockton-assist-titles",
+   "verdict": "added",
+   "format": "reference",
+   "note": "Longevity and dominance in one small number.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-09",
+   "slot": 5,
+   "id": "nba-jordan90-three-point-contest",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The greatest player doing something badly.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-10",
+   "slot": 1,
+   "id": "nba-kobe06-season-ppg",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "Scoring peaks across four eras, with the most famous one hidden.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-10",
+   "slot": 2,
+   "id": "nba-malone90-bucks-61",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The second-best-known number of a top-three career scorer's life.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-10",
+   "slot": 3,
+   "id": "nba-moses79-rebounds-37",
+   "verdict": "added",
+   "format": "missing-point",
+   "note": "The best rebounder of the modern era at his peak.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-10",
+   "slot": 4,
+   "id": "nba-thompson78-pistons-73",
+   "verdict": "added",
+   "format": "recall",
+   "note": "The wildest last day any scoring race has had.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  },
+  {
+   "day": "2027-02-10",
+   "slot": 5,
+   "id": "nba-wemby26-playoff-blocks",
+   "verdict": "added",
+   "format": "reference",
+   "note": "A record from last spring that casual fans can place.",
+   "batch": "feb-2027-a",
+   "editor": "Claude Opus 5.6"
+  }
+ ]
+}

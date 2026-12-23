@@ -1224,6 +1224,244 @@
     "nba-chandler08-regular-rpg",
     "nba-shaq00-birthday-clippers-sixtyone"
    ]
+  },
+  {
+   "date": "2027-01-28",
+   "theme": {
+    "id": "out-of-nowhere-270128",
+    "kind": "mixed",
+    "title": "Out of Nowhere",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-tatum23-allstar-55",
+    "nba-ginobili99-draft-pick",
+    "nba-mutombo99-rebounds-29",
+    "nba-bogues-career-blocks",
+    "nba-iverson05-magic-60"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "theme": {
+    "id": "nights-to-remember-270129",
+    "kind": "mixed",
+    "title": "Nights to Remember",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-durant14-season-ppg",
+    "nba-barkley96-rockets-rebounds",
+    "nba-acgreen-games-streak",
+    "nba-bol85-first-start-blocks",
+    "nba-king84-christmas-60"
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "theme": {
+    "id": "the-long-way-up-270130",
+    "kind": "mixed",
+    "title": "The Long Way Up",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-curry16-season-ppg",
+    "nba-mcgrady04-wizards-62",
+    "nba-durant14-25-streak",
+    "nba-arenas06-overtime-points",
+    "nba-maravich77-knicks-68"
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "theme": {
+    "id": "giants-and-gunners-270131",
+    "kind": "mixed",
+    "title": "Giants and Gunners",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-giannis13-draft-pick",
+    "nba-duncan-alldefense-streak",
+    "nba-oscar64-lakers-56",
+    "nba-moses82-offensive-rebounds",
+    "nba-artest04-suspension-games"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "theme": {
+    "id": "one-hot-hand-270201",
+    "kind": "mixed",
+    "title": "One Hot Hand",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-jordan87-season-ppg",
+    "nba-magic81-contract-years",
+    "nba-dantley84-suns-46",
+    "nba-gervin78-quarter-33",
+    "nba-shaq93-nets-15-blocks"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "theme": {
+    "id": "records-and-rivals-270202",
+    "kind": "mixed",
+    "title": "Records and Rivals",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-bogues-height-inches",
+    "nba-russell-career-rpg",
+    "nba-kobe06-forty-point-games",
+    "nba-thurmond65-rebounds",
+    "nba-lebron14-bobcats-61"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "theme": {
+    "id": "better-than-you-remember-270203",
+    "kind": "mixed",
+    "title": "Better Than You Remember",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-lin12-lakers-points",
+    "nba-stockton84-draft-pick",
+    "nba-garnett05-suns-47",
+    "nba-yao05-allstar-votes",
+    "nba-curry23-three-streak"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "theme": {
+    "id": "the-number-behind-the-name-270204",
+    "kind": "mixed",
+    "title": "The Number Behind the Name",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-sga25-season-ppg",
+    "nba-parish97-retirement-age",
+    "nba-iverson97-forty-streak",
+    "nba-bol86-season-blocks",
+    "nba-kobe07-blazers-65"
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "theme": {
+    "id": "old-legends,-new-math-270205",
+    "kind": "mixed",
+    "title": "Old Legends, New Math",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-lebron05-raptors-56",
+    "nba-popovich-winning-seasons",
+    "nba-cousy53-playoff-fts",
+    "nba-love11-double-double-streak",
+    "nba-jordan03-age40-points"
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "theme": {
+    "id": "night-after-night-270206",
+    "kind": "mixed",
+    "title": "Night After Night",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-kobe96-draft-pick",
+    "nba-curry21-three-point-contest",
+    "nba-west65-series-ppg",
+    "nba-carter05-quarter-fts",
+    "nba-jokic25-assists-22"
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "theme": {
+    "id": "against-all-odds-270207",
+    "kind": "mixed",
+    "title": "Against All Odds",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-kareem-mvp-awards",
+    "nba-wade09-knicks-55",
+    "nba-hodges91-contest-streak",
+    "nba-hakeem90-nuggets-52",
+    "nba-isiah84-94-seconds"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "theme": {
+    "id": "center-of-attention-270208",
+    "kind": "mixed",
+    "title": "Center of Attention",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-curry09-draft-pick",
+    "nba-rondo12-heat-g2-44",
+    "nba-iverson02-practice-rant",
+    "nba-eaton85-season-blocks",
+    "nba-shaq00-zero-for-free-throws"
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "theme": {
+    "id": "peak-performance-270209",
+    "kind": "mixed",
+    "title": "Peak Performance",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-luka24-season-ppg",
+    "nba-pippen97-nuggets-47",
+    "nba-mutombo94-series-blocks",
+    "nba-stockton-assist-titles",
+    "nba-jordan90-three-point-contest"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "theme": {
+    "id": "hard-to-believe-270210",
+    "kind": "mixed",
+    "title": "Hard to Believe",
+    "subtitle": "Teams, stars and stories from across basketball",
+    "recap": "The best numbers come from all over basketball history. Which answer surprised you most?"
+   },
+   "questions": [
+    "nba-kobe06-season-ppg",
+    "nba-malone90-bucks-61",
+    "nba-moses79-rebounds-37",
+    "nba-thompson78-pistons-73",
+    "nba-wemby26-playoff-blocks"
+   ]
   }
  ],
  "reserve": [
